@@ -684,6 +684,83 @@ export const deepthinking_temporal_schema = {
         description:
           "Historiographical school of thought (e.g., Annales, Marxist, Postmodern)",
       },
+      patterns: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: { type: "string" },
+            name: { type: "string" },
+            type: {
+              type: "string",
+              enum: [
+                "cyclical",
+                "linear",
+                "dialectical",
+                "contingent",
+                "structural",
+              ],
+            },
+            instances: { type: "array", items: { type: "string" } },
+            description: { type: "string" },
+            confidence: { type: "number", minimum: 0, maximum: 1 },
+            counterexamples: { type: "array", items: { type: "string" } },
+          },
+          required: [
+            "id",
+            "name",
+            "type",
+            "instances",
+            "description",
+            "confidence",
+          ],
+          additionalProperties: false,
+        },
+        description:
+          "Patterns across events; replaces auto-detection (historical mode)",
+      },
+      interpretations: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: { type: "string" },
+            claim: { type: "string" },
+            school: { type: "string" },
+            evidence: { type: "array", items: { type: "string" } },
+            counterarguments: { type: "array", items: { type: "string" } },
+            confidence: { type: "number", minimum: 0, maximum: 1 },
+            methodology: { type: "string" },
+          },
+          required: ["id", "claim", "evidence", "confidence"],
+          additionalProperties: false,
+        },
+        description: "Interpretations with their source IDs (historical mode)",
+      },
+      methodology: {
+        type: "object",
+        properties: {
+          approach: {
+            type: "string",
+            enum: [
+              "empiricist",
+              "interpretive",
+              "critical",
+              "postmodern",
+              "marxist",
+              "annales",
+              "microhistory",
+              "quantitative",
+            ],
+          },
+          techniques: { type: "array", items: { type: "string" } },
+          limitations: { type: "array", items: { type: "string" } },
+          strengths: { type: "array", items: { type: "string" } },
+        },
+        required: ["approach", "techniques", "limitations", "strengths"],
+        additionalProperties: false,
+        description: "Historiographical method (historical mode)",
+      },
       timeline: {
         type: "object",
         properties: {

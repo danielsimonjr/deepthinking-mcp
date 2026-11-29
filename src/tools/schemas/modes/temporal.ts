@@ -17,6 +17,7 @@ import {
   NameSchema,
   TextSchema,
   IdArraySchema,
+  TextArraySchema,
   PropertyValueSchema,
   boundedRecord,
 } from "../shared.js";
@@ -200,6 +201,51 @@ const TemporalRelationSchema = z.object({
   delay: z.number().optional(),
 });
 
+/** A pattern across historical events, stored as sent. */
+const HistoricalPatternSchema = z.object({
+  id: IdSchema,
+  name: TextSchema,
+  type: z.enum([
+    "cyclical",
+    "linear",
+    "dialectical",
+    "contingent",
+    "structural",
+  ]),
+  instances: IdArraySchema,
+  description: TextSchema,
+  confidence: z.number().min(0).max(1),
+  counterexamples: IdArraySchema.optional(),
+});
+
+/** A historical interpretation, stored as sent. */
+const HistoricalInterpretationSchema = z.object({
+  id: IdSchema,
+  claim: TextSchema,
+  school: IdSchema.optional(),
+  evidence: IdArraySchema,
+  counterarguments: TextArraySchema.optional(),
+  confidence: z.number().min(0).max(1),
+  methodology: IdSchema.optional(),
+});
+
+/** The historiographical method of the thought, stored as sent. */
+const HistoricalMethodologySchema = z.object({
+  approach: z.enum([
+    "empiricist",
+    "interpretive",
+    "critical",
+    "postmodern",
+    "marxist",
+    "annales",
+    "microhistory",
+    "quantitative",
+  ]),
+  techniques: TextArraySchema,
+  limitations: TextArraySchema,
+  strengths: TextArraySchema,
+});
+
 // ===== TEMPORAL MODE SCHEMAS =====
 
 /**
@@ -251,6 +297,15 @@ export const TemporalSchema = BaseThoughtSchema.extend({
     .max(MAX_LENGTHS.NESTED_ARRAY_ITEMS)
     .optional(),
   historiographicalSchool: IdSchema.optional(),
+  patterns: z
+    .array(HistoricalPatternSchema)
+    .max(MAX_LENGTHS.NESTED_ARRAY_ITEMS)
+    .optional(),
+  interpretations: z
+    .array(HistoricalInterpretationSchema)
+    .max(MAX_LENGTHS.NESTED_ARRAY_ITEMS)
+    .optional(),
+  methodology: HistoricalMethodologySchema.optional(),
 });
 
 /**

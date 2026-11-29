@@ -10831,6 +10831,7 @@
               "NameSchema",
               "TextSchema",
               "IdArraySchema",
+              "TextArraySchema",
               "PropertyValueSchema",
               "boundedRecord"
             ]
@@ -16589,7 +16590,7 @@
   "statistics": {
     "totalTypeScriptFiles": 244,
     "totalModules": 14,
-    "totalLinesOfCode": 111726,
+    "totalLinesOfCode": 111858,
     "totalExports": 1167,
     "totalClasses": 143,
     "totalInterfaces": 536,

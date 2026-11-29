@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 537,
+    "totalFiles": 538,
     "byArea": {
       "docs": {
         "files": 2,
@@ -8,15 +8,15 @@
       },
       "src": {
         "files": 244,
-        "loc": 111726
+        "loc": 111858
       },
       "templates": {
         "files": 5,
         "loc": 692
       },
       "tests": {
-        "files": 270,
-        "loc": 100708
+        "files": 271,
+        "loc": 100837
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 232,
       "orphan": 12,
       "template": 5,
-      "test": 270,
+      "test": 271,
       "tool": 14,
       "config": 2
     }
@@ -887,7 +887,7 @@
     {
       "path": "src/tools/json-schemas.ts",
       "area": "src",
-      "loc": 2845,
+      "loc": 2922,
       "disposition": "reachable"
     },
     {
@@ -977,7 +977,7 @@
     {
       "path": "src/tools/schemas/modes/temporal.ts",
       "area": "src",
-      "loc": 266,
+      "loc": 321,
       "disposition": "reachable"
     },
     {
@@ -1716,6 +1716,12 @@
       "path": "tests/integration/handlers/systemsthinking.handler.test.ts",
       "area": "tests",
       "loc": 244,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/integration/historical-contract.test.ts",
+      "area": "tests",
+      "loc": 129,
       "disposition": "test"
     },
     {

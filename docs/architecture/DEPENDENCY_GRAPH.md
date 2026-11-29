@@ -2872,7 +2872,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../base.js` | `BaseThoughtSchema` | Import |
-| `../shared.js` | `ConfidenceSchema, TimeUnitEnum, TemporalConstraintEnum, TemporalRelationEnum, EventTypeEnum, IdSchema, NameSchema, TextSchema, IdArraySchema, PropertyValueSchema, boundedRecord` | Import |
+| `../shared.js` | `ConfidenceSchema, TimeUnitEnum, TemporalConstraintEnum, TemporalRelationEnum, EventTypeEnum, IdSchema, NameSchema, TextSchema, IdArraySchema, TextArraySchema, PropertyValueSchema, boundedRecord` | Import |
 | `../../../utils/sanitization.js` | `MAX_LENGTHS` | Import |
 
 **Exports:**
@@ -4483,7 +4483,7 @@ graph TD
 |----------|-------|
 | Total TypeScript Files | 244 |
 | Total Modules | 14 |
-| Total Lines of Code | 111726 |
+| Total Lines of Code | 111858 |
 | Total Exports | 1167 |
 | Total Re-exports | 516 |
 | Total Classes | 143 |
