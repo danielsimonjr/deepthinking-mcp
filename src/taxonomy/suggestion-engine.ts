@@ -95,8 +95,6 @@ export interface SessionAnalysis {
   cognitiveLoadProfile: Map<CognitiveLoad, number>;
   dualProcessDistribution: Map<DualProcessType, number>;
   averageQualityMetrics: QualityMetrics;
-  modeEffectiveness: Map<string, number>;
-  suggestions: ReasoningSuggestion[];
   bottlenecks: string[];
   improvements: string[];
 }
@@ -1082,8 +1080,6 @@ export class SuggestionEngine {
       cognitiveLoadProfile,
       dualProcessDistribution,
       averageQualityMetrics,
-      modeEffectiveness: new Map(),
-      suggestions: [],
       bottlenecks: this.identifyBottlenecks(session, cognitiveLoadProfile),
       improvements: this.suggestImprovements(session, averageQualityMetrics),
     };

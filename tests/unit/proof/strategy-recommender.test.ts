@@ -24,7 +24,6 @@ describe('StrategyRecommender', () => {
       const config: StrategyRecommenderConfig = {
         maxRecommendations: 5,
         minConfidence: 0.5,
-        includeTemplates: false,
       };
       const recommender = new StrategyRecommender(config);
       expect(recommender).toBeDefined();
@@ -93,8 +92,8 @@ describe('StrategyRecommender', () => {
       });
     });
 
-    it('should include templates when configured', () => {
-      const recommender = new StrategyRecommender({ includeTemplates: true });
+    it('includes a template in each recommendation', () => {
+      const recommender = new StrategyRecommender();
       const theorem = 'If P then Q';
       const recommendations = recommender.recommend(theorem);
 
