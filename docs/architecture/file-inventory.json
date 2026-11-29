@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 536,
+    "totalFiles": 537,
     "byArea": {
       "docs": {
         "files": 2,
@@ -8,15 +8,15 @@
       },
       "src": {
         "files": 244,
-        "loc": 111610
+        "loc": 111726
       },
       "templates": {
         "files": 5,
         "loc": 692
       },
       "tests": {
-        "files": 269,
-        "loc": 100510
+        "files": 270,
+        "loc": 100708
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 232,
       "orphan": 12,
       "template": 5,
-      "test": 269,
+      "test": 270,
       "tool": 14,
       "config": 2
     }
@@ -467,7 +467,7 @@
     {
       "path": "src/modes/handlers/ConstraintHandler.ts",
       "area": "src",
-      "loc": 468,
+      "loc": 503,
       "disposition": "reachable"
     },
     {
@@ -569,7 +569,7 @@
     {
       "path": "src/modes/handlers/ModalHandler.ts",
       "area": "src",
-      "loc": 388,
+      "loc": 406,
       "disposition": "reachable"
     },
     {
@@ -617,7 +617,7 @@
     {
       "path": "src/modes/handlers/StochasticHandler.ts",
       "area": "src",
-      "loc": 627,
+      "loc": 639,
       "disposition": "reachable"
     },
     {
@@ -665,7 +665,7 @@
     {
       "path": "src/modes/registry.ts",
       "area": "src",
-      "loc": 335,
+      "loc": 386,
       "disposition": "reachable"
     },
     {
@@ -2712,6 +2712,12 @@
       "path": "tests/unit/modes/stochastic/statistics.test.ts",
       "area": "tests",
       "loc": 405,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/modes/vocabulary-warnings.test.ts",
+      "area": "tests",
+      "loc": 198,
       "disposition": "test"
     },
     {

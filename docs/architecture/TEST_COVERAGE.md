@@ -115,6 +115,10 @@ directions. Eight files pair one reasoning mode's type guard with `ThoughtValida
   `HybridHandler` accept. `mode-name-warning.test.ts` checks that those two handlers list each
   replaced mode name in `inputWarnings` and add no field when every name is a mode.
   `input-warnings.test.ts` pins the helpers in `src/modes/handlers/input-warnings.ts`.
+  `vocabulary-warnings.test.ts` checks, for every mode, that an unknown `thoughtType` keeps the
+  default and gives one sentence, and that an unknown `processType`, `modalLogicType`,
+  `modalDomain`, `solutionStatus` or constraint `type` or `priority` keeps its default and gives
+  one sentence.
   `ModeHandler.test.ts` also pins the shared helpers of `ModeHandler.ts`: `checkThoughtBasics`,
   `checkThoughtType`, `checkUncertaintyRange` and `createThoughtBase`.
   `validate-checks-wiring.test.ts` checks that each handler that calls `checkThoughtType` or
@@ -494,7 +498,7 @@ counts differ for that reason.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalTypeScriptFiles | 540 | repo-tools map (whole repository) |
+| totalTypeScriptFiles | 541 | repo-tools map (whole repository) |
 | testOnlyFiles | 2 | repo-tools map (whole repository) |
 | orphanedFiles | 12 | repo-tools map (whole repository) |
 

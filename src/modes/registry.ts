@@ -18,6 +18,7 @@ import {
   createValidationError,
 } from "./handlers/ModeHandler.js";
 import { GenericModeHandler } from "./handlers/GenericModeHandler.js";
+import { unrecognisedValueWarning } from "./handlers/input-warnings.js";
 
 /**
  * Registry statistics
@@ -64,6 +65,48 @@ function carryBaseFields(thought: Thought, input: ThinkingToolInput): Thought {
   return Object.keys(carried).length > 0
     ? ({ ...thought, ...carried } as Thought)
     : thought;
+}
+
+/**
+ * Tell the client when the handler replaced the `thoughtType` it sent.
+ *
+ * A handler maps a thought type outside its list to its default. The live
+ * add_thought flow does not call `validate`, so this sentence in
+ * `inputWarnings` is the only trace of the change. A handler that keeps no
+ * list, or that already recorded a thought type sentence, is left alone.
+ *
+ * @param thought - The thought the handler built
+ * @param input - The request the handler read
+ * @param supported - The thought types the handler keeps, if it keeps a list
+ * @returns The thought, with one more sentence when the type was replaced
+ */
+function withThoughtTypeWarning(
+  thought: Thought,
+  input: ThinkingToolInput,
+  supported: readonly string[] | undefined,
+): Thought {
+  const sent = (input as { thoughtType?: unknown }).thoughtType;
+  const stored = (thought as { thoughtType?: unknown }).thoughtType;
+  if (
+    supported === undefined ||
+    typeof stored !== "string" ||
+    sent === stored
+  ) {
+    return thought;
+  }
+  const existing = thought.inputWarnings ?? [];
+  if (existing.some((s) => s.startsWith("Unknown thoughtType "))) {
+    return thought;
+  }
+  const sentence = unrecognisedValueWarning(
+    "thoughtType",
+    sent,
+    supported,
+    stored,
+  );
+  return sentence === undefined
+    ? thought
+    : ({ ...thought, inputWarnings: [...existing, sentence] } as Thought);
 }
 
 /**
@@ -197,7 +240,15 @@ export class ModeHandlerRegistry {
   createThought(input: ThinkingToolInput, sessionId: string): Thought {
     const mode = (input.mode as ThinkingMode) || ThinkingMode.HYBRID;
     const handler = this.getHandler(mode);
-    return carryBaseFields(handler.createThought(input, sessionId), input);
+    const thought = carryBaseFields(
+      handler.createThought(input, sessionId),
+      input,
+    );
+    return withThoughtTypeWarning(
+      thought,
+      input,
+      handler.supportedThoughtTypes,
+    );
   }
 
   /**

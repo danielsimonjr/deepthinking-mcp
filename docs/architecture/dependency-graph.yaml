@@ -4035,6 +4035,10 @@ modules:
           imports:
             - randomUUID
       internalDependencies:
+        - file: ./input-warnings.js
+          imports:
+            - inputWarningsField
+            - unrecognisedValueWarning
         - file: ../../types/core.js
           imports:
             - ThinkingMode
@@ -4671,6 +4675,10 @@ modules:
           imports:
             - randomUUID
       internalDependencies:
+        - file: ./input-warnings.js
+          imports:
+            - inputWarningsField
+            - unrecognisedValueWarning
         - file: ../../types/core.js
           imports:
             - ThinkingMode
@@ -4975,6 +4983,10 @@ modules:
           imports:
             - randomUUID
       internalDependencies:
+        - file: ./input-warnings.js
+          imports:
+            - inputWarningsField
+            - unrecognisedValueWarning
         - file: ../../types/core.js
           imports:
             - ThinkingMode
@@ -5520,6 +5532,9 @@ modules:
         - file: ./handlers/GenericModeHandler.js
           imports:
             - GenericModeHandler
+        - file: ./handlers/input-warnings.js
+          imports:
+            - unrecognisedValueWarning
       exports:
         - getRegistry
         - registerHandler
@@ -11468,7 +11483,7 @@ dependencyGraph:
 statistics:
   totalTypeScriptFiles: 244
   totalModules: 14
-  totalLinesOfCode: 111610
+  totalLinesOfCode: 111726
   totalExports: 1167
   totalClasses: 143
   totalInterfaces: 536
