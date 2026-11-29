@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 548,
+    "totalFiles": 549,
     "byArea": {
       "docs": {
         "files": 2,
@@ -8,15 +8,15 @@
       },
       "src": {
         "files": 243,
-        "loc": 114113
+        "loc": 114125
       },
       "templates": {
         "files": 5,
         "loc": 692
       },
       "tests": {
-        "files": 282,
-        "loc": 102497
+        "files": 283,
+        "loc": 102591
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 231,
       "orphan": 12,
       "template": 5,
-      "test": 282,
+      "test": 283,
       "tool": 14,
       "config": 2
     }
@@ -989,7 +989,7 @@
     {
       "path": "src/types/core.ts",
       "area": "src",
-      "loc": 892,
+      "loc": 898,
       "disposition": "reachable"
     },
     {
@@ -1241,7 +1241,7 @@
     {
       "path": "src/utils/type-guards.ts",
       "area": "src",
-      "loc": 149,
+      "loc": 155,
       "disposition": "reachable"
     },
     {
@@ -1596,6 +1596,12 @@
       "path": "tests/integration/causal-contract.test.ts",
       "area": "tests",
       "loc": 189,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/integration/causal-thought-types.test.ts",
+      "area": "tests",
+      "loc": 94,
       "disposition": "test"
     },
     {
