@@ -49,7 +49,7 @@ export class SynthesisHandler implements ModeHandler {
   /**
    * Supported thought types for synthesis mode
    */
-  private readonly supportedThoughtTypes: SynthesisThoughtType[] = [
+  readonly supportedThoughtTypes: SynthesisThoughtType[] = [
     "source_identification",
     "source_evaluation",
     "theme_extraction",

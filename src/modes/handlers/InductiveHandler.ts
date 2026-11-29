@@ -40,7 +40,7 @@ export class InductiveHandler implements ModeHandler {
   /**
    * Supported thought types for inductive mode
    */
-  private readonly supportedThoughtTypes = [
+  readonly supportedThoughtTypes = [
     "observation",
     "pattern_identification",
     "generalization",

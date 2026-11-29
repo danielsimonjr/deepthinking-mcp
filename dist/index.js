@@ -3365,6 +3365,8 @@ var init_MathematicsHandler = __esm({
         }
         return enhancements;
       }
+      /** The thought types this handler accepts. */
+      supportedThoughtTypes = VALID_THOUGHT_TYPES2;
       /**
        * Check if this handler supports a specific thought type
        */
@@ -3724,6 +3726,8 @@ var init_PhysicsHandler = __esm({
         }
         return enhancements;
       }
+      /** The thought types this handler accepts. */
+      supportedThoughtTypes = VALID_THOUGHT_TYPES3;
       /**
        * Check if this handler supports a specific thought type
        */
@@ -16050,7 +16054,9 @@ var init_ConstraintHandler = __esm({
         const variables = (inputAny.variables || []).map(
           (v) => this.normalizeVariable(v)
         );
-        const constraints = (inputAny.constraints || inputAny.cspConstraints || []).map((c) => this.normalizeConstraint(c));
+        const constraints = this.constraintInputs(inputAny).map(
+          (c) => this.normalizeConstraint(c)
+        );
         const arcs = inputAny.arcs ? inputAny.arcs.map((a) => this.normalizeArc(a)) : this.generateArcs(variables, constraints);
         const currentAssignments = inputAny.currentAssignments || {};
         const assignmentHistory = (inputAny.assignmentHistory || []).map(
@@ -16111,7 +16117,7 @@ var init_ConstraintHandler = __esm({
         const varIds = new Set(
           (inputAny.variables || []).map((v) => v.id || v.name)
         );
-        const cspConstraints = inputAny.constraints || inputAny.cspConstraints || [];
+        const cspConstraints = this.constraintInputs(inputAny);
         for (let i = 0; i < cspConstraints.length; i++) {
           const c = cspConstraints[i];
           if (c.variables) {
@@ -16364,6 +16370,23 @@ var init_ConstraintHandler = __esm({
       /**
        * Normalize constraint
        */
+      /**
+       * Collect the raw constraint entries from both input lists.
+       *
+       * `deepthinking_strategic` types `cspConstraints` as objects and
+       * `constraints` as strings (the optimization mode uses the strings). The
+       * `cspConstraints` entries come first. A string in `constraints` becomes a
+       * constraint whose name and expression are the string, so it is not stored
+       * blank. Other non-object entries are dropped.
+       */
+      constraintInputs(inputAny) {
+        const isObject = (c) => typeof c === "object" && c !== null;
+        const csp = Array.isArray(inputAny.cspConstraints) ? inputAny.cspConstraints.filter(isObject) : [];
+        const plain = Array.isArray(inputAny.constraints) ? inputAny.constraints.map(
+          (c) => typeof c === "string" ? { name: c, expression: c } : c
+        ).filter(isObject) : [];
+        return [...csp, ...plain];
+      }
       normalizeConstraint(constraint) {
         let type = constraint.type;
         if (!type && constraint.variables) {
@@ -17373,7 +17396,7 @@ var init_registry = __esm({
           isFullyImplemented: isFullyImplemented(mode),
           hasSpecializedHandler: hasSpecialized,
           note: this.getModeNote(mode, hasSpecialized),
-          supportedThoughtTypes: this.getSupportedThoughtTypes(handler, mode)
+          supportedThoughtTypes: this.getSupportedThoughtTypes(handler)
         };
       }
       /**
@@ -17415,87 +17438,13 @@ var init_registry = __esm({
         return void 0;
       }
       /**
-       * Get supported thought types for a mode
+       * Get the thought types that the handler of a mode declares.
+       *
+       * @returns A copy of the handler's list, or undefined when the handler
+       *   keeps no list (it accepts any thought type, or has none)
        */
-      getSupportedThoughtTypes(_handler, mode) {
-        const thoughtTypes = {
-          mathematics: [
-            "problem_definition",
-            "constraints",
-            "model",
-            "proof",
-            "implementation",
-            "proof_decomposition",
-            "dependency_analysis",
-            "consistency_check",
-            "gap_identification",
-            "assumption_trace"
-          ],
-          physics: [
-            "problem_definition",
-            "model",
-            "tensor_formulation",
-            "conservation_law",
-            "dimensional_analysis"
-          ],
-          causal: [
-            "problem_definition",
-            "graph_construction",
-            "intervention_analysis",
-            "mechanism_identification"
-          ],
-          bayesian: [
-            "prior_definition",
-            "likelihood_assessment",
-            "posterior_calculation",
-            "sensitivity_analysis"
-          ],
-          temporal: [
-            "event_definition",
-            "interval_analysis",
-            "constraint_checking",
-            "timeline_construction"
-          ],
-          historical: [
-            "event_analysis",
-            "source_evaluation",
-            "pattern_identification",
-            "causal_chain",
-            "periodization"
-          ],
-          gametheory: [
-            "game_definition",
-            "strategy_analysis",
-            "equilibrium_finding",
-            "payoff_calculation"
-          ],
-          synthesis: [
-            "source_identification",
-            "theme_extraction",
-            "gap_analysis",
-            "framework_construction"
-          ],
-          argumentation: [
-            "claim_formulation",
-            "grounds_development",
-            "warrant_construction",
-            "rebuttal_analysis"
-          ],
-          critique: [
-            "work_characterization",
-            "methodology_evaluation",
-            "argument_critique",
-            "contribution_assessment"
-          ],
-          analysis: [
-            "data_familiarization",
-            "coding",
-            "theme_development",
-            "pattern_analysis"
-          ]
-        };
-        const modeKey = mode.toLowerCase();
-        return thoughtTypes[modeKey] || ["general"];
+      getSupportedThoughtTypes(handler) {
+        return handler.supportedThoughtTypes ? [...handler.supportedThoughtTypes] : void 0;
       }
       /**
        * Clear all registered handlers (for testing)
@@ -53601,6 +53550,7 @@ init_esm_shims();
 
 // src/validation/validators/registry.ts
 init_esm_shims();
+init_logger();
 var VALIDATOR_REGISTRY = {
   sequential: {
     load: () => Promise.resolve().then(() => (init_sequential(), sequential_exports)),
@@ -53789,21 +53739,29 @@ var ValidatorRegistry = class {
    * Load and instantiate a validator
    */
   async loadValidator(mode) {
+    const config = VALIDATOR_REGISTRY[mode];
+    if (!config) {
+      return void 0;
+    }
     try {
-      const config = VALIDATOR_REGISTRY[mode];
-      if (!config) {
-        return void 0;
-      }
       const mod = await config.load();
       const ValidatorClass = mod[config.className];
       if (!ValidatorClass) {
+        logger.error(
+          `Validator module for mode "${mode}" does not export ${config.className}`
+        );
+        this.loadPromises.delete(mode);
         return void 0;
       }
       const validator = new ValidatorClass();
       this.validators.set(mode, validator);
       this.loadPromises.delete(mode);
       return validator;
-    } catch {
+    } catch (error) {
+      logger.error(
+        `Validator for mode "${mode}" failed to load`,
+        error instanceof Error ? error : new Error(String(error))
+      );
       this.loadPromises.delete(mode);
       return void 0;
     }

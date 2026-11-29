@@ -48,7 +48,7 @@ export class BayesianHandler implements ModeHandler {
   /**
    * Supported thought types for Bayesian mode
    */
-  private readonly supportedThoughtTypes = [
+  readonly supportedThoughtTypes = [
     "prior_elicitation",
     "likelihood_assessment",
     "posterior_update",

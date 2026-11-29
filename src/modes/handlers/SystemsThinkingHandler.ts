@@ -218,7 +218,7 @@ export class SystemsThinkingHandler implements ModeHandler {
   /**
    * Supported thought types for systems thinking mode
    */
-  private readonly supportedThoughtTypes: SystemsThinkingThoughtType[] = [
+  readonly supportedThoughtTypes: SystemsThinkingThoughtType[] = [
     "system_definition",
     "component_analysis",
     "feedback_identification",

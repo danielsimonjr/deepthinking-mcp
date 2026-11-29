@@ -221,7 +221,7 @@ export class AlgorithmicHandler implements ModeHandler {
   /**
    * Supported thought types for algorithmic mode
    */
-  private readonly supportedThoughtTypes = VALID_THOUGHT_TYPES;
+  readonly supportedThoughtTypes = VALID_THOUGHT_TYPES;
 
   /**
    * Create an algorithmic thought from input

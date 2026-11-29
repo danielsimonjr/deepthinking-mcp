@@ -125,7 +125,6 @@ const KNOWN_UNREACHED: Record<string, string[]> = {
   ],
   deepthinking_standard: [],
   deepthinking_strategic: [
-    "constraints[]",
     "objectiveFunction",
     "optimizationMethod",
     "solution.value",
@@ -138,19 +137,9 @@ const KNOWN_UNREACHED: Record<string, string[]> = {
  * Values that a handler accepts for a field the schema types as a free string.
  * A handler replaces any other string with a default, so the test cannot find
  * these by itself. `thoughtType` takes the list a handler keeps in its
- * `supportedThoughtTypes`; the two handlers that keep none are listed here.
+ * `supportedThoughtTypes` instead.
  */
 const ACCEPTED_VALUES: Record<string, string[]> = {
-  thoughtType: [
-    // MathematicsHandler
-    "axiom_definition",
-    "theorem_statement",
-    "proof_construction",
-    // PhysicsHandler
-    "symmetry_analysis",
-    "gauge_theory",
-    "field_equations",
-  ],
   processType: ["discrete_time", "continuous_time"],
   solutionStatus: ["searching", "found", "infeasible", "timeout"],
   modalLogicType: ["K", "S5"],

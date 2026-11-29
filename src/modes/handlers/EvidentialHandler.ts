@@ -46,7 +46,7 @@ export class EvidentialHandler implements ModeHandler {
   readonly description =
     "Dempster-Shafer belief functions with uncertainty quantification";
 
-  private readonly supportedThoughtTypes: EvidentialThoughtType[] = [
+  readonly supportedThoughtTypes: EvidentialThoughtType[] = [
     "hypothesis_definition",
     "evidence_collection",
     "belief_assignment",

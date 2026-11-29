@@ -57,7 +57,7 @@ export class ShannonHandler implements ModeHandler {
   /**
    * Supported thought types for Shannon mode
    */
-  private readonly supportedThoughtTypes = [
+  readonly supportedThoughtTypes = [
     "problem_definition",
     "constraint_identification",
     "model_construction",

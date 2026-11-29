@@ -58,7 +58,7 @@ export class DeductiveHandler implements ModeHandler {
   /**
    * Supported thought types for deductive mode
    */
-  private readonly supportedThoughtTypes = [
+  readonly supportedThoughtTypes = [
     "premise_statement",
     "inference",
     "conclusion",

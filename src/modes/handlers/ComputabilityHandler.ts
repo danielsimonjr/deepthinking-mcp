@@ -69,7 +69,7 @@ export class ComputabilityHandler implements ModeHandler {
   /**
    * Supported thought types for computability mode
    */
-  private readonly supportedThoughtTypes = [
+  readonly supportedThoughtTypes = [
     "machine_definition",
     "computation_trace",
     "decidability_proof",

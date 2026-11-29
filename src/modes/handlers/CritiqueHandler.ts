@@ -137,7 +137,7 @@ export class CritiqueHandler implements ModeHandler {
   /**
    * Supported thought types for critique mode
    */
-  private readonly supportedThoughtTypes: CritiqueThoughtType[] = [
+  readonly supportedThoughtTypes: CritiqueThoughtType[] = [
     "work_characterization",
     "methodology_evaluation",
     "argument_analysis",

@@ -37,7 +37,7 @@ export class SequentialHandler implements ModeHandler {
   /**
    * Supported thought types for sequential mode
    */
-  private readonly supportedThoughtTypes = [
+  readonly supportedThoughtTypes = [
     "initial",
     "continuation",
     "revision",

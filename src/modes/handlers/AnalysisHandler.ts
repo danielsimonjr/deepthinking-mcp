@@ -139,7 +139,7 @@ export class AnalysisHandler implements ModeHandler {
   readonly description =
     "Rigorous qualitative analysis with codebook validation and saturation assessment";
 
-  private readonly supportedThoughtTypes: AnalysisThoughtType[] = [
+  readonly supportedThoughtTypes: AnalysisThoughtType[] = [
     "data_familiarization",
     "initial_coding",
     "focused_coding",

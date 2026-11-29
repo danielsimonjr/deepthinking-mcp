@@ -60,7 +60,7 @@ export class MetaReasoningHandler implements ModeHandler {
   /**
    * Supported thought types for meta-reasoning mode
    */
-  private readonly supportedThoughtTypes = [
+  readonly supportedThoughtTypes = [
     "strategy_evaluation",
     "mode_switch",
     "resource_allocation",

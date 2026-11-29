@@ -239,7 +239,7 @@ export class ModeHandlerRegistry {
       isFullyImplemented: isFullyImplemented(mode),
       hasSpecializedHandler: hasSpecialized,
       note: this.getModeNote(mode, hasSpecialized),
-      supportedThoughtTypes: this.getSupportedThoughtTypes(handler, mode),
+      supportedThoughtTypes: this.getSupportedThoughtTypes(handler),
     };
   }
 
@@ -290,92 +290,15 @@ export class ModeHandlerRegistry {
   }
 
   /**
-   * Get supported thought types for a mode
+   * Get the thought types that the handler of a mode declares.
+   *
+   * @returns A copy of the handler's list, or undefined when the handler
+   *   keeps no list (it accepts any thought type, or has none)
    */
-  private getSupportedThoughtTypes(
-    _handler: ModeHandler,
-    mode: ThinkingMode,
-  ): string[] {
-    // Default thought types by mode category
-    const thoughtTypes: Record<string, string[]> = {
-      mathematics: [
-        "problem_definition",
-        "constraints",
-        "model",
-        "proof",
-        "implementation",
-        "proof_decomposition",
-        "dependency_analysis",
-        "consistency_check",
-        "gap_identification",
-        "assumption_trace",
-      ],
-      physics: [
-        "problem_definition",
-        "model",
-        "tensor_formulation",
-        "conservation_law",
-        "dimensional_analysis",
-      ],
-      causal: [
-        "problem_definition",
-        "graph_construction",
-        "intervention_analysis",
-        "mechanism_identification",
-      ],
-      bayesian: [
-        "prior_definition",
-        "likelihood_assessment",
-        "posterior_calculation",
-        "sensitivity_analysis",
-      ],
-      temporal: [
-        "event_definition",
-        "interval_analysis",
-        "constraint_checking",
-        "timeline_construction",
-      ],
-      historical: [
-        "event_analysis",
-        "source_evaluation",
-        "pattern_identification",
-        "causal_chain",
-        "periodization",
-      ],
-      gametheory: [
-        "game_definition",
-        "strategy_analysis",
-        "equilibrium_finding",
-        "payoff_calculation",
-      ],
-      synthesis: [
-        "source_identification",
-        "theme_extraction",
-        "gap_analysis",
-        "framework_construction",
-      ],
-      argumentation: [
-        "claim_formulation",
-        "grounds_development",
-        "warrant_construction",
-        "rebuttal_analysis",
-      ],
-      critique: [
-        "work_characterization",
-        "methodology_evaluation",
-        "argument_critique",
-        "contribution_assessment",
-      ],
-      analysis: [
-        "data_familiarization",
-        "coding",
-        "theme_development",
-        "pattern_analysis",
-      ],
-    };
-
-    const modeKey = mode.toLowerCase();
-    return thoughtTypes[modeKey] || ["general"];
+  private getSupportedThoughtTypes(handler: ModeHandler): string[] | undefined {
+    return handler.supportedThoughtTypes
+      ? [...handler.supportedThoughtTypes]
+      : undefined;
   }
 
   /**

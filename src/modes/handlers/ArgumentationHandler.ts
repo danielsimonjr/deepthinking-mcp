@@ -107,7 +107,7 @@ export class ArgumentationHandler implements ModeHandler {
   readonly description =
     "Toulmin model argumentation with dialectic analysis and fallacy detection";
 
-  private readonly supportedThoughtTypes: ArgumentationThoughtType[] = [
+  readonly supportedThoughtTypes: ArgumentationThoughtType[] = [
     "claim_formulation",
     "grounds_identification",
     "warrant_construction",

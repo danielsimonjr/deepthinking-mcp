@@ -150,7 +150,7 @@ export class StochasticHandler implements ModeHandler {
   /**
    * Supported thought types for stochastic mode
    */
-  private readonly supportedThoughtTypes = [...VALID_THOUGHT_TYPES];
+  readonly supportedThoughtTypes = [...VALID_THOUGHT_TYPES];
 
   /**
    * Create a stochastic thought from input

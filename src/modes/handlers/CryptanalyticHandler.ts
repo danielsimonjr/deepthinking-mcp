@@ -91,7 +91,7 @@ export class CryptanalyticHandler implements ModeHandler {
   /**
    * Supported thought types for cryptanalytic mode
    */
-  private readonly supportedThoughtTypes = [
+  readonly supportedThoughtTypes = [
     "hypothesis_formation",
     "evidence_accumulation",
     "frequency_analysis",
