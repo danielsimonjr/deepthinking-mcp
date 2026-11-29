@@ -117,12 +117,5 @@ export interface Alternative {
   risk: number;
 }
 
-/**
- * Check whether a thought is in evidential mode.
- * Returns true when the mode field is evidential.
- */
-export function isEvidentialThought(
-  thought: BaseThought,
-): thought is EvidentialThought {
-  return thought.mode === "evidential";
-}
+/** Re-exported from core.ts, which holds the one definition. */
+export { isEvidentialThought } from "../core.js";

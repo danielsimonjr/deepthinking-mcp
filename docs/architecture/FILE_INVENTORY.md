@@ -5,7 +5,7 @@
 
 # Complete File Inventory
 
-Every tracked TypeScript file in the repository — **534 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
+Every tracked TypeScript file in the repository — **535 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
 
 > **Disposition is not a deletion list.** `orphan` means no static import path was found from an entry root. A file reached only through a dynamic `import()` is invisible to a static parser and will read as `orphan` while being entirely live. Verify before deleting anything. This package also publishes to npm, so an export nothing uses in-repo may still be public API for an external caller.
 
@@ -18,7 +18,7 @@ Every tracked TypeScript file in the repository — **534 files** — not just t
 | other | 2 |
 | reachable | 237 |
 | template | 5 |
-| test | 262 |
+| test | 263 |
 | tool | 14 |
 
 ## Per-area counts
@@ -27,9 +27,9 @@ Every tracked TypeScript file in the repository — **534 files** — not just t
 |---|---|---|
 | config | 2 | 52 |
 | docs | 2 | 1,828 |
-| src | 249 | 119,789 |
+| src | 249 | 119,491 |
 | templates | 5 | 758 |
-| tests | 262 | 109,431 |
+| tests | 263 | 109,505 |
 | tools | 14 | 4,599 |
 
 ## All files
@@ -116,7 +116,7 @@ Every tracked TypeScript file in the repository — **534 files** — not just t
 | `src/modes/handlers/CounterfactualHandler.ts` | src | 537 | reachable |
 | `src/modes/handlers/CritiqueHandler.ts` | src | 671 | reachable |
 | `src/modes/handlers/CryptanalyticHandler.ts` | src | 560 | reachable |
-| `src/modes/handlers/CustomHandler.ts` | src | 510 | reachable |
+| `src/modes/handlers/CustomHandler.ts` | src | 457 | reachable |
 | `src/modes/handlers/DeductiveHandler.ts` | src | 361 | reachable |
 | `src/modes/handlers/EngineeringHandler.ts` | src | 666 | reachable |
 | `src/modes/handlers/EvidentialHandler.ts` | src | 254 | reachable |
@@ -203,39 +203,39 @@ Every tracked TypeScript file in the repository — **534 files** — not just t
 | `src/types/core.ts` | src | 892 | reachable |
 | `src/types/handlers.ts` | src | 276 | reachable |
 | `src/types/index.ts` | src | 272 | reachable |
-| `src/types/modes/algorithmic.ts` | src | 810 | reachable |
-| `src/types/modes/analogical.ts` | src | 104 | reachable |
-| `src/types/modes/analysis.ts` | src | 367 | reachable |
-| `src/types/modes/argumentation.ts` | src | 287 | reachable |
-| `src/types/modes/bayesian.ts` | src | 85 | reachable |
-| `src/types/modes/causal.ts` | src | 100 | reachable |
-| `src/types/modes/computability.ts` | src | 382 | reachable |
-| `src/types/modes/constraint.ts` | src | 173 | reachable |
-| `src/types/modes/counterfactual.ts` | src | 98 | reachable |
-| `src/types/modes/critique.ts` | src | 339 | reachable |
-| `src/types/modes/cryptanalytic.ts` | src | 438 | reachable |
-| `src/types/modes/custom.ts` | src | 85 | reachable |
-| `src/types/modes/engineering.ts` | src | 399 | reachable |
-| `src/types/modes/evidential.ts` | src | 129 | reachable |
-| `src/types/modes/firstprinciples.ts` | src | 74 | reachable |
-| `src/types/modes/formallogic.ts` | src | 241 | reachable |
-| `src/types/modes/gametheory.ts` | src | 487 | reachable |
-| `src/types/modes/historical.ts` | src | 272 | reachable |
-| `src/types/modes/hybrid.ts` | src | 84 | reachable |
-| `src/types/modes/mathematics.ts` | src | 349 | reachable |
-| `src/types/modes/metareasoning.ts` | src | 120 | reachable |
-| `src/types/modes/modal.ts` | src | 167 | reachable |
-| `src/types/modes/optimization.ts` | src | 216 | reachable |
-| `src/types/modes/physics.ts` | src | 81 | reachable |
+| `src/types/modes/algorithmic.ts` | src | 804 | reachable |
+| `src/types/modes/analogical.ts` | src | 97 | reachable |
+| `src/types/modes/analysis.ts` | src | 361 | reachable |
+| `src/types/modes/argumentation.ts` | src | 281 | reachable |
+| `src/types/modes/bayesian.ts` | src | 78 | reachable |
+| `src/types/modes/causal.ts` | src | 93 | reachable |
+| `src/types/modes/computability.ts` | src | 376 | reachable |
+| `src/types/modes/constraint.ts` | src | 167 | reachable |
+| `src/types/modes/counterfactual.ts` | src | 91 | reachable |
+| `src/types/modes/critique.ts` | src | 333 | reachable |
+| `src/types/modes/cryptanalytic.ts` | src | 432 | reachable |
+| `src/types/modes/custom.ts` | src | 79 | reachable |
+| `src/types/modes/engineering.ts` | src | 386 | reachable |
+| `src/types/modes/evidential.ts` | src | 122 | reachable |
+| `src/types/modes/firstprinciples.ts` | src | 68 | reachable |
+| `src/types/modes/formallogic.ts` | src | 235 | reachable |
+| `src/types/modes/gametheory.ts` | src | 480 | reachable |
+| `src/types/modes/historical.ts` | src | 266 | reachable |
+| `src/types/modes/hybrid.ts` | src | 40 | reachable |
+| `src/types/modes/mathematics.ts` | src | 342 | reachable |
+| `src/types/modes/metareasoning.ts` | src | 114 | reachable |
+| `src/types/modes/modal.ts` | src | 163 | reachable |
+| `src/types/modes/optimization.ts` | src | 210 | reachable |
+| `src/types/modes/physics.ts` | src | 74 | reachable |
 | `src/types/modes/recommendations.ts` | src | 2153 | reachable |
-| `src/types/modes/recursive.ts` | src | 132 | reachable |
-| `src/types/modes/scientificmethod.ts` | src | 208 | reachable |
-| `src/types/modes/sequential.ts` | src | 41 | reachable |
-| `src/types/modes/shannon.ts` | src | 50 | reachable |
-| `src/types/modes/stochastic.ts` | src | 161 | reachable |
-| `src/types/modes/synthesis.ts` | src | 285 | reachable |
-| `src/types/modes/systemsthinking.ts` | src | 156 | reachable |
-| `src/types/modes/temporal.ts` | src | 112 | reachable |
+| `src/types/modes/recursive.ts` | src | 126 | reachable |
+| `src/types/modes/scientificmethod.ts` | src | 202 | reachable |
+| `src/types/modes/sequential.ts` | src | 34 | reachable |
+| `src/types/modes/shannon.ts` | src | 43 | reachable |
+| `src/types/modes/stochastic.ts` | src | 155 | reachable |
+| `src/types/modes/synthesis.ts` | src | 279 | reachable |
+| `src/types/modes/systemsthinking.ts` | src | 150 | reachable |
+| `src/types/modes/temporal.ts` | src | 106 | reachable |
 | `src/types/session.ts` | src | 551 | reachable |
 | `src/utils/errors.ts` | src | 265 | reachable |
 | `src/utils/file-lock.ts` | src | 671 | reachable |
@@ -527,6 +527,7 @@ Every tracked TypeScript file in the repository — **534 files** — not just t
 | `tests/unit/tools/schemas/tool-definitions.test.ts` | tests | 325 | test |
 | `tests/unit/types.test.ts` | tests | 443 | test |
 | `tests/unit/types/thought-guard-coverage.test.ts` | tests | 165 | test |
+| `tests/unit/types/thought-guard-single-definition.test.ts` | tests | 74 | test |
 | `tests/unit/validation/advisory.test.ts` | tests | 196 | test |
 | `tests/unit/validation/cache-key.test.ts` | tests | 106 | test |
 | `tests/unit/validation/input-warnings.test.ts` | tests | 91 | test |

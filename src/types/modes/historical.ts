@@ -261,11 +261,5 @@ export interface HistoricalThought extends BaseThought {
 // TYPE GUARD
 // ============================================================================
 
-/**
- * Type guard for historical thoughts
- */
-export function isHistoricalThought(
-  thought: BaseThought,
-): thought is HistoricalThought {
-  return thought.mode === "historical";
-}
+/** Re-exported from core.ts, which holds the one definition. */
+export { isHistoricalThought } from "../core.js";

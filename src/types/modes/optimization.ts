@@ -205,11 +205,5 @@ export interface TradeoffAnalysis {
   }[];
 }
 
-/**
- * Type guard for Optimization thoughts
- */
-export function isOptimizationThought(
-  thought: BaseThought,
-): thought is OptimizationThought {
-  return thought.mode === "optimization";
-}
+/** Re-exported from core.ts, which holds the one definition. */
+export { isOptimizationThought } from "../core.js";

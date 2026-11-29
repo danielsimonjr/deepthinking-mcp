@@ -163,15 +163,8 @@ export interface BackwardInduction {
   expectedPayoffs: number[];
 }
 
-/**
- * Check whether a thought is in game theory mode.
- * Returns true when the mode field is gametheory.
- */
-export function isGameTheoryThought(
-  thought: BaseThought,
-): thought is GameTheoryThought {
-  return thought.mode === "gametheory";
-}
+/** Re-exported from core.ts, which holds the one definition. */
+export { isGameTheoryThought } from "../core.js";
 
 // ============================================================================
 // Phase 11: Von Neumann Extensions (v7.2.0)

@@ -32,7 +32,7 @@ document does not repeat it.
 | Total exports, `src/` | 1,205 (487 re-exports) | src only | `DEPENDENCY_GRAPH.md` |
 | Entry roots | 1 (`src/index.ts`) | repo-wide | `repo-tools map` |
 | Runtime circular dependencies | 0 | repo-wide | `repo-tools map`, confirmed by direct edge inspection |
-| Type-only circular dependencies | 95 | repo-wide | `repo-tools map` |
+| Type-only circular dependencies | 97 | repo-wide | `repo-tools map` |
 | Files with no static importer | 12 (6 barrel files, 5 scaffolding templates, 1 launcher script) | repo-wide | `repo-tools map`, checked with `repo-tools query dependents` — see below |
 | Duplicate symbol names | 64 (32 guard pairs, 4 identical type declarations) | src | `repo-tools map` (its own `duplicate-symbols.json`) — see below |
 | Reasoning modes | 34, plus `custom` (35 `ThinkingMode` members) | src | `src/types/core.ts` `ThinkingMode` enum |
@@ -143,9 +143,9 @@ counts differ for that reason.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalTypeScriptFiles | 538 | repo-tools map (whole repository) |
-| totalLinesOfCode | 236435 | repo-tools map (whole repository) |
-| totalExports | 2186 | repo-tools map (whole repository) |
+| totalTypeScriptFiles | 539 | repo-tools map (whole repository) |
+| totalLinesOfCode | 236210 | repo-tools map (whole repository) |
+| totalExports | 2185 | repo-tools map (whole repository) |
 | totalModules | 5 | repo-tools map (whole repository) |
 | entryRoots | 1 | repo-tools map (whole repository) |
 | reachableFiles | 241 | repo-tools map (whole repository) |
@@ -153,9 +153,9 @@ counts differ for that reason.
 | orphanedFiles | 12 | repo-tools map (whole repository) |
 | testOnlyFiles | 2 | repo-tools map (whole repository) |
 | runtimeCircularDeps | 0 | repo-tools map (whole repository) |
-| typeOnlyCircularDeps | 95 | repo-tools map (whole repository) |
+| typeOnlyCircularDeps | 97 | repo-tools map (whole repository) |
 | noImporterFileCount | 12 | repo-tools map (whole repository) |
-| unusedExportsCount | 231 | repo-tools map (whole repository) |
+| unusedExportsCount | 209 | repo-tools map (whole repository) |
 
 Note on `totalModules`: `repo-tools map` counts 5 top-level project areas (`docs`, `config`, `src`,
 `tools`, `tests`), not `src/` subdirectories. DEPENDENCY_GRAPH.md's "14 modules" counts `src/`

@@ -38,12 +38,5 @@ export interface ShannonThought extends BaseThought {
   knownLimitations?: string[];
 }
 
-/**
- * Check whether a thought is in Shannon mode.
- * Returns true when the mode field is shannon.
- */
-export function isShannonThought(
-  thought: BaseThought,
-): thought is ShannonThought {
-  return thought.mode === "shannon";
-}
+/** Re-exported from core.ts, which holds the one definition. */
+export { isShannonThought } from "../core.js";

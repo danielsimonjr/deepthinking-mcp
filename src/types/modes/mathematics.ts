@@ -337,12 +337,5 @@ export interface MathematicsThought extends BaseThought {
   assumptionAnalysis?: AssumptionAnalysis;
 }
 
-/**
- * Check whether a thought is in mathematics mode.
- * Returns true when the mode field is mathematics.
- */
-export function isMathematicsThought(
-  thought: BaseThought,
-): thought is MathematicsThought {
-  return thought.mode === "mathematics";
-}
+/** Re-exported from core.ts, which holds the one definition. */
+export { isMathematicsThought } from "../core.js";

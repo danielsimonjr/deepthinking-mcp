@@ -5,12 +5,12 @@
 
 # Unused Files and Exports Analysis
 
-**Generated**: 2026-11-28
+**Generated**: 2026-11-29
 
 ## Summary
 
 - **Potentially unused files**: 12
-- **Potentially unused exports**: 479
+- **Potentially unused exports**: 452
 
 ## Potentially Unused Files
 
@@ -131,10 +131,6 @@ These exports are not imported by any other file in the codebase:
 ### `src/modes/combinations/merger.ts`
 
 - `InsightMergerConfig` (interface)
-
-### `src/modes/handlers/CustomHandler.ts`
-
-- `CustomThought` (interface)
 
 ### `src/modes/handlers/HybridHandler.ts`
 
@@ -434,7 +430,6 @@ These exports are not imported by any other file in the codebase:
 
 ### `src/types/modes/algorithmic.ts`
 
-- `isAlgorithmicThought` (function)
 - `suggestDesignPattern` (function)
 - `applyMasterTheorem` (function)
 - `AlgorithmSpec` (interface)
@@ -442,10 +437,6 @@ These exports are not imported by any other file in the codebase:
 - `CLRSCategory` (type)
 - `CLRSAlgorithm` (type)
 - `COMMON_RECURRENCES` (constant)
-
-### `src/types/modes/analogical.ts`
-
-- `isAnalogicalThought` (function)
 
 ### `src/types/modes/analysis.ts`
 
@@ -478,12 +469,10 @@ These exports are not imported by any other file in the codebase:
 
 ### `src/types/modes/bayesian.ts`
 
-- `isBayesianThought` (function)
 - `SensitivityAnalysis` (interface)
 
 ### `src/types/modes/causal.ts`
 
-- `isCausalThought` (function)
 - `CausalNode` (interface)
 - `CausalEdge` (interface)
 - `CausalMechanism` (interface)
@@ -511,7 +500,6 @@ These exports are not imported by any other file in the codebase:
 
 ### `src/types/modes/counterfactual.ts`
 
-- `isCounterfactualThought` (function)
 - `Outcome` (interface)
 
 ### `src/types/modes/critique.ts`
@@ -539,9 +527,6 @@ These exports are not imported by any other file in the codebase:
 
 ### `src/types/modes/custom.ts`
 
-- `CustomField` (interface)
-- `CustomStage` (interface)
-- `CustomValidationRule` (interface)
 - `CustomFieldType` (type)
 
 ### `src/types/modes/engineering.ts`
@@ -562,7 +547,6 @@ These exports are not imported by any other file in the codebase:
 
 ### `src/types/modes/evidential.ts`
 
-- `isEvidentialThought` (function)
 - `Hypothesis` (interface)
 - `Evidence` (interface)
 - `BeliefFunction` (interface)
@@ -574,7 +558,6 @@ These exports are not imported by any other file in the codebase:
 
 ### `src/types/modes/firstprinciples.ts`
 
-- `isFirstPrinciplesThought` (function)
 - `FoundationalPrinciple` (interface)
 - `DerivationStep` (interface)
 - `Conclusion` (interface)
@@ -582,7 +565,6 @@ These exports are not imported by any other file in the codebase:
 
 ### `src/types/modes/formallogic.ts`
 
-- `isFormalLogicThought` (function)
 - `Proposition` (interface)
 - `LogicalFormula` (interface)
 - `Inference` (interface)
@@ -601,7 +583,6 @@ These exports are not imported by any other file in the codebase:
 
 ### `src/types/modes/gametheory.ts`
 
-- `isGameTheoryThought` (function)
 - `GameTree` (interface)
 - `GameNode` (interface)
 - `InformationSet` (interface)
@@ -615,7 +596,6 @@ These exports are not imported by any other file in the codebase:
 
 ### `src/types/modes/historical.ts`
 
-- `isHistoricalThought` (function)
 - `DateRange` (interface)
 - `SourceBias` (interface)
 - `PeriodTransition` (interface)
@@ -627,24 +607,12 @@ These exports are not imported by any other file in the codebase:
 - `HistoricalInterpretation` (interface)
 - `HistoricalMethodology` (interface)
 
-### `src/types/modes/hybrid.ts`
-
-- `isHybridThought` (function)
-- `MathematicalModel` (interface)
-- `TensorProperties` (interface)
-- `PhysicalInterpretation` (interface)
-
 ### `src/types/modes/mathematics.ts`
 
-- `isMathematicsThought` (function)
 - `ConsistencyReport` (interface)
 - `Reference` (interface)
 - `LogicalForm` (interface)
 - `InconsistencyType` (type)
-
-### `src/types/modes/metareasoning.ts`
-
-- `isMetaReasoningThought` (function)
 
 ### `src/types/modes/modal.ts`
 
@@ -657,7 +625,6 @@ These exports are not imported by any other file in the codebase:
 
 ### `src/types/modes/optimization.ts`
 
-- `isOptimizationThought` (function)
 - `ParetoSolution` (interface)
 - `FeasibleRegion` (interface)
 - `ParameterSensitivity` (interface)
@@ -665,10 +632,6 @@ These exports are not imported by any other file in the codebase:
 - `TradeoffAnalysis` (interface)
 - `Domain` (type)
 - `ConstraintType` (type)
-
-### `src/types/modes/physics.ts`
-
-- `isPhysicsThought` (function)
 
 ### `src/types/modes/recursive.ts`
 
@@ -678,7 +641,6 @@ These exports are not imported by any other file in the codebase:
 
 ### `src/types/modes/scientificmethod.ts`
 
-- `isScientificMethodThought` (function)
 - `ResearchQuestion` (interface)
 - `Hypothesis` (interface)
 - `ExperimentDesign` (interface)
@@ -689,14 +651,6 @@ These exports are not imported by any other file in the codebase:
 - `StatisticalAnalysis` (interface)
 - `StatisticalTest` (interface)
 - `ScientificConclusion` (interface)
-
-### `src/types/modes/sequential.ts`
-
-- `isSequentialThought` (function)
-
-### `src/types/modes/shannon.ts`
-
-- `isShannonThought` (function)
 
 ### `src/types/modes/stochastic.ts`
 
@@ -723,7 +677,6 @@ These exports are not imported by any other file in the codebase:
 
 ### `src/types/modes/systemsthinking.ts`
 
-- `isSystemsThinkingThought` (function)
 - `CausalLink` (interface)
 - `EmergentBehavior` (interface)
 - `StockFlow` (interface)
@@ -733,7 +686,6 @@ These exports are not imported by any other file in the codebase:
 
 ### `src/types/modes/temporal.ts`
 
-- `isTemporalThought` (function)
 - `Timeline` (interface)
 - `TemporalEvent` (interface)
 - `TimeInterval` (interface)

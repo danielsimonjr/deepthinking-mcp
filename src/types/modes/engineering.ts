@@ -381,18 +381,5 @@ export interface EngineeringThought extends BaseThought {
 // Type Guard
 // =============================================================================
 
-/**
- * Type guard for EngineeringThought
- */
-export function isEngineeringThought(
-  thought: unknown,
-): thought is EngineeringThought {
-  return (
-    typeof thought === "object" &&
-    thought !== null &&
-    "mode" in thought &&
-    (thought as EngineeringThought).mode === ThinkingMode.ENGINEERING &&
-    "analysisType" in thought &&
-    "designChallenge" in thought
-  );
-}
+/** Re-exported from core.ts, which holds the one definition. */
+export { isEngineeringThought } from "../core.js";

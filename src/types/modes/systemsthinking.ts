@@ -145,11 +145,5 @@ export interface SystemDelay {
   impact: string;
 }
 
-/**
- * Type guard for Systems Thinking thoughts
- */
-export function isSystemsThinkingThought(
-  thought: BaseThought,
-): thought is SystemsThinkingThought {
-  return thought.mode === "systemsthinking";
-}
+/** Re-exported from core.ts, which holds the one definition. */
+export { isSystemsThinkingThought } from "../core.js";

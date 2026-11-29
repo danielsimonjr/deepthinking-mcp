@@ -922,11 +922,11 @@ counts differ for that reason.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalTypeScriptFiles | 538 | repo-tools map (whole repository) |
+| totalTypeScriptFiles | 539 | repo-tools map (whole repository) |
 | entryRoots | 1 | repo-tools map (whole repository) |
 | reachableFiles | 241 | repo-tools map (whole repository) |
 | runtimeCircularDeps | 0 | repo-tools map (whole repository) |
-| typeOnlyCircularDeps | 95 | repo-tools map (whole repository) |
+| typeOnlyCircularDeps | 97 | repo-tools map (whole repository) |
 
 Every flow above was traced by reading the cited source. Tool names, action names, the
 mode-to-tool mapping, and which function calls which are confirmed by direct grep, with the file

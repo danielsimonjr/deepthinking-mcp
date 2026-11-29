@@ -109,11 +109,5 @@ export interface MetaReasoningThought extends BaseThought {
   sessionContext: SessionContext;
 }
 
-/**
- * Type guard for MetaReasoningThought
- */
-export function isMetaReasoningThought(
-  thought: BaseThought,
-): thought is MetaReasoningThought {
-  return thought.mode === "metareasoning";
-}
+/** Re-exported from core.ts, which holds the one definition. */
+export { isMetaReasoningThought } from "../core.js";

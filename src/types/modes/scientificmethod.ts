@@ -197,11 +197,5 @@ export interface ScientificConclusion {
   theoreticalImplications?: string[];
 }
 
-/**
- * Type guard for Scientific Method thoughts
- */
-export function isScientificMethodThought(
-  thought: BaseThought,
-): thought is ScientificMethodThought {
-  return thought.mode === "scientificmethod";
-}
+/** Re-exported from core.ts, which holds the one definition. */
+export { isScientificMethodThought } from "../core.js";

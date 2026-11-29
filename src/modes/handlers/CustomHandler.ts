@@ -9,7 +9,7 @@
  */
 
 import { randomUUID } from "crypto";
-import { ThinkingMode, BaseThought } from "../../types/core.js";
+import { ThinkingMode } from "../../types/core.js";
 import type { ThinkingToolInput } from "../../tools/thinking.js";
 import {
   ModeHandler,
@@ -23,65 +23,12 @@ import {
 } from "./ModeHandler.js";
 import { inputWarningsField } from "./input-warnings.js";
 import { resolveMode, unknownModeWarnings } from "./resolve-mode.js";
-
-/**
- * Custom field definition
- */
-interface CustomField {
-  name: string;
-  type: "string" | "number" | "boolean" | "array" | "object";
-  value: unknown;
-  description?: string;
-  required?: boolean;
-}
-
-/**
- * Custom validation rule
- */
-interface CustomValidationRule {
-  field: string;
-  rule: string;
-  message: string;
-}
-
-/**
- * Custom stage definition
- */
-interface CustomStage {
-  id: string;
-  name: string;
-  description: string;
-  order: number;
-  completed: boolean;
-}
-
-/**
- * Custom thought extending base thought
- */
-export interface CustomThought extends BaseThought {
-  mode: ThinkingMode.CUSTOM;
-  thoughtType: string;
-
-  // Custom configuration
-  customModeName: string;
-  customModeDescription?: string;
-
-  // User-defined fields
-  customFields: CustomField[];
-
-  // Custom stages
-  stages?: CustomStage[];
-  currentStage?: string;
-
-  // Custom validation
-  validationRules?: CustomValidationRule[];
-
-  // Extension data
-  metadata: Record<string, unknown>;
-
-  // Related modes for suggestions
-  basedOnModes?: ThinkingMode[];
-}
+import type {
+  CustomField,
+  CustomStage,
+  CustomThought,
+  CustomValidationRule,
+} from "../../types/modes/custom.js";
 
 /**
  * CustomHandler - Specialized handler for custom user-defined reasoning

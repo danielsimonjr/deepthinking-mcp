@@ -74,11 +74,5 @@ export interface CustomValidationRule {
   message: string;
 }
 
-/**
- * Type guard for Custom thoughts
- */
-export function isCustomThought(
-  thought: BaseThought,
-): thought is CustomThought {
-  return thought.mode === ThinkingMode.CUSTOM;
-}
+/** Re-exported from core.ts, which holds the one definition. */
+export { isCustomThought } from "../core.js";

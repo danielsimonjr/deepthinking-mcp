@@ -230,11 +230,5 @@ export interface NormalForm {
   };
 }
 
-/**
- * Type guard for Formal Logic thoughts
- */
-export function isFormalLogicThought(
-  thought: BaseThought,
-): thought is FormalLogicThought {
-  return thought.mode === "formallogic";
-}
+/** Re-exported from core.ts, which holds the one definition. */
+export { isFormalLogicThought } from "../core.js";

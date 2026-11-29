@@ -5,7 +5,7 @@
 
 # deepthinking-mcp - Dependency Graph
 
-**Version**: 10.0.2 | **Last Updated**: 2026-11-28
+**Version**: 10.0.2 | **Last Updated**: 2026-11-29
 
 This document provides a comprehensive dependency graph of all files, components, imports, functions, and variables in the codebase.
 
@@ -1535,15 +1535,15 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../../types/core.js` | `ThinkingMode, BaseThought` | Import |
+| `../../types/core.js` | `ThinkingMode` | Import |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
 | `./ModeHandler.js` | `ModeHandler, ValidationResult, ModeEnhancements, checkThoughtBasics, createThoughtBase, validationSuccess, validationFailure, createValidationWarning` | Import |
 | `./input-warnings.js` | `inputWarningsField` | Import |
 | `./resolve-mode.js` | `resolveMode, unknownModeWarnings` | Import |
+| `../../types/modes/custom.js` | `CustomField, CustomStage, CustomThought, CustomValidationRule` | Import (type-only) |
 
 **Exports:**
 - Classes: `CustomHandler`
-- Interfaces: `CustomThought`
 
 ---
 
@@ -3071,11 +3071,13 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../core.js` | `BaseThought, ThinkingMode` | Import |
+| `../core.js` | `isAlgorithmicThought` | Re-export |
 
 **Exports:**
 - Interfaces: `TimeComplexity`, `SpaceComplexity`, `LoopInvariant`, `CorrectnessProof`, `Recurrence`, `AlgorithmSpec`, `DPFormulation`, `GreedyProof`, `GraphAlgorithmContext`, `DataStructureSpec`, `AmortizedAnalysis`, `AlgorithmComparison`, `AlgorithmicThought`
-- Functions: `isAlgorithmicThought`, `suggestDesignPattern`, `applyMasterTheorem`
+- Functions: `suggestDesignPattern`, `applyMasterTheorem`
 - Constants: `COMMON_RECURRENCES`
+- Re-exports: `isAlgorithmicThought`
 
 ---
 
@@ -3085,10 +3087,11 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../core.js` | `BaseThought, ThinkingMode` | Import |
+| `../core.js` | `isAnalogicalThought` | Re-export |
 
 **Exports:**
 - Interfaces: `Entity`, `Relation`, `Property`, `Domain`, `Mapping`, `Insight`, `Inference`, `AnalogicalThought`
-- Functions: `isAnalogicalThought`
+- Re-exports: `isAnalogicalThought`
 
 ---
 
@@ -3098,10 +3101,11 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../core.js` | `BaseThought, ThinkingMode` | Import |
+| `../core.js` | `isAnalysisThought` | Re-export |
 
 **Exports:**
 - Interfaces: `DataSource`, `DataSegment`, `Code`, `CodeCooccurrence`, `Codebook`, `QualitativeTheme`, `ThematicMap`, `AnalyticalMemo`, `GTCategory`, `TheoreticalSampling`, `DiscoursePattern`, `QualitativeRigor`, `AnalysisThought`
-- Functions: `isAnalysisThought`
+- Re-exports: `isAnalysisThought`
 
 ---
 
@@ -3111,10 +3115,11 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../core.js` | `BaseThought, ThinkingMode` | Import |
+| `../core.js` | `isArgumentationThought` | Re-export |
 
 **Exports:**
 - Interfaces: `Claim`, `Grounds`, `Warrant`, `Backing`, `Qualifier`, `Rebuttal`, `RebuttalResponse`, `ToulminArgument`, `ArgumentChain`, `DialecticPosition`, `DialecticAnalysis`, `RhetoricalStrategy`, `AudienceConsideration`, `LogicalFallacy`, `ArgumentationThought`
-- Functions: `isArgumentationThought`
+- Re-exports: `isArgumentationThought`
 
 ---
 
@@ -3124,10 +3129,11 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../core.js` | `BaseThought, ThinkingMode` | Import |
+| `../core.js` | `isBayesianThought` | Re-export |
 
 **Exports:**
 - Interfaces: `BayesianHypothesis`, `PriorProbability`, `Likelihood`, `BayesianEvidence`, `PosteriorProbability`, `SensitivityAnalysis`, `BayesianThought`
-- Functions: `isBayesianThought`
+- Re-exports: `isBayesianThought`
 
 ---
 
@@ -3137,10 +3143,11 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../core.js` | `BaseThought, ThinkingMode` | Import |
+| `../core.js` | `isCausalThought` | Re-export |
 
 **Exports:**
 - Interfaces: `CausalNode`, `CausalEdge`, `CausalGraph`, `Intervention`, `CausalMechanism`, `Confounder`, `CounterfactualScenario`, `CausalThought`
-- Functions: `isCausalThought`
+- Re-exports: `isCausalThought`
 
 ---
 
@@ -3150,10 +3157,12 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../core.js` | `BaseThought, ThinkingMode` | Import |
+| `../core.js` | `isComputabilityThought` | Re-export |
 
 **Exports:**
 - Interfaces: `TuringTransition`, `TuringMachine`, `ComputationStep`, `ComputationTrace`, `DecisionProblem`, `Reduction`, `DiagonalizationArgument`, `DecidabilityProof`, `ComplexityAnalysis`, `OracleAnalysis`, `ComputabilityThought`
-- Functions: `isComputabilityThought`, `createSimpleMachine`, `reductionPreservesDecidability`, `isPolynomialReduction`
+- Functions: `createSimpleMachine`, `reductionPreservesDecidability`, `isPolynomialReduction`
+- Re-exports: `isComputabilityThought`
 
 ---
 
@@ -3163,10 +3172,11 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../core.js` | `BaseThought, ThinkingMode` | Import |
+| `../core.js` | `isConstraintThought` | Re-export |
 
 **Exports:**
 - Interfaces: `ConstraintThought`, `CSPVariable`, `CSPConstraint`, `Arc`, `AssignmentHistoryEntry`, `Assignment`
-- Functions: `isConstraintThought`
+- Re-exports: `isConstraintThought`
 
 ---
 
@@ -3176,10 +3186,11 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../core.js` | `BaseThought, ThinkingMode` | Import |
+| `../core.js` | `isCounterfactualThought` | Re-export |
 
 **Exports:**
 - Interfaces: `Condition`, `Outcome`, `Scenario`, `ScenarioDifference`, `CounterfactualComparison`, `InterventionPoint`, `CausalChain`, `CounterfactualThought`
-- Functions: `isCounterfactualThought`
+- Re-exports: `isCounterfactualThought`
 
 ---
 
@@ -3189,10 +3200,11 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../core.js` | `BaseThought, ThinkingMode` | Import |
+| `../core.js` | `isCritiqueThought` | Re-export |
 
 **Exports:**
 - Interfaces: `CritiquedWork`, `DesignAssessment`, `SampleAssessment`, `AnalysisAssessment`, `MethodologyEvaluation`, `ValidityAssessment`, `LogicalStructure`, `ArgumentCritique`, `EvidenceQuality`, `EvidenceUseCritique`, `NoveltyAssessment`, `ImpactAssessment`, `ContributionEvaluation`, `CritiquePoint`, `ImprovementSuggestion`, `CritiqueVerdict`, `CritiqueThought`
-- Functions: `isCritiqueThought`
+- Re-exports: `isCritiqueThought`
 
 ---
 
@@ -3202,11 +3214,13 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../core.js` | `BaseThought, ThinkingMode` | Import |
+| `../core.js` | `isCryptanalyticThought` | Re-export |
 
 **Exports:**
 - Interfaces: `DecibanEvidence`, `EvidenceChain`, `KeySpaceAnalysis`, `FrequencyAnalysis`, `BanburismusAnalysis`, `CribAnalysis`, `CryptographicHypothesis`, `IsomorphismPattern`, `CryptanalyticThought`
-- Functions: `isCryptanalyticThought`, `toDecibans`, `fromDecibans`, `decibansToOdds`, `decibansToProbability`, `accumulateEvidence`, `calculateIndexOfCoincidence`
+- Functions: `toDecibans`, `fromDecibans`, `decibansToOdds`, `decibansToProbability`, `accumulateEvidence`, `calculateIndexOfCoincidence`
 - Constants: `LANGUAGE_IC`, `ENGLISH_FREQUENCIES`
+- Re-exports: `isCryptanalyticThought`
 
 ---
 
@@ -3216,10 +3230,11 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../core.js` | `BaseThought, ThinkingMode` | Import |
+| `../core.js` | `isCustomThought` | Re-export |
 
 **Exports:**
 - Interfaces: `CustomThought`, `CustomField`, `CustomStage`, `CustomValidationRule`
-- Functions: `isCustomThought`
+- Re-exports: `isCustomThought`
 
 ---
 
@@ -3229,10 +3244,11 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../core.js` | `ThinkingMode, BaseThought` | Import |
+| `../core.js` | `isEngineeringThought` | Re-export |
 
 **Exports:**
 - Interfaces: `Requirement`, `RequirementsTraceability`, `TradeAlternative`, `TradeCriterion`, `TradeScore`, `TradeStudy`, `FailureMode`, `FailureModeAnalysis`, `DecisionAlternative`, `DesignDecision`, `DesignDecisionLog`, `EngineeringThought`
-- Functions: `isEngineeringThought`
+- Re-exports: `isEngineeringThought`
 
 ---
 
@@ -3242,10 +3258,11 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../core.js` | `BaseThought, ThinkingMode` | Import |
+| `../core.js` | `isEvidentialThought` | Re-export |
 
 **Exports:**
 - Interfaces: `EvidentialThought`, `Hypothesis`, `Evidence`, `BeliefFunction`, `MassAssignment`, `PlausibilityFunction`, `PlausibilityAssignment`, `Decision`, `Alternative`
-- Functions: `isEvidentialThought`
+- Re-exports: `isEvidentialThought`
 
 ---
 
@@ -3255,10 +3272,11 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../core.js` | `BaseThought, ThinkingMode` | Import |
+| `../core.js` | `isFirstPrinciplesThought` | Re-export |
 
 **Exports:**
 - Interfaces: `FirstPrinciplesThought`, `FoundationalPrinciple`, `DerivationStep`, `Conclusion`
-- Functions: `isFirstPrinciplesThought`
+- Re-exports: `isFirstPrinciplesThought`
 
 ---
 
@@ -3268,10 +3286,11 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../core.js` | `BaseThought, ThinkingMode` | Import |
+| `../core.js` | `isFormalLogicThought` | Re-export |
 
 **Exports:**
 - Interfaces: `FormalLogicThought`, `Proposition`, `LogicalFormula`, `Inference`, `LogicalProof`, `ProofStep`, `TruthTable`, `TruthTableRow`, `SatisfiabilityResult`, `ValidityResult`, `LogicalArgument`, `Contradiction`, `LogicalEquivalence`, `NormalForm`
-- Functions: `isFormalLogicThought`
+- Re-exports: `isFormalLogicThought`
 
 ---
 
@@ -3281,10 +3300,12 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../core.js` | `BaseThought, ThinkingMode` | Import |
+| `../core.js` | `isGameTheoryThought` | Re-export |
 
 **Exports:**
 - Interfaces: `GameTheoryThought`, `Game`, `Player`, `Strategy`, `PayoffMatrix`, `PayoffEntry`, `NashEquilibrium`, `DominantStrategy`, `GameTree`, `GameNode`, `InformationSet`, `BackwardInduction`, `MinimaxAnalysis`, `CooperativeGame`, `CoalitionValue`, `CoreAllocation`, `CoalitionAnalysis`, `ShapleyValueDetails`
-- Functions: `isGameTheoryThought`, `createCharacteristicFunction`, `checkSuperadditivity`, `calculateShapleyValue`
+- Functions: `createCharacteristicFunction`, `checkSuperadditivity`, `calculateShapleyValue`
+- Re-exports: `isGameTheoryThought`
 
 ---
 
@@ -3294,10 +3315,11 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../core.js` | `BaseThought, ThinkingMode` | Import |
+| `../core.js` | `isHistoricalThought` | Re-export |
 
 **Exports:**
 - Interfaces: `DateRange`, `SourceBias`, `HistoricalEvent`, `HistoricalSource`, `PeriodTransition`, `HistoricalPeriod`, `CausalLink`, `CausalChain`, `ActorRelationship`, `HistoricalActor`, `HistoricalPattern`, `HistoricalInterpretation`, `HistoricalMethodology`, `HistoricalThought`
-- Functions: `isHistoricalThought`
+- Re-exports: `isHistoricalThought`
 
 ---
 
@@ -3307,10 +3329,13 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../core.js` | `BaseThought, ThinkingMode, ShannonStage, ExtendedThoughtType` | Import |
+| `./mathematics.js` | `MathematicalModel` | Import (type-only) |
+| `./physics.js` | `PhysicalInterpretation, TensorProperties` | Import (type-only) |
+| `../core.js` | `isHybridThought` | Re-export |
 
 **Exports:**
-- Interfaces: `MathematicalModel`, `TensorProperties`, `PhysicalInterpretation`, `HybridThought`
-- Functions: `isHybridThought`
+- Interfaces: `HybridThought`
+- Re-exports: `isHybridThought`
 
 ---
 
@@ -3320,10 +3345,11 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../core.js` | `BaseThought, ThinkingMode` | Import |
+| `../core.js` | `isMathematicsThought` | Re-export |
 
 **Exports:**
 - Interfaces: `AtomicStatement`, `DependencyEdge`, `DependencyGraph`, `ProofGap`, `ImplicitAssumption`, `AssumptionChain`, `ProofDecomposition`, `Inconsistency`, `CircularPath`, `ConsistencyReport`, `GapAnalysis`, `AssumptionAnalysis`, `MathematicalModel`, `ProofStrategy`, `Theorem`, `Reference`, `LogicalForm`, `MathematicsThought`
-- Functions: `isMathematicsThought`
+- Re-exports: `isMathematicsThought`
 
 ---
 
@@ -3333,10 +3359,11 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../core.js` | `BaseThought, ThinkingMode` | Import |
+| `../core.js` | `isMetaReasoningThought` | Re-export |
 
 **Exports:**
 - Interfaces: `CurrentStrategy`, `StrategyEvaluation`, `AlternativeStrategy`, `StrategyRecommendation`, `ResourceAllocation`, `QualityMetrics`, `SessionContext`, `MetaReasoningThought`
-- Functions: `isMetaReasoningThought`
+- Re-exports: `isMetaReasoningThought`
 
 ---
 
@@ -3346,10 +3373,11 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../core.js` | `BaseThought, ThinkingMode` | Import |
+| `../core.js` | `isModalThought` | Re-export |
 
 **Exports:**
 - Interfaces: `ModalThought`, `ModalInference`, `PossibleWorld`, `AccessibilityRelation`, `ModalProposition`, `KripkeFrame`
-- Functions: `isModalThought`
+- Re-exports: `isModalThought`
 
 ---
 
@@ -3359,10 +3387,11 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../core.js` | `BaseThought, ThinkingMode` | Import |
+| `../core.js` | `isOptimizationThought` | Re-export |
 
 **Exports:**
 - Interfaces: `OptimizationThought`, `OptimizationProblem`, `DecisionVariable`, `Constraint`, `Objective`, `Solution`, `ParetoSolution`, `FeasibleRegion`, `SensitivityAnalysis`, `ParameterSensitivity`, `ConstraintRelaxation`, `TradeoffAnalysis`
-- Functions: `isOptimizationThought`
+- Re-exports: `isOptimizationThought`
 
 ---
 
@@ -3372,10 +3401,11 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../core.js` | `BaseThought, ThinkingMode` | Import |
+| `../core.js` | `isPhysicsThought` | Re-export |
 
 **Exports:**
 - Interfaces: `TensorProperties`, `PhysicalInterpretation`, `FieldTheoryContext`, `PhysicsThought`
-- Functions: `isPhysicsThought`
+- Re-exports: `isPhysicsThought`
 
 ---
 
@@ -3398,10 +3428,11 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../core.js` | `BaseThought, ThinkingMode` | Import |
+| `../core.js` | `isRecursiveThought` | Re-export |
 
 **Exports:**
 - Interfaces: `RecursiveThought`, `Subproblem`, `BaseCase`, `RecurrenceRelation`, `RecursiveCall`, `MemoizationState`
-- Functions: `isRecursiveThought`
+- Re-exports: `isRecursiveThought`
 
 ---
 
@@ -3411,10 +3442,11 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../core.js` | `BaseThought, ThinkingMode` | Import |
+| `../core.js` | `isScientificMethodThought` | Re-export |
 
 **Exports:**
 - Interfaces: `ScientificMethodThought`, `ResearchQuestion`, `Hypothesis`, `ExperimentDesign`, `Variable`, `DataCollection`, `Observation`, `Measurement`, `StatisticalAnalysis`, `StatisticalTest`, `ScientificConclusion`
-- Functions: `isScientificMethodThought`
+- Re-exports: `isScientificMethodThought`
 
 ---
 
@@ -3424,10 +3456,11 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../core.js` | `BaseThought, ThinkingMode` | Import |
+| `../core.js` | `isSequentialThought` | Re-export |
 
 **Exports:**
 - Interfaces: `SequentialThought`
-- Functions: `isSequentialThought`
+- Re-exports: `isSequentialThought`
 
 ---
 
@@ -3437,10 +3470,11 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../core.js` | `BaseThought, ThinkingMode, ShannonStage` | Import |
+| `../core.js` | `isShannonThought` | Re-export |
 
 **Exports:**
 - Interfaces: `ShannonThought`
-- Functions: `isShannonThought`
+- Re-exports: `isShannonThought`
 
 ---
 
@@ -3450,10 +3484,11 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../core.js` | `BaseThought, ThinkingMode` | Import |
+| `../core.js` | `isStochasticThought` | Re-export |
 
 **Exports:**
 - Interfaces: `StochasticThought`, `StochasticState`, `StateTransition`, `MarkovChain`, `RandomVariable`, `SimulationResult`, `SimulationStatistics`
-- Functions: `isStochasticThought`
+- Re-exports: `isStochasticThought`
 
 ---
 
@@ -3463,10 +3498,11 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../core.js` | `BaseThought, ThinkingMode` | Import |
+| `../core.js` | `isSynthesisThought` | Re-export |
 
 **Exports:**
 - Interfaces: `SourceQuality`, `Source`, `Concept`, `Theme`, `Finding`, `Pattern`, `ConceptRelation`, `LiteratureGap`, `Contradiction`, `ConceptualFramework`, `SynthesisConclusion`, `ReviewMetadata`, `SynthesisThought`
-- Functions: `isSynthesisThought`
+- Re-exports: `isSynthesisThought`
 
 ---
 
@@ -3476,10 +3512,11 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../core.js` | `BaseThought, ThinkingMode` | Import |
+| `../core.js` | `isSystemsThinkingThought` | Re-export |
 
 **Exports:**
 - Interfaces: `SystemsThinkingThought`, `SystemDefinition`, `SystemComponent`, `FeedbackLoop`, `CausalLink`, `LeveragePoint`, `EmergentBehavior`, `StockFlow`, `SystemDelay`
-- Functions: `isSystemsThinkingThought`
+- Re-exports: `isSystemsThinkingThought`
 
 ---
 
@@ -3489,10 +3526,11 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../core.js` | `BaseThought, ThinkingMode` | Import |
+| `../core.js` | `isTemporalThought` | Re-export |
 
 **Exports:**
 - Interfaces: `TemporalThought`, `Timeline`, `TemporalEvent`, `TimeInterval`, `TemporalConstraint`, `TemporalRelation`
-- Functions: `isTemporalThought`
+- Re-exports: `isTemporalThought`
 
 ---
 
@@ -4499,19 +4537,19 @@ graph TD
 |----------|-------|
 | Total TypeScript Files | 249 |
 | Total Modules | 14 |
-| Total Lines of Code | 119789 |
+| Total Lines of Code | 119491 |
 | Total Exports | 1205 |
-| Total Re-exports | 487 |
+| Total Re-exports | 519 |
 | Total Classes | 143 |
-| Total Interfaces | 564 |
-| Total Functions | 451 |
-| Total Type Guards | 87 |
+| Total Interfaces | 560 |
+| Total Functions | 419 |
+| Total Type Guards | 55 |
 | Total Enums | 3 |
-| Type-only Imports | 340 |
+| Type-only Imports | 343 |
 | Runtime Circular Deps | 0 |
 | Type-only Circular Deps | 58 |
 
 ---
 
-*Last Updated*: 2026-11-28
+*Last Updated*: 2026-11-29
 *Version*: 10.0.2

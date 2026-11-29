@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 534,
+    "totalFiles": 535,
     "byArea": {
       "docs": {
         "files": 2,
@@ -8,15 +8,15 @@
       },
       "src": {
         "files": 249,
-        "loc": 119789
+        "loc": 119491
       },
       "templates": {
         "files": 5,
         "loc": 758
       },
       "tests": {
-        "files": 262,
-        "loc": 109431
+        "files": 263,
+        "loc": 109505
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 237,
       "orphan": 12,
       "template": 5,
-      "test": 262,
+      "test": 263,
       "tool": 14,
       "config": 2
     }
@@ -521,7 +521,7 @@
     {
       "path": "src/modes/handlers/CustomHandler.ts",
       "area": "src",
-      "loc": 510,
+      "loc": 457,
       "disposition": "reachable"
     },
     {
@@ -1043,145 +1043,145 @@
     {
       "path": "src/types/modes/algorithmic.ts",
       "area": "src",
-      "loc": 810,
+      "loc": 804,
       "disposition": "reachable"
     },
     {
       "path": "src/types/modes/analogical.ts",
       "area": "src",
-      "loc": 104,
+      "loc": 97,
       "disposition": "reachable"
     },
     {
       "path": "src/types/modes/analysis.ts",
       "area": "src",
-      "loc": 367,
+      "loc": 361,
       "disposition": "reachable"
     },
     {
       "path": "src/types/modes/argumentation.ts",
       "area": "src",
-      "loc": 287,
+      "loc": 281,
       "disposition": "reachable"
     },
     {
       "path": "src/types/modes/bayesian.ts",
       "area": "src",
-      "loc": 85,
+      "loc": 78,
       "disposition": "reachable"
     },
     {
       "path": "src/types/modes/causal.ts",
       "area": "src",
-      "loc": 100,
+      "loc": 93,
       "disposition": "reachable"
     },
     {
       "path": "src/types/modes/computability.ts",
       "area": "src",
-      "loc": 382,
+      "loc": 376,
       "disposition": "reachable"
     },
     {
       "path": "src/types/modes/constraint.ts",
       "area": "src",
-      "loc": 173,
+      "loc": 167,
       "disposition": "reachable"
     },
     {
       "path": "src/types/modes/counterfactual.ts",
       "area": "src",
-      "loc": 98,
+      "loc": 91,
       "disposition": "reachable"
     },
     {
       "path": "src/types/modes/critique.ts",
       "area": "src",
-      "loc": 339,
+      "loc": 333,
       "disposition": "reachable"
     },
     {
       "path": "src/types/modes/cryptanalytic.ts",
       "area": "src",
-      "loc": 438,
+      "loc": 432,
       "disposition": "reachable"
     },
     {
       "path": "src/types/modes/custom.ts",
       "area": "src",
-      "loc": 85,
+      "loc": 79,
       "disposition": "reachable"
     },
     {
       "path": "src/types/modes/engineering.ts",
       "area": "src",
-      "loc": 399,
+      "loc": 386,
       "disposition": "reachable"
     },
     {
       "path": "src/types/modes/evidential.ts",
       "area": "src",
-      "loc": 129,
+      "loc": 122,
       "disposition": "reachable"
     },
     {
       "path": "src/types/modes/firstprinciples.ts",
       "area": "src",
-      "loc": 74,
+      "loc": 68,
       "disposition": "reachable"
     },
     {
       "path": "src/types/modes/formallogic.ts",
       "area": "src",
-      "loc": 241,
+      "loc": 235,
       "disposition": "reachable"
     },
     {
       "path": "src/types/modes/gametheory.ts",
       "area": "src",
-      "loc": 487,
+      "loc": 480,
       "disposition": "reachable"
     },
     {
       "path": "src/types/modes/historical.ts",
       "area": "src",
-      "loc": 272,
+      "loc": 266,
       "disposition": "reachable"
     },
     {
       "path": "src/types/modes/hybrid.ts",
       "area": "src",
-      "loc": 84,
+      "loc": 40,
       "disposition": "reachable"
     },
     {
       "path": "src/types/modes/mathematics.ts",
       "area": "src",
-      "loc": 349,
+      "loc": 342,
       "disposition": "reachable"
     },
     {
       "path": "src/types/modes/metareasoning.ts",
       "area": "src",
-      "loc": 120,
+      "loc": 114,
       "disposition": "reachable"
     },
     {
       "path": "src/types/modes/modal.ts",
       "area": "src",
-      "loc": 167,
+      "loc": 163,
       "disposition": "reachable"
     },
     {
       "path": "src/types/modes/optimization.ts",
       "area": "src",
-      "loc": 216,
+      "loc": 210,
       "disposition": "reachable"
     },
     {
       "path": "src/types/modes/physics.ts",
       "area": "src",
-      "loc": 81,
+      "loc": 74,
       "disposition": "reachable"
     },
     {
@@ -1193,49 +1193,49 @@
     {
       "path": "src/types/modes/recursive.ts",
       "area": "src",
-      "loc": 132,
+      "loc": 126,
       "disposition": "reachable"
     },
     {
       "path": "src/types/modes/scientificmethod.ts",
       "area": "src",
-      "loc": 208,
+      "loc": 202,
       "disposition": "reachable"
     },
     {
       "path": "src/types/modes/sequential.ts",
       "area": "src",
-      "loc": 41,
+      "loc": 34,
       "disposition": "reachable"
     },
     {
       "path": "src/types/modes/shannon.ts",
       "area": "src",
-      "loc": 50,
+      "loc": 43,
       "disposition": "reachable"
     },
     {
       "path": "src/types/modes/stochastic.ts",
       "area": "src",
-      "loc": 161,
+      "loc": 155,
       "disposition": "reachable"
     },
     {
       "path": "src/types/modes/synthesis.ts",
       "area": "src",
-      "loc": 285,
+      "loc": 279,
       "disposition": "reachable"
     },
     {
       "path": "src/types/modes/systemsthinking.ts",
       "area": "src",
-      "loc": 156,
+      "loc": 150,
       "disposition": "reachable"
     },
     {
       "path": "src/types/modes/temporal.ts",
       "area": "src",
-      "loc": 112,
+      "loc": 106,
       "disposition": "reachable"
     },
     {
@@ -2982,6 +2982,12 @@
       "path": "tests/unit/types/thought-guard-coverage.test.ts",
       "area": "tests",
       "loc": 165,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/types/thought-guard-single-definition.test.ts",
+      "area": "tests",
+      "loc": 74,
       "disposition": "test"
     },
     {
