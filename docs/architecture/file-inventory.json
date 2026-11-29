@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 550,
+    "totalFiles": 551,
     "byArea": {
       "docs": {
         "files": 2,
@@ -8,15 +8,15 @@
       },
       "src": {
         "files": 243,
-        "loc": 114129
+        "loc": 114136
       },
       "templates": {
         "files": 5,
         "loc": 692
       },
       "tests": {
-        "files": 284,
-        "loc": 102661
+        "files": 285,
+        "loc": 102719
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 231,
       "orphan": 12,
       "template": 5,
-      "test": 284,
+      "test": 285,
       "tool": 14,
       "config": 2
     }
@@ -1241,7 +1241,7 @@
     {
       "path": "src/utils/type-guards.ts",
       "area": "src",
-      "loc": 155,
+      "loc": 162,
       "disposition": "reachable"
     },
     {
@@ -2670,6 +2670,12 @@
       "path": "tests/unit/modes/handlers/causal-fields.test.ts",
       "area": "tests",
       "loc": 310,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/modes/handlers/hybrid-thought-types.test.ts",
+      "area": "tests",
+      "loc": 58,
       "disposition": "test"
     },
     {
