@@ -188,6 +188,35 @@ export const deepthinking_core_schema = {
         additionalProperties: false,
         description: "Best explanation chosen (abductive)",
       },
+      evidence: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            hypothesisId: { type: "string" },
+            type: {
+              type: "string",
+              enum: ["supporting", "contradicting", "neutral"],
+            },
+            description: { type: "string" },
+            strength: { type: "number", minimum: 0, maximum: 1 },
+          },
+          additionalProperties: false,
+        },
+        description: "Evidence for or against a hypothesis (abductive)",
+      },
+      evaluationCriteria: {
+        type: "object",
+        properties: {
+          parsimony: { type: "number", minimum: 0, maximum: 1 },
+          explanatoryPower: { type: "number", minimum: 0, maximum: 1 },
+          plausibility: { type: "number", minimum: 0, maximum: 1 },
+          testability: { type: "boolean" },
+        },
+        additionalProperties: false,
+        description:
+          "Scores for ranking explanations; 0.5 and true by default (abductive)",
+      },
     },
     required: [...baseThoughtRequired],
     additionalProperties: false,

@@ -60266,6 +60266,34 @@ var deepthinking_core_schema = {
         required: ["id", "explanation"],
         additionalProperties: false,
         description: "Best explanation chosen (abductive)"
+      },
+      evidence: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            hypothesisId: { type: "string" },
+            type: {
+              type: "string",
+              enum: ["supporting", "contradicting", "neutral"]
+            },
+            description: { type: "string" },
+            strength: { type: "number", minimum: 0, maximum: 1 }
+          },
+          additionalProperties: false
+        },
+        description: "Evidence for or against a hypothesis (abductive)"
+      },
+      evaluationCriteria: {
+        type: "object",
+        properties: {
+          parsimony: { type: "number", minimum: 0, maximum: 1 },
+          explanatoryPower: { type: "number", minimum: 0, maximum: 1 },
+          plausibility: { type: "number", minimum: 0, maximum: 1 },
+          testability: { type: "boolean" }
+        },
+        additionalProperties: false,
+        description: "Scores for ranking explanations; 0.5 and true by default (abductive)"
       }
     },
     required: [...baseThoughtRequired],
@@ -62960,6 +62988,20 @@ var CoreModeSchema = BaseThoughtSchema.extend({
     id: IdSchema,
     explanation: TextSchema,
     score: z.number().optional()
+  }).optional(),
+  evidence: z.array(
+    z.object({
+      hypothesisId: IdSchema.optional(),
+      type: z.enum(["supporting", "contradicting", "neutral"]).optional(),
+      description: TextSchema.optional(),
+      strength: z.number().min(0).max(1).optional()
+    })
+  ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  evaluationCriteria: z.object({
+    parsimony: z.number().min(0).max(1).optional(),
+    explanatoryPower: z.number().min(0).max(1).optional(),
+    plausibility: z.number().min(0).max(1).optional(),
+    testability: z.boolean().optional()
   }).optional()
 });
 

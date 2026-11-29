@@ -41,8 +41,8 @@ Use abductive reasoning when you need to:
 | `observations` | `Observation[]` | Yes | Things requiring explanation |
 | `hypotheses` | `Hypothesis[]` | Yes | Possible explanations |
 | `currentHypothesis` | `Hypothesis` | No | Hypothesis being explored |
-| `evaluationCriteria` | `EvaluationCriteria` | Yes | How to evaluate hypotheses |
-| `evidence` | `Evidence[]` | Yes | Supporting/contradicting evidence |
+| `evaluationCriteria` | `EvaluationCriteria` | Yes | How to evaluate hypotheses. The client can send it; an absent score is 0.5 and an absent `testability` is `true` |
+| `evidence` | `Evidence[]` | Yes | Supporting/contradicting evidence. The client can send it; an empty list when absent |
 | `bestExplanation` | `Hypothesis` | No | Most plausible hypothesis |
 
 ## Supporting Interfaces

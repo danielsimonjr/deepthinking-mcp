@@ -263,6 +263,8 @@ Carries all [shared thought fields](#shared-thought-fields) plus:
 | `soundnessCheck` | boolean | No | deductive | Are the premises true? |
 | `hypotheses` | object[] | No | abductive | Candidate explanations. Each item: `{ id: string, explanation: string, score?: number }`. `id` bounded by `IdSchema`, `explanation` by `TextSchema`. Array ≤ 500 items (`NESTED_ARRAY_ITEMS`). |
 | `bestExplanation` | object | No | abductive | Best explanation chosen. Same shape as one `hypotheses` item. |
+| `evidence` | object[] | No | abductive | Evidence about a hypothesis. Each item: `{ hypothesisId?: string, type?: "supporting" \| "contradicting" \| "neutral", description?: string, strength?: number }`. `strength` is from 0 to 1. Array ≤ 500 items. The handler stores `"neutral"` and 0.5 when `type` or `strength` is absent. |
+| `evaluationCriteria` | object | No | abductive | `{ parsimony?, explanatoryPower?, plausibility?: number from 0 to 1, testability?: boolean }`. The handler stores 0.5 for an absent score and `true` for an absent `testability`. |
 
 The advertised `inputSchema` sets `additionalProperties` to `false`. The server ignores a field
 outside this list and returns no error.
@@ -1712,4 +1714,4 @@ counts differ for that reason.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalTypeScriptFiles | 541 | repo-tools map (whole repository) |
+| totalTypeScriptFiles | 542 | repo-tools map (whole repository) |

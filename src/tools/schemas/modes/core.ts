@@ -63,6 +63,25 @@ export const CoreModeSchema = BaseThoughtSchema.extend({
       score: z.number().optional(),
     })
     .optional(),
+  evidence: z
+    .array(
+      z.object({
+        hypothesisId: IdSchema.optional(),
+        type: z.enum(["supporting", "contradicting", "neutral"]).optional(),
+        description: TextSchema.optional(),
+        strength: z.number().min(0).max(1).optional(),
+      }),
+    )
+    .max(MAX_LENGTHS.NESTED_ARRAY_ITEMS)
+    .optional(),
+  evaluationCriteria: z
+    .object({
+      parsimony: z.number().min(0).max(1).optional(),
+      explanatoryPower: z.number().min(0).max(1).optional(),
+      plausibility: z.number().min(0).max(1).optional(),
+      testability: z.boolean().optional(),
+    })
+    .optional(),
 });
 
 // Backward compatibility export
