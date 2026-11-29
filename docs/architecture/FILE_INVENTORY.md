@@ -5,7 +5,7 @@
 
 # Complete File Inventory
 
-Every tracked TypeScript file in the repository — **549 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
+Every tracked TypeScript file in the repository — **550 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
 
 > **Disposition is not a deletion list.** `orphan` means no static import path was found from an entry root. A file reached only through a dynamic `import()` is invisible to a static parser and will read as `orphan` while being entirely live. Verify before deleting anything. This package also publishes to npm, so an export nothing uses in-repo may still be public API for an external caller.
 
@@ -18,7 +18,7 @@ Every tracked TypeScript file in the repository — **549 files** — not just t
 | other | 2 |
 | reachable | 231 |
 | template | 5 |
-| test | 283 |
+| test | 284 |
 | tool | 14 |
 
 ## Per-area counts
@@ -27,9 +27,9 @@ Every tracked TypeScript file in the repository — **549 files** — not just t
 |---|---|---|
 | config | 2 | 52 |
 | docs | 2 | 1,828 |
-| src | 243 | 114,125 |
+| src | 243 | 114,129 |
 | templates | 5 | 692 |
-| tests | 283 | 102,591 |
+| tests | 284 | 102,661 |
 | tools | 14 | 4,626 |
 
 ## All files
@@ -125,7 +125,7 @@ Every tracked TypeScript file in the repository — **549 files** — not just t
 | `src/modes/handlers/MetaReasoningHandler.ts` | src | 402 | reachable |
 | `src/modes/handlers/ModalHandler.ts` | src | 406 | reachable |
 | `src/modes/handlers/ModeHandler.ts` | src | 361 | reachable |
-| `src/modes/handlers/OptimizationHandler.ts` | src | 412 | reachable |
+| `src/modes/handlers/OptimizationHandler.ts` | src | 416 | reachable |
 | `src/modes/handlers/PhysicsHandler.ts` | src | 368 | reachable |
 | `src/modes/handlers/RecursiveHandler.ts` | src | 416 | reachable |
 | `src/modes/handlers/ScientificMethodHandler.ts` | src | 176 | reachable |
@@ -331,6 +331,7 @@ Every tracked TypeScript file in the repository — **549 files** — not just t
 | `tests/integration/mcp-protocol.test.ts` | tests | 752 | test |
 | `tests/integration/mode-handler-delegation.test.ts` | tests | 1155 | test |
 | `tests/integration/multi-session.test.ts` | tests | 572 | test |
+| `tests/integration/optimization-constraints.test.ts` | tests | 70 | test |
 | `tests/integration/probabilistic-contract.test.ts` | tests | 182 | test |
 | `tests/integration/proof/decomposition.test.ts` | tests | 409 | test |
 | `tests/integration/recursive-contract.test.ts` | tests | 525 | test |
