@@ -18,4 +18,3 @@ export * from "./markdown.js";
 
 // LaTeX utilities
 export * from "./latex.js";
-export * from "./latex-mermaid-integration.js";

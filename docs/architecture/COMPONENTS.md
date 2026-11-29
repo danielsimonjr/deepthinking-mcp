@@ -966,9 +966,9 @@ advisory wrapper (`validateAdvisory`, `MAX_ADVISORY_ISSUES`, `MAX_ADVISORY_SUGGE
 `src/export/` splits into two families: flat document exporters (`ExportService`'s private
 `exportTo*` methods, covered under Services above, plus `FileExporter` for writing them to disk)
 and `src/export/visual/` for diagram formats. Visual export has three layers: 23 mode-specific
-exporter functions (`visual/modes/`), 16 classes in `visual/utils/` (14 fluent builder classes plus
-`LaTeXExporter` and `LatexMermaidIntegrator`), and `VisualExporter`, a thin per-mode dispatch
-facade. `visual/` holds 17 classes. With `FileExporter`, `src/export/` holds 18 classes.
+exporter functions (`visual/modes/`), 15 classes in `visual/utils/` (14 fluent builder classes plus
+`LaTeXExporter`), and `VisualExporter`, a thin per-mode dispatch
+facade. `visual/` holds 16 classes. With `FileExporter`, `src/export/` holds 17 classes.
 
 The mode exporters build `mermaid`, `dot` and `ascii` output with three builder classes. They
 build the other eight formats with helper functions from `visual/utils/*.ts`.
@@ -1529,11 +1529,11 @@ export class JSONExportBuilder {
 }
 ```
 
-### LaTeX support classes (`visual/utils/latex.ts`, `latex-mermaid-integration.ts`)
+### LaTeX support class (`visual/utils/latex.ts`)
 
-Two more classes bring `visual/utils/` to 16 classes. With `VisualExporter` and `FileExporter`,
-`src/export/` holds 18 classes. They are separate from `ExportService`'s own `exportToLatex` (a
-private, simpler LaTeX path) because they produce a fuller document with embedded diagrams.
+One more class brings `visual/utils/` to 15 classes. With `VisualExporter` and `FileExporter`,
+`src/export/` holds 17 classes. It is separate from `ExportService`'s own `exportToLatex` (a
+private, simpler LaTeX path) because it produces a fuller document with embedded diagrams.
 
 ```typescript
 export class LaTeXExporter {
@@ -1542,26 +1542,6 @@ export class LaTeXExporter {
   export(session: ThinkingSession): string
   // 30 private helper methods: 9 per-mode formatters, a generic formatter for every other
   // mode, and layout, style and escaping helpers
-}
-
-export interface MermaidLatexOptions {
-  engine: "mermaid-tikz" | "external-svg" | "inline-code";
-  width?: string; caption?: boolean; label?: boolean;
-  floatPlacement?: "h" | "t" | "b" | "p" | "H";
-  colorScheme?: "default" | "monochrome" | "pastel";
-}
-
-export class LatexMermaidIntegrator {
-  constructor()
-
-  generateMermaidPreamble(engine: "mermaid-tikz" | "external-svg" | "inline-code"): string
-  embedMermaidDiagram(mermaidCode: string, caption: string, label: string, options: MermaidLatexOptions): string
-  generateThoughtDiagram(thought: Thought, options: MermaidLatexOptions): string
-  generateSessionDiagrams(session: ThinkingSession, options: MermaidLatexOptions): string
-  generateMermaidAppendix(session: ThinkingSession): string
-  generateIntegratedDocument(session: ThinkingSession, options: MermaidLatexOptions & { includeAppendix?: boolean }): string
-
-  private convertMermaidToTikZ(mermaidCode: string): string
 }
 ```
 
@@ -1572,10 +1552,8 @@ duplicated shape, not shared code. `LaTeXExporter` imports the canonical `escape
 `src/utils/sanitization.ts`, as `TikZBuilder` and `ExportService` do; its private `escapeLatex`
 method only calls that function.
 
-`convertMermaidToTikZ` is a placeholder. It writes the Mermaid source as LaTeX comment lines and
-emits a fixed one-node TikZ picture, so the embedded diagram is not a vector drawing of the graph.
-Nothing in `src/` calls `LatexMermaidIntegrator`, and `LaTeXExporter` is only re-exported by
-`src/export/index.ts`, which nothing in `src/` imports. Tests are the only callers of both.
+`LaTeXExporter` is only re-exported by `src/export/index.ts`, which nothing in `src/` imports.
+Tests are its only callers.
 
 ---
 
@@ -1997,7 +1975,6 @@ direct, contrapositive, ...) ranked by fit, each with the static template for it
 export interface StrategyRecommenderConfig {
   maxRecommendations?: number;       // default 3
   minConfidence?: number;            // default 0.3
-  includeTemplates?: boolean;        // default true; stored, never read
 }
 
 export class StrategyRecommender {
@@ -2212,8 +2189,6 @@ export interface SessionAnalysis {
   cognitiveLoadProfile: Map<CognitiveLoad, number>;
   dualProcessDistribution: Map<DualProcessType, number>;
   averageQualityMetrics: QualityMetrics;
-  modeEffectiveness: Map<string, number>;      // always an empty Map
-  suggestions: ReasoningSuggestion[];          // always empty
   bottlenecks: string[]; improvements: string[];
 }
 
@@ -2749,11 +2724,11 @@ counts differ for that reason.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalTypeScriptFiles | 542 | repo-tools map (whole repository) |
-| totalLinesOfCode | 219867 | repo-tools map (whole repository) |
-| totalExports | 2122 | repo-tools map (whole repository) |
+| totalTypeScriptFiles | 543 | repo-tools map (whole repository) |
+| totalLinesOfCode | 219559 | repo-tools map (whole repository) |
+| totalExports | 2120 | repo-tools map (whole repository) |
 | totalModules | 5 | repo-tools map (whole repository) |
-| reachableFiles | 236 | repo-tools map (whole repository) |
+| reachableFiles | 235 | repo-tools map (whole repository) |
 | orphanedFiles | 12 | repo-tools map (whole repository) |
 | noImporterFileCount | 12 | repo-tools map (whole repository) |
 

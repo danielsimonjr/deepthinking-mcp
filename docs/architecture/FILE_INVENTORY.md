@@ -5,7 +5,7 @@
 
 # Complete File Inventory
 
-Every tracked TypeScript file in the repository — **538 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
+Every tracked TypeScript file in the repository — **539 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
 
 > **Disposition is not a deletion list.** `orphan` means no static import path was found from an entry root. A file reached only through a dynamic `import()` is invisible to a static parser and will read as `orphan` while being entirely live. Verify before deleting anything. This package also publishes to npm, so an export nothing uses in-repo may still be public API for an external caller.
 
@@ -16,9 +16,9 @@ Every tracked TypeScript file in the repository — **538 files** — not just t
 | config | 2 |
 | orphan | 12 |
 | other | 2 |
-| reachable | 232 |
+| reachable | 231 |
 | template | 5 |
-| test | 271 |
+| test | 273 |
 | tool | 14 |
 
 ## Per-area counts
@@ -27,9 +27,9 @@ Every tracked TypeScript file in the repository — **538 files** — not just t
 |---|---|---|
 | config | 2 | 52 |
 | docs | 2 | 1,828 |
-| src | 244 | 111,858 |
+| src | 243 | 111,503 |
 | templates | 5 | 692 |
-| tests | 271 | 100,837 |
+| tests | 273 | 100,885 |
 | tools | 14 | 4,626 |
 
 ## All files
@@ -79,9 +79,8 @@ Every tracked TypeScript file in the repository — **538 files** — not just t
 | `src/export/visual/utils/dot.ts` | src | 894 | reachable |
 | `src/export/visual/utils/graphml.ts` | src | 677 | reachable |
 | `src/export/visual/utils/html.ts` | src | 669 | reachable |
-| `src/export/visual/utils/index.ts` | src | 22 | reachable |
+| `src/export/visual/utils/index.ts` | src | 21 | reachable |
 | `src/export/visual/utils/json.ts` | src | 822 | reachable |
-| `src/export/visual/utils/latex-mermaid-integration.ts` | src | 402 | reachable |
 | `src/export/visual/utils/latex.ts` | src | 1447 | reachable |
 | `src/export/visual/utils/markdown.ts` | src | 791 | reachable |
 | `src/export/visual/utils/mermaid.ts` | src | 1357 | reachable |
@@ -177,7 +176,7 @@ Every tracked TypeScript file in the repository — **538 files** — not just t
 | `src/taxonomy/reasoning-types.ts` | src | 1457 | reachable |
 | `src/taxonomy/suggestion-engine.ts` | src | 1177 | reachable |
 | `src/tools/definitions.ts` | src | 190 | reachable |
-| `src/tools/json-schemas.ts` | src | 2922 | reachable |
+| `src/tools/json-schemas.ts` | src | 2951 | reachable |
 | `src/tools/schema-bounds.ts` | src | 118 | reachable |
 | `src/tools/schemas/analyze.ts` | src | 259 | reachable |
 | `src/tools/schemas/base.ts` | src | 83 | reachable |
@@ -185,7 +184,7 @@ Every tracked TypeScript file in the repository — **538 files** — not just t
 | `src/tools/schemas/modes/academic.ts` | src | 265 | reachable |
 | `src/tools/schemas/modes/analytical.ts` | src | 60 | reachable |
 | `src/tools/schemas/modes/causal.ts` | src | 94 | reachable |
-| `src/tools/schemas/modes/core.ts` | src | 86 | reachable |
+| `src/tools/schemas/modes/core.ts` | src | 105 | reachable |
 | `src/tools/schemas/modes/engineering.ts` | src | 722 | reachable |
 | `src/tools/schemas/modes/index.ts` | src | 20 | reachable |
 | `src/tools/schemas/modes/mathematics.ts` | src | 81 | reachable |
@@ -294,6 +293,7 @@ Every tracked TypeScript file in the repository — **538 files** — not just t
 | `tests/edge-cases/session-edges.test.ts` | tests | 308 | test |
 | `tests/edge-cases/type-validation.test.ts` | tests | 211 | test |
 | `tests/integration/algorithmic-contract.test.ts` | tests | 783 | test |
+| `tests/integration/core-contract.test.ts` | tests | 144 | test |
 | `tests/integration/dist-bundle-validators.test.ts` | tests | 191 | test |
 | `tests/integration/engineering-contract.test.ts` | tests | 461 | test |
 | `tests/integration/error-handling.test.ts` | tests | 545 | test |
@@ -394,10 +394,11 @@ Every tracked TypeScript file in the repository — **538 files** — not just t
 | `tests/unit/evidential.test.ts` | tests | 646 | test |
 | `tests/unit/export/duplicate-implementations.test.ts` | tests | 137 | test |
 | `tests/unit/export/file-exporter.test.ts` | tests | 501 | test |
-| `tests/unit/export/latex-export.test.ts` | tests | 380 | test |
+| `tests/unit/export/latex-export.test.ts` | tests | 243 | test |
 | `tests/unit/export/latex-item-lists.test.ts` | tests | 168 | test |
 | `tests/unit/export/latex.test.ts` | tests | 599 | test |
 | `tests/unit/export/mode-exporter-format-matrix.test.ts` | tests | 196 | test |
+| `tests/unit/export/no-dead-latex-mermaid.test.ts` | tests | 41 | test |
 | `tests/unit/export/no-dead-uml-builders.test.ts` | tests | 24 | test |
 | `tests/unit/export/profiles.test.ts` | tests | 534 | test |
 | `tests/unit/export/proof-decomposition-visual.test.ts` | tests | 450 | test |

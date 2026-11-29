@@ -1,22 +1,22 @@
 {
   "summary": {
-    "totalFiles": 538,
+    "totalFiles": 539,
     "byArea": {
       "docs": {
         "files": 2,
         "loc": 1828
       },
       "src": {
-        "files": 244,
-        "loc": 111858
+        "files": 243,
+        "loc": 111503
       },
       "templates": {
         "files": 5,
         "loc": 692
       },
       "tests": {
-        "files": 271,
-        "loc": 100837
+        "files": 273,
+        "loc": 100885
       },
       "tools": {
         "files": 14,
@@ -29,10 +29,10 @@
     },
     "byDisposition": {
       "other": 2,
-      "reachable": 232,
+      "reachable": 231,
       "orphan": 12,
       "template": 5,
-      "test": 271,
+      "test": 273,
       "tool": 14,
       "config": 2
     }
@@ -299,19 +299,13 @@
     {
       "path": "src/export/visual/utils/index.ts",
       "area": "src",
-      "loc": 22,
+      "loc": 21,
       "disposition": "reachable"
     },
     {
       "path": "src/export/visual/utils/json.ts",
       "area": "src",
       "loc": 822,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/utils/latex-mermaid-integration.ts",
-      "area": "src",
-      "loc": 402,
       "disposition": "reachable"
     },
     {
@@ -887,7 +881,7 @@
     {
       "path": "src/tools/json-schemas.ts",
       "area": "src",
-      "loc": 2922,
+      "loc": 2951,
       "disposition": "reachable"
     },
     {
@@ -935,7 +929,7 @@
     {
       "path": "src/tools/schemas/modes/core.ts",
       "area": "src",
-      "loc": 86,
+      "loc": 105,
       "disposition": "reachable"
     },
     {
@@ -1587,6 +1581,12 @@
       "disposition": "test"
     },
     {
+      "path": "tests/integration/core-contract.test.ts",
+      "area": "tests",
+      "loc": 144,
+      "disposition": "test"
+    },
+    {
       "path": "tests/integration/dist-bundle-validators.test.ts",
       "area": "tests",
       "loc": 191,
@@ -2189,7 +2189,7 @@
     {
       "path": "tests/unit/export/latex-export.test.ts",
       "area": "tests",
-      "loc": 380,
+      "loc": 243,
       "disposition": "test"
     },
     {
@@ -2208,6 +2208,12 @@
       "path": "tests/unit/export/mode-exporter-format-matrix.test.ts",
       "area": "tests",
       "loc": 196,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/export/no-dead-latex-mermaid.test.ts",
+      "area": "tests",
+      "loc": 41,
       "disposition": "test"
     },
     {
