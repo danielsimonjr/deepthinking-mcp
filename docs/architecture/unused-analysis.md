@@ -9,15 +9,13 @@
 
 ## Summary
 
-- **Potentially unused files**: 14
-- **Potentially unused exports**: 436
+- **Potentially unused files**: 12
+- **Potentially unused exports**: 423
 
 ## Potentially Unused Files
 
 These files are not imported by any other file in the codebase:
 
-- `src/modes/causal/graph/algorithms/centrality.ts`
-- `src/modes/causal/graph/algorithms/intervention.ts`
 - `src/modes/stochastic/models/distribution.ts`
 - `src/modes/stochastic/sampling/rng.ts`
 - `src/validation/validators/modes/algorithmic.ts`
@@ -77,25 +75,6 @@ These exports are not imported by any other file in the codebase:
 ### `src/export/visual/utils/dispatch.ts`
 
 - `ModeConverters` (interface)
-
-### `src/modes/causal/graph/algorithms/d-separation.ts`
-
-- `findVStructures` (function)
-- `findAllPaths` (function)
-- `isPathBlocked` (function)
-- `findMinimalSeparator` (function)
-- `computeMarkovBlanket` (function)
-- `getImpliedIndependencies` (function)
-
-### `src/modes/causal/graph/types.ts`
-
-- `GraphNode` (interface)
-- `ProbabilityDistribution` (interface)
-- `CycleDetectionResult` (interface)
-- `ShortestPathResult` (interface)
-- `ConnectivityResult` (interface)
-- `QueryVariables` (interface)
-- `CausalQuery` (interface)
 
 ### `src/modes/combinations/analyzer.ts`
 
