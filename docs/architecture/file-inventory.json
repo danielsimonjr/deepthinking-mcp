@@ -1,3336 +1,3907 @@
 {
-  "summary": {
-    "totalFiles": 549,
-    "byArea": {
-      "docs": {
-        "files": 2,
-        "loc": 1828
-      },
-      "src": {
-        "files": 243,
-        "loc": 114125
-      },
-      "templates": {
-        "files": 5,
-        "loc": 692
-      },
-      "tests": {
-        "files": 283,
-        "loc": 102591
-      },
-      "tools": {
-        "files": 14,
-        "loc": 4626
-      },
-      "config": {
-        "files": 2,
-        "loc": 52
-      }
-    },
-    "byDisposition": {
-      "other": 2,
-      "reachable": 231,
-      "orphan": 12,
-      "template": 5,
-      "test": 283,
-      "tool": 14,
-      "config": 2
-    }
+  "totalFiles": 554,
+  "byDisposition": {
+    "reachable": 234,
+    "build-entry": 1,
+    "test-only": 2,
+    "orphan": 12,
+    "test": 283,
+    "tool": 18,
+    "config": 2,
+    "bench": 0,
+    "example": 2
+  },
+  "byArea": {
+    "src": 249,
+    "docs": 2,
+    "tools": 18,
+    "tests": 283,
+    "config": 2
+  },
+  "byPackage": {
+    "(root)": 311,
+    "deepthinking-mcp": 243
   },
   "files": [
     {
-      "path": "docs/integrations/shannon-enhanced-starter.ts",
+      "file": "cli/mcp-server-wrapper.mjs",
+      "package": "(root)",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 139
+    },
+    {
+      "file": "docs/integrations/shannon-enhanced-starter.ts",
+      "package": "(root)",
       "area": "docs",
-      "loc": 700,
-      "disposition": "other"
+      "disposition": "example",
+      "loc": 699
     },
     {
-      "path": "docs/planning/archive/Improvement/framework-aligned-implementation.ts",
+      "file": "docs/planning/archive/Improvement/framework-aligned-implementation.ts",
+      "package": "(root)",
       "area": "docs",
-      "loc": 1128,
-      "disposition": "other"
+      "disposition": "example",
+      "loc": 1127
     },
     {
-      "path": "src/cache/index.ts",
-      "area": "src",
-      "loc": 24,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/cache/lru.ts",
-      "area": "src",
-      "loc": 286,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/cache/types.ts",
-      "area": "src",
-      "loc": 198,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/config/index.ts",
-      "area": "src",
-      "loc": 182,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/file-exporter.ts",
-      "area": "src",
-      "loc": 492,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/index.ts",
-      "area": "src",
-      "loc": 69,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/profiles.ts",
-      "area": "src",
-      "loc": 414,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/graph-render.ts",
-      "area": "src",
-      "loc": 419,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/index.ts",
-      "area": "src",
-      "loc": 21,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/modes/abductive.ts",
-      "area": "src",
-      "loc": 820,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/modes/analogical.ts",
-      "area": "src",
-      "loc": 988,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/modes/bayesian.ts",
-      "area": "src",
-      "loc": 848,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/modes/causal.ts",
-      "area": "src",
-      "loc": 1029,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/modes/computability.ts",
-      "area": "src",
-      "loc": 1142,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/modes/counterfactual.ts",
-      "area": "src",
-      "loc": 972,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/modes/engineering.ts",
-      "area": "src",
-      "loc": 2132,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/modes/evidential.ts",
-      "area": "src",
-      "loc": 1156,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/modes/first-principles.ts",
-      "area": "src",
-      "loc": 1428,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/modes/formal-logic.ts",
-      "area": "src",
-      "loc": 1391,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/modes/game-theory.ts",
-      "area": "src",
-      "loc": 1211,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/modes/historical.ts",
-      "area": "src",
-      "loc": 534,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/modes/hybrid.ts",
-      "area": "src",
-      "loc": 1633,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/modes/index.ts",
-      "area": "src",
-      "loc": 44,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/modes/mathematics.ts",
-      "area": "src",
-      "loc": 1307,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/modes/metareasoning.ts",
-      "area": "src",
-      "loc": 1893,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/modes/optimization.ts",
-      "area": "src",
-      "loc": 1368,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/modes/physics.ts",
-      "area": "src",
-      "loc": 1986,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/modes/proof-decomposition.ts",
-      "area": "src",
-      "loc": 1869,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/modes/scientific-method.ts",
-      "area": "src",
-      "loc": 1445,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/modes/sequential.ts",
-      "area": "src",
-      "loc": 868,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/modes/shannon.ts",
-      "area": "src",
-      "loc": 679,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/modes/systems-thinking.ts",
-      "area": "src",
-      "loc": 1003,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/modes/temporal.ts",
-      "area": "src",
-      "loc": 713,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/session-graph.ts",
-      "area": "src",
-      "loc": 125,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/types.ts",
-      "area": "src",
-      "loc": 68,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/utils.ts",
-      "area": "src",
-      "loc": 32,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/utils/ascii.ts",
-      "area": "src",
-      "loc": 1184,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/utils/dispatch.ts",
-      "area": "src",
-      "loc": 79,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/utils/dot.ts",
-      "area": "src",
-      "loc": 894,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/utils/graphml.ts",
-      "area": "src",
-      "loc": 677,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/utils/html.ts",
-      "area": "src",
-      "loc": 669,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/utils/index.ts",
-      "area": "src",
-      "loc": 21,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/utils/json.ts",
-      "area": "src",
-      "loc": 822,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/utils/latex.ts",
-      "area": "src",
-      "loc": 1447,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/utils/markdown.ts",
-      "area": "src",
-      "loc": 791,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/utils/mermaid.ts",
-      "area": "src",
-      "loc": 1357,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/utils/modelica.ts",
-      "area": "src",
-      "loc": 558,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/utils/svg.ts",
-      "area": "src",
-      "loc": 1195,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/utils/tikz.ts",
-      "area": "src",
-      "loc": 1025,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/utils/uml.ts",
-      "area": "src",
-      "loc": 926,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/export/visual/visual-exporter.ts",
-      "area": "src",
-      "loc": 230,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/index.ts",
-      "area": "src",
-      "loc": 1058,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/interfaces/ILogger.ts",
-      "area": "src",
-      "loc": 179,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/combinations/analyzer.ts",
-      "area": "src",
-      "loc": 932,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/combinations/combination-types.ts",
-      "area": "src",
-      "loc": 412,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/combinations/conflict-resolver.ts",
-      "area": "src",
-      "loc": 608,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/combinations/index.ts",
-      "area": "src",
-      "loc": 100,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/combinations/merger.ts",
-      "area": "src",
-      "loc": 712,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/combinations/presets.ts",
-      "area": "src",
-      "loc": 301,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/combinations/text-similarity.ts",
-      "area": "src",
-      "loc": 18,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/AbductiveHandler.ts",
-      "area": "src",
-      "loc": 271,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/AlgorithmicHandler.ts",
-      "area": "src",
-      "loc": 951,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/AnalogicalHandler.ts",
-      "area": "src",
-      "loc": 341,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/AnalysisHandler.ts",
-      "area": "src",
-      "loc": 469,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/ArgumentationHandler.ts",
-      "area": "src",
-      "loc": 538,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/BayesianHandler.ts",
-      "area": "src",
-      "loc": 476,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/CausalHandler.ts",
-      "area": "src",
-      "loc": 348,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/ComputabilityHandler.ts",
-      "area": "src",
-      "loc": 415,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/ConstraintHandler.ts",
-      "area": "src",
-      "loc": 503,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/CounterfactualHandler.ts",
-      "area": "src",
-      "loc": 416,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/CritiqueHandler.ts",
-      "area": "src",
-      "loc": 429,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/CryptanalyticHandler.ts",
-      "area": "src",
-      "loc": 391,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/CustomHandler.ts",
-      "area": "src",
-      "loc": 353,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/DeductiveHandler.ts",
-      "area": "src",
-      "loc": 227,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/EngineeringHandler.ts",
-      "area": "src",
-      "loc": 536,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/EvidentialHandler.ts",
-      "area": "src",
-      "loc": 184,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/FirstPrinciplesHandler.ts",
-      "area": "src",
-      "loc": 134,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/FormalLogicHandler.ts",
-      "area": "src",
-      "loc": 150,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/GameTheoryHandler.ts",
-      "area": "src",
-      "loc": 695,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/GenericModeHandler.ts",
-      "area": "src",
-      "loc": 379,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/HistoricalHandler.ts",
-      "area": "src",
-      "loc": 370,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/HybridHandler.ts",
-      "area": "src",
-      "loc": 543,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/InductiveHandler.ts",
-      "area": "src",
-      "loc": 200,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/MathematicsHandler.ts",
-      "area": "src",
-      "loc": 328,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/MetaReasoningHandler.ts",
-      "area": "src",
-      "loc": 402,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/ModalHandler.ts",
-      "area": "src",
-      "loc": 406,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/ModeHandler.ts",
-      "area": "src",
-      "loc": 361,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/OptimizationHandler.ts",
-      "area": "src",
-      "loc": 412,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/PhysicsHandler.ts",
-      "area": "src",
-      "loc": 368,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/RecursiveHandler.ts",
-      "area": "src",
-      "loc": 416,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/ScientificMethodHandler.ts",
-      "area": "src",
-      "loc": 176,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/SequentialHandler.ts",
-      "area": "src",
-      "loc": 142,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/ShannonHandler.ts",
-      "area": "src",
-      "loc": 250,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/StochasticHandler.ts",
-      "area": "src",
-      "loc": 639,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/SynthesisHandler.ts",
-      "area": "src",
-      "loc": 491,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/SystemsThinkingHandler.ts",
-      "area": "src",
-      "loc": 381,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/TemporalHandler.ts",
-      "area": "src",
-      "loc": 181,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/causal-fields.ts",
-      "area": "src",
-      "loc": 61,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/input-warnings.ts",
-      "area": "src",
-      "loc": 106,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/handlers/resolve-mode.ts",
-      "area": "src",
-      "loc": 53,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/index.ts",
-      "area": "src",
-      "loc": 217,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/registry.ts",
-      "area": "src",
-      "loc": 386,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/stochastic/analysis/statistics.ts",
-      "area": "src",
-      "loc": 567,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/stochastic/models/distribution.ts",
-      "area": "src",
-      "loc": 642,
-      "disposition": "orphan"
-    },
-    {
-      "path": "src/modes/stochastic/models/moments.ts",
-      "area": "src",
-      "loc": 171,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/stochastic/sampling/rng.ts",
-      "area": "src",
-      "loc": 324,
-      "disposition": "orphan"
-    },
-    {
-      "path": "src/modes/stochastic/types.ts",
-      "area": "src",
-      "loc": 354,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/proof/advisory.ts",
-      "area": "src",
-      "loc": 365,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/proof/assumption-tracker.ts",
-      "area": "src",
-      "loc": 548,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/proof/branch-analyzer.ts",
-      "area": "src",
-      "loc": 521,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/proof/branch-types.ts",
-      "area": "src",
-      "loc": 400,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/proof/circular-detector.ts",
-      "area": "src",
-      "loc": 485,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/proof/decomposer.ts",
-      "area": "src",
-      "loc": 780,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/proof/dependency-graph.ts",
-      "area": "src",
-      "loc": 526,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/proof/extended-advisory.ts",
-      "area": "src",
-      "loc": 438,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/proof/gap-analyzer.ts",
-      "area": "src",
-      "loc": 871,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/proof/hierarchical-proof.ts",
-      "area": "src",
-      "loc": 659,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/proof/inconsistency-detector.ts",
-      "area": "src",
-      "loc": 684,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/proof/index.ts",
-      "area": "src",
-      "loc": 118,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/proof/patterns/warnings.ts",
-      "area": "src",
-      "loc": 406,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/proof/strategy-recommender.ts",
-      "area": "src",
-      "loc": 967,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/proof/verifier.ts",
-      "area": "src",
-      "loc": 684,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/proof/word-overlap.ts",
-      "area": "src",
-      "loc": 49,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/services/ExportService.ts",
-      "area": "src",
-      "loc": 1619,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/services/RecommendationService.ts",
-      "area": "src",
-      "loc": 122,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/services/ThoughtFactory.ts",
-      "area": "src",
-      "loc": 233,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/session/SessionMetricsCalculator.ts",
-      "area": "src",
-      "loc": 281,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/session/manager.ts",
-      "area": "src",
-      "loc": 1187,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/session/storage/file-store.ts",
-      "area": "src",
-      "loc": 620,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/session/storage/interface.ts",
-      "area": "src",
-      "loc": 154,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/taxonomy/advisory.ts",
-      "area": "src",
-      "loc": 339,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/taxonomy/classifier.ts",
-      "area": "src",
-      "loc": 379,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/taxonomy/flow-advisory.ts",
-      "area": "src",
-      "loc": 92,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/taxonomy/multi-modal-analyzer.ts",
-      "area": "src",
-      "loc": 722,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/taxonomy/navigator.ts",
-      "area": "src",
-      "loc": 710,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/taxonomy/reasoning-types.ts",
-      "area": "src",
-      "loc": 1457,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/taxonomy/suggestion-engine.ts",
-      "area": "src",
-      "loc": 1177,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/tools/definitions.ts",
-      "area": "src",
-      "loc": 190,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/tools/json-schemas.ts",
-      "area": "src",
-      "loc": 4435,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/tools/schema-bounds.ts",
-      "area": "src",
-      "loc": 118,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/tools/schemas/analyze.ts",
-      "area": "src",
-      "loc": 259,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/tools/schemas/base.ts",
-      "area": "src",
-      "loc": 83,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/tools/schemas/index.ts",
-      "area": "src",
-      "loc": 27,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/tools/schemas/modes/academic.ts",
-      "area": "src",
-      "loc": 265,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/tools/schemas/modes/analytical.ts",
-      "area": "src",
-      "loc": 424,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/tools/schemas/modes/causal.ts",
-      "area": "src",
-      "loc": 203,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/tools/schemas/modes/core.ts",
-      "area": "src",
-      "loc": 173,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/tools/schemas/modes/engineering.ts",
-      "area": "src",
-      "loc": 722,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/tools/schemas/modes/index.ts",
-      "area": "src",
-      "loc": 20,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/tools/schemas/modes/mathematics.ts",
-      "area": "src",
-      "loc": 131,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/tools/schemas/modes/probabilistic.ts",
-      "area": "src",
-      "loc": 246,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/tools/schemas/modes/scientific.ts",
-      "area": "src",
-      "loc": 437,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/tools/schemas/modes/strategic.ts",
-      "area": "src",
-      "loc": 367,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/tools/schemas/modes/temporal.ts",
-      "area": "src",
-      "loc": 321,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/tools/schemas/shared.ts",
-      "area": "src",
-      "loc": 348,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/tools/thinking.ts",
-      "area": "src",
-      "loc": 1570,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/core.ts",
-      "area": "src",
-      "loc": 898,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/handlers.ts",
-      "area": "src",
-      "loc": 276,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/index.ts",
-      "area": "src",
-      "loc": 271,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/algorithmic.ts",
-      "area": "src",
-      "loc": 804,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/analogical.ts",
-      "area": "src",
-      "loc": 97,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/analysis.ts",
-      "area": "src",
-      "loc": 361,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/argumentation.ts",
-      "area": "src",
-      "loc": 281,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/bayesian.ts",
-      "area": "src",
-      "loc": 78,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/causal.ts",
-      "area": "src",
-      "loc": 93,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/computability.ts",
-      "area": "src",
-      "loc": 376,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/constraint.ts",
-      "area": "src",
-      "loc": 167,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/counterfactual.ts",
-      "area": "src",
-      "loc": 91,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/critique.ts",
-      "area": "src",
-      "loc": 333,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/cryptanalytic.ts",
-      "area": "src",
-      "loc": 432,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/custom.ts",
-      "area": "src",
-      "loc": 79,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/engineering.ts",
-      "area": "src",
-      "loc": 386,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/evidential.ts",
-      "area": "src",
-      "loc": 122,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/firstprinciples.ts",
-      "area": "src",
-      "loc": 68,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/formallogic.ts",
-      "area": "src",
-      "loc": 235,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/gametheory.ts",
-      "area": "src",
-      "loc": 480,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/historical.ts",
-      "area": "src",
-      "loc": 266,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/hybrid.ts",
-      "area": "src",
-      "loc": 40,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/mathematics.ts",
-      "area": "src",
-      "loc": 342,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/metareasoning.ts",
-      "area": "src",
-      "loc": 114,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/modal.ts",
-      "area": "src",
-      "loc": 163,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/optimization.ts",
-      "area": "src",
-      "loc": 210,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/physics.ts",
-      "area": "src",
-      "loc": 74,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/recommendations.ts",
-      "area": "src",
-      "loc": 2153,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/recursive.ts",
-      "area": "src",
-      "loc": 126,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/scientificmethod.ts",
-      "area": "src",
-      "loc": 202,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/sequential.ts",
-      "area": "src",
-      "loc": 34,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/shannon.ts",
-      "area": "src",
-      "loc": 43,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/stochastic.ts",
-      "area": "src",
-      "loc": 155,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/synthesis.ts",
-      "area": "src",
-      "loc": 279,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/systemsthinking.ts",
-      "area": "src",
-      "loc": 150,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/modes/temporal.ts",
-      "area": "src",
-      "loc": 106,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/types/session.ts",
-      "area": "src",
-      "loc": 551,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/utils/errors.ts",
-      "area": "src",
-      "loc": 265,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/utils/file-lock.ts",
-      "area": "src",
-      "loc": 671,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/utils/logger-types.ts",
-      "area": "src",
-      "loc": 37,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/utils/logger.ts",
-      "area": "src",
-      "loc": 180,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/utils/sanitization.ts",
-      "area": "src",
-      "loc": 210,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/utils/type-guards.ts",
-      "area": "src",
-      "loc": 155,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/advisory.ts",
-      "area": "src",
-      "loc": 107,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/cache.ts",
-      "area": "src",
-      "loc": 202,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/constants.ts",
-      "area": "src",
-      "loc": 108,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/index.ts",
-      "area": "src",
-      "loc": 56,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/validator.ts",
-      "area": "src",
-      "loc": 233,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/validators/base.ts",
-      "area": "src",
-      "loc": 35,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/validators/index.ts",
-      "area": "src",
-      "loc": 57,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/validators/modes/abductive.ts",
-      "area": "src",
-      "loc": 115,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/validators/modes/algorithmic.ts",
-      "area": "src",
-      "loc": 136,
-      "disposition": "orphan"
-    },
-    {
-      "path": "src/validation/validators/modes/analogical.ts",
-      "area": "src",
-      "loc": 161,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/validators/modes/analysis.ts",
-      "area": "src",
-      "loc": 296,
-      "disposition": "orphan"
-    },
-    {
-      "path": "src/validation/validators/modes/argumentation.ts",
-      "area": "src",
-      "loc": 455,
-      "disposition": "orphan"
-    },
-    {
-      "path": "src/validation/validators/modes/bayesian.ts",
-      "area": "src",
-      "loc": 157,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/validators/modes/causal.ts",
-      "area": "src",
-      "loc": 223,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/validators/modes/computability.ts",
-      "area": "src",
-      "loc": 616,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/validators/modes/constraint.ts",
-      "area": "src",
-      "loc": 99,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/validators/modes/counterfactual.ts",
-      "area": "src",
-      "loc": 205,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/validators/modes/critique.ts",
-      "area": "src",
-      "loc": 252,
-      "disposition": "orphan"
-    },
-    {
-      "path": "src/validation/validators/modes/cryptanalytic.ts",
-      "area": "src",
-      "loc": 419,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/validators/modes/deductive.ts",
-      "area": "src",
-      "loc": 131,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/validators/modes/engineering.ts",
-      "area": "src",
-      "loc": 391,
-      "disposition": "orphan"
-    },
-    {
-      "path": "src/validation/validators/modes/evidential.ts",
-      "area": "src",
-      "loc": 193,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/validators/modes/firstprinciples.ts",
-      "area": "src",
-      "loc": 262,
-      "disposition": "orphan"
-    },
-    {
-      "path": "src/validation/validators/modes/formallogic.ts",
-      "area": "src",
-      "loc": 404,
-      "disposition": "orphan"
-    },
-    {
-      "path": "src/validation/validators/modes/gametheory.ts",
-      "area": "src",
-      "loc": 246,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/validators/modes/historical.ts",
-      "area": "src",
-      "loc": 517,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/validators/modes/hybrid.ts",
-      "area": "src",
-      "loc": 32,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/validators/modes/inductive.ts",
-      "area": "src",
-      "loc": 120,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/validators/modes/mathematics.ts",
-      "area": "src",
-      "loc": 94,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/validators/modes/meta.ts",
-      "area": "src",
-      "loc": 69,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/validators/modes/metareasoning.ts",
-      "area": "src",
-      "loc": 417,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/validators/modes/modal.ts",
-      "area": "src",
-      "loc": 86,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/validators/modes/optimization.ts",
-      "area": "src",
-      "loc": 415,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/validators/modes/physics.ts",
-      "area": "src",
-      "loc": 84,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/validators/modes/recursive.ts",
-      "area": "src",
-      "loc": 128,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/validators/modes/scientificmethod.ts",
-      "area": "src",
-      "loc": 383,
-      "disposition": "orphan"
-    },
-    {
-      "path": "src/validation/validators/modes/sequential.ts",
-      "area": "src",
-      "loc": 60,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/validators/modes/shannon.ts",
-      "area": "src",
-      "loc": 66,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/validators/modes/stochastic.ts",
-      "area": "src",
-      "loc": 121,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/validators/modes/synthesis.ts",
-      "area": "src",
-      "loc": 409,
-      "disposition": "orphan"
-    },
-    {
-      "path": "src/validation/validators/modes/systemsthinking.ts",
-      "area": "src",
-      "loc": 229,
-      "disposition": "orphan"
-    },
-    {
-      "path": "src/validation/validators/modes/temporal.ts",
-      "area": "src",
-      "loc": 203,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/validators/registry.ts",
-      "area": "src",
-      "loc": 359,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/validation/validators/validation-utils.ts",
-      "area": "src",
-      "loc": 251,
-      "disposition": "reachable"
-    },
-    {
-      "path": "templates/mode-scaffolding/example-mode.handler.ts",
-      "area": "templates",
-      "loc": 184,
-      "disposition": "template"
-    },
-    {
-      "path": "templates/mode-scaffolding/example-mode.json-schema.ts",
-      "area": "templates",
-      "loc": 159,
-      "disposition": "template"
-    },
-    {
-      "path": "templates/mode-scaffolding/example-mode.schema.ts",
-      "area": "templates",
-      "loc": 98,
-      "disposition": "template"
-    },
-    {
-      "path": "templates/mode-scaffolding/example-mode.type.ts",
-      "area": "templates",
-      "loc": 107,
-      "disposition": "template"
-    },
-    {
-      "path": "templates/mode-scaffolding/example-mode.validator.ts",
-      "area": "templates",
-      "loc": 144,
-      "disposition": "template"
-    },
-    {
-      "path": "tests/edge-cases/boundaries.test.ts",
-      "area": "tests",
-      "loc": 320,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/edge-cases/error-responses.test.ts",
-      "area": "tests",
-      "loc": 257,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/edge-cases/input-validation.test.ts",
-      "area": "tests",
-      "loc": 243,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/edge-cases/regression.test.ts",
-      "area": "tests",
-      "loc": 368,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/edge-cases/session-edges.test.ts",
-      "area": "tests",
-      "loc": 308,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/edge-cases/type-validation.test.ts",
-      "area": "tests",
-      "loc": 211,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/algorithmic-contract.test.ts",
-      "area": "tests",
-      "loc": 783,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/analytical-contract.test.ts",
-      "area": "tests",
-      "loc": 236,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/bayesian-alternatives.test.ts",
-      "area": "tests",
-      "loc": 87,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/causal-contract.test.ts",
-      "area": "tests",
-      "loc": 189,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/causal-thought-types.test.ts",
-      "area": "tests",
-      "loc": 94,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/core-contract.test.ts",
-      "area": "tests",
-      "loc": 144,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/critique-critiqued-work.test.ts",
-      "area": "tests",
-      "loc": 87,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/dist-bundle-validators.test.ts",
-      "area": "tests",
-      "loc": 191,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/engineering-contract.test.ts",
-      "area": "tests",
-      "loc": 461,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/error-handling.test.ts",
-      "area": "tests",
-      "loc": 545,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/export/batch-export.test.ts",
-      "area": "tests",
-      "loc": 122,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/export/visual/builders-integration.test.ts",
-      "area": "tests",
-      "loc": 702,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/export/visual/mode-exporters-snapshot.test.ts",
-      "area": "tests",
-      "loc": 359,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/exports/ascii.test.ts",
-      "area": "tests",
-      "loc": 237,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/exports/dot.test.ts",
-      "area": "tests",
-      "loc": 251,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/exports/html.test.ts",
-      "area": "tests",
-      "loc": 243,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/exports/json.test.ts",
-      "area": "tests",
-      "loc": 220,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/exports/jupyter.test.ts",
-      "area": "tests",
-      "loc": 208,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/exports/latex.test.ts",
-      "area": "tests",
-      "loc": 246,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/exports/markdown.test.ts",
-      "area": "tests",
-      "loc": 238,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/exports/mermaid.test.ts",
-      "area": "tests",
-      "loc": 273,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/exports/mode-specific.test.ts",
-      "area": "tests",
-      "loc": 384,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/handlers/bayesian.handler.test.ts",
-      "area": "tests",
-      "loc": 303,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/handlers/causal.handler.test.ts",
-      "area": "tests",
-      "loc": 270,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/handlers/counterfactual.handler.test.ts",
-      "area": "tests",
-      "loc": 230,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/handlers/critique.handler.test.ts",
-      "area": "tests",
-      "loc": 254,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/handlers/gametheory.handler.test.ts",
-      "area": "tests",
-      "loc": 200,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/handlers/synthesis.handler.test.ts",
-      "area": "tests",
-      "loc": 162,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/handlers/systemsthinking.handler.test.ts",
-      "area": "tests",
-      "loc": 244,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/historical-contract.test.ts",
-      "area": "tests",
-      "loc": 129,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/index-importable.test.ts",
-      "area": "tests",
-      "loc": 94,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/index-server.test.ts",
-      "area": "tests",
-      "loc": 333,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/index-tool-dispatch.test.ts",
-      "area": "tests",
-      "loc": 105,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/mathematics-contract.test.ts",
-      "area": "tests",
-      "loc": 164,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/mcp-2-compliance.test.ts",
-      "area": "tests",
-      "loc": 136,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/mcp-compliance.test.ts",
-      "area": "tests",
-      "loc": 295,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/mcp-protocol.test.ts",
-      "area": "tests",
-      "loc": 752,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/mode-handler-delegation.test.ts",
-      "area": "tests",
-      "loc": 1155,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/multi-session.test.ts",
-      "area": "tests",
-      "loc": 572,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/probabilistic-contract.test.ts",
-      "area": "tests",
-      "loc": 182,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/proof/decomposition.test.ts",
-      "area": "tests",
-      "loc": 409,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/recursive-contract.test.ts",
-      "area": "tests",
-      "loc": 525,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/scenarios/complex-branching.test.ts",
-      "area": "tests",
-      "loc": 488,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/scenarios/export-roundtrip.test.ts",
-      "area": "tests",
-      "loc": 456,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/scenarios/multi-mode.test.ts",
-      "area": "tests",
-      "loc": 375,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/scenarios/real-world-workflows.test.ts",
-      "area": "tests",
-      "loc": 409,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/scientific-contract.test.ts",
-      "area": "tests",
-      "loc": 237,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/session-workflow.test.ts",
-      "area": "tests",
-      "loc": 371,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/standard-contract.test.ts",
-      "area": "tests",
-      "loc": 214,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/strategic-contract.test.ts",
-      "area": "tests",
-      "loc": 222,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/academic-analysis.test.ts",
-      "area": "tests",
-      "loc": 802,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/academic-argumentation.test.ts",
-      "area": "tests",
-      "loc": 735,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/academic-critique.test.ts",
-      "area": "tests",
-      "loc": 664,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/academic-synthesis.test.ts",
-      "area": "tests",
-      "loc": 650,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/algorithmic.test.ts",
-      "area": "tests",
-      "loc": 753,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/analytical-analogical.test.ts",
-      "area": "tests",
-      "loc": 596,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/analytical-cryptanalytic.test.ts",
-      "area": "tests",
-      "loc": 513,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/analytical-firstprinciples.test.ts",
-      "area": "tests",
-      "loc": 518,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/analytical-metareasoning.test.ts",
-      "area": "tests",
-      "loc": 532,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/analyze-confidence-contract.test.ts",
-      "area": "tests",
-      "loc": 89,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/analyze.test.ts",
-      "area": "tests",
-      "loc": 544,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/causal.test.ts",
-      "area": "tests",
-      "loc": 767,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/common-parameters.test.ts",
-      "area": "tests",
-      "loc": 1055,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/computability.test.ts",
-      "area": "tests",
-      "loc": 559,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/core-abductive.test.ts",
-      "area": "tests",
-      "loc": 498,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/core-deductive.test.ts",
-      "area": "tests",
-      "loc": 491,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/core-inductive.test.ts",
-      "area": "tests",
-      "loc": 547,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/counterfactual.test.ts",
-      "area": "tests",
-      "loc": 482,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/engineering.test.ts",
-      "area": "tests",
-      "loc": 604,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/mathematics-analysis.test.ts",
-      "area": "tests",
-      "loc": 464,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/mathematics-core.test.ts",
-      "area": "tests",
-      "loc": 625,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/physics.test.ts",
-      "area": "tests",
-      "loc": 595,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/probabilistic-bayesian.test.ts",
-      "area": "tests",
-      "loc": 594,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/probabilistic-evidential.test.ts",
-      "area": "tests",
-      "loc": 573,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/scientific-formallogic.test.ts",
-      "area": "tests",
-      "loc": 523,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/scientific-method.test.ts",
-      "area": "tests",
-      "loc": 619,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/scientific-systemsthinking.test.ts",
-      "area": "tests",
-      "loc": 973,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/session-actions.test.ts",
-      "area": "tests",
-      "loc": 511,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/session-export-all.test.ts",
-      "area": "tests",
-      "loc": 180,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/session-lifecycle.test.ts",
-      "area": "tests",
-      "loc": 340,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/session-multiinstance.test.ts",
-      "area": "tests",
-      "loc": 207,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/standard-hybrid.test.ts",
-      "area": "tests",
-      "loc": 629,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/standard-runtime-only.test.ts",
-      "area": "tests",
-      "loc": 525,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/standard-sequential.test.ts",
-      "area": "tests",
-      "loc": 535,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/standard-shannon.test.ts",
-      "area": "tests",
-      "loc": 619,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/strategic-gametheory.test.ts",
-      "area": "tests",
-      "loc": 690,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/strategic-optimization.test.ts",
-      "area": "tests",
-      "loc": 553,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/temporal-events.test.ts",
-      "area": "tests",
-      "loc": 483,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/temporal-relations.test.ts",
-      "area": "tests",
-      "loc": 745,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/tools/temporal-timeline.test.ts",
-      "area": "tests",
-      "loc": 659,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/validators/mode-validators.test.ts",
-      "area": "tests",
-      "loc": 436,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/performance/helpers/work-probe.ts",
-      "area": "tests",
-      "loc": 122,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/performance/latency.test.ts",
-      "area": "tests",
-      "loc": 446,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/performance/memory.test.ts",
-      "area": "tests",
-      "loc": 548,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/performance/stress.test.ts",
-      "area": "tests",
-      "loc": 638,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/performance/throughput.test.ts",
-      "area": "tests",
-      "loc": 499,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/abductive.test.ts",
-      "area": "tests",
-      "loc": 378,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/analogical.test.ts",
-      "area": "tests",
-      "loc": 472,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/bayesian.test.ts",
-      "area": "tests",
-      "loc": 380,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/benchmarks/metrics-performance.test.ts",
-      "area": "tests",
-      "loc": 126,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/benchmarks/validation-performance.test.ts",
-      "area": "tests",
-      "loc": 296,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/cache/lru-contract.test.ts",
-      "area": "tests",
-      "loc": 44,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/cache/lru.test.ts",
-      "area": "tests",
-      "loc": 537,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/causal.test.ts",
-      "area": "tests",
-      "loc": 353,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/config-index.test.ts",
-      "area": "tests",
-      "loc": 49,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/counterfactual.test.ts",
-      "area": "tests",
-      "loc": 390,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/dependency-graph/extract-description.test.ts",
-      "area": "tests",
-      "loc": 31,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/docs/claude-md-metrics.test.ts",
-      "area": "tests",
-      "loc": 62,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/errors.test.ts",
-      "area": "tests",
-      "loc": 137,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/evidential.test.ts",
-      "area": "tests",
-      "loc": 646,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/export/duplicate-implementations.test.ts",
-      "area": "tests",
-      "loc": 137,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/export/file-exporter.test.ts",
-      "area": "tests",
-      "loc": 501,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/export/latex-export.test.ts",
-      "area": "tests",
-      "loc": 243,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/export/latex-item-lists.test.ts",
-      "area": "tests",
-      "loc": 168,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/export/latex.test.ts",
-      "area": "tests",
-      "loc": 599,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/export/mode-exporter-format-matrix.test.ts",
-      "area": "tests",
-      "loc": 196,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/export/no-dead-latex-mermaid.test.ts",
-      "area": "tests",
-      "loc": 41,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/export/no-dead-uml-builders.test.ts",
-      "area": "tests",
-      "loc": 24,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/export/profiles.test.ts",
-      "area": "tests",
-      "loc": 534,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/export/proof-decomposition-visual.test.ts",
-      "area": "tests",
-      "loc": 450,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/export/visual/modes/dispatch-wiring.test.ts",
-      "area": "tests",
-      "loc": 225,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/export/visual/modes/engineering-accepted-input.test.ts",
-      "area": "tests",
-      "loc": 100,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/export/visual/modes/snapshot-baseline.test.ts",
-      "area": "tests",
-      "loc": 1041,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/export/visual/modes/temporal-event-order.test.ts",
-      "area": "tests",
-      "loc": 178,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/export/visual/utils/dispatch.test.ts",
-      "area": "tests",
-      "loc": 151,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/export/visual/utils/document-builders.test.ts",
-      "area": "tests",
-      "loc": 1127,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/export/visual/utils/dot-output.test.ts",
-      "area": "tests",
-      "loc": 153,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/export/visual/utils/graph-builders.test.ts",
-      "area": "tests",
-      "loc": 680,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/export/visual/utils/svg-node-renderers.test.ts",
-      "area": "tests",
-      "loc": 61,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/export/visual/utils/svg-paint-attributes.test.ts",
-      "area": "tests",
-      "loc": 90,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/export/visual/utils/svg-shared-elements.test.ts",
-      "area": "tests",
-      "loc": 132,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/export/visual/utils/visual-builders.test.ts",
-      "area": "tests",
-      "loc": 955,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/file-lock.test.ts",
-      "area": "tests",
-      "loc": 378,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/file-store-storage-error.test.ts",
-      "area": "tests",
-      "loc": 83,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/file-store.test.ts",
-      "area": "tests",
-      "loc": 542,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/gametheory.test.ts",
-      "area": "tests",
-      "loc": 681,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/logger.test.ts",
-      "area": "tests",
-      "loc": 144,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/combinations/analyzer-execution.test.ts",
-      "area": "tests",
-      "loc": 323,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/combinations/conflict-resolver.test.ts",
-      "area": "tests",
-      "loc": 774,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/combinations/merger.test.ts",
-      "area": "tests",
-      "loc": 482,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/combinations/presets.test.ts",
-      "area": "tests",
-      "loc": 483,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/combinations/text-similarity.test.ts",
-      "area": "tests",
-      "loc": 39,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handler-registration-coverage.test.ts",
-      "area": "tests",
-      "loc": 123,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/AbductiveHandler.test.ts",
-      "area": "tests",
-      "loc": 450,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/AlgorithmicHandler.test.ts",
-      "area": "tests",
-      "loc": 877,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/AnalogicalHandler.test.ts",
-      "area": "tests",
-      "loc": 460,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/AnalysisHandler.test.ts",
-      "area": "tests",
-      "loc": 752,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/ArgumentationHandler.test.ts",
-      "area": "tests",
-      "loc": 655,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/BayesianHandler.test.ts",
-      "area": "tests",
-      "loc": 374,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/CausalHandler.test.ts",
-      "area": "tests",
-      "loc": 322,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/ComputabilityHandler.test.ts",
-      "area": "tests",
-      "loc": 749,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/ConstraintHandler.test.ts",
-      "area": "tests",
-      "loc": 434,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/CounterfactualHandler.test.ts",
-      "area": "tests",
-      "loc": 300,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/CritiqueHandler.test.ts",
-      "area": "tests",
-      "loc": 332,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/CryptanalyticHandler.test.ts",
-      "area": "tests",
-      "loc": 642,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/CustomHandler.test.ts",
-      "area": "tests",
-      "loc": 567,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/DeductiveHandler.test.ts",
-      "area": "tests",
-      "loc": 425,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/EngineeringHandler.test.ts",
-      "area": "tests",
-      "loc": 792,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/EvidentialHandler.test.ts",
-      "area": "tests",
-      "loc": 446,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/FirstPrinciplesHandler.test.ts",
-      "area": "tests",
-      "loc": 418,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/FormalLogicHandler.test.ts",
-      "area": "tests",
-      "loc": 463,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/GameTheoryEquilibria.test.ts",
-      "area": "tests",
-      "loc": 134,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/GameTheoryHandler.test.ts",
-      "area": "tests",
-      "loc": 382,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/GenericModeHandler.test.ts",
-      "area": "tests",
-      "loc": 345,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/HistoricalHandler.test.ts",
-      "area": "tests",
-      "loc": 624,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/HybridHandler.test.ts",
-      "area": "tests",
-      "loc": 636,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/InductiveHandler.test.ts",
-      "area": "tests",
-      "loc": 439,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/MathematicsHandler.test.ts",
-      "area": "tests",
-      "loc": 436,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/MetaReasoningHandler.test.ts",
-      "area": "tests",
-      "loc": 496,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/ModalHandler.test.ts",
-      "area": "tests",
-      "loc": 409,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/ModeHandler.test.ts",
-      "area": "tests",
-      "loc": 418,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/OptimizationHandler.test.ts",
-      "area": "tests",
-      "loc": 389,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/PhysicsHandler.test.ts",
-      "area": "tests",
-      "loc": 597,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/RecursiveHandler.test.ts",
-      "area": "tests",
-      "loc": 579,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/ScientificMethodHandler.test.ts",
-      "area": "tests",
-      "loc": 485,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/SequentialHandler.test.ts",
-      "area": "tests",
-      "loc": 412,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/ShannonHandler.test.ts",
-      "area": "tests",
-      "loc": 547,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/StochasticHandler.test.ts",
-      "area": "tests",
-      "loc": 359,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/SynthesisHandler.test.ts",
-      "area": "tests",
-      "loc": 321,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/SystemsThinkingHandler.test.ts",
-      "area": "tests",
-      "loc": 334,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/TemporalHandler.test.ts",
-      "area": "tests",
-      "loc": 491,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/causal-fields.test.ts",
-      "area": "tests",
-      "loc": 310,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/input-warnings.test.ts",
-      "area": "tests",
-      "loc": 123,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/mode-name-resolution.test.ts",
-      "area": "tests",
-      "loc": 85,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/mode-name-warning.test.ts",
-      "area": "tests",
-      "loc": 151,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/no-dead-enhancements.test.ts",
-      "area": "tests",
-      "loc": 47,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/registry.test.ts",
-      "area": "tests",
-      "loc": 298,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/resolve-thought-type.test.ts",
-      "area": "tests",
-      "loc": 211,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/stochastic-engine-wiring.test.ts",
-      "area": "tests",
-      "loc": 205,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/synthesis-source-coverage.test.ts",
-      "area": "tests",
-      "loc": 64,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/thought-tail.test.ts",
-      "area": "tests",
-      "loc": 171,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/handlers/validate-checks-wiring.test.ts",
-      "area": "tests",
-      "loc": 137,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/no-unreached-causal-graph.test.ts",
-      "area": "tests",
-      "loc": 37,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/registry-base-fields.test.ts",
-      "area": "tests",
-      "loc": 114,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/registry-supported-thought-types.test.ts",
-      "area": "tests",
-      "loc": 46,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/stochastic/distribution.test.ts",
-      "area": "tests",
-      "loc": 398,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/stochastic/gamma-variates.test.ts",
-      "area": "tests",
-      "loc": 50,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/stochastic/large-sample.test.ts",
-      "area": "tests",
-      "loc": 52,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/stochastic/moments.test.ts",
-      "area": "tests",
-      "loc": 152,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/stochastic/rng.test.ts",
-      "area": "tests",
-      "loc": 366,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/stochastic/statistics-matrices.test.ts",
-      "area": "tests",
-      "loc": 150,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/stochastic/statistics.test.ts",
-      "area": "tests",
-      "loc": 405,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/vocabulary-warnings.test.ts",
-      "area": "tests",
-      "loc": 198,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/proof/advisory.test.ts",
-      "area": "tests",
-      "loc": 381,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/proof/branch-analyzer.test.ts",
-      "area": "tests",
-      "loc": 432,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/proof/circular-detector.test.ts",
-      "area": "tests",
-      "loc": 294,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/proof/dependency-graph.test.ts",
-      "area": "tests",
-      "loc": 497,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/proof/hierarchical-proof.test.ts",
-      "area": "tests",
-      "loc": 596,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/proof/inconsistency-detector.test.ts",
-      "area": "tests",
-      "loc": 199,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/proof/strategy-recommender.test.ts",
-      "area": "tests",
-      "loc": 361,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/proof/types.test.ts",
-      "area": "tests",
-      "loc": 521,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/proof/verifier.test.ts",
-      "area": "tests",
-      "loc": 487,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/proof/warning-patterns.test.ts",
-      "area": "tests",
-      "loc": 290,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/proof/word-overlap.test.ts",
-      "area": "tests",
-      "loc": 182,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/recommendations.test.ts",
-      "area": "tests",
-      "loc": 400,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/sanitization.test.ts",
-      "area": "tests",
-      "loc": 159,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/services/ExportService.test.ts",
-      "area": "tests",
-      "loc": 398,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/services/ThoughtFactory.test.ts",
-      "area": "tests",
-      "loc": 254,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/session-manager-remediation.test.ts",
-      "area": "tests",
-      "loc": 362,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/session-manager.test.ts",
-      "area": "tests",
-      "loc": 286,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/session/SessionMetricsCalculator.test.ts",
-      "area": "tests",
-      "loc": 114,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/session/advisory-validation-wiring.test.ts",
-      "area": "tests",
-      "loc": 158,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/session/create-session-mode-sync.test.ts",
-      "area": "tests",
-      "loc": 66,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/session/default-config-leak.test.ts",
-      "area": "tests",
-      "loc": 16,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/session/input-warnings-persistence.test.ts",
-      "area": "tests",
-      "loc": 149,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/session/proof-analysis-wiring.test.ts",
-      "area": "tests",
-      "loc": 209,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/session/proof-extended-wiring.test.ts",
-      "area": "tests",
-      "loc": 295,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/session/reasoning-flow-wiring.test.ts",
-      "area": "tests",
-      "loc": 154,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/taxonomy/classifier.test.ts",
-      "area": "tests",
-      "loc": 97,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/taxonomy/multi-modal-adaptability.test.ts",
-      "area": "tests",
-      "loc": 51,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/taxonomy/taxonomy-advisory.test.ts",
-      "area": "tests",
-      "loc": 275,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/taxonomy/taxonomy-system.test.ts",
-      "area": "tests",
-      "loc": 310,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/taxonomy/taxonomy-wiring.test.ts",
-      "area": "tests",
-      "loc": 108,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/temporal.test.ts",
-      "area": "tests",
-      "loc": 673,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/tools/knowledge-pack-tools.test.ts",
-      "area": "tests",
-      "loc": 82,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/tools/mode-reachability.test.ts",
-      "area": "tests",
-      "loc": 591,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/tools/schema-bounds.test.ts",
-      "area": "tests",
-      "loc": 152,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/tools/schemas/advertised-omissions.ts",
-      "area": "tests",
-      "loc": 69,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/tools/schemas/advertised-schema-conformance.test.ts",
-      "area": "tests",
-      "loc": 298,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/tools/schemas/analyze-custom-modes.test.ts",
-      "area": "tests",
-      "loc": 65,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/tools/schemas/bounded-inputs.test.ts",
-      "area": "tests",
-      "loc": 115,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/tools/schemas/bounds.test.ts",
-      "area": "tests",
-      "loc": 539,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/tools/schemas/field-reach.test.ts",
-      "area": "tests",
-      "loc": 499,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/tools/schemas/schema-contract.test.ts",
-      "area": "tests",
-      "loc": 423,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/tools/schemas/schema-validation.test.ts",
-      "area": "tests",
-      "loc": 233,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/tools/schemas/tool-definitions.test.ts",
-      "area": "tests",
-      "loc": 325,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/types.test.ts",
-      "area": "tests",
-      "loc": 443,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/types/thought-guard-coverage.test.ts",
-      "area": "tests",
-      "loc": 165,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/types/thought-guard-single-definition.test.ts",
-      "area": "tests",
-      "loc": 74,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/validation/advisory.test.ts",
-      "area": "tests",
-      "loc": 196,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/validation/cache-key.test.ts",
-      "area": "tests",
-      "loc": 106,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/validation/input-warnings.test.ts",
-      "area": "tests",
-      "loc": 91,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/validation/registry-mode-coverage.test.ts",
-      "area": "tests",
-      "loc": 166,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/validation/unknown-mode.test.ts",
-      "area": "tests",
-      "loc": 71,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/validation/validator-file-coverage.test.ts",
-      "area": "tests",
-      "loc": 105,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/validation/validator-load-failure.test.ts",
-      "area": "tests",
-      "loc": 59,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/validation/validators/modes/bayesian.test.ts",
-      "area": "tests",
-      "loc": 305,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/validation/validators/modes/causal.test.ts",
-      "area": "tests",
-      "loc": 419,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/validation/validators/modes/computability.test.ts",
-      "area": "tests",
-      "loc": 713,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/validation/validators/modes/constraint.test.ts",
-      "area": "tests",
-      "loc": 235,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/validation/validators/modes/cryptanalytic.test.ts",
-      "area": "tests",
-      "loc": 663,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/validation/validators/modes/deductive.test.ts",
-      "area": "tests",
-      "loc": 311,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/validation/validators/modes/evidential.test.ts",
-      "area": "tests",
-      "loc": 405,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/validation/validators/modes/gametheory.test.ts",
-      "area": "tests",
-      "loc": 408,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/validation/validators/modes/inductive.test.ts",
-      "area": "tests",
-      "loc": 358,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/validation/validators/modes/metareasoning.test.ts",
-      "area": "tests",
-      "loc": 668,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/validation/validators/modes/modal.test.ts",
-      "area": "tests",
-      "loc": 405,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/validation/validators/modes/optimization.test.ts",
-      "area": "tests",
-      "loc": 554,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/validation/validators/modes/recursive.test.ts",
-      "area": "tests",
-      "loc": 328,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/validation/validators/modes/stochastic.test.ts",
-      "area": "tests",
-      "loc": 459,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/validation/validators/modes/validator-contract.test.ts",
-      "area": "tests",
-      "loc": 248,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/visual.test.ts",
-      "area": "tests",
-      "loc": 285,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/utils/assertion-helpers.ts",
-      "area": "tests",
-      "loc": 330,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/utils/index.ts",
-      "area": "tests",
-      "loc": 18,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/utils/mock-data.ts",
-      "area": "tests",
-      "loc": 390,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/utils/session-factory.ts",
-      "area": "tests",
-      "loc": 112,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/utils/thought-factory.ts",
-      "area": "tests",
-      "loc": 513,
-      "disposition": "test"
-    },
-    {
-      "path": "tools/chunking-for-files/chunking-for-files.ts",
+      "file": "scripts/check-bundle-content.mjs",
+      "package": "(root)",
       "area": "tools",
-      "loc": 1255,
-      "disposition": "tool"
+      "disposition": "tool",
+      "loc": 176
     },
     {
-      "path": "tools/compress-for-context/compress-for-context.ts",
+      "file": "scripts/publish-version-guard.mjs",
+      "package": "(root)",
       "area": "tools",
-      "loc": 1461,
-      "disposition": "tool"
+      "disposition": "tool",
+      "loc": 64
     },
     {
-      "path": "tools/create-dependency-graph/create-dependency-graph.ts",
+      "file": "src/cache/index.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 23
+    },
+    {
+      "file": "src/cache/lru.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 285
+    },
+    {
+      "file": "src/cache/types.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 197
+    },
+    {
+      "file": "src/config/index.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 181
+    },
+    {
+      "file": "src/export/file-exporter.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 491
+    },
+    {
+      "file": "src/export/index.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 68
+    },
+    {
+      "file": "src/export/profiles.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 413
+    },
+    {
+      "file": "src/export/visual/graph-render.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 418
+    },
+    {
+      "file": "src/export/visual/index.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 20
+    },
+    {
+      "file": "src/export/visual/modes/abductive.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 819
+    },
+    {
+      "file": "src/export/visual/modes/analogical.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 987
+    },
+    {
+      "file": "src/export/visual/modes/bayesian.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 847
+    },
+    {
+      "file": "src/export/visual/modes/causal.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 1028
+    },
+    {
+      "file": "src/export/visual/modes/computability.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 1141
+    },
+    {
+      "file": "src/export/visual/modes/counterfactual.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 971
+    },
+    {
+      "file": "src/export/visual/modes/engineering.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 2131
+    },
+    {
+      "file": "src/export/visual/modes/evidential.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 1155
+    },
+    {
+      "file": "src/export/visual/modes/first-principles.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 1427
+    },
+    {
+      "file": "src/export/visual/modes/formal-logic.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 1390
+    },
+    {
+      "file": "src/export/visual/modes/game-theory.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 1210
+    },
+    {
+      "file": "src/export/visual/modes/historical.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 533
+    },
+    {
+      "file": "src/export/visual/modes/hybrid.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 1632
+    },
+    {
+      "file": "src/export/visual/modes/index.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 43
+    },
+    {
+      "file": "src/export/visual/modes/mathematics.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 1306
+    },
+    {
+      "file": "src/export/visual/modes/metareasoning.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 1892
+    },
+    {
+      "file": "src/export/visual/modes/optimization.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 1367
+    },
+    {
+      "file": "src/export/visual/modes/physics.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 1985
+    },
+    {
+      "file": "src/export/visual/modes/proof-decomposition.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 1868
+    },
+    {
+      "file": "src/export/visual/modes/scientific-method.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 1444
+    },
+    {
+      "file": "src/export/visual/modes/sequential.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 867
+    },
+    {
+      "file": "src/export/visual/modes/shannon.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 678
+    },
+    {
+      "file": "src/export/visual/modes/systems-thinking.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 1002
+    },
+    {
+      "file": "src/export/visual/modes/temporal.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 712
+    },
+    {
+      "file": "src/export/visual/session-graph.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 124
+    },
+    {
+      "file": "src/export/visual/types.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 67
+    },
+    {
+      "file": "src/export/visual/utils.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 31
+    },
+    {
+      "file": "src/export/visual/utils/ascii.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 1183
+    },
+    {
+      "file": "src/export/visual/utils/dispatch.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 78
+    },
+    {
+      "file": "src/export/visual/utils/dot.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 893
+    },
+    {
+      "file": "src/export/visual/utils/graphml.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 676
+    },
+    {
+      "file": "src/export/visual/utils/html.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 668
+    },
+    {
+      "file": "src/export/visual/utils/index.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 20
+    },
+    {
+      "file": "src/export/visual/utils/json.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 821
+    },
+    {
+      "file": "src/export/visual/utils/latex.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 1446
+    },
+    {
+      "file": "src/export/visual/utils/markdown.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 790
+    },
+    {
+      "file": "src/export/visual/utils/mermaid.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 1356
+    },
+    {
+      "file": "src/export/visual/utils/modelica.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 557
+    },
+    {
+      "file": "src/export/visual/utils/svg.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 1194
+    },
+    {
+      "file": "src/export/visual/utils/tikz.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 1024
+    },
+    {
+      "file": "src/export/visual/utils/uml.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 925
+    },
+    {
+      "file": "src/export/visual/visual-exporter.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 229
+    },
+    {
+      "file": "src/index.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "build-entry",
+      "loc": 1057
+    },
+    {
+      "file": "src/interfaces/ILogger.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 178
+    },
+    {
+      "file": "src/modes/combinations/analyzer.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 931
+    },
+    {
+      "file": "src/modes/combinations/combination-types.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 411
+    },
+    {
+      "file": "src/modes/combinations/conflict-resolver.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 607
+    },
+    {
+      "file": "src/modes/combinations/index.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 99
+    },
+    {
+      "file": "src/modes/combinations/merger.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 711
+    },
+    {
+      "file": "src/modes/combinations/presets.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 300
+    },
+    {
+      "file": "src/modes/combinations/text-similarity.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 17
+    },
+    {
+      "file": "src/modes/handlers/AbductiveHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 270
+    },
+    {
+      "file": "src/modes/handlers/AlgorithmicHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 950
+    },
+    {
+      "file": "src/modes/handlers/AnalogicalHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 340
+    },
+    {
+      "file": "src/modes/handlers/AnalysisHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 468
+    },
+    {
+      "file": "src/modes/handlers/ArgumentationHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 537
+    },
+    {
+      "file": "src/modes/handlers/BayesianHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 475
+    },
+    {
+      "file": "src/modes/handlers/CausalHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 347
+    },
+    {
+      "file": "src/modes/handlers/ComputabilityHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 414
+    },
+    {
+      "file": "src/modes/handlers/ConstraintHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 502
+    },
+    {
+      "file": "src/modes/handlers/CounterfactualHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 415
+    },
+    {
+      "file": "src/modes/handlers/CritiqueHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 428
+    },
+    {
+      "file": "src/modes/handlers/CryptanalyticHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 390
+    },
+    {
+      "file": "src/modes/handlers/CustomHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 352
+    },
+    {
+      "file": "src/modes/handlers/DeductiveHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 226
+    },
+    {
+      "file": "src/modes/handlers/EngineeringHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 535
+    },
+    {
+      "file": "src/modes/handlers/EvidentialHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 183
+    },
+    {
+      "file": "src/modes/handlers/FirstPrinciplesHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 133
+    },
+    {
+      "file": "src/modes/handlers/FormalLogicHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 149
+    },
+    {
+      "file": "src/modes/handlers/GameTheoryHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 694
+    },
+    {
+      "file": "src/modes/handlers/GenericModeHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 283
+    },
+    {
+      "file": "src/modes/handlers/HistoricalHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 369
+    },
+    {
+      "file": "src/modes/handlers/HybridHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 542
+    },
+    {
+      "file": "src/modes/handlers/InductiveHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 199
+    },
+    {
+      "file": "src/modes/handlers/MathematicsHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 327
+    },
+    {
+      "file": "src/modes/handlers/MetaReasoningHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 401
+    },
+    {
+      "file": "src/modes/handlers/ModalHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 405
+    },
+    {
+      "file": "src/modes/handlers/ModeHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 360
+    },
+    {
+      "file": "src/modes/handlers/OptimizationHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 411
+    },
+    {
+      "file": "src/modes/handlers/PhysicsHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 367
+    },
+    {
+      "file": "src/modes/handlers/RecursiveHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 415
+    },
+    {
+      "file": "src/modes/handlers/ScientificMethodHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 175
+    },
+    {
+      "file": "src/modes/handlers/SequentialHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 141
+    },
+    {
+      "file": "src/modes/handlers/ShannonHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 249
+    },
+    {
+      "file": "src/modes/handlers/StochasticHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 638
+    },
+    {
+      "file": "src/modes/handlers/SynthesisHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 490
+    },
+    {
+      "file": "src/modes/handlers/SystemsThinkingHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 380
+    },
+    {
+      "file": "src/modes/handlers/TemporalHandler.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 180
+    },
+    {
+      "file": "src/modes/handlers/causal-fields.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 60
+    },
+    {
+      "file": "src/modes/handlers/input-warnings.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 105
+    },
+    {
+      "file": "src/modes/handlers/resolve-mode.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 52
+    },
+    {
+      "file": "src/modes/index.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 216
+    },
+    {
+      "file": "src/modes/registry.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 385
+    },
+    {
+      "file": "src/modes/stochastic/analysis/statistics.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 566
+    },
+    {
+      "file": "src/modes/stochastic/models/distribution.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "test-only",
+      "loc": 641
+    },
+    {
+      "file": "src/modes/stochastic/models/moments.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 170
+    },
+    {
+      "file": "src/modes/stochastic/sampling/rng.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "test-only",
+      "loc": 323
+    },
+    {
+      "file": "src/modes/stochastic/types.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 353
+    },
+    {
+      "file": "src/proof/advisory.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 364
+    },
+    {
+      "file": "src/proof/assumption-tracker.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 547
+    },
+    {
+      "file": "src/proof/branch-analyzer.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 520
+    },
+    {
+      "file": "src/proof/branch-types.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 399
+    },
+    {
+      "file": "src/proof/circular-detector.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 484
+    },
+    {
+      "file": "src/proof/decomposer.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 779
+    },
+    {
+      "file": "src/proof/dependency-graph.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 525
+    },
+    {
+      "file": "src/proof/extended-advisory.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 437
+    },
+    {
+      "file": "src/proof/gap-analyzer.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 870
+    },
+    {
+      "file": "src/proof/hierarchical-proof.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 658
+    },
+    {
+      "file": "src/proof/inconsistency-detector.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 683
+    },
+    {
+      "file": "src/proof/index.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 117
+    },
+    {
+      "file": "src/proof/patterns/warnings.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 405
+    },
+    {
+      "file": "src/proof/strategy-recommender.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 966
+    },
+    {
+      "file": "src/proof/verifier.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 683
+    },
+    {
+      "file": "src/proof/word-overlap.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 48
+    },
+    {
+      "file": "src/services/ExportService.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 1618
+    },
+    {
+      "file": "src/services/RecommendationService.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 121
+    },
+    {
+      "file": "src/services/ThoughtFactory.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 232
+    },
+    {
+      "file": "src/session/SessionMetricsCalculator.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 280
+    },
+    {
+      "file": "src/session/manager.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 1186
+    },
+    {
+      "file": "src/session/storage/file-store.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 619
+    },
+    {
+      "file": "src/session/storage/interface.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 153
+    },
+    {
+      "file": "src/taxonomy/advisory.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 338
+    },
+    {
+      "file": "src/taxonomy/classifier.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 378
+    },
+    {
+      "file": "src/taxonomy/flow-advisory.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 91
+    },
+    {
+      "file": "src/taxonomy/multi-modal-analyzer.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 721
+    },
+    {
+      "file": "src/taxonomy/navigator.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 709
+    },
+    {
+      "file": "src/taxonomy/reasoning-types.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 1456
+    },
+    {
+      "file": "src/taxonomy/suggestion-engine.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 1176
+    },
+    {
+      "file": "src/tools/definitions.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 189
+    },
+    {
+      "file": "src/tools/json-schemas.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 4434
+    },
+    {
+      "file": "src/tools/schema-bounds.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 117
+    },
+    {
+      "file": "src/tools/schemas/analyze.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 258
+    },
+    {
+      "file": "src/tools/schemas/base.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 82
+    },
+    {
+      "file": "src/tools/schemas/index.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 26
+    },
+    {
+      "file": "src/tools/schemas/modes/academic.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 264
+    },
+    {
+      "file": "src/tools/schemas/modes/analytical.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 423
+    },
+    {
+      "file": "src/tools/schemas/modes/causal.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 202
+    },
+    {
+      "file": "src/tools/schemas/modes/core.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 172
+    },
+    {
+      "file": "src/tools/schemas/modes/engineering.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 721
+    },
+    {
+      "file": "src/tools/schemas/modes/index.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 19
+    },
+    {
+      "file": "src/tools/schemas/modes/mathematics.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 130
+    },
+    {
+      "file": "src/tools/schemas/modes/probabilistic.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 245
+    },
+    {
+      "file": "src/tools/schemas/modes/scientific.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 436
+    },
+    {
+      "file": "src/tools/schemas/modes/strategic.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 366
+    },
+    {
+      "file": "src/tools/schemas/modes/temporal.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 320
+    },
+    {
+      "file": "src/tools/schemas/shared.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 347
+    },
+    {
+      "file": "src/tools/thinking.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 1569
+    },
+    {
+      "file": "src/types/core.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 897
+    },
+    {
+      "file": "src/types/handlers.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 275
+    },
+    {
+      "file": "src/types/index.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 270
+    },
+    {
+      "file": "src/types/modes/algorithmic.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 803
+    },
+    {
+      "file": "src/types/modes/analogical.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 96
+    },
+    {
+      "file": "src/types/modes/analysis.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 360
+    },
+    {
+      "file": "src/types/modes/argumentation.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 280
+    },
+    {
+      "file": "src/types/modes/bayesian.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 77
+    },
+    {
+      "file": "src/types/modes/causal.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 92
+    },
+    {
+      "file": "src/types/modes/computability.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 375
+    },
+    {
+      "file": "src/types/modes/constraint.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 166
+    },
+    {
+      "file": "src/types/modes/counterfactual.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 90
+    },
+    {
+      "file": "src/types/modes/critique.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 332
+    },
+    {
+      "file": "src/types/modes/cryptanalytic.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 431
+    },
+    {
+      "file": "src/types/modes/custom.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 78
+    },
+    {
+      "file": "src/types/modes/engineering.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 385
+    },
+    {
+      "file": "src/types/modes/evidential.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 121
+    },
+    {
+      "file": "src/types/modes/firstprinciples.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 67
+    },
+    {
+      "file": "src/types/modes/formallogic.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 234
+    },
+    {
+      "file": "src/types/modes/gametheory.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 479
+    },
+    {
+      "file": "src/types/modes/historical.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 265
+    },
+    {
+      "file": "src/types/modes/hybrid.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 39
+    },
+    {
+      "file": "src/types/modes/mathematics.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 341
+    },
+    {
+      "file": "src/types/modes/metareasoning.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 113
+    },
+    {
+      "file": "src/types/modes/modal.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 162
+    },
+    {
+      "file": "src/types/modes/optimization.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 209
+    },
+    {
+      "file": "src/types/modes/physics.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 73
+    },
+    {
+      "file": "src/types/modes/recommendations.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 2152
+    },
+    {
+      "file": "src/types/modes/recursive.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 125
+    },
+    {
+      "file": "src/types/modes/scientificmethod.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 201
+    },
+    {
+      "file": "src/types/modes/sequential.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 33
+    },
+    {
+      "file": "src/types/modes/shannon.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 42
+    },
+    {
+      "file": "src/types/modes/stochastic.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 154
+    },
+    {
+      "file": "src/types/modes/synthesis.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 278
+    },
+    {
+      "file": "src/types/modes/systemsthinking.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 149
+    },
+    {
+      "file": "src/types/modes/temporal.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 105
+    },
+    {
+      "file": "src/types/session.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 550
+    },
+    {
+      "file": "src/utils/errors.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 264
+    },
+    {
+      "file": "src/utils/file-lock.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 670
+    },
+    {
+      "file": "src/utils/logger-types.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 36
+    },
+    {
+      "file": "src/utils/logger.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 179
+    },
+    {
+      "file": "src/utils/sanitization.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 209
+    },
+    {
+      "file": "src/utils/type-guards.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 154
+    },
+    {
+      "file": "src/validation/advisory.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 106
+    },
+    {
+      "file": "src/validation/cache.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 201
+    },
+    {
+      "file": "src/validation/constants.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 107
+    },
+    {
+      "file": "src/validation/index.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 55
+    },
+    {
+      "file": "src/validation/validator.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 232
+    },
+    {
+      "file": "src/validation/validators/base.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 34
+    },
+    {
+      "file": "src/validation/validators/index.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 56
+    },
+    {
+      "file": "src/validation/validators/modes/abductive.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 114
+    },
+    {
+      "file": "src/validation/validators/modes/algorithmic.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 135
+    },
+    {
+      "file": "src/validation/validators/modes/analogical.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 160
+    },
+    {
+      "file": "src/validation/validators/modes/analysis.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 295
+    },
+    {
+      "file": "src/validation/validators/modes/argumentation.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 454
+    },
+    {
+      "file": "src/validation/validators/modes/bayesian.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 156
+    },
+    {
+      "file": "src/validation/validators/modes/causal.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 222
+    },
+    {
+      "file": "src/validation/validators/modes/computability.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 615
+    },
+    {
+      "file": "src/validation/validators/modes/constraint.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 98
+    },
+    {
+      "file": "src/validation/validators/modes/counterfactual.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 204
+    },
+    {
+      "file": "src/validation/validators/modes/critique.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 251
+    },
+    {
+      "file": "src/validation/validators/modes/cryptanalytic.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 418
+    },
+    {
+      "file": "src/validation/validators/modes/deductive.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 130
+    },
+    {
+      "file": "src/validation/validators/modes/engineering.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 390
+    },
+    {
+      "file": "src/validation/validators/modes/evidential.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 192
+    },
+    {
+      "file": "src/validation/validators/modes/firstprinciples.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 261
+    },
+    {
+      "file": "src/validation/validators/modes/formallogic.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 403
+    },
+    {
+      "file": "src/validation/validators/modes/gametheory.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 245
+    },
+    {
+      "file": "src/validation/validators/modes/historical.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 516
+    },
+    {
+      "file": "src/validation/validators/modes/hybrid.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 31
+    },
+    {
+      "file": "src/validation/validators/modes/inductive.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 119
+    },
+    {
+      "file": "src/validation/validators/modes/mathematics.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 93
+    },
+    {
+      "file": "src/validation/validators/modes/meta.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 68
+    },
+    {
+      "file": "src/validation/validators/modes/metareasoning.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 416
+    },
+    {
+      "file": "src/validation/validators/modes/modal.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 85
+    },
+    {
+      "file": "src/validation/validators/modes/optimization.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 414
+    },
+    {
+      "file": "src/validation/validators/modes/physics.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 83
+    },
+    {
+      "file": "src/validation/validators/modes/recursive.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 127
+    },
+    {
+      "file": "src/validation/validators/modes/scientificmethod.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 382
+    },
+    {
+      "file": "src/validation/validators/modes/sequential.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 59
+    },
+    {
+      "file": "src/validation/validators/modes/shannon.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 65
+    },
+    {
+      "file": "src/validation/validators/modes/stochastic.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 120
+    },
+    {
+      "file": "src/validation/validators/modes/synthesis.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 408
+    },
+    {
+      "file": "src/validation/validators/modes/systemsthinking.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 228
+    },
+    {
+      "file": "src/validation/validators/modes/temporal.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 202
+    },
+    {
+      "file": "src/validation/validators/registry.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 358
+    },
+    {
+      "file": "src/validation/validators/validation-utils.ts",
+      "package": "deepthinking-mcp",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 250
+    },
+    {
+      "file": "templates/mode-scaffolding/example-mode.handler.ts",
+      "package": "(root)",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 183
+    },
+    {
+      "file": "templates/mode-scaffolding/example-mode.json-schema.ts",
+      "package": "(root)",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 158
+    },
+    {
+      "file": "templates/mode-scaffolding/example-mode.schema.ts",
+      "package": "(root)",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 97
+    },
+    {
+      "file": "templates/mode-scaffolding/example-mode.type.ts",
+      "package": "(root)",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 106
+    },
+    {
+      "file": "templates/mode-scaffolding/example-mode.validator.ts",
+      "package": "(root)",
+      "area": "src",
+      "disposition": "orphan",
+      "loc": 143
+    },
+    {
+      "file": "tests/edge-cases/boundaries.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 319
+    },
+    {
+      "file": "tests/edge-cases/error-responses.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 256
+    },
+    {
+      "file": "tests/edge-cases/input-validation.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 242
+    },
+    {
+      "file": "tests/edge-cases/regression.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 367
+    },
+    {
+      "file": "tests/edge-cases/session-edges.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 307
+    },
+    {
+      "file": "tests/edge-cases/type-validation.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 210
+    },
+    {
+      "file": "tests/integration/algorithmic-contract.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 782
+    },
+    {
+      "file": "tests/integration/analytical-contract.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 235
+    },
+    {
+      "file": "tests/integration/bayesian-alternatives.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 86
+    },
+    {
+      "file": "tests/integration/causal-contract.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 188
+    },
+    {
+      "file": "tests/integration/causal-thought-types.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 93
+    },
+    {
+      "file": "tests/integration/core-contract.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 143
+    },
+    {
+      "file": "tests/integration/critique-critiqued-work.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 86
+    },
+    {
+      "file": "tests/integration/dist-bundle-validators.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 190
+    },
+    {
+      "file": "tests/integration/engineering-contract.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 460
+    },
+    {
+      "file": "tests/integration/error-handling.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 544
+    },
+    {
+      "file": "tests/integration/export/batch-export.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 121
+    },
+    {
+      "file": "tests/integration/export/visual/builders-integration.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 701
+    },
+    {
+      "file": "tests/integration/export/visual/mode-exporters-snapshot.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 358
+    },
+    {
+      "file": "tests/integration/exports/ascii.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 236
+    },
+    {
+      "file": "tests/integration/exports/dot.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 250
+    },
+    {
+      "file": "tests/integration/exports/html.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 242
+    },
+    {
+      "file": "tests/integration/exports/json.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 219
+    },
+    {
+      "file": "tests/integration/exports/jupyter.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 207
+    },
+    {
+      "file": "tests/integration/exports/latex.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 245
+    },
+    {
+      "file": "tests/integration/exports/markdown.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 237
+    },
+    {
+      "file": "tests/integration/exports/mermaid.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 272
+    },
+    {
+      "file": "tests/integration/exports/mode-specific.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 383
+    },
+    {
+      "file": "tests/integration/handlers/bayesian.handler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 302
+    },
+    {
+      "file": "tests/integration/handlers/causal.handler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 269
+    },
+    {
+      "file": "tests/integration/handlers/counterfactual.handler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 229
+    },
+    {
+      "file": "tests/integration/handlers/critique.handler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 253
+    },
+    {
+      "file": "tests/integration/handlers/gametheory.handler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 199
+    },
+    {
+      "file": "tests/integration/handlers/synthesis.handler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 161
+    },
+    {
+      "file": "tests/integration/handlers/systemsthinking.handler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 243
+    },
+    {
+      "file": "tests/integration/historical-contract.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 128
+    },
+    {
+      "file": "tests/integration/index-importable.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 93
+    },
+    {
+      "file": "tests/integration/index-server.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 332
+    },
+    {
+      "file": "tests/integration/index-tool-dispatch.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 104
+    },
+    {
+      "file": "tests/integration/mathematics-contract.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 163
+    },
+    {
+      "file": "tests/integration/mcp-2-compliance.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 135
+    },
+    {
+      "file": "tests/integration/mcp-compliance.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 294
+    },
+    {
+      "file": "tests/integration/mcp-protocol.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 751
+    },
+    {
+      "file": "tests/integration/mode-handler-delegation.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 1154
+    },
+    {
+      "file": "tests/integration/multi-session.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 571
+    },
+    {
+      "file": "tests/integration/probabilistic-contract.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 181
+    },
+    {
+      "file": "tests/integration/proof/decomposition.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 408
+    },
+    {
+      "file": "tests/integration/recursive-contract.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 524
+    },
+    {
+      "file": "tests/integration/scenarios/complex-branching.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 487
+    },
+    {
+      "file": "tests/integration/scenarios/export-roundtrip.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 455
+    },
+    {
+      "file": "tests/integration/scenarios/multi-mode.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 374
+    },
+    {
+      "file": "tests/integration/scenarios/real-world-workflows.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 408
+    },
+    {
+      "file": "tests/integration/scientific-contract.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 236
+    },
+    {
+      "file": "tests/integration/session-workflow.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 370
+    },
+    {
+      "file": "tests/integration/standard-contract.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 213
+    },
+    {
+      "file": "tests/integration/strategic-contract.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 221
+    },
+    {
+      "file": "tests/integration/tools/academic-analysis.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 801
+    },
+    {
+      "file": "tests/integration/tools/academic-argumentation.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 734
+    },
+    {
+      "file": "tests/integration/tools/academic-critique.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 663
+    },
+    {
+      "file": "tests/integration/tools/academic-synthesis.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 649
+    },
+    {
+      "file": "tests/integration/tools/algorithmic.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 752
+    },
+    {
+      "file": "tests/integration/tools/analytical-analogical.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 595
+    },
+    {
+      "file": "tests/integration/tools/analytical-cryptanalytic.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 512
+    },
+    {
+      "file": "tests/integration/tools/analytical-firstprinciples.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 517
+    },
+    {
+      "file": "tests/integration/tools/analytical-metareasoning.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 531
+    },
+    {
+      "file": "tests/integration/tools/analyze-confidence-contract.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 88
+    },
+    {
+      "file": "tests/integration/tools/analyze.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 543
+    },
+    {
+      "file": "tests/integration/tools/causal.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 766
+    },
+    {
+      "file": "tests/integration/tools/common-parameters.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 1054
+    },
+    {
+      "file": "tests/integration/tools/computability.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 558
+    },
+    {
+      "file": "tests/integration/tools/core-abductive.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 497
+    },
+    {
+      "file": "tests/integration/tools/core-deductive.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 490
+    },
+    {
+      "file": "tests/integration/tools/core-inductive.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 546
+    },
+    {
+      "file": "tests/integration/tools/counterfactual.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 481
+    },
+    {
+      "file": "tests/integration/tools/engineering.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 603
+    },
+    {
+      "file": "tests/integration/tools/mathematics-analysis.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 463
+    },
+    {
+      "file": "tests/integration/tools/mathematics-core.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 624
+    },
+    {
+      "file": "tests/integration/tools/physics.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 594
+    },
+    {
+      "file": "tests/integration/tools/probabilistic-bayesian.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 593
+    },
+    {
+      "file": "tests/integration/tools/probabilistic-evidential.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 572
+    },
+    {
+      "file": "tests/integration/tools/scientific-formallogic.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 522
+    },
+    {
+      "file": "tests/integration/tools/scientific-method.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 618
+    },
+    {
+      "file": "tests/integration/tools/scientific-systemsthinking.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 972
+    },
+    {
+      "file": "tests/integration/tools/session-actions.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 510
+    },
+    {
+      "file": "tests/integration/tools/session-export-all.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 179
+    },
+    {
+      "file": "tests/integration/tools/session-lifecycle.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 339
+    },
+    {
+      "file": "tests/integration/tools/session-multiinstance.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 206
+    },
+    {
+      "file": "tests/integration/tools/standard-hybrid.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 628
+    },
+    {
+      "file": "tests/integration/tools/standard-runtime-only.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 524
+    },
+    {
+      "file": "tests/integration/tools/standard-sequential.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 534
+    },
+    {
+      "file": "tests/integration/tools/standard-shannon.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 618
+    },
+    {
+      "file": "tests/integration/tools/strategic-gametheory.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 689
+    },
+    {
+      "file": "tests/integration/tools/strategic-optimization.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 552
+    },
+    {
+      "file": "tests/integration/tools/temporal-events.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 482
+    },
+    {
+      "file": "tests/integration/tools/temporal-relations.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 744
+    },
+    {
+      "file": "tests/integration/tools/temporal-timeline.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 658
+    },
+    {
+      "file": "tests/integration/validators/mode-validators.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 435
+    },
+    {
+      "file": "tests/performance/helpers/work-probe.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 121
+    },
+    {
+      "file": "tests/performance/latency.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 445
+    },
+    {
+      "file": "tests/performance/memory.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 547
+    },
+    {
+      "file": "tests/performance/stress.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 637
+    },
+    {
+      "file": "tests/performance/throughput.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 498
+    },
+    {
+      "file": "tests/unit/abductive.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 377
+    },
+    {
+      "file": "tests/unit/analogical.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 471
+    },
+    {
+      "file": "tests/unit/bayesian.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 379
+    },
+    {
+      "file": "tests/unit/benchmarks/metrics-performance.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 125
+    },
+    {
+      "file": "tests/unit/benchmarks/validation-performance.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 295
+    },
+    {
+      "file": "tests/unit/cache/lru-contract.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 43
+    },
+    {
+      "file": "tests/unit/cache/lru.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 536
+    },
+    {
+      "file": "tests/unit/causal.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 352
+    },
+    {
+      "file": "tests/unit/config-index.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 48
+    },
+    {
+      "file": "tests/unit/counterfactual.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 389
+    },
+    {
+      "file": "tests/unit/dependency-graph/extract-description.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 30
+    },
+    {
+      "file": "tests/unit/docs/claude-md-metrics.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 61
+    },
+    {
+      "file": "tests/unit/errors.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 136
+    },
+    {
+      "file": "tests/unit/evidential.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 645
+    },
+    {
+      "file": "tests/unit/export/duplicate-implementations.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 136
+    },
+    {
+      "file": "tests/unit/export/file-exporter.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 500
+    },
+    {
+      "file": "tests/unit/export/latex-export.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 242
+    },
+    {
+      "file": "tests/unit/export/latex-item-lists.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 167
+    },
+    {
+      "file": "tests/unit/export/latex.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 598
+    },
+    {
+      "file": "tests/unit/export/mode-exporter-format-matrix.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 195
+    },
+    {
+      "file": "tests/unit/export/no-dead-latex-mermaid.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 40
+    },
+    {
+      "file": "tests/unit/export/no-dead-uml-builders.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 23
+    },
+    {
+      "file": "tests/unit/export/profiles.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 533
+    },
+    {
+      "file": "tests/unit/export/proof-decomposition-visual.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 449
+    },
+    {
+      "file": "tests/unit/export/visual/modes/dispatch-wiring.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 224
+    },
+    {
+      "file": "tests/unit/export/visual/modes/engineering-accepted-input.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 99
+    },
+    {
+      "file": "tests/unit/export/visual/modes/snapshot-baseline.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 1040
+    },
+    {
+      "file": "tests/unit/export/visual/modes/temporal-event-order.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 177
+    },
+    {
+      "file": "tests/unit/export/visual/utils/dispatch.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 150
+    },
+    {
+      "file": "tests/unit/export/visual/utils/document-builders.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 1126
+    },
+    {
+      "file": "tests/unit/export/visual/utils/dot-output.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 152
+    },
+    {
+      "file": "tests/unit/export/visual/utils/graph-builders.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 679
+    },
+    {
+      "file": "tests/unit/export/visual/utils/svg-node-renderers.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 60
+    },
+    {
+      "file": "tests/unit/export/visual/utils/svg-paint-attributes.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 89
+    },
+    {
+      "file": "tests/unit/export/visual/utils/svg-shared-elements.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 131
+    },
+    {
+      "file": "tests/unit/export/visual/utils/visual-builders.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 954
+    },
+    {
+      "file": "tests/unit/file-lock.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 377
+    },
+    {
+      "file": "tests/unit/file-store-storage-error.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 82
+    },
+    {
+      "file": "tests/unit/file-store.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 541
+    },
+    {
+      "file": "tests/unit/gametheory.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 680
+    },
+    {
+      "file": "tests/unit/logger.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 143
+    },
+    {
+      "file": "tests/unit/modes/combinations/analyzer-execution.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 322
+    },
+    {
+      "file": "tests/unit/modes/combinations/conflict-resolver.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 773
+    },
+    {
+      "file": "tests/unit/modes/combinations/merger.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 481
+    },
+    {
+      "file": "tests/unit/modes/combinations/presets.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 482
+    },
+    {
+      "file": "tests/unit/modes/combinations/text-similarity.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 38
+    },
+    {
+      "file": "tests/unit/modes/handler-registration-coverage.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 122
+    },
+    {
+      "file": "tests/unit/modes/handlers/AbductiveHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 449
+    },
+    {
+      "file": "tests/unit/modes/handlers/AlgorithmicHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 876
+    },
+    {
+      "file": "tests/unit/modes/handlers/AnalogicalHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 459
+    },
+    {
+      "file": "tests/unit/modes/handlers/AnalysisHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 751
+    },
+    {
+      "file": "tests/unit/modes/handlers/ArgumentationHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 654
+    },
+    {
+      "file": "tests/unit/modes/handlers/BayesianHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 373
+    },
+    {
+      "file": "tests/unit/modes/handlers/CausalHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 321
+    },
+    {
+      "file": "tests/unit/modes/handlers/ComputabilityHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 748
+    },
+    {
+      "file": "tests/unit/modes/handlers/ConstraintHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 433
+    },
+    {
+      "file": "tests/unit/modes/handlers/CounterfactualHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 299
+    },
+    {
+      "file": "tests/unit/modes/handlers/CritiqueHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 331
+    },
+    {
+      "file": "tests/unit/modes/handlers/CryptanalyticHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 641
+    },
+    {
+      "file": "tests/unit/modes/handlers/CustomHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 566
+    },
+    {
+      "file": "tests/unit/modes/handlers/DeductiveHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 424
+    },
+    {
+      "file": "tests/unit/modes/handlers/EngineeringHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 791
+    },
+    {
+      "file": "tests/unit/modes/handlers/EvidentialHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 445
+    },
+    {
+      "file": "tests/unit/modes/handlers/FirstPrinciplesHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 417
+    },
+    {
+      "file": "tests/unit/modes/handlers/FormalLogicHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 462
+    },
+    {
+      "file": "tests/unit/modes/handlers/GameTheoryEquilibria.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 133
+    },
+    {
+      "file": "tests/unit/modes/handlers/GameTheoryHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 381
+    },
+    {
+      "file": "tests/unit/modes/handlers/GenericModeHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 344
+    },
+    {
+      "file": "tests/unit/modes/handlers/HistoricalHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 623
+    },
+    {
+      "file": "tests/unit/modes/handlers/HybridHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 635
+    },
+    {
+      "file": "tests/unit/modes/handlers/InductiveHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 438
+    },
+    {
+      "file": "tests/unit/modes/handlers/MathematicsHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 435
+    },
+    {
+      "file": "tests/unit/modes/handlers/MetaReasoningHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 495
+    },
+    {
+      "file": "tests/unit/modes/handlers/ModalHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 408
+    },
+    {
+      "file": "tests/unit/modes/handlers/ModeHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 417
+    },
+    {
+      "file": "tests/unit/modes/handlers/OptimizationHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 388
+    },
+    {
+      "file": "tests/unit/modes/handlers/PhysicsHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 596
+    },
+    {
+      "file": "tests/unit/modes/handlers/RecursiveHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 578
+    },
+    {
+      "file": "tests/unit/modes/handlers/ScientificMethodHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 484
+    },
+    {
+      "file": "tests/unit/modes/handlers/SequentialHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 411
+    },
+    {
+      "file": "tests/unit/modes/handlers/ShannonHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 546
+    },
+    {
+      "file": "tests/unit/modes/handlers/StochasticHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 358
+    },
+    {
+      "file": "tests/unit/modes/handlers/SynthesisHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 320
+    },
+    {
+      "file": "tests/unit/modes/handlers/SystemsThinkingHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 333
+    },
+    {
+      "file": "tests/unit/modes/handlers/TemporalHandler.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 490
+    },
+    {
+      "file": "tests/unit/modes/handlers/causal-fields.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 309
+    },
+    {
+      "file": "tests/unit/modes/handlers/generic-handler-names.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 30
+    },
+    {
+      "file": "tests/unit/modes/handlers/input-warnings.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 122
+    },
+    {
+      "file": "tests/unit/modes/handlers/mode-name-resolution.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 84
+    },
+    {
+      "file": "tests/unit/modes/handlers/mode-name-warning.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 150
+    },
+    {
+      "file": "tests/unit/modes/handlers/no-dead-enhancements.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 46
+    },
+    {
+      "file": "tests/unit/modes/handlers/registry.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 297
+    },
+    {
+      "file": "tests/unit/modes/handlers/resolve-thought-type.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 210
+    },
+    {
+      "file": "tests/unit/modes/handlers/stochastic-engine-wiring.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 204
+    },
+    {
+      "file": "tests/unit/modes/handlers/synthesis-source-coverage.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 63
+    },
+    {
+      "file": "tests/unit/modes/handlers/thought-tail.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 170
+    },
+    {
+      "file": "tests/unit/modes/handlers/validate-checks-wiring.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 136
+    },
+    {
+      "file": "tests/unit/modes/no-unreached-causal-graph.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 36
+    },
+    {
+      "file": "tests/unit/modes/registry-base-fields.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 113
+    },
+    {
+      "file": "tests/unit/modes/registry-supported-thought-types.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 45
+    },
+    {
+      "file": "tests/unit/modes/stochastic/distribution.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 397
+    },
+    {
+      "file": "tests/unit/modes/stochastic/gamma-variates.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 49
+    },
+    {
+      "file": "tests/unit/modes/stochastic/large-sample.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 51
+    },
+    {
+      "file": "tests/unit/modes/stochastic/moments.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 151
+    },
+    {
+      "file": "tests/unit/modes/stochastic/rng.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 365
+    },
+    {
+      "file": "tests/unit/modes/stochastic/statistics-matrices.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 149
+    },
+    {
+      "file": "tests/unit/modes/stochastic/statistics.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 404
+    },
+    {
+      "file": "tests/unit/modes/vocabulary-warnings.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 197
+    },
+    {
+      "file": "tests/unit/proof/advisory.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 380
+    },
+    {
+      "file": "tests/unit/proof/branch-analyzer.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 431
+    },
+    {
+      "file": "tests/unit/proof/circular-detector.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 293
+    },
+    {
+      "file": "tests/unit/proof/dependency-graph.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 496
+    },
+    {
+      "file": "tests/unit/proof/hierarchical-proof.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 595
+    },
+    {
+      "file": "tests/unit/proof/inconsistency-detector.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 198
+    },
+    {
+      "file": "tests/unit/proof/strategy-recommender.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 360
+    },
+    {
+      "file": "tests/unit/proof/types.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 520
+    },
+    {
+      "file": "tests/unit/proof/verifier.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 486
+    },
+    {
+      "file": "tests/unit/proof/warning-patterns.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 289
+    },
+    {
+      "file": "tests/unit/proof/word-overlap.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 181
+    },
+    {
+      "file": "tests/unit/recommendations.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 399
+    },
+    {
+      "file": "tests/unit/sanitization.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 158
+    },
+    {
+      "file": "tests/unit/services/ExportService.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 397
+    },
+    {
+      "file": "tests/unit/services/ThoughtFactory.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 253
+    },
+    {
+      "file": "tests/unit/session-manager-remediation.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 361
+    },
+    {
+      "file": "tests/unit/session-manager.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 285
+    },
+    {
+      "file": "tests/unit/session/SessionMetricsCalculator.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 113
+    },
+    {
+      "file": "tests/unit/session/advisory-validation-wiring.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 157
+    },
+    {
+      "file": "tests/unit/session/create-session-mode-sync.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 65
+    },
+    {
+      "file": "tests/unit/session/default-config-leak.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 15
+    },
+    {
+      "file": "tests/unit/session/input-warnings-persistence.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 148
+    },
+    {
+      "file": "tests/unit/session/proof-analysis-wiring.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 208
+    },
+    {
+      "file": "tests/unit/session/proof-extended-wiring.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 294
+    },
+    {
+      "file": "tests/unit/session/reasoning-flow-wiring.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 153
+    },
+    {
+      "file": "tests/unit/taxonomy/classifier.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 96
+    },
+    {
+      "file": "tests/unit/taxonomy/multi-modal-adaptability.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 50
+    },
+    {
+      "file": "tests/unit/taxonomy/taxonomy-advisory.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 274
+    },
+    {
+      "file": "tests/unit/taxonomy/taxonomy-system.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 309
+    },
+    {
+      "file": "tests/unit/taxonomy/taxonomy-wiring.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 107
+    },
+    {
+      "file": "tests/unit/temporal.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 672
+    },
+    {
+      "file": "tests/unit/tools/knowledge-pack-tools.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 81
+    },
+    {
+      "file": "tests/unit/tools/mode-reachability.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 590
+    },
+    {
+      "file": "tests/unit/tools/schema-bounds.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 151
+    },
+    {
+      "file": "tests/unit/tools/schemas/advertised-omissions.ts",
+      "package": "(root)",
       "area": "tools",
-      "loc": 168,
-      "disposition": "tool"
+      "disposition": "tool",
+      "loc": 68
     },
     {
-      "path": "tools/create-dependency-graph/src/analysis.ts",
+      "file": "tests/unit/tools/schemas/advertised-schema-conformance.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 297
+    },
+    {
+      "file": "tests/unit/tools/schemas/analyze-custom-modes.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 64
+    },
+    {
+      "file": "tests/unit/tools/schemas/bounded-inputs.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 114
+    },
+    {
+      "file": "tests/unit/tools/schemas/bounds.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 538
+    },
+    {
+      "file": "tests/unit/tools/schemas/field-reach.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 498
+    },
+    {
+      "file": "tests/unit/tools/schemas/schema-contract.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 422
+    },
+    {
+      "file": "tests/unit/tools/schemas/schema-validation.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 232
+    },
+    {
+      "file": "tests/unit/tools/schemas/tool-definitions.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 324
+    },
+    {
+      "file": "tests/unit/types.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 442
+    },
+    {
+      "file": "tests/unit/types/thought-guard-coverage.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 164
+    },
+    {
+      "file": "tests/unit/types/thought-guard-single-definition.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 73
+    },
+    {
+      "file": "tests/unit/validation/advisory.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 195
+    },
+    {
+      "file": "tests/unit/validation/cache-key.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 105
+    },
+    {
+      "file": "tests/unit/validation/input-warnings.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 90
+    },
+    {
+      "file": "tests/unit/validation/registry-mode-coverage.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 165
+    },
+    {
+      "file": "tests/unit/validation/unknown-mode.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 70
+    },
+    {
+      "file": "tests/unit/validation/validator-file-coverage.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 104
+    },
+    {
+      "file": "tests/unit/validation/validator-load-failure.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 58
+    },
+    {
+      "file": "tests/unit/validation/validators/modes/bayesian.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 304
+    },
+    {
+      "file": "tests/unit/validation/validators/modes/causal.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 418
+    },
+    {
+      "file": "tests/unit/validation/validators/modes/computability.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 712
+    },
+    {
+      "file": "tests/unit/validation/validators/modes/constraint.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 234
+    },
+    {
+      "file": "tests/unit/validation/validators/modes/cryptanalytic.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 662
+    },
+    {
+      "file": "tests/unit/validation/validators/modes/deductive.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 310
+    },
+    {
+      "file": "tests/unit/validation/validators/modes/evidential.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 404
+    },
+    {
+      "file": "tests/unit/validation/validators/modes/gametheory.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 407
+    },
+    {
+      "file": "tests/unit/validation/validators/modes/inductive.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 357
+    },
+    {
+      "file": "tests/unit/validation/validators/modes/metareasoning.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 667
+    },
+    {
+      "file": "tests/unit/validation/validators/modes/modal.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 404
+    },
+    {
+      "file": "tests/unit/validation/validators/modes/optimization.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 553
+    },
+    {
+      "file": "tests/unit/validation/validators/modes/recursive.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 327
+    },
+    {
+      "file": "tests/unit/validation/validators/modes/stochastic.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 458
+    },
+    {
+      "file": "tests/unit/validation/validators/modes/validator-contract.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 247
+    },
+    {
+      "file": "tests/unit/visual.test.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 284
+    },
+    {
+      "file": "tests/utils/assertion-helpers.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 329
+    },
+    {
+      "file": "tests/utils/index.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 17
+    },
+    {
+      "file": "tests/utils/mock-data.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 389
+    },
+    {
+      "file": "tests/utils/session-factory.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 111
+    },
+    {
+      "file": "tests/utils/thought-factory.ts",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 512
+    },
+    {
+      "file": "tools/chunking-for-files/chunking-for-files.ts",
+      "package": "(root)",
       "area": "tools",
-      "loc": 332,
-      "disposition": "tool"
+      "disposition": "tool",
+      "loc": 1254
     },
     {
-      "path": "tools/create-dependency-graph/src/config.ts",
+      "file": "tools/compress-for-context/compress-for-context.ts",
+      "package": "(root)",
       "area": "tools",
-      "loc": 82,
-      "disposition": "tool"
+      "disposition": "tool",
+      "loc": 1460
     },
     {
-      "path": "tools/create-dependency-graph/src/duplicates.ts",
+      "file": "tools/create-dependency-graph/create-dependency-graph.ts",
+      "package": "(root)",
       "area": "tools",
-      "loc": 104,
-      "disposition": "tool"
+      "disposition": "tool",
+      "loc": 167
     },
     {
-      "path": "tools/create-dependency-graph/src/inventory.ts",
+      "file": "tools/create-dependency-graph/src/analysis.ts",
+      "package": "(root)",
       "area": "tools",
-      "loc": 139,
-      "disposition": "tool"
+      "disposition": "tool",
+      "loc": 331
     },
     {
-      "path": "tools/create-dependency-graph/src/paths.ts",
+      "file": "tools/create-dependency-graph/src/config.ts",
+      "package": "(root)",
       "area": "tools",
-      "loc": 30,
-      "disposition": "tool"
+      "disposition": "tool",
+      "loc": 81
     },
     {
-      "path": "tools/create-dependency-graph/src/reporters/census-reports.ts",
+      "file": "tools/create-dependency-graph/src/duplicates.ts",
+      "package": "(root)",
       "area": "tools",
-      "loc": 138,
-      "disposition": "tool"
+      "disposition": "tool",
+      "loc": 103
     },
     {
-      "path": "tools/create-dependency-graph/src/reporters/json-reports.ts",
+      "file": "tools/create-dependency-graph/src/inventory.ts",
+      "package": "(root)",
       "area": "tools",
-      "loc": 159,
-      "disposition": "tool"
+      "disposition": "tool",
+      "loc": 138
     },
     {
-      "path": "tools/create-dependency-graph/src/reporters/markdown-report.ts",
+      "file": "tools/create-dependency-graph/src/paths.ts",
+      "package": "(root)",
       "area": "tools",
-      "loc": 303,
-      "disposition": "tool"
+      "disposition": "tool",
+      "loc": 29
     },
     {
-      "path": "tools/create-dependency-graph/src/reporters/unused-report.ts",
+      "file": "tools/create-dependency-graph/src/reporters/census-reports.ts",
+      "package": "(root)",
       "area": "tools",
-      "loc": 87,
-      "disposition": "tool"
+      "disposition": "tool",
+      "loc": 137
     },
     {
-      "path": "tools/create-dependency-graph/src/scanner.ts",
+      "file": "tools/create-dependency-graph/src/reporters/json-reports.ts",
+      "package": "(root)",
       "area": "tools",
-      "loc": 267,
-      "disposition": "tool"
+      "disposition": "tool",
+      "loc": 158
     },
     {
-      "path": "tools/create-dependency-graph/src/types.ts",
+      "file": "tools/create-dependency-graph/src/reporters/markdown-report.ts",
+      "package": "(root)",
       "area": "tools",
-      "loc": 101,
-      "disposition": "tool"
+      "disposition": "tool",
+      "loc": 302
     },
     {
-      "path": "tsup.config.ts",
+      "file": "tools/create-dependency-graph/src/reporters/unused-report.ts",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 86
+    },
+    {
+      "file": "tools/create-dependency-graph/src/scanner.ts",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 266
+    },
+    {
+      "file": "tools/create-dependency-graph/src/types.ts",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 100
+    },
+    {
+      "file": "tools/schema-parity/extract-ts-fields.cjs",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 133
+    },
+    {
+      "file": "tsup.config.ts",
+      "package": "(root)",
       "area": "config",
-      "loc": 18,
-      "disposition": "config"
+      "disposition": "config",
+      "loc": 17
     },
     {
-      "path": "vitest.config.ts",
+      "file": "vitest.config.ts",
+      "package": "(root)",
       "area": "config",
-      "loc": 34,
-      "disposition": "config"
+      "disposition": "config",
+      "loc": 33
     }
-  ]
+  ],
+  "skippedLinks": [],
+  "warnings": []
 }

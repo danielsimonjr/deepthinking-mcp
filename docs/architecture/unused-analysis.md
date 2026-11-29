@@ -1,707 +1,198 @@
 <!-- repo-map:no-verification -->
 <!-- GENERATED FILE -- do not edit by hand.
-     Regenerate with `npm run docs:deps`
-     (npx tsx tools/create-dependency-graph/create-dependency-graph.ts). -->
+     Regenerate with `repo-tools map`. -->
 
 # Unused Files and Exports Analysis
 
-**Generated**: 2026-11-29
-
 ## Summary
 
-- **Potentially unused files**: 12
-- **Potentially unused exports**: 423
+- **Files with no in-repo importer**: 12
+- **Dormant files**: 14
+  - **Orphaned (reachable from nothing)**: 12
+  - **Test-only (only a test reaches them)**: 2
+- **Potentially unused exports**: 202
+  - **Unreferenced anywhere**: 55
+  - **Referenced in their own module**: 147
+  - **Not classified**: 0
 
-## Potentially Unused Files
+## Caveats
 
-These files are not imported by any other file in the codebase:
+- A literal relative `import(...)` is a graph edge. A runtime call is a namespace use (`*`), so the exports of that file count as used. A type-position `import(...).Name` counts only `Name`, and `typeof import(...)` counts none. A dynamic import built from a variable or a template, and other runtime loads (e.g. `new Worker(path)`), are still invisible -- a file or export reached ONLY through one of those is reported as no-importer/unreferenced even though it may be live.
+- `noImporterFiles` is NOT a deletion-candidate list. A file with zero in-repo importers is expected, not suspicious, for: a standalone script invoked directly (e.g. a smoketest run via `node script.mjs`, never `import`ed by anything), or a build/lint config file loaded by its own tool rather than by source code (e.g. `eslint.config.mjs`, read by eslint itself). Cross-check against package.json scripts / tool configs before treating any entry here as dead.
+- Only NAMED exports are analysed (`FileNode.exports` carries named exports only) -- `export default` usage is not checked here.
+- The split of exports into `referencedInModule` and `unreferencedAnywhere` is a TEXT-LEVEL heuristic. The analysis counts whole-identifier occurrences in the source of the defining file, minus the declaration site itself. The count is not an AST reference count. The analysis can over-count a name that also appears in a string literal or comment. When the source text cannot be read (no `RepoGraph.root_path`, or the file is missing), the export lands in `unclassifiedExports`. The analysis does not guess a bucket for it.
+- `unreferencedAnywhereNotes`'s dynamic-import check (`_dynamic_import_referrers`) only sees `import(...)` calls with a LITERAL string specifier. A dynamic import built from a variable or template literal (e.g. `import(`./cmds/${name}.js`)`, a command-dispatcher pattern) is invisible to it -- 'found none' in a note means no LITERAL match was found, NOT that nothing imports the file.
+
+## Dormant files: orphaned
+
+Source files that no root and no test reaches. Verify each one before you delete it.
+
+- `cli/mcp-server-wrapper.mjs`
+- `src/cache/index.ts`
+- `src/export/index.ts`
+- `src/proof/index.ts`
+- `src/tools/schemas/index.ts`
+- `src/tools/schemas/modes/index.ts`
+- `src/validation/index.ts`
+- `templates/mode-scaffolding/example-mode.handler.ts`
+- `templates/mode-scaffolding/example-mode.json-schema.ts`
+- `templates/mode-scaffolding/example-mode.schema.ts`
+- `templates/mode-scaffolding/example-mode.type.ts`
+- `templates/mode-scaffolding/example-mode.validator.ts`
+
+## Dormant files: test-only
+
+Source files that only a test reaches. They ship nothing, but a test uses them.
 
 - `src/modes/stochastic/models/distribution.ts`
 - `src/modes/stochastic/sampling/rng.ts`
-- `src/validation/validators/modes/algorithmic.ts`
-- `src/validation/validators/modes/analysis.ts`
-- `src/validation/validators/modes/argumentation.ts`
-- `src/validation/validators/modes/critique.ts`
-- `src/validation/validators/modes/engineering.ts`
-- `src/validation/validators/modes/firstprinciples.ts`
-- `src/validation/validators/modes/formallogic.ts`
-- `src/validation/validators/modes/scientificmethod.ts`
-- `src/validation/validators/modes/synthesis.ts`
-- `src/validation/validators/modes/systemsthinking.ts`
 
-## Potentially Unused Exports
-
-These exports are not imported by any other file in the codebase:
-
-### `src/cache/types.ts`
-
-- `CacheStrategy` (type)
-
-### `src/config/index.ts`
-
-- `updateConfig` (function)
-- `resetConfig` (function)
-- `validateConfig` (function)
-- `ServerConfig` (interface)
-- `CONFIG` (constant)
-
-### `src/export/file-exporter.ts`
-
-- `resolveSandboxedOutputDir` (function)
-- `FileExportConfig` (interface)
-- `FileExportResult` (interface)
-- `BatchExportResult` (interface)
-- `ExportProgress` (interface)
-- `ExportProgressCallback` (type)
-
-### `src/export/profiles.ts`
-
-- `ProfileExportOptions` (interface)
-- `ExportProfile` (interface)
-- `ExportProfileMetadata` (interface)
-
-### `src/export/visual/graph-render.ts`
-
-- `truncateGraphLabel` (function)
-
-### `src/export/visual/modes/engineering.ts`
-
-- `for` (function)
-
-### `src/export/visual/session-graph.ts`
-
-- `SessionGraphModel` (interface)
-
-### `src/export/visual/utils/dispatch.ts`
-
-- `ModeConverters` (interface)
-
-### `src/modes/combinations/analyzer.ts`
-
-- `MultiModeAnalyzerConfig` (interface)
-- `AnalysisProgress` (interface)
-- `ProgressCallback` (type)
-
-### `src/modes/combinations/conflict-resolver.ts`
-
-- `ConflictResolverConfig` (interface)
-- `ResolutionResult` (interface)
-
-### `src/modes/combinations/merger.ts`
-
-- `InsightMergerConfig` (interface)
-
-### `src/modes/handlers/HybridHandler.ts`
-
-- `HybridThought` (interface)
-
-### `src/modes/stochastic/analysis/statistics.ts`
-
-- `stdDev` (function)
-- `median` (function)
-- `percentile` (function)
-- `percentiles` (function)
-- `skewness` (function)
-- `kurtosis` (function)
-- `mode` (function)
-- `covariance` (function)
-- `correlation` (function)
-- `correlationMatrix` (function)
-- `covarianceMatrix` (function)
-- `hpdInterval` (function)
-- `computeSampleStatistics` (function)
-- `mcse` (function)
-- `estimateESS` (function)
-- `summarizePosterior` (function)
-- `summarizeAllPosteriors` (function)
-- `probExceedsThreshold` (function)
-- `probInRange` (function)
-- `probAExceedsB` (function)
-- `histogram` (function)
-- `kde` (function)
-- `CredibleInterval` (interface)
-- `PosteriorSummary` (interface)
-- `HistogramBin` (interface)
-
-### `src/modes/stochastic/models/moments.ts`
-
-- `DistributionMoments` (interface)
-
-### `src/modes/stochastic/types.ts`
-
-- `StochasticVariable` (interface)
-- `Dependency` (interface)
-- `Constraint` (interface)
-- `StochasticModel` (interface)
-- `MonteCarloConfig` (interface)
-- `SimulationProgress` (interface)
-- `ConvergenceDiagnostics` (interface)
-- `MonteCarloResult` (interface)
-- `SamplerConfig` (interface)
-- `Domain` (type)
-
-### `src/proof/advisory.ts`
-
-- `ProofAnalysisDeps` (interface)
-- `MAX_PROOF_STEPS` (constant)
-- `MAX_PROOF_ATOMS` (constant)
-- `MAX_PROOF_GAPS` (constant)
-- `MAX_PROOF_ASSUMPTIONS` (constant)
-- `MAX_PROOF_INCONSISTENCIES` (constant)
-- `MAX_PROOF_CYCLES` (constant)
-- `MAX_PROOF_NOTES` (constant)
-
-### `src/proof/branch-analyzer.ts`
-
-- `BranchAnalyzerOptions` (interface)
-
-### `src/proof/branch-types.ts`
-
-- `ProofTemplateSection` (interface)
-- `VerificationSeverity` (type)
-- `VerificationErrorType` (type)
-- `JustificationType` (type)
-
-### `src/proof/extended-advisory.ts`
-
-- `MAX_EXTENDED_ASSUMPTIONS` (constant)
-- `MAX_EXTENDED_CONCLUSIONS` (constant)
-- `MAX_VERIFICATION_ITEMS` (constant)
-- `MAX_PROOF_BRANCHES` (constant)
-- `MAX_SUB_PROOFS` (constant)
-- `MAX_STRATEGY_RECOMMENDATIONS` (constant)
-- `MAX_FALLACY_HITS` (constant)
-- `MAX_EXTENDED_NOTES` (constant)
-- `MAX_FALLACY_STATEMENT_CHARS` (constant)
-- `MAX_FALLACY_EXCERPT_CHARS` (constant)
-
-### `src/proof/gap-analyzer.ts`
-
-- `GapAnalyzerConfig` (interface)
-
-### `src/proof/hierarchical-proof.ts`
-
-- `HierarchicalProofOptions` (interface)
-- `ProofElementInput` (interface)
-
-### `src/proof/inconsistency-detector.ts`
-
-- `InconsistencyDetectorConfig` (interface)
-
-### `src/proof/patterns/warnings.ts`
-
-- `WarningPattern` (interface)
-- `WarningCategory` (type)
-- `DIVISION_BY_HIDDEN_ZERO` (constant)
-- `ASSUMING_CONCLUSION` (constant)
-- `AFFIRMING_CONSEQUENT` (constant)
-- `DENYING_ANTECEDENT` (constant)
-- `HASTY_GENERALIZATION` (constant)
-- `AMBIGUOUS_MIDDLE` (constant)
-- `ILLEGAL_CANCELLATION` (constant)
-- `INFINITY_ARITHMETIC` (constant)
-- `NECESSARY_SUFFICIENT_CONFUSION` (constant)
-- `EXISTENTIAL_INSTANTIATION_ERROR` (constant)
-- `SQRT_SIGN_ERROR` (constant)
-- `LIMIT_EXCHANGE_ERROR` (constant)
-
-### `src/proof/strategy-recommender.ts`
-
-- `StrategyRecommenderConfig` (interface)
-
-### `src/proof/verifier.ts`
-
-- `ProofVerifierConfig` (interface)
-
-### `src/proof/word-overlap.ts`
-
-- `WordOverlapOptions` (interface)
-
-### `src/services/RecommendationService.ts`
-
-- `RecommendModeInput` (interface)
-
-### `src/services/ThoughtFactory.ts`
-
-- `ThoughtFactoryConfig` (interface)
-
-### `src/taxonomy/advisory.ts`
-
-- `toTaxonomyCharacteristics` (function)
-- `SuggestedReasoningType` (interface)
-- `ProblemClassification` (interface)
-- `TaxonomyAdviceAvailable` (interface)
-- `TaxonomyAdviceUnavailable` (interface)
-- `TaxonomyAdviceInput` (interface)
-- `TaxonomyAdviceDeps` (interface)
-- `TaxonomyAdvice` (type)
-- `MAX_TAXONOMY_SUGGESTIONS` (constant)
-- `MAX_TAXONOMY_RATIONALE` (constant)
-- `MAX_TAXONOMY_WARNINGS` (constant)
-- `MAX_TAXONOMY_KEYWORDS` (constant)
-
-### `src/taxonomy/flow-advisory.ts`
-
-- `FlowAdvisoryDeps` (interface)
-- `MIN_FLOW_THOUGHTS` (constant)
-- `MAX_FLOW_REPORT_CHARS` (constant)
-- `FLOW_TRUNCATION_MARKER` (constant)
-
-### `src/taxonomy/multi-modal-analyzer.ts`
-
-- `ModeTransition` (interface)
-- `ModeCombination` (interface)
-- `MultiModalPattern` (interface)
-- `ModeSynergy` (interface)
-- `MultiModalRecommendation` (interface)
-
-### `src/taxonomy/navigator.ts`
-
-- `TaxonomyQuery` (interface)
-- `QueryResult` (interface)
-- `NavigationPath` (interface)
-- `NavigationStep` (interface)
-- `TaxonomyExploration` (interface)
-
-### `src/taxonomy/reasoning-types.ts`
-
-- `getRelatedTypes` (function)
-
-### `src/taxonomy/suggestion-engine.ts`
-
-- `QualityMetrics` (interface)
-- `EnhancedMetadata` (interface)
-- `SessionAnalysis` (interface)
-- `CognitiveLoad` (type)
-- `DualProcessType` (type)
-
-### `src/tools/definitions.ts`
-
-- `getToolForMode` (function)
-- `getSchemaForTool` (function)
-- `tools` (constant)
-
-### `src/tools/json-schemas.ts`
-
-- `deepthinking_core_schema` (constant)
-- `deepthinking_standard_schema` (constant)
-- `deepthinking_mathematics_schema` (constant)
-- `deepthinking_temporal_schema` (constant)
-- `deepthinking_probabilistic_schema` (constant)
-- `deepthinking_causal_schema` (constant)
-- `deepthinking_strategic_schema` (constant)
-- `deepthinking_analytical_schema` (constant)
-- `deepthinking_scientific_schema` (constant)
-- `deepthinking_engineering_schema` (constant)
-- `deepthinking_academic_schema` (constant)
-- `deepthinking_session_schema` (constant)
-- `deepthinking_analyze_schema` (constant)
-
-### `src/tools/schemas/analyze.ts`
-
-- `AnalyzeOutput` (type)
-- `analyzeOutputSchema` (constant)
-- `analyzeToolDefinition` (constant)
-
-### `src/tools/schemas/base.ts`
-
-- `BaseThoughtInput` (type)
-
-### `src/tools/schemas/modes/academic.ts`
-
-- `AcademicInput` (type)
-- `AcademicModeEnum` (constant)
-
-### `src/tools/schemas/modes/analytical.ts`
-
-- `AnalyticalInput` (type)
-
-### `src/tools/schemas/modes/causal.ts`
-
-- `CausalInput` (type)
-
-### `src/tools/schemas/modes/core.ts`
-
-- `StandardInput` (type)
-- `CoreModeInput` (type)
-- `CoreInput` (type)
-
-### `src/tools/schemas/modes/mathematics.ts`
-
-- `MathInput` (type)
-
-### `src/tools/schemas/modes/probabilistic.ts`
-
-- `ProbabilisticInput` (type)
-
-### `src/tools/schemas/modes/scientific.ts`
-
-- `ScientificInput` (type)
-
-### `src/tools/schemas/modes/strategic.ts`
-
-- `StrategicInput` (type)
-
-### `src/tools/schemas/modes/temporal.ts`
-
-- `TemporalInput` (type)
-- `HistoricalInput` (type)
-
-### `src/tools/schemas/shared.ts`
-
-- `boundedArray` (function)
-- `Confidence` (type)
-- `Level` (type)
-- `Impact` (type)
-- `ExportFormat` (type)
-- `SessionAction` (type)
-- `ProofType` (type)
-- `TimeUnit` (type)
-- `TemporalConstraint` (type)
-- `TemporalRelation` (type)
-- `EventType` (type)
-- `Transformation` (type)
-- `ShannonStage` (type)
-- `ImpactEnum` (constant)
-- `EntitySchema` (constant)
-- `DescribedEntitySchema` (constant)
-
-### `src/tools/thinking.ts`
-
-- `ThinkingToolSchema` (constant)
-- `thinkingTool` (constant)
-
-### `src/types/handlers.ts`
-
-- `MCPTextContent` (interface)
-- `MCPResponse` (interface)
-- `AddThoughtInput` (interface)
-- `SummarizeInput` (interface)
-- `ExportInput` (interface)
-- `ExportAllInput` (interface)
-- `SwitchModeInput` (interface)
-- `GetSessionInput` (interface)
-- `RecommendModeInput` (interface)
-- `DeleteSessionInput` (interface)
-- `ModeStatus` (interface)
-- `AddThoughtResponse` (interface)
-- `AnalyzeResponse` (interface)
-
-### `src/types/modes/algorithmic.ts`
-
-- `suggestDesignPattern` (function)
-- `applyMasterTheorem` (function)
-- `AlgorithmSpec` (interface)
-- `ComplexityClass` (type)
-- `CLRSCategory` (type)
-- `CLRSAlgorithm` (type)
-- `COMMON_RECURRENCES` (constant)
-
-### `src/types/modes/analysis.ts`
-
-- `DataSource` (interface)
-- `DataSegment` (interface)
-- `Code` (interface)
-- `CodeCooccurrence` (interface)
-- `ThematicMap` (interface)
-- `AnalyticalMemo` (interface)
-- `GTCategory` (interface)
-- `TheoreticalSampling` (interface)
-- `DiscoursePattern` (interface)
-- `CodeType` (type)
-- `ThemeLevel` (type)
-- `MemoType` (type)
-
-### `src/types/modes/argumentation.ts`
-
-- `Claim` (interface)
-- `Grounds` (interface)
-- `Backing` (interface)
-- `Qualifier` (interface)
-- `Rebuttal` (interface)
-- `RebuttalResponse` (interface)
-- `ArgumentChain` (interface)
-- `DialecticPosition` (interface)
-- `RhetoricalStrategy` (interface)
-- `AudienceConsideration` (interface)
-- `RhetoricalAppeal` (type)
-
-### `src/types/modes/bayesian.ts`
-
-- `SensitivityAnalysis` (interface)
-
-### `src/types/modes/causal.ts`
-
-- `CausalNode` (interface)
-- `CausalEdge` (interface)
-- `CausalMechanism` (interface)
-- `Confounder` (interface)
-- `CounterfactualScenario` (interface)
-
-### `src/types/modes/computability.ts`
-
-- `TuringTransition` (interface)
-- `ComputationStep` (interface)
-- `ComputationTrace` (interface)
-- `DecisionProblem` (interface)
-- `ComplexityAnalysis` (interface)
-- `OracleAnalysis` (interface)
-- `ClassicUndecidableProblem` (type)
-
-### `src/types/modes/constraint.ts`
-
-- `AssignmentHistoryEntry` (interface)
-- `Assignment` (interface)
-- `ConstraintType` (type)
-- `PropagationMethod` (type)
-- `SearchStrategy` (type)
-- `ConsistencyLevel` (type)
-
-### `src/types/modes/counterfactual.ts`
-
-- `Outcome` (interface)
-
-### `src/types/modes/critique.ts`
-
-- `DesignAssessment` (interface)
-- `SampleAssessment` (interface)
-- `AnalysisAssessment` (interface)
-- `ValidityAssessment` (interface)
-- `LogicalStructure` (interface)
-- `EvidenceQuality` (interface)
-- `EvidenceUseCritique` (interface)
-- `NoveltyAssessment` (interface)
-- `ImpactAssessment` (interface)
-- `ContributionEvaluation` (interface)
-- `ImprovementSuggestion` (interface)
-- `WorkType` (type)
-
-### `src/types/modes/cryptanalytic.ts`
-
-- `KeySpaceAnalysis` (interface)
-- `FrequencyAnalysis` (interface)
-- `BanburismusAnalysis` (interface)
-- `CribAnalysis` (interface)
-- `IsomorphismPattern` (interface)
-
-### `src/types/modes/custom.ts`
-
-- `CustomFieldType` (type)
-
-### `src/types/modes/engineering.ts`
-
-- `Requirement` (interface)
-- `RequirementsTraceability` (interface)
-- `TradeStudy` (interface)
-- `FailureModeAnalysis` (interface)
-- `DesignDecision` (interface)
-- `DesignDecisionLog` (interface)
-- `RequirementPriority` (type)
-- `RequirementSource` (type)
-- `RequirementStatus` (type)
-- `SeverityRating` (type)
-- `OccurrenceRating` (type)
-- `DetectionRating` (type)
-- `DecisionStatus` (type)
-
-### `src/types/modes/evidential.ts`
-
-- `Hypothesis` (interface)
-- `Evidence` (interface)
-- `BeliefFunction` (interface)
-- `MassAssignment` (interface)
-- `PlausibilityFunction` (interface)
-- `PlausibilityAssignment` (interface)
-- `Decision` (interface)
-- `Alternative` (interface)
-
-### `src/types/modes/firstprinciples.ts`
-
-- `FoundationalPrinciple` (interface)
-- `DerivationStep` (interface)
-- `Conclusion` (interface)
-- `PrincipleType` (type)
-
-### `src/types/modes/formallogic.ts`
-
-- `Proposition` (interface)
-- `LogicalFormula` (interface)
-- `Inference` (interface)
-- `ProofStep` (interface)
-- `TruthTable` (interface)
-- `TruthTableRow` (interface)
-- `SatisfiabilityResult` (interface)
-- `ValidityResult` (interface)
-- `LogicalArgument` (interface)
-- `Contradiction` (interface)
-- `LogicalEquivalence` (interface)
-- `NormalForm` (interface)
-- `LogicalOperator` (type)
-- `InferenceRule` (type)
-- `ProofTechnique` (type)
-
-### `src/types/modes/gametheory.ts`
-
-- `GameTree` (interface)
-- `GameNode` (interface)
-- `InformationSet` (interface)
-- `BackwardInduction` (interface)
-- `MinimaxAnalysis` (interface)
-- `CooperativeGame` (interface)
-- `CoalitionValue` (interface)
-- `CoreAllocation` (interface)
-- `CoalitionAnalysis` (interface)
-- `ShapleyValueDetails` (interface)
-
-### `src/types/modes/historical.ts`
-
-- `DateRange` (interface)
-- `SourceBias` (interface)
-- `PeriodTransition` (interface)
-- `HistoricalPeriod` (interface)
-- `CausalLink` (interface)
-- `CausalChain` (interface)
-- `ActorRelationship` (interface)
-- `HistoricalActor` (interface)
-- `HistoricalInterpretation` (interface)
-- `HistoricalMethodology` (interface)
-
-### `src/types/modes/mathematics.ts`
-
-- `ConsistencyReport` (interface)
-- `Reference` (interface)
-- `LogicalForm` (interface)
-- `InconsistencyType` (type)
-
-### `src/types/modes/modal.ts`
-
-- `KripkeFrame` (interface)
-- `ModalLogicSystem` (type)
-- `ModalLogicType` (type)
-- `ModalDomain` (type)
-- `ModalOperator` (type)
-- `KripkeProperty` (type)
-
-### `src/types/modes/optimization.ts`
-
-- `ParetoSolution` (interface)
-- `FeasibleRegion` (interface)
-- `ParameterSensitivity` (interface)
-- `ConstraintRelaxation` (interface)
-- `TradeoffAnalysis` (interface)
-- `Domain` (type)
-- `ConstraintType` (type)
-
-### `src/types/modes/recursive.ts`
-
-- `RecursiveCall` (interface)
-- `MemoizationState` (interface)
-- `RecursiveStrategy` (type)
-
-### `src/types/modes/scientificmethod.ts`
-
-- `ResearchQuestion` (interface)
-- `Hypothesis` (interface)
-- `ExperimentDesign` (interface)
-- `Variable` (interface)
-- `DataCollection` (interface)
-- `Observation` (interface)
-- `Measurement` (interface)
-- `StatisticalAnalysis` (interface)
-- `StatisticalTest` (interface)
-- `ScientificConclusion` (interface)
-
-### `src/types/modes/stochastic.ts`
-
-- `StochasticState` (interface)
-- `StateTransition` (interface)
-- `MarkovChain` (interface)
-- `RandomVariable` (interface)
-- `SimulationResult` (interface)
-- `SimulationStatistics` (interface)
-- `StochasticProcessType` (type)
-- `DistributionType` (type)
-
-### `src/types/modes/synthesis.ts`
-
-- `SourceQuality` (interface)
-- `Concept` (interface)
-- `Finding` (interface)
-- `Pattern` (interface)
-- `ConceptRelation` (interface)
-- `ConceptualFramework` (interface)
-- `SynthesisConclusion` (interface)
-- `ReviewMetadata` (interface)
-- `SourceType` (type)
-
-### `src/types/modes/systemsthinking.ts`
-
-- `CausalLink` (interface)
-- `EmergentBehavior` (interface)
-- `StockFlow` (interface)
-- `SystemDelay` (interface)
-- `ComponentType` (type)
-- `FeedbackType` (type)
-
-### `src/types/modes/temporal.ts`
-
-- `Timeline` (interface)
-- `TemporalEvent` (interface)
-- `TimeInterval` (interface)
-- `TemporalConstraint` (interface)
-- `TemporalRelation` (interface)
-
-### `src/utils/errors.ts`
-
-- `DeepThinkingError` (class)
-- `SessionError` (class)
-- `SessionAlreadyExistsError` (class)
-- `ValidationError` (class)
-- `InputValidationError` (class)
-- `ConfigurationError` (class)
-- `ThoughtProcessingError` (class)
-- `ExportError` (class)
-- `ErrorFactory` (class)
-- `RateLimitError` (class)
-- `SecurityError` (class)
-- `PathTraversalError` (class)
-- `BackupError` (class)
-
-### `src/utils/file-lock.ts`
-
-- `acquireLock` (function)
-- `isLocked` (function)
-- `forceUnlock` (function)
-
-### `src/utils/logger.ts`
-
-- `Logger` (class)
-
-### `src/utils/sanitization.ts`
-
-- `sanitizeOptionalString` (function)
-- `sanitizeNumber` (function)
-- `sanitizeStringArray` (function)
-- `sanitizeTitle` (function)
-- `sanitizeDomain` (function)
-- `sanitizeAuthor` (function)
-- `escapeHtml` (function)
-
-### `src/utils/type-guards.ts`
-
-- `isExtendedThoughtType` (function)
-- `isNumber` (function)
-- `isNonEmptyString` (function)
-- `isArray` (function)
-- `isPlainObject` (function)
-- `safeCast` (function)
-
-### `src/validation/advisory.ts`
-
-- `AdvisoryValidatorLike` (interface)
-
-### `src/validation/cache.ts`
-
-- `ValidationCache` (class)
-- `ValidationCacheEntry` (interface)
-
+## Files with no in-repo importer
+
+No file of this repository imports these files. Do not use the list as a deletion list.
+
+- `cli/mcp-server-wrapper.mjs`
+- `src/cache/index.ts`
+- `src/export/index.ts`
+- `src/proof/index.ts`
+- `src/tools/schemas/index.ts`
+- `src/tools/schemas/modes/index.ts`
+- `src/validation/index.ts`
+- `templates/mode-scaffolding/example-mode.handler.ts`
+- `templates/mode-scaffolding/example-mode.json-schema.ts`
+- `templates/mode-scaffolding/example-mode.schema.ts`
+- `templates/mode-scaffolding/example-mode.type.ts`
+- `templates/mode-scaffolding/example-mode.validator.ts`
+
+## Exports unreferenced anywhere
+
+No other file imports these names, and their own module does not use them.
+
+- `src/modes/stochastic/types.ts`: `MonteCarloResult`, `SamplerConfig`, `SimulationProgress`, `StochasticModel`
+- `src/taxonomy/reasoning-types.ts`: `getRelatedTypes`
+- `src/tools/schemas/analyze.ts`: `AnalyzeOutput`, `analyzeToolDefinition`
+- `src/tools/schemas/modes/core.ts`: `CoreModeInput`, `StandardInput`
+- `src/tools/schemas/modes/temporal.ts`: `HistoricalInput`
+- `src/tools/schemas/shared.ts`: `Confidence`, `DescribedEntitySchema`, `EventType`, `ExportFormat`, `Impact`, `Level`, `ProofType`, `SessionAction`, `ShannonStage`, `TemporalConstraint`, `TemporalRelation`, `TimeUnit`, `Transformation`
+- `src/types/modes/algorithmic.ts`: `COMMON_RECURRENCES`, `ComplexityClass`, `applyMasterTheorem`, `suggestDesignPattern`
+- `src/types/modes/formallogic.ts`: `Contradiction`, `LogicalEquivalence`, `LogicalFormula`, `NormalForm`, `ValidityResult`
+- `src/types/modes/gametheory.ts`: `BackwardInduction`
+- `src/types/modes/optimization.ts`: `ConstraintRelaxation`, `FeasibleRegion`, `TradeoffAnalysis`
+- `src/types/modes/systemsthinking.ts`: `CausalLink`, `StockFlow`, `SystemDelay`
+- `src/utils/errors.ts`: `BackupError`, `ConfigurationError`, `PathTraversalError`, `RateLimitError`, `SecurityError`, `SessionAlreadyExistsError`, `ThoughtProcessingError`
+- `src/utils/file-lock.ts`: `forceUnlock`
+- `src/utils/type-guards.ts`: `isNonEmptyString`, `isNumber`, `isPlainObject`, `safeCast`
+- `templates/mode-scaffolding/example-mode.handler.ts`: `ExampleModeHandler`
+- `templates/mode-scaffolding/example-mode.schema.ts`: `ExampleModeInput`
+- `templates/mode-scaffolding/example-mode.type.ts`: `isExampleModeThought`
+- `templates/mode-scaffolding/example-mode.validator.ts`: `ExampleModeValidator`
+
+### Notes
+
+- `src/modes/stochastic/types.ts` `MonteCarloResult`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/modes/stochastic/types.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'MonteCarloResult' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/modes/stochastic/types.ts` `SamplerConfig`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/modes/stochastic/types.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'SamplerConfig' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/modes/stochastic/types.ts` `SimulationProgress`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/modes/stochastic/types.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'SimulationProgress' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/modes/stochastic/types.ts` `StochasticModel`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/modes/stochastic/types.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'StochasticModel' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/taxonomy/reasoning-types.ts` `getRelatedTypes`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/taxonomy/reasoning-types.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'getRelatedTypes' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/tools/schemas/analyze.ts` `AnalyzeOutput`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/tools/schemas/analyze.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'AnalyzeOutput' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/tools/schemas/analyze.ts` `analyzeToolDefinition`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/tools/schemas/analyze.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'analyzeToolDefinition' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/tools/schemas/modes/core.ts` `CoreModeInput`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/tools/schemas/modes/core.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'CoreModeInput' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/tools/schemas/modes/core.ts` `StandardInput`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/tools/schemas/modes/core.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'StandardInput' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/tools/schemas/modes/temporal.ts` `HistoricalInput`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/tools/schemas/modes/temporal.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'HistoricalInput' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/tools/schemas/shared.ts` `Confidence`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/tools/schemas/shared.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'Confidence' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/tools/schemas/shared.ts` `DescribedEntitySchema`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/tools/schemas/shared.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'DescribedEntitySchema' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/tools/schemas/shared.ts` `EventType`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/tools/schemas/shared.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'EventType' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/tools/schemas/shared.ts` `ExportFormat`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/tools/schemas/shared.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'ExportFormat' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/tools/schemas/shared.ts` `Impact`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/tools/schemas/shared.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'Impact' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/tools/schemas/shared.ts` `Level`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/tools/schemas/shared.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'Level' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/tools/schemas/shared.ts` `ProofType`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/tools/schemas/shared.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'ProofType' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/tools/schemas/shared.ts` `SessionAction`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/tools/schemas/shared.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'SessionAction' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/tools/schemas/shared.ts` `ShannonStage`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/tools/schemas/shared.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'ShannonStage' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/tools/schemas/shared.ts` `TemporalConstraint`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/tools/schemas/shared.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'TemporalConstraint' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/tools/schemas/shared.ts` `TemporalRelation`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/tools/schemas/shared.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'TemporalRelation' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/tools/schemas/shared.ts` `TimeUnit`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/tools/schemas/shared.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'TimeUnit' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/tools/schemas/shared.ts` `Transformation`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/tools/schemas/shared.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'Transformation' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/types/modes/algorithmic.ts` `COMMON_RECURRENCES`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/types/modes/algorithmic.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'COMMON_RECURRENCES' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/types/modes/algorithmic.ts` `ComplexityClass`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/types/modes/algorithmic.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'ComplexityClass' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/types/modes/algorithmic.ts` `applyMasterTheorem`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/types/modes/algorithmic.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'applyMasterTheorem' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/types/modes/algorithmic.ts` `suggestDesignPattern`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/types/modes/algorithmic.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'suggestDesignPattern' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/types/modes/formallogic.ts` `Contradiction`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/types/modes/formallogic.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'Contradiction' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/types/modes/formallogic.ts` `LogicalEquivalence`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/types/modes/formallogic.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'LogicalEquivalence' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/types/modes/formallogic.ts` `LogicalFormula`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/types/modes/formallogic.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'LogicalFormula' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/types/modes/formallogic.ts` `NormalForm`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/types/modes/formallogic.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'NormalForm' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/types/modes/formallogic.ts` `ValidityResult`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/types/modes/formallogic.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'ValidityResult' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/types/modes/gametheory.ts` `BackwardInduction`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/types/modes/gametheory.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'BackwardInduction' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/types/modes/optimization.ts` `ConstraintRelaxation`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/types/modes/optimization.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'ConstraintRelaxation' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/types/modes/optimization.ts` `FeasibleRegion`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/types/modes/optimization.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'FeasibleRegion' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/types/modes/optimization.ts` `TradeoffAnalysis`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/types/modes/optimization.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'TradeoffAnalysis' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/types/modes/systemsthinking.ts` `CausalLink`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/types/modes/systemsthinking.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'CausalLink' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/types/modes/systemsthinking.ts` `StockFlow`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/types/modes/systemsthinking.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'StockFlow' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/types/modes/systemsthinking.ts` `SystemDelay`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/types/modes/systemsthinking.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'SystemDelay' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/utils/errors.ts` `BackupError`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/utils/errors.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'BackupError' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/utils/errors.ts` `ConfigurationError`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/utils/errors.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'ConfigurationError' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/utils/errors.ts` `PathTraversalError`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/utils/errors.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'PathTraversalError' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/utils/errors.ts` `RateLimitError`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/utils/errors.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'RateLimitError' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/utils/errors.ts` `SecurityError`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/utils/errors.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'SecurityError' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/utils/errors.ts` `SessionAlreadyExistsError`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/utils/errors.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'SessionAlreadyExistsError' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/utils/errors.ts` `ThoughtProcessingError`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/utils/errors.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'ThoughtProcessingError' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/utils/file-lock.ts` `forceUnlock`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/utils/file-lock.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'forceUnlock' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/utils/type-guards.ts` `isNonEmptyString`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/utils/type-guards.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'isNonEmptyString' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/utils/type-guards.ts` `isNumber`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/utils/type-guards.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'isNumber' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/utils/type-guards.ts` `isPlainObject`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/utils/type-guards.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'isPlainObject' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `src/utils/type-guards.ts` `safeCast`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'src/utils/type-guards.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'safeCast' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `templates/mode-scaffolding/example-mode.handler.ts` `ExampleModeHandler`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'templates/mode-scaffolding/example-mode.handler.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'ExampleModeHandler' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `templates/mode-scaffolding/example-mode.schema.ts` `ExampleModeInput`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'templates/mode-scaffolding/example-mode.schema.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'ExampleModeInput' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `templates/mode-scaffolding/example-mode.type.ts` `isExampleModeThought`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'templates/mode-scaffolding/example-mode.type.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'isExampleModeThought' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+- `templates/mode-scaffolding/example-mode.validator.ts` `ExampleModeValidator`: Checked for a dynamic import() call with a LITERAL string specifier resolving to 'templates/mode-scaffolding/example-mode.validator.ts' across the whole repo and found none. This scan can only see import() calls with a literal string specifier -- a dynamic import built from a variable or template literal (e.g. import(`./cmds/${name}.js`)) is invisible to it, so 'found none' means no LITERAL match was found, NOT that nothing imports this. 'ExampleModeValidator' may still be consumed via such a call. Also verify against consumption this scan cannot see at all (docs examples, published API surface, a runtime-built path/`new Worker(...)`) before deleting.
+
+## Exports referenced in their own module
+
+No other file imports these names, but their own module uses them.
+
+- `src/export/visual/graph-render.ts`: `truncateGraphLabel`
+- `src/export/visual/session-graph.ts`: `SessionGraphModel`
+- `src/modes/stochastic/analysis/statistics.ts`: `CredibleInterval`, `HistogramBin`, `PosteriorSummary`
+- `src/modes/stochastic/models/distribution.ts`: `DistributionSampler`
+- `src/modes/stochastic/models/moments.ts`: `DistributionMoments`
+- `src/modes/stochastic/types.ts`: `Constraint`, `ConvergenceDiagnostics`, `Dependency`, `Domain`, `MonteCarloConfig`, `StochasticVariable`
+- `src/proof/advisory.ts`: `MAX_PROOF_ASSUMPTIONS`, `MAX_PROOF_CYCLES`, `MAX_PROOF_INCONSISTENCIES`, `MAX_PROOF_NOTES`
+- `src/proof/extended-advisory.ts`: `MAX_EXTENDED_ASSUMPTIONS`, `MAX_EXTENDED_CONCLUSIONS`, `MAX_EXTENDED_NOTES`, `MAX_FALLACY_EXCERPT_CHARS`, `MAX_FALLACY_HITS`, `MAX_FALLACY_STATEMENT_CHARS`, `MAX_PROOF_BRANCHES`, `MAX_STRATEGY_RECOMMENDATIONS`, `MAX_SUB_PROOFS`, `MAX_VERIFICATION_ITEMS`
+- `src/proof/patterns/warnings.ts`: `ILLEGAL_CANCELLATION`, `LIMIT_EXCHANGE_ERROR`, `NECESSARY_SUFFICIENT_CONFUSION`, `SQRT_SIGN_ERROR`
+- `src/proof/word-overlap.ts`: `WordOverlapOptions`
+- `src/services/RecommendationService.ts`: `RecommendModeInput`
+- `src/services/ThoughtFactory.ts`: `ThoughtFactoryConfig`
+- `src/taxonomy/advisory.ts`: `ProblemClassification`, `SuggestedReasoningType`, `TaxonomyAdviceAvailable`, `TaxonomyAdviceDeps`, `TaxonomyAdviceInput`, `TaxonomyAdviceUnavailable`
+- `src/taxonomy/flow-advisory.ts`: `FlowAdvisoryDeps`, `MIN_FLOW_THOUGHTS`
+- `src/taxonomy/multi-modal-analyzer.ts`: `ModeCombination`, `ModeSynergy`, `ModeTransition`, `MultiModalPattern`, `MultiModalRecommendation`
+- `src/taxonomy/navigator.ts`: `NavigationPath`, `NavigationStep`, `QueryResult`, `TaxonomyExploration`, `TaxonomyQuery`
+- `src/taxonomy/suggestion-engine.ts`: `CognitiveLoad`, `DualProcessType`, `EnhancedMetadata`, `QualityMetrics`, `SessionAnalysis`
+- `src/tools/json-schemas.ts`: `deepthinking_academic_schema`, `deepthinking_analytical_schema`, `deepthinking_analyze_schema`, `deepthinking_causal_schema`, `deepthinking_core_schema`, `deepthinking_engineering_schema`, `deepthinking_mathematics_schema`, `deepthinking_probabilistic_schema`, `deepthinking_scientific_schema`, `deepthinking_session_schema`, `deepthinking_standard_schema`, `deepthinking_strategic_schema`, `deepthinking_temporal_schema`
+- `src/tools/schemas/analyze.ts`: `analyzeOutputSchema`
+- `src/tools/schemas/modes/academic.ts`: `AcademicModeEnum`
+- `src/tools/schemas/shared.ts`: `EntitySchema`, `ImpactEnum`, `boundedArray`
+- `src/types/modes/algorithmic.ts`: `AlgorithmSpec`, `CLRSAlgorithm`, `CLRSCategory`
+- `src/types/modes/bayesian.ts`: `SensitivityAnalysis`
+- `src/types/modes/causal.ts`: `CausalEdge`, `CausalMechanism`, `CausalNode`, `Confounder`, `CounterfactualScenario`
+- `src/types/modes/constraint.ts`: `AssignmentHistoryEntry`
+- `src/types/modes/counterfactual.ts`: `Outcome`
+- `src/types/modes/evidential.ts`: `Alternative`, `BeliefFunction`, `Decision`, `Evidence`, `Hypothesis`, `MassAssignment`, `PlausibilityAssignment`, `PlausibilityFunction`
+- `src/types/modes/firstprinciples.ts`: `Conclusion`, `DerivationStep`, `FoundationalPrinciple`, `PrincipleType`
+- `src/types/modes/formallogic.ts`: `Inference`, `InferenceRule`, `LogicalArgument`, `LogicalOperator`, `ProofStep`, `ProofTechnique`, `Proposition`, `SatisfiabilityResult`, `TruthTable`, `TruthTableRow`
+- `src/types/modes/gametheory.ts`: `GameNode`, `GameTree`, `InformationSet`
+- `src/types/modes/historical.ts`: `ActorRelationship`, `CausalChain`, `CausalLink`, `DateRange`, `HistoricalActor`, `HistoricalInterpretation`, `HistoricalMethodology`, `HistoricalPeriod`, `PeriodTransition`, `SourceBias`
+- `src/types/modes/mathematics.ts`: `LogicalForm`, `Reference`
+- `src/types/modes/modal.ts`: `ModalLogicType`
+- `src/types/modes/optimization.ts`: `ConstraintType`, `ParameterSensitivity`, `ParetoSolution`
+- `src/types/modes/scientificmethod.ts`: `DataCollection`, `ExperimentDesign`, `Hypothesis`, `Measurement`, `Observation`, `ResearchQuestion`, `ScientificConclusion`, `StatisticalAnalysis`, `StatisticalTest`, `Variable`
+- `src/types/modes/systemsthinking.ts`: `ComponentType`, `EmergentBehavior`, `FeedbackType`
+- `src/utils/errors.ts`: `ExportError`
+- `src/utils/type-guards.ts`: `isArray`, `isExtendedThoughtType`
+- `src/validation/cache.ts`: `ValidationCache`, `ValidationCacheEntry`
+- `templates/mode-scaffolding/example-mode.schema.ts`: `ExampleModeSchema`
+- `templates/mode-scaffolding/example-mode.type.ts`: `ExampleModeThought`
+
+## Exports not classified
+
+The analysis could not read the source of these names.
+
+_None._

@@ -1,0 +1,25 @@
+{
+  "surfaces": {
+    "cache": [],
+    "cli": [],
+    "config": [],
+    "entry": [
+      "MCP_PROTOCOL_VERSION",
+      "buildServer",
+      "main",
+      "server"
+    ],
+    "export": [],
+    "interfaces": [],
+    "modes": [],
+    "proof": [],
+    "services": [],
+    "session": [],
+    "taxonomy": [],
+    "templates": [],
+    "tools": [],
+    "types": [],
+    "utils": [],
+    "validation": []
+  }
+}
