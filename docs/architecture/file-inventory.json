@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 541,
+    "totalFiles": 542,
     "byArea": {
       "docs": {
         "files": 2,
@@ -8,15 +8,15 @@
       },
       "src": {
         "files": 243,
-        "loc": 111807
+        "loc": 112013
       },
       "templates": {
         "files": 5,
         "loc": 692
       },
       "tests": {
-        "files": 275,
-        "loc": 101263
+        "files": 276,
+        "loc": 101445
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 231,
       "orphan": 12,
       "template": 5,
-      "test": 275,
+      "test": 276,
       "tool": 14,
       "config": 2
     }
@@ -881,7 +881,7 @@
     {
       "path": "src/tools/json-schemas.ts",
       "area": "src",
-      "loc": 3137,
+      "loc": 3262,
       "disposition": "reachable"
     },
     {
@@ -953,7 +953,7 @@
     {
       "path": "src/tools/schemas/modes/probabilistic.ts",
       "area": "src",
-      "loc": 165,
+      "loc": 246,
       "disposition": "reachable"
     },
     {
@@ -1776,6 +1776,12 @@
       "path": "tests/integration/multi-session.test.ts",
       "area": "tests",
       "loc": 572,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/integration/probabilistic-contract.test.ts",
+      "area": "tests",
+      "loc": 182,
       "disposition": "test"
     },
     {

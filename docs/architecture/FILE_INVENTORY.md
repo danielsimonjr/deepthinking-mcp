@@ -5,7 +5,7 @@
 
 # Complete File Inventory
 
-Every tracked TypeScript file in the repository — **541 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
+Every tracked TypeScript file in the repository — **542 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
 
 > **Disposition is not a deletion list.** `orphan` means no static import path was found from an entry root. A file reached only through a dynamic `import()` is invisible to a static parser and will read as `orphan` while being entirely live. Verify before deleting anything. This package also publishes to npm, so an export nothing uses in-repo may still be public API for an external caller.
 
@@ -18,7 +18,7 @@ Every tracked TypeScript file in the repository — **541 files** — not just t
 | other | 2 |
 | reachable | 231 |
 | template | 5 |
-| test | 275 |
+| test | 276 |
 | tool | 14 |
 
 ## Per-area counts
@@ -27,9 +27,9 @@ Every tracked TypeScript file in the repository — **541 files** — not just t
 |---|---|---|
 | config | 2 | 52 |
 | docs | 2 | 1,828 |
-| src | 243 | 111,807 |
+| src | 243 | 112,013 |
 | templates | 5 | 692 |
-| tests | 275 | 101,263 |
+| tests | 276 | 101,445 |
 | tools | 14 | 4,626 |
 
 ## All files
@@ -176,7 +176,7 @@ Every tracked TypeScript file in the repository — **541 files** — not just t
 | `src/taxonomy/reasoning-types.ts` | src | 1457 | reachable |
 | `src/taxonomy/suggestion-engine.ts` | src | 1177 | reachable |
 | `src/tools/definitions.ts` | src | 190 | reachable |
-| `src/tools/json-schemas.ts` | src | 3137 | reachable |
+| `src/tools/json-schemas.ts` | src | 3262 | reachable |
 | `src/tools/schema-bounds.ts` | src | 118 | reachable |
 | `src/tools/schemas/analyze.ts` | src | 259 | reachable |
 | `src/tools/schemas/base.ts` | src | 83 | reachable |
@@ -188,7 +188,7 @@ Every tracked TypeScript file in the repository — **541 files** — not just t
 | `src/tools/schemas/modes/engineering.ts` | src | 722 | reachable |
 | `src/tools/schemas/modes/index.ts` | src | 20 | reachable |
 | `src/tools/schemas/modes/mathematics.ts` | src | 131 | reachable |
-| `src/tools/schemas/modes/probabilistic.ts` | src | 165 | reachable |
+| `src/tools/schemas/modes/probabilistic.ts` | src | 246 | reachable |
 | `src/tools/schemas/modes/scientific.ts` | src | 177 | reachable |
 | `src/tools/schemas/modes/strategic.ts` | src | 178 | reachable |
 | `src/tools/schemas/modes/temporal.ts` | src | 321 | reachable |
@@ -326,6 +326,7 @@ Every tracked TypeScript file in the repository — **541 files** — not just t
 | `tests/integration/mcp-protocol.test.ts` | tests | 752 | test |
 | `tests/integration/mode-handler-delegation.test.ts` | tests | 1155 | test |
 | `tests/integration/multi-session.test.ts` | tests | 572 | test |
+| `tests/integration/probabilistic-contract.test.ts` | tests | 182 | test |
 | `tests/integration/proof/decomposition.test.ts` | tests | 409 | test |
 | `tests/integration/recursive-contract.test.ts` | tests | 525 | test |
 | `tests/integration/scenarios/complex-branching.test.ts` | tests | 488 | test |

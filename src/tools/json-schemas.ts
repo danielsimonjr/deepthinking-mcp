@@ -1150,6 +1150,31 @@ export const deepthinking_temporal_schema = {
 } as const;
 
 /**
+ * A Dempster-Shafer belief function (evidential `beliefFunctions` and `combinedBelief`).
+ */
+const beliefFunctionJson = {
+  type: "object",
+  properties: {
+    id: { type: "string" },
+    source: { type: "string" },
+    massAssignments: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          hypothesisSet: { type: "array", items: { type: "string" } },
+          mass: { type: "number", minimum: 0, maximum: 1 },
+          justification: { type: "string" },
+        },
+        additionalProperties: false,
+      },
+    },
+    conflictMass: { type: "number", minimum: 0, maximum: 1 },
+  },
+  additionalProperties: false,
+} as const;
+
+/**
  * deepthinking_probabilistic - Bayesian and Evidential reasoning
  */
 export const deepthinking_probabilistic_schema = {
@@ -1376,6 +1401,106 @@ export const deepthinking_probabilistic_schema = {
         },
         description:
           "Alias for `simulations`. Both are accepted; this is the form checked for a too-low iteration count.",
+      },
+      hypothesis: {
+        type: "object",
+        properties: {
+          id: { type: "string" },
+          statement: { type: "string" },
+          alternatives: { type: "array", items: { type: "string" } },
+        },
+        additionalProperties: false,
+        description: "The hypothesis; the thought text by default (bayesian)",
+      },
+      priorJustification: {
+        type: "string",
+        description: "Why this prior (bayesian)",
+      },
+      likelihoodDescription: {
+        type: "string",
+        description: "What the likelihood measures (bayesian)",
+      },
+      sensitivity: {
+        type: "object",
+        properties: {
+          priorRange: {
+            type: "array",
+            items: { type: "number" },
+            minItems: 2,
+            maxItems: 2,
+          },
+          posteriorRange: {
+            type: "array",
+            items: { type: "number" },
+            minItems: 2,
+            maxItems: 2,
+          },
+        },
+        additionalProperties: false,
+        description: "Prior and posterior ranges (bayesian)",
+      },
+      beliefFunctions: {
+        type: "array",
+        items: beliefFunctionJson,
+        description:
+          "Belief functions; massFunction fills one when empty (evidential)",
+      },
+      combinedBelief: {
+        ...beliefFunctionJson,
+        description: "The combined belief function (evidential)",
+      },
+      plausibility: {
+        type: "object",
+        properties: {
+          id: { type: "string" },
+          assignments: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                hypothesisSet: { type: "array", items: { type: "string" } },
+                plausibility: { type: "number", minimum: 0, maximum: 1 },
+                belief: { type: "number", minimum: 0, maximum: 1 },
+                uncertaintyInterval: {
+                  type: "array",
+                  items: { type: "number" },
+                  minItems: 2,
+                  maxItems: 2,
+                },
+              },
+              additionalProperties: false,
+            },
+          },
+        },
+        additionalProperties: false,
+        description: "Plausibility per hypothesis set (evidential)",
+      },
+      decisions: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: { type: "string" },
+            name: { type: "string" },
+            selectedHypothesis: { type: "array", items: { type: "string" } },
+            confidence: { type: "number", minimum: 0, maximum: 1 },
+            reasoning: { type: "string" },
+            alternatives: {
+              type: "array",
+              items: {
+                type: "object",
+                properties: {
+                  hypothesis: { type: "array", items: { type: "string" } },
+                  expectedUtility: { type: "number" },
+                  risk: { type: "number" },
+                },
+                additionalProperties: false,
+              },
+            },
+          },
+          additionalProperties: false,
+        },
+        description: "Decisions taken from the beliefs (evidential)",
       },
     },
     required: [...baseThoughtRequired],
