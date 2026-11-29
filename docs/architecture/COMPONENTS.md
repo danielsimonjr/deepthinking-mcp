@@ -1992,7 +1992,6 @@ direct, contrapositive, ...) ranked by fit, each with the static template for it
 export interface StrategyRecommenderConfig {
   maxRecommendations?: number;       // default 3
   minConfidence?: number;            // default 0.3
-  includeTemplates?: boolean;        // default true; stored, never read
 }
 
 export class StrategyRecommender {
@@ -2207,8 +2206,6 @@ export interface SessionAnalysis {
   cognitiveLoadProfile: Map<CognitiveLoad, number>;
   dualProcessDistribution: Map<DualProcessType, number>;
   averageQualityMetrics: QualityMetrics;
-  modeEffectiveness: Map<string, number>;      // always an empty Map
-  suggestions: ReasoningSuggestion[];          // always empty
   bottlenecks: string[]; improvements: string[];
 }
 
