@@ -62346,6 +62346,465 @@ var deepthinking_analytical_schema = {
         type: "array",
         items: { type: "string" },
         description: "Insights derived from first principles"
+      },
+      insights: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            description: { type: "string" },
+            sourceEvidence: { type: "string" },
+            targetApplication: { type: "string" },
+            novelty: { type: "number", minimum: 0, maximum: 1 }
+          },
+          additionalProperties: false
+        },
+        description: "Insights from the analogy; strings are accepted too (analogical)"
+      },
+      inferences: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            sourcePattern: { type: "string" },
+            targetPrediction: { type: "string" },
+            confidence: { type: "number", minimum: 0, maximum: 1 },
+            needsVerification: { type: "boolean" }
+          },
+          additionalProperties: false
+        },
+        description: "Predictions for the target domain (analogical)"
+      },
+      limitations: {
+        type: "array",
+        items: { type: "string" },
+        description: "Limits of the analogy; derived when omitted (analogical)"
+      },
+      analogyStrength: {
+        type: "number",
+        minimum: 0,
+        maximum: 1,
+        description: "Strength of the analogy; computed when omitted (analogical)"
+      },
+      question: {
+        type: "string",
+        description: "The question to answer (firstprinciples)"
+      },
+      principles: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: { type: "string" },
+            type: {
+              type: "string",
+              enum: [
+                "axiom",
+                "definition",
+                "observation",
+                "logical_inference",
+                "assumption"
+              ]
+            },
+            statement: { type: "string" },
+            justification: { type: "string" },
+            dependsOn: { type: "array", items: { type: "string" } },
+            confidence: { type: "number", minimum: 0, maximum: 1 }
+          },
+          additionalProperties: false
+        },
+        description: "Foundational principles (firstprinciples)"
+      },
+      derivationSteps: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            stepNumber: { type: "integer", minimum: 0 },
+            principle: { type: "string" },
+            inference: { type: "string" },
+            logicalForm: { type: "string" },
+            confidence: { type: "number", minimum: 0, maximum: 1 }
+          },
+          additionalProperties: false
+        },
+        description: "Steps from the principles (firstprinciples)"
+      },
+      conclusion: {
+        type: "object",
+        properties: {
+          statement: { type: "string" },
+          derivationChain: {
+            type: "array",
+            items: { type: "integer", minimum: 0 }
+          },
+          certainty: { type: "number", minimum: 0, maximum: 1 },
+          limitations: { type: "array", items: { type: "string" } }
+        },
+        additionalProperties: false,
+        description: "The conclusion and its certainty (firstprinciples)"
+      },
+      alternativeInterpretations: {
+        type: "array",
+        items: { type: "string" },
+        description: "Other readings of the result (firstprinciples)"
+      },
+      currentStrategy: {
+        type: "object",
+        properties: {
+          mode: { type: "string" },
+          approach: { type: "string" },
+          thoughtsSpent: { type: "integer", minimum: 0 },
+          progressIndicators: { type: "array", items: { type: "string" } }
+        },
+        additionalProperties: false,
+        description: "The strategy in use (metareasoning)"
+      },
+      strategyEvaluation: {
+        type: "object",
+        properties: {
+          effectiveness: { type: "number", minimum: 0, maximum: 1 },
+          efficiency: { type: "number", minimum: 0, maximum: 1 },
+          confidence: { type: "number", minimum: 0, maximum: 1 },
+          progressRate: { type: "number" },
+          qualityScore: { type: "number", minimum: 0, maximum: 1 },
+          issues: { type: "array", items: { type: "string" } },
+          strengths: { type: "array", items: { type: "string" } }
+        },
+        additionalProperties: false,
+        description: "How well the strategy works; 0.5 scores by default (metareasoning)"
+      },
+      alternativeStrategies: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            mode: { type: "string" },
+            reasoning: { type: "string" },
+            expectedBenefit: { type: "string" },
+            switchingCost: { type: "number", minimum: 0, maximum: 1 },
+            recommendationScore: { type: "number", minimum: 0, maximum: 1 }
+          },
+          additionalProperties: false
+        },
+        description: "Other strategies (metareasoning)"
+      },
+      recommendation: {
+        type: "object",
+        properties: {
+          action: {
+            type: "string",
+            enum: ["CONTINUE", "SWITCH", "REFINE", "COMBINE"]
+          },
+          targetMode: { type: "string" },
+          justification: { type: "string" },
+          confidence: { type: "number", minimum: 0, maximum: 1 },
+          expectedImprovement: { type: "string" }
+        },
+        additionalProperties: false,
+        description: "What to do next; derived when omitted (metareasoning)"
+      },
+      resourceAllocation: {
+        type: "object",
+        properties: {
+          timeSpent: { type: "number" },
+          thoughtsRemaining: { type: "integer", minimum: 0 },
+          complexityLevel: { type: "string", enum: ["low", "medium", "high"] },
+          urgency: { type: "string", enum: ["low", "medium", "high"] },
+          recommendation: { type: "string" }
+        },
+        additionalProperties: false,
+        description: "Effort and urgency (metareasoning)"
+      },
+      qualityMetrics: {
+        type: "object",
+        properties: {
+          logicalConsistency: { type: "number", minimum: 0, maximum: 1 },
+          evidenceQuality: { type: "number", minimum: 0, maximum: 1 },
+          completeness: { type: "number", minimum: 0, maximum: 1 },
+          originality: { type: "number", minimum: 0, maximum: 1 },
+          clarity: { type: "number", minimum: 0, maximum: 1 },
+          overallQuality: { type: "number", minimum: 0, maximum: 1 }
+        },
+        additionalProperties: false,
+        description: "Quality scores of the reasoning (metareasoning)"
+      },
+      sessionContext: {
+        type: "object",
+        properties: {
+          sessionId: { type: "string" },
+          totalThoughts: { type: "integer", minimum: 0 },
+          modesUsed: { type: "array", items: { type: "string" } },
+          modeSwitches: { type: "integer", minimum: 0 },
+          problemType: { type: "string" },
+          historicalEffectiveness: { type: "number", minimum: 0, maximum: 1 }
+        },
+        additionalProperties: false,
+        description: "Context of the session (metareasoning)"
+      },
+      thoughtType: {
+        type: "string",
+        description: "Cryptanalytic thought type; hypothesis_formation by default (cryptanalytic)"
+      },
+      ciphertext: {
+        type: "string",
+        description: "The ciphertext (cryptanalytic)"
+      },
+      plaintext: {
+        type: "string",
+        description: "The recovered plaintext (cryptanalytic)"
+      },
+      cipherType: {
+        type: "string",
+        enum: [
+          "substitution_simple",
+          "substitution_polyalphabetic",
+          "substitution_polygraphic",
+          "transposition",
+          "rotor",
+          "stream",
+          "block",
+          "unknown"
+        ],
+        description: "The cipher family (cryptanalytic)"
+      },
+      hypotheses: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: { type: "string" },
+            description: { type: "string" },
+            cipherType: {
+              type: "string",
+              enum: [
+                "substitution_simple",
+                "substitution_polyalphabetic",
+                "substitution_polygraphic",
+                "transposition",
+                "rotor",
+                "stream",
+                "block",
+                "unknown"
+              ]
+            },
+            priorProbability: { type: "number", minimum: 0, maximum: 1 },
+            evidence: {
+              type: "array",
+              items: {
+                type: "object",
+                properties: {
+                  observation: { type: "string" },
+                  decibans: { type: "number" },
+                  likelihoodRatio: { type: "number" },
+                  source: {
+                    type: "string",
+                    enum: [
+                      "frequency",
+                      "pattern",
+                      "crib",
+                      "statistical",
+                      "structural"
+                    ]
+                  },
+                  confidence: { type: "number", minimum: 0, maximum: 1 },
+                  explanation: { type: "string" }
+                },
+                additionalProperties: false
+              }
+            }
+          },
+          additionalProperties: false
+        },
+        description: "Hypotheses scored in decibans (cryptanalytic)"
+      },
+      currentHypothesis: {
+        type: "object",
+        properties: {
+          id: { type: "string" },
+          description: { type: "string" },
+          cipherType: {
+            type: "string",
+            enum: [
+              "substitution_simple",
+              "substitution_polyalphabetic",
+              "substitution_polygraphic",
+              "transposition",
+              "rotor",
+              "stream",
+              "block",
+              "unknown"
+            ]
+          },
+          priorProbability: { type: "number", minimum: 0, maximum: 1 },
+          evidence: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                observation: { type: "string" },
+                decibans: { type: "number" },
+                likelihoodRatio: { type: "number" },
+                source: {
+                  type: "string",
+                  enum: [
+                    "frequency",
+                    "pattern",
+                    "crib",
+                    "statistical",
+                    "structural"
+                  ]
+                },
+                confidence: { type: "number", minimum: 0, maximum: 1 },
+                explanation: { type: "string" }
+              },
+              additionalProperties: false
+            }
+          }
+        },
+        additionalProperties: false,
+        description: "The hypothesis in focus (cryptanalytic)"
+      },
+      evidenceChains: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            hypothesis: { type: "string" },
+            observations: {
+              type: "array",
+              items: {
+                type: "object",
+                properties: {
+                  observation: { type: "string" },
+                  decibans: { type: "number" },
+                  likelihoodRatio: { type: "number" },
+                  source: {
+                    type: "string",
+                    enum: [
+                      "frequency",
+                      "pattern",
+                      "crib",
+                      "statistical",
+                      "structural"
+                    ]
+                  },
+                  confidence: { type: "number", minimum: 0, maximum: 1 },
+                  explanation: { type: "string" }
+                },
+                additionalProperties: false
+              }
+            },
+            confirmationThreshold: { type: "number" },
+            refutationThreshold: { type: "number" }
+          },
+          additionalProperties: false
+        },
+        description: "Evidence for one hypothesis (cryptanalytic)"
+      },
+      keySpaceAnalysis: {
+        type: "object",
+        properties: {
+          totalKeys: { type: "number" },
+          eliminatedKeys: { type: "number" },
+          remainingKeys: { type: "number" },
+          reductionFactor: { type: "number" },
+          eliminationMethods: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                method: { type: "string" },
+                keysEliminated: { type: "number" },
+                explanation: { type: "string" }
+              },
+              additionalProperties: false
+            }
+          },
+          estimatedWorkRemaining: { type: "string" }
+        },
+        additionalProperties: false,
+        description: "Key space and its reduction (cryptanalytic)"
+      },
+      frequencyAnalysis: {
+        type: "object",
+        properties: {
+          chiSquared: { type: "number" },
+          degreesOfFreedom: { type: "integer", minimum: 0 },
+          pValue: { type: "number", minimum: 0, maximum: 1 },
+          significantDeviations: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                character: { type: "string" },
+                observed: { type: "number" },
+                expected: { type: "number" },
+                deviation: { type: "number" },
+                isSignificant: { type: "boolean" }
+              },
+              additionalProperties: false
+            }
+          },
+          indexOfCoincidence: { type: "number" }
+        },
+        additionalProperties: false,
+        description: "Letter frequency statistics (cryptanalytic)"
+      },
+      banburismusAnalysis: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            messageA: { type: "string" },
+            messageB: { type: "string" },
+            offset: { type: "integer", minimum: 0 },
+            coincidences: { type: "integer", minimum: 0 },
+            expectedCoincidences: { type: "number" },
+            decibanScore: { type: "number" },
+            isSignificant: { type: "boolean" },
+            inference: { type: "string" }
+          },
+          additionalProperties: false
+        },
+        description: "Banburismus comparisons (cryptanalytic)"
+      },
+      cribAnalysis: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            crib: { type: "string" },
+            position: { type: "integer", minimum: 0 },
+            ciphertext: { type: "string" },
+            contradictions: { type: "array", items: { type: "string" } },
+            score: { type: "number" },
+            isViable: { type: "boolean" }
+          },
+          additionalProperties: false
+        },
+        description: "Crib placements (cryptanalytic)"
+      },
+      patterns: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            pattern: { type: "string" },
+            positions: {
+              type: "array",
+              items: { type: "integer", minimum: 0 }
+            },
+            suggestion: { type: "string" },
+            decibanContribution: { type: "number" }
+          },
+          additionalProperties: false
+        },
+        description: "Isomorphism patterns (cryptanalytic)"
+      },
+      keyInsight: {
+        type: "string",
+        description: "Key insight (cryptanalytic)"
       }
     },
     required: [...baseThoughtRequired],
@@ -64587,7 +65046,276 @@ var AnalyticalSchema = BaseThoughtSchema.extend({
   mappings: z.array(MappingSchema).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
   // First principles reasoning
   fundamentals: IdArraySchema.optional(),
-  derivedInsights: IdArraySchema.optional()
+  derivedInsights: IdArraySchema.optional(),
+  // analogical fields the handler reads
+  insights: z.array(
+    z.object({
+      description: TextSchema.optional(),
+      sourceEvidence: TextSchema.optional(),
+      targetApplication: TextSchema.optional(),
+      novelty: ConfidenceSchema.optional()
+    })
+  ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  inferences: z.array(
+    z.object({
+      sourcePattern: TextSchema.optional(),
+      targetPrediction: TextSchema.optional(),
+      confidence: ConfidenceSchema.optional(),
+      needsVerification: z.boolean().optional()
+    })
+  ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  limitations: TextArraySchema.optional(),
+  analogyStrength: ConfidenceSchema.optional(),
+  // firstprinciples fields the handler reads
+  question: TextSchema.optional(),
+  principles: z.array(
+    z.object({
+      id: IdSchema.optional(),
+      type: z.enum([
+        "axiom",
+        "definition",
+        "observation",
+        "logical_inference",
+        "assumption"
+      ]).optional(),
+      statement: TextSchema.optional(),
+      justification: TextSchema.optional(),
+      dependsOn: IdArraySchema.optional(),
+      confidence: ConfidenceSchema.optional()
+    })
+  ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  derivationSteps: z.array(
+    z.object({
+      stepNumber: z.number().int().min(0).optional(),
+      principle: IdSchema.optional(),
+      inference: TextSchema.optional(),
+      logicalForm: TextSchema.optional(),
+      confidence: ConfidenceSchema.optional()
+    })
+  ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  conclusion: z.object({
+    statement: TextSchema.optional(),
+    derivationChain: z.array(z.number().int().min(0)).max(MAX_LENGTHS.ARRAY_ITEMS).optional(),
+    certainty: ConfidenceSchema.optional(),
+    limitations: TextArraySchema.optional()
+  }).optional(),
+  alternativeInterpretations: TextArraySchema.optional(),
+  // metareasoning fields the handler reads
+  currentStrategy: z.object({
+    mode: IdSchema.optional(),
+    approach: TextSchema.optional(),
+    thoughtsSpent: z.number().int().min(0).optional(),
+    progressIndicators: TextArraySchema.optional()
+  }).optional(),
+  strategyEvaluation: z.object({
+    effectiveness: ConfidenceSchema.optional(),
+    efficiency: ConfidenceSchema.optional(),
+    confidence: ConfidenceSchema.optional(),
+    progressRate: z.number().optional(),
+    qualityScore: ConfidenceSchema.optional(),
+    issues: TextArraySchema.optional(),
+    strengths: TextArraySchema.optional()
+  }).optional(),
+  alternativeStrategies: z.array(
+    z.object({
+      mode: IdSchema.optional(),
+      reasoning: TextSchema.optional(),
+      expectedBenefit: TextSchema.optional(),
+      switchingCost: ConfidenceSchema.optional(),
+      recommendationScore: ConfidenceSchema.optional()
+    })
+  ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  recommendation: z.object({
+    action: z.enum(["CONTINUE", "SWITCH", "REFINE", "COMBINE"]).optional(),
+    targetMode: IdSchema.optional(),
+    justification: TextSchema.optional(),
+    confidence: ConfidenceSchema.optional(),
+    expectedImprovement: TextSchema.optional()
+  }).optional(),
+  resourceAllocation: z.object({
+    timeSpent: z.number().optional(),
+    thoughtsRemaining: z.number().int().min(0).optional(),
+    complexityLevel: z.enum(["low", "medium", "high"]).optional(),
+    urgency: z.enum(["low", "medium", "high"]).optional(),
+    recommendation: TextSchema.optional()
+  }).optional(),
+  qualityMetrics: z.object({
+    logicalConsistency: ConfidenceSchema.optional(),
+    evidenceQuality: ConfidenceSchema.optional(),
+    completeness: ConfidenceSchema.optional(),
+    originality: ConfidenceSchema.optional(),
+    clarity: ConfidenceSchema.optional(),
+    overallQuality: ConfidenceSchema.optional()
+  }).optional(),
+  sessionContext: z.object({
+    sessionId: IdSchema.optional(),
+    totalThoughts: z.number().int().min(0).optional(),
+    modesUsed: IdArraySchema.optional(),
+    modeSwitches: z.number().int().min(0).optional(),
+    problemType: IdSchema.optional(),
+    historicalEffectiveness: ConfidenceSchema.optional()
+  }).optional(),
+  // cryptanalytic fields the handler reads
+  thoughtType: IdSchema.optional(),
+  ciphertext: TextSchema.optional(),
+  plaintext: TextSchema.optional(),
+  cipherType: z.enum([
+    "substitution_simple",
+    "substitution_polyalphabetic",
+    "substitution_polygraphic",
+    "transposition",
+    "rotor",
+    "stream",
+    "block",
+    "unknown"
+  ]).optional(),
+  hypotheses: z.array(
+    z.object({
+      id: IdSchema.optional(),
+      description: TextSchema.optional(),
+      cipherType: z.enum([
+        "substitution_simple",
+        "substitution_polyalphabetic",
+        "substitution_polygraphic",
+        "transposition",
+        "rotor",
+        "stream",
+        "block",
+        "unknown"
+      ]).optional(),
+      priorProbability: ConfidenceSchema.optional(),
+      evidence: z.array(
+        z.object({
+          observation: TextSchema.optional(),
+          decibans: z.number().optional(),
+          likelihoodRatio: z.number().optional(),
+          source: z.enum([
+            "frequency",
+            "pattern",
+            "crib",
+            "statistical",
+            "structural"
+          ]).optional(),
+          confidence: ConfidenceSchema.optional(),
+          explanation: TextSchema.optional()
+        })
+      ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional()
+    })
+  ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  currentHypothesis: z.object({
+    id: IdSchema.optional(),
+    description: TextSchema.optional(),
+    cipherType: z.enum([
+      "substitution_simple",
+      "substitution_polyalphabetic",
+      "substitution_polygraphic",
+      "transposition",
+      "rotor",
+      "stream",
+      "block",
+      "unknown"
+    ]).optional(),
+    priorProbability: ConfidenceSchema.optional(),
+    evidence: z.array(
+      z.object({
+        observation: TextSchema.optional(),
+        decibans: z.number().optional(),
+        likelihoodRatio: z.number().optional(),
+        source: z.enum([
+          "frequency",
+          "pattern",
+          "crib",
+          "statistical",
+          "structural"
+        ]).optional(),
+        confidence: ConfidenceSchema.optional(),
+        explanation: TextSchema.optional()
+      })
+    ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional()
+  }).optional(),
+  evidenceChains: z.array(
+    z.object({
+      hypothesis: IdSchema.optional(),
+      observations: z.array(
+        z.object({
+          observation: TextSchema.optional(),
+          decibans: z.number().optional(),
+          likelihoodRatio: z.number().optional(),
+          source: z.enum([
+            "frequency",
+            "pattern",
+            "crib",
+            "statistical",
+            "structural"
+          ]).optional(),
+          confidence: ConfidenceSchema.optional(),
+          explanation: TextSchema.optional()
+        })
+      ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+      confirmationThreshold: z.number().optional(),
+      refutationThreshold: z.number().optional()
+    })
+  ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  keySpaceAnalysis: z.object({
+    totalKeys: z.number().optional(),
+    eliminatedKeys: z.number().optional(),
+    remainingKeys: z.number().optional(),
+    reductionFactor: z.number().optional(),
+    eliminationMethods: z.array(
+      z.object({
+        method: TextSchema.optional(),
+        keysEliminated: z.number().optional(),
+        explanation: TextSchema.optional()
+      })
+    ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+    estimatedWorkRemaining: TextSchema.optional()
+  }).optional(),
+  frequencyAnalysis: z.object({
+    chiSquared: z.number().optional(),
+    degreesOfFreedom: z.number().int().min(0).optional(),
+    pValue: ConfidenceSchema.optional(),
+    significantDeviations: z.array(
+      z.object({
+        character: IdSchema.optional(),
+        observed: z.number().optional(),
+        expected: z.number().optional(),
+        deviation: z.number().optional(),
+        isSignificant: z.boolean().optional()
+      })
+    ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+    indexOfCoincidence: z.number().optional()
+  }).optional(),
+  banburismusAnalysis: z.array(
+    z.object({
+      messageA: TextSchema.optional(),
+      messageB: TextSchema.optional(),
+      offset: z.number().int().min(0).optional(),
+      coincidences: z.number().int().min(0).optional(),
+      expectedCoincidences: z.number().optional(),
+      decibanScore: z.number().optional(),
+      isSignificant: z.boolean().optional(),
+      inference: TextSchema.optional()
+    })
+  ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  cribAnalysis: z.array(
+    z.object({
+      crib: TextSchema.optional(),
+      position: z.number().int().min(0).optional(),
+      ciphertext: TextSchema.optional(),
+      contradictions: TextArraySchema.optional(),
+      score: z.number().optional(),
+      isViable: z.boolean().optional()
+    })
+  ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  patterns: z.array(
+    z.object({
+      pattern: TextSchema.optional(),
+      positions: z.array(z.number().int().min(0)).max(MAX_LENGTHS.ARRAY_ITEMS).optional(),
+      suggestion: TextSchema.optional(),
+      decibanContribution: z.number().optional()
+    })
+  ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  keyInsight: TextSchema.optional()
 });
 
 // src/tools/schemas/modes/scientific.ts

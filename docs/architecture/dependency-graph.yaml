@@ -7025,6 +7025,8 @@ modules:
             - ConfidenceSchema
             - IdSchema
             - IdArraySchema
+            - TextSchema
+            - TextArraySchema
         - file: ../../../utils/sanitization.js
           imports:
             - MAX_LENGTHS
@@ -11470,7 +11472,7 @@ dependencyGraph:
 statistics:
   totalTypeScriptFiles: 243
   totalModules: 14
-  totalLinesOfCode: 112691
+  totalLinesOfCode: 113518
   totalExports: 1169
   totalClasses: 142
   totalInterfaces: 535
