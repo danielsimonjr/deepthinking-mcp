@@ -63012,6 +63012,336 @@ var deepthinking_scientific_schema = {
       modalDomain: {
         type: "string",
         description: "'alethic', 'epistemic', 'deontic' or 'temporal'. Defaults to 'alethic'."
+      },
+      researchQuestion: {
+        type: "object",
+        properties: {
+          id: { type: "string" },
+          question: { type: "string" },
+          background: { type: "string" },
+          rationale: { type: "string" },
+          significance: { type: "string" },
+          variables: {
+            type: "object",
+            properties: {
+              independent: { type: "array", items: { type: "string" } },
+              dependent: { type: "array", items: { type: "string" } },
+              control: { type: "array", items: { type: "string" } }
+            },
+            additionalProperties: false
+          }
+        },
+        additionalProperties: false,
+        description: "The research question (scientificmethod)"
+      },
+      scientificHypotheses: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: { type: "string" },
+            type: {
+              type: "string",
+              enum: ["null", "alternative", "directional", "non_directional"]
+            },
+            statement: { type: "string" },
+            prediction: { type: "string" },
+            rationale: { type: "string" },
+            testable: { type: "boolean" },
+            falsifiable: { type: "boolean" }
+          },
+          additionalProperties: false
+        },
+        description: "Hypotheses to test (scientificmethod)"
+      },
+      experiment: {
+        type: "object",
+        properties: {
+          id: { type: "string" },
+          type: {
+            type: "string",
+            enum: [
+              "experimental",
+              "quasi_experimental",
+              "observational",
+              "correlational"
+            ]
+          },
+          design: { type: "string" },
+          independentVariables: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                id: { type: "string" },
+                name: { type: "string" },
+                description: { type: "string" },
+                measurementScale: {
+                  type: "string",
+                  enum: ["nominal", "ordinal", "interval", "ratio"]
+                },
+                unit: { type: "string" }
+              },
+              additionalProperties: false
+            }
+          },
+          dependentVariables: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                id: { type: "string" },
+                name: { type: "string" },
+                description: { type: "string" },
+                measurementScale: {
+                  type: "string",
+                  enum: ["nominal", "ordinal", "interval", "ratio"]
+                },
+                unit: { type: "string" }
+              },
+              additionalProperties: false
+            }
+          },
+          sampleSize: { type: "integer", minimum: 0 },
+          randomization: { type: "boolean" },
+          blinding: {
+            type: "string",
+            enum: ["none", "single", "double", "triple"]
+          },
+          controls: { type: "array", items: { type: "string" } },
+          procedure: { type: "array", items: { type: "string" } }
+        },
+        additionalProperties: false,
+        description: "Experiment design (scientificmethod)"
+      },
+      data: {
+        type: "object",
+        properties: {
+          id: { type: "string" },
+          method: { type: "array", items: { type: "string" } },
+          instruments: { type: "array", items: { type: "string" } },
+          measurements: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                variableId: { type: "string" },
+                values: { type: "array", items: { type: "number" } }
+              },
+              additionalProperties: false
+            }
+          },
+          dataQuality: {
+            type: "object",
+            properties: {
+              completeness: { type: "number", minimum: 0, maximum: 1 },
+              reliability: { type: "number", minimum: 0, maximum: 1 },
+              validity: { type: "number", minimum: 0, maximum: 1 }
+            },
+            additionalProperties: false
+          },
+          limitations: { type: "array", items: { type: "string" } }
+        },
+        additionalProperties: false,
+        description: "Collected data (scientificmethod)"
+      },
+      analysis: {
+        type: "object",
+        properties: {
+          id: { type: "string" },
+          tests: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                id: { type: "string" },
+                name: { type: "string" },
+                hypothesisTested: { type: "string" },
+                testStatistic: { type: "number" },
+                pValue: { type: "number", minimum: 0, maximum: 1 },
+                alpha: { type: "number", minimum: 0, maximum: 1 },
+                result: {
+                  type: "string",
+                  enum: ["reject_null", "fail_to_reject_null"]
+                },
+                interpretation: { type: "string" }
+              },
+              additionalProperties: false
+            }
+          },
+          summary: { type: "string" },
+          effectSize: {
+            type: "object",
+            properties: {
+              type: { type: "string" },
+              value: { type: "number" },
+              interpretation: { type: "string" }
+            },
+            additionalProperties: false
+          }
+        },
+        additionalProperties: false,
+        description: "Statistical analysis (scientificmethod)"
+      },
+      system: {
+        type: "object",
+        properties: {
+          id: { type: "string" },
+          name: { type: "string" },
+          description: { type: "string" },
+          boundary: { type: "string" },
+          purpose: { type: "string" },
+          timeHorizon: { type: "string" }
+        },
+        additionalProperties: false,
+        description: "The system (systemsthinking)"
+      },
+      components: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: { type: "string" },
+            name: { type: "string" },
+            type: {
+              type: "string",
+              enum: ["stock", "flow", "variable", "parameter", "delay"]
+            },
+            description: { type: "string" },
+            unit: { type: "string" },
+            initialValue: { type: "number" },
+            influencedBy: { type: "array", items: { type: "string" } }
+          },
+          additionalProperties: false
+        },
+        description: "System components (systemsthinking)"
+      },
+      leveragePoints: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: { type: "string" },
+            name: { type: "string" },
+            location: { type: "string" },
+            description: { type: "string" },
+            effectiveness: { type: "number", minimum: 0, maximum: 1 },
+            difficulty: { type: "number", minimum: 0, maximum: 1 },
+            type: {
+              type: "string",
+              enum: ["parameter", "feedback", "structure", "goal", "paradigm"]
+            },
+            interventionExamples: { type: "array", items: { type: "string" } }
+          },
+          additionalProperties: false
+        },
+        description: "Leverage points (systemsthinking)"
+      },
+      behaviors: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: { type: "string" },
+            name: { type: "string" },
+            description: { type: "string" },
+            pattern: { type: "string" },
+            causes: { type: "array", items: { type: "string" } },
+            timeframe: { type: "string" }
+          },
+          additionalProperties: false
+        },
+        description: "Emergent behaviors (systemsthinking)"
+      },
+      logicalInferences: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: { type: "string" },
+            rule: { type: "string" },
+            premises: { type: "array", items: { type: "string" } },
+            conclusion: { type: "string" },
+            justification: { type: "string" },
+            valid: { type: "boolean" }
+          },
+          additionalProperties: false
+        },
+        description: "Inference steps (formallogic)"
+      },
+      proof: {
+        type: "object",
+        properties: {
+          id: { type: "string" },
+          theorem: { type: "string" },
+          technique: { type: "string" },
+          steps: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                stepNumber: { type: "integer", minimum: 0 },
+                statement: { type: "string" },
+                justification: { type: "string" },
+                rule: { type: "string" },
+                referencesSteps: {
+                  type: "array",
+                  items: { type: "integer", minimum: 0 }
+                }
+              },
+              additionalProperties: false
+            }
+          },
+          conclusion: { type: "string" },
+          valid: { type: "boolean" },
+          completeness: { type: "number", minimum: 0, maximum: 1 }
+        },
+        additionalProperties: false,
+        description: "A proof (formallogic)"
+      },
+      truthTable: {
+        type: "object",
+        properties: {
+          id: { type: "string" },
+          propositions: { type: "array", items: { type: "string" } },
+          formula: { type: "string" },
+          rows: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                rowNumber: { type: "integer", minimum: 0 },
+                assignments: {
+                  type: "object",
+                  additionalProperties: { type: "boolean" }
+                },
+                result: { type: "boolean" }
+              },
+              additionalProperties: false
+            }
+          },
+          isTautology: { type: "boolean" },
+          isContradiction: { type: "boolean" },
+          isContingent: { type: "boolean" }
+        },
+        additionalProperties: false,
+        description: "A truth table (formallogic)"
+      },
+      satisfiability: {
+        type: "object",
+        properties: {
+          id: { type: "string" },
+          formula: { type: "string" },
+          satisfiable: { type: "boolean" },
+          model: { type: "object", additionalProperties: { type: "boolean" } },
+          method: {
+            type: "string",
+            enum: ["dpll", "cdcl", "resolution", "truth_table", "other"]
+          },
+          explanation: { type: "string" }
+        },
+        additionalProperties: false,
+        description: "A satisfiability result (formallogic)"
       }
     },
     required: [...baseThoughtRequired],
@@ -65396,7 +65726,193 @@ var ScientificSchema = BaseThoughtSchema.extend({
   accessibilityRelations: z.array(AccessibilityRelationSchema).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
   inferences: z.array(ModalInferenceSchema).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
   modalLogicType: IdSchema.optional(),
-  modalDomain: IdSchema.optional()
+  modalDomain: IdSchema.optional(),
+  // Fields the scientific-method, systems-thinking and formal-logic handlers store as sent
+  researchQuestion: z.object({
+    id: IdSchema.optional(),
+    question: TextSchema.optional(),
+    background: TextSchema.optional(),
+    rationale: TextSchema.optional(),
+    significance: TextSchema.optional(),
+    variables: z.object({
+      independent: TextArraySchema.optional(),
+      dependent: TextArraySchema.optional(),
+      control: TextArraySchema.optional()
+    }).optional()
+  }).optional(),
+  scientificHypotheses: z.array(
+    z.object({
+      id: IdSchema.optional(),
+      type: z.enum(["null", "alternative", "directional", "non_directional"]).optional(),
+      statement: TextSchema.optional(),
+      prediction: TextSchema.optional(),
+      rationale: TextSchema.optional(),
+      testable: z.boolean().optional(),
+      falsifiable: z.boolean().optional()
+    })
+  ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  experiment: z.object({
+    id: IdSchema.optional(),
+    type: z.enum([
+      "experimental",
+      "quasi_experimental",
+      "observational",
+      "correlational"
+    ]).optional(),
+    design: TextSchema.optional(),
+    independentVariables: z.array(
+      z.object({
+        id: IdSchema.optional(),
+        name: TextSchema.optional(),
+        description: TextSchema.optional(),
+        measurementScale: z.enum(["nominal", "ordinal", "interval", "ratio"]).optional(),
+        unit: IdSchema.optional()
+      })
+    ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+    dependentVariables: z.array(
+      z.object({
+        id: IdSchema.optional(),
+        name: TextSchema.optional(),
+        description: TextSchema.optional(),
+        measurementScale: z.enum(["nominal", "ordinal", "interval", "ratio"]).optional(),
+        unit: IdSchema.optional()
+      })
+    ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+    sampleSize: z.number().int().min(0).optional(),
+    randomization: z.boolean().optional(),
+    blinding: z.enum(["none", "single", "double", "triple"]).optional(),
+    controls: TextArraySchema.optional(),
+    procedure: TextArraySchema.optional()
+  }).optional(),
+  data: z.object({
+    id: IdSchema.optional(),
+    method: TextArraySchema.optional(),
+    instruments: TextArraySchema.optional(),
+    measurements: z.array(
+      z.object({
+        variableId: IdSchema.optional(),
+        values: z.array(z.number()).max(MAX_LENGTHS.ARRAY_ITEMS).optional()
+      })
+    ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+    dataQuality: z.object({
+      completeness: z.number().min(0).max(1).optional(),
+      reliability: z.number().min(0).max(1).optional(),
+      validity: z.number().min(0).max(1).optional()
+    }).optional(),
+    limitations: TextArraySchema.optional()
+  }).optional(),
+  analysis: z.object({
+    id: IdSchema.optional(),
+    tests: z.array(
+      z.object({
+        id: IdSchema.optional(),
+        name: TextSchema.optional(),
+        hypothesisTested: IdSchema.optional(),
+        testStatistic: z.number().optional(),
+        pValue: z.number().min(0).max(1).optional(),
+        alpha: z.number().min(0).max(1).optional(),
+        result: z.enum(["reject_null", "fail_to_reject_null"]).optional(),
+        interpretation: TextSchema.optional()
+      })
+    ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+    summary: TextSchema.optional(),
+    effectSize: z.object({
+      type: IdSchema.optional(),
+      value: z.number().optional(),
+      interpretation: TextSchema.optional()
+    }).optional()
+  }).optional(),
+  system: z.object({
+    id: IdSchema.optional(),
+    name: TextSchema.optional(),
+    description: TextSchema.optional(),
+    boundary: TextSchema.optional(),
+    purpose: TextSchema.optional(),
+    timeHorizon: IdSchema.optional()
+  }).optional(),
+  components: z.array(
+    z.object({
+      id: IdSchema.optional(),
+      name: TextSchema.optional(),
+      type: z.enum(["stock", "flow", "variable", "parameter", "delay"]).optional(),
+      description: TextSchema.optional(),
+      unit: IdSchema.optional(),
+      initialValue: z.number().optional(),
+      influencedBy: IdArraySchema.optional()
+    })
+  ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  leveragePoints: z.array(
+    z.object({
+      id: IdSchema.optional(),
+      name: TextSchema.optional(),
+      location: IdSchema.optional(),
+      description: TextSchema.optional(),
+      effectiveness: z.number().min(0).max(1).optional(),
+      difficulty: z.number().min(0).max(1).optional(),
+      type: z.enum(["parameter", "feedback", "structure", "goal", "paradigm"]).optional(),
+      interventionExamples: TextArraySchema.optional()
+    })
+  ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  behaviors: z.array(
+    z.object({
+      id: IdSchema.optional(),
+      name: TextSchema.optional(),
+      description: TextSchema.optional(),
+      pattern: IdSchema.optional(),
+      causes: IdArraySchema.optional(),
+      timeframe: IdSchema.optional()
+    })
+  ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  logicalInferences: z.array(
+    z.object({
+      id: IdSchema.optional(),
+      rule: IdSchema.optional(),
+      premises: IdArraySchema.optional(),
+      conclusion: IdSchema.optional(),
+      justification: TextSchema.optional(),
+      valid: z.boolean().optional()
+    })
+  ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  proof: z.object({
+    id: IdSchema.optional(),
+    theorem: TextSchema.optional(),
+    technique: IdSchema.optional(),
+    steps: z.array(
+      z.object({
+        stepNumber: z.number().int().min(0).optional(),
+        statement: TextSchema.optional(),
+        justification: TextSchema.optional(),
+        rule: IdSchema.optional(),
+        referencesSteps: z.array(z.number().int().min(0)).max(MAX_LENGTHS.ARRAY_ITEMS).optional()
+      })
+    ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+    conclusion: TextSchema.optional(),
+    valid: z.boolean().optional(),
+    completeness: z.number().min(0).max(1).optional()
+  }).optional(),
+  truthTable: z.object({
+    id: IdSchema.optional(),
+    propositions: IdArraySchema.optional(),
+    formula: TextSchema.optional(),
+    rows: z.array(
+      z.object({
+        rowNumber: z.number().int().min(0).optional(),
+        assignments: boundedRecord(IdSchema, z.boolean()).optional(),
+        result: z.boolean().optional()
+      })
+    ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+    isTautology: z.boolean().optional(),
+    isContradiction: z.boolean().optional(),
+    isContingent: z.boolean().optional()
+  }).optional(),
+  satisfiability: z.object({
+    id: IdSchema.optional(),
+    formula: TextSchema.optional(),
+    satisfiable: z.boolean().optional(),
+    model: boundedRecord(IdSchema, z.boolean()).optional(),
+    method: z.enum(["dpll", "cdcl", "resolution", "truth_table", "other"]).optional(),
+    explanation: TextSchema.optional()
+  }).optional()
 });
 
 // src/tools/schemas/modes/engineering.ts

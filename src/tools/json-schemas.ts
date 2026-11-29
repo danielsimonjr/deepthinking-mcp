@@ -3042,6 +3042,336 @@ export const deepthinking_scientific_schema = {
         description:
           "'alethic', 'epistemic', 'deontic' or 'temporal'. Defaults to 'alethic'.",
       },
+      researchQuestion: {
+        type: "object",
+        properties: {
+          id: { type: "string" },
+          question: { type: "string" },
+          background: { type: "string" },
+          rationale: { type: "string" },
+          significance: { type: "string" },
+          variables: {
+            type: "object",
+            properties: {
+              independent: { type: "array", items: { type: "string" } },
+              dependent: { type: "array", items: { type: "string" } },
+              control: { type: "array", items: { type: "string" } },
+            },
+            additionalProperties: false,
+          },
+        },
+        additionalProperties: false,
+        description: "The research question (scientificmethod)",
+      },
+      scientificHypotheses: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: { type: "string" },
+            type: {
+              type: "string",
+              enum: ["null", "alternative", "directional", "non_directional"],
+            },
+            statement: { type: "string" },
+            prediction: { type: "string" },
+            rationale: { type: "string" },
+            testable: { type: "boolean" },
+            falsifiable: { type: "boolean" },
+          },
+          additionalProperties: false,
+        },
+        description: "Hypotheses to test (scientificmethod)",
+      },
+      experiment: {
+        type: "object",
+        properties: {
+          id: { type: "string" },
+          type: {
+            type: "string",
+            enum: [
+              "experimental",
+              "quasi_experimental",
+              "observational",
+              "correlational",
+            ],
+          },
+          design: { type: "string" },
+          independentVariables: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                id: { type: "string" },
+                name: { type: "string" },
+                description: { type: "string" },
+                measurementScale: {
+                  type: "string",
+                  enum: ["nominal", "ordinal", "interval", "ratio"],
+                },
+                unit: { type: "string" },
+              },
+              additionalProperties: false,
+            },
+          },
+          dependentVariables: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                id: { type: "string" },
+                name: { type: "string" },
+                description: { type: "string" },
+                measurementScale: {
+                  type: "string",
+                  enum: ["nominal", "ordinal", "interval", "ratio"],
+                },
+                unit: { type: "string" },
+              },
+              additionalProperties: false,
+            },
+          },
+          sampleSize: { type: "integer", minimum: 0 },
+          randomization: { type: "boolean" },
+          blinding: {
+            type: "string",
+            enum: ["none", "single", "double", "triple"],
+          },
+          controls: { type: "array", items: { type: "string" } },
+          procedure: { type: "array", items: { type: "string" } },
+        },
+        additionalProperties: false,
+        description: "Experiment design (scientificmethod)",
+      },
+      data: {
+        type: "object",
+        properties: {
+          id: { type: "string" },
+          method: { type: "array", items: { type: "string" } },
+          instruments: { type: "array", items: { type: "string" } },
+          measurements: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                variableId: { type: "string" },
+                values: { type: "array", items: { type: "number" } },
+              },
+              additionalProperties: false,
+            },
+          },
+          dataQuality: {
+            type: "object",
+            properties: {
+              completeness: { type: "number", minimum: 0, maximum: 1 },
+              reliability: { type: "number", minimum: 0, maximum: 1 },
+              validity: { type: "number", minimum: 0, maximum: 1 },
+            },
+            additionalProperties: false,
+          },
+          limitations: { type: "array", items: { type: "string" } },
+        },
+        additionalProperties: false,
+        description: "Collected data (scientificmethod)",
+      },
+      analysis: {
+        type: "object",
+        properties: {
+          id: { type: "string" },
+          tests: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                id: { type: "string" },
+                name: { type: "string" },
+                hypothesisTested: { type: "string" },
+                testStatistic: { type: "number" },
+                pValue: { type: "number", minimum: 0, maximum: 1 },
+                alpha: { type: "number", minimum: 0, maximum: 1 },
+                result: {
+                  type: "string",
+                  enum: ["reject_null", "fail_to_reject_null"],
+                },
+                interpretation: { type: "string" },
+              },
+              additionalProperties: false,
+            },
+          },
+          summary: { type: "string" },
+          effectSize: {
+            type: "object",
+            properties: {
+              type: { type: "string" },
+              value: { type: "number" },
+              interpretation: { type: "string" },
+            },
+            additionalProperties: false,
+          },
+        },
+        additionalProperties: false,
+        description: "Statistical analysis (scientificmethod)",
+      },
+      system: {
+        type: "object",
+        properties: {
+          id: { type: "string" },
+          name: { type: "string" },
+          description: { type: "string" },
+          boundary: { type: "string" },
+          purpose: { type: "string" },
+          timeHorizon: { type: "string" },
+        },
+        additionalProperties: false,
+        description: "The system (systemsthinking)",
+      },
+      components: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: { type: "string" },
+            name: { type: "string" },
+            type: {
+              type: "string",
+              enum: ["stock", "flow", "variable", "parameter", "delay"],
+            },
+            description: { type: "string" },
+            unit: { type: "string" },
+            initialValue: { type: "number" },
+            influencedBy: { type: "array", items: { type: "string" } },
+          },
+          additionalProperties: false,
+        },
+        description: "System components (systemsthinking)",
+      },
+      leveragePoints: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: { type: "string" },
+            name: { type: "string" },
+            location: { type: "string" },
+            description: { type: "string" },
+            effectiveness: { type: "number", minimum: 0, maximum: 1 },
+            difficulty: { type: "number", minimum: 0, maximum: 1 },
+            type: {
+              type: "string",
+              enum: ["parameter", "feedback", "structure", "goal", "paradigm"],
+            },
+            interventionExamples: { type: "array", items: { type: "string" } },
+          },
+          additionalProperties: false,
+        },
+        description: "Leverage points (systemsthinking)",
+      },
+      behaviors: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: { type: "string" },
+            name: { type: "string" },
+            description: { type: "string" },
+            pattern: { type: "string" },
+            causes: { type: "array", items: { type: "string" } },
+            timeframe: { type: "string" },
+          },
+          additionalProperties: false,
+        },
+        description: "Emergent behaviors (systemsthinking)",
+      },
+      logicalInferences: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: { type: "string" },
+            rule: { type: "string" },
+            premises: { type: "array", items: { type: "string" } },
+            conclusion: { type: "string" },
+            justification: { type: "string" },
+            valid: { type: "boolean" },
+          },
+          additionalProperties: false,
+        },
+        description: "Inference steps (formallogic)",
+      },
+      proof: {
+        type: "object",
+        properties: {
+          id: { type: "string" },
+          theorem: { type: "string" },
+          technique: { type: "string" },
+          steps: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                stepNumber: { type: "integer", minimum: 0 },
+                statement: { type: "string" },
+                justification: { type: "string" },
+                rule: { type: "string" },
+                referencesSteps: {
+                  type: "array",
+                  items: { type: "integer", minimum: 0 },
+                },
+              },
+              additionalProperties: false,
+            },
+          },
+          conclusion: { type: "string" },
+          valid: { type: "boolean" },
+          completeness: { type: "number", minimum: 0, maximum: 1 },
+        },
+        additionalProperties: false,
+        description: "A proof (formallogic)",
+      },
+      truthTable: {
+        type: "object",
+        properties: {
+          id: { type: "string" },
+          propositions: { type: "array", items: { type: "string" } },
+          formula: { type: "string" },
+          rows: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                rowNumber: { type: "integer", minimum: 0 },
+                assignments: {
+                  type: "object",
+                  additionalProperties: { type: "boolean" },
+                },
+                result: { type: "boolean" },
+              },
+              additionalProperties: false,
+            },
+          },
+          isTautology: { type: "boolean" },
+          isContradiction: { type: "boolean" },
+          isContingent: { type: "boolean" },
+        },
+        additionalProperties: false,
+        description: "A truth table (formallogic)",
+      },
+      satisfiability: {
+        type: "object",
+        properties: {
+          id: { type: "string" },
+          formula: { type: "string" },
+          satisfiable: { type: "boolean" },
+          model: { type: "object", additionalProperties: { type: "boolean" } },
+          method: {
+            type: "string",
+            enum: ["dpll", "cdcl", "resolution", "truth_table", "other"],
+          },
+          explanation: { type: "string" },
+        },
+        additionalProperties: false,
+        description: "A satisfiability result (formallogic)",
+      },
     },
     required: [...baseThoughtRequired],
     additionalProperties: false,

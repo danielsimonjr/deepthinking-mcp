@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 545,
+    "totalFiles": 546,
     "byArea": {
       "docs": {
         "files": 2,
@@ -8,15 +8,15 @@
       },
       "src": {
         "files": 243,
-        "loc": 113518
+        "loc": 114108
       },
       "templates": {
         "files": 5,
         "loc": 692
       },
       "tests": {
-        "files": 279,
-        "loc": 102092
+        "files": 280,
+        "loc": 102329
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 231,
       "orphan": 12,
       "template": 5,
-      "test": 279,
+      "test": 280,
       "tool": 14,
       "config": 2
     }
@@ -881,7 +881,7 @@
     {
       "path": "src/tools/json-schemas.ts",
       "area": "src",
-      "loc": 4105,
+      "loc": 4435,
       "disposition": "reachable"
     },
     {
@@ -959,7 +959,7 @@
     {
       "path": "src/tools/schemas/modes/scientific.ts",
       "area": "src",
-      "loc": 177,
+      "loc": 437,
       "disposition": "reachable"
     },
     {
@@ -1830,6 +1830,12 @@
       "path": "tests/integration/scenarios/real-world-workflows.test.ts",
       "area": "tests",
       "loc": 409,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/integration/scientific-contract.test.ts",
+      "area": "tests",
+      "loc": 237,
       "disposition": "test"
     },
     {
