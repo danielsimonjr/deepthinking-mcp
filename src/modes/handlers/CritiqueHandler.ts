@@ -72,16 +72,18 @@ export class CritiqueHandler implements ModeHandler {
       "work_characterization",
     );
 
-    // Build work being critiqued
-    const work: CritiquedWork = inputAny.work || {
-      id: randomUUID().slice(0, 8),
-      title: "Untitled Work",
-      authors: [],
-      year: new Date().getFullYear(),
-      type: "empirical_study",
-      field: "Unknown",
-      claimedContribution: "",
-    };
+    // Build work being critiqued. The tool declares `critiquedWork`; `work`
+    // is the stored name and is still read first.
+    const work: CritiquedWork = inputAny.work ||
+      inputAny.critiquedWork || {
+        id: randomUUID().slice(0, 8),
+        title: "Untitled Work",
+        authors: [],
+        year: new Date().getFullYear(),
+        type: "empirical_study",
+        field: "Unknown",
+        claimedContribution: "",
+      };
 
     // Calculate balance metrics
     const critiquePoints = inputAny.critiquePoints || [];

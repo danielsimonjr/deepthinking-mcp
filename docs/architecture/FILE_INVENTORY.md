@@ -5,7 +5,7 @@
 
 # Complete File Inventory
 
-Every tracked TypeScript file in the repository — **546 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
+Every tracked TypeScript file in the repository — **547 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
 
 > **Disposition is not a deletion list.** `orphan` means no static import path was found from an entry root. A file reached only through a dynamic `import()` is invisible to a static parser and will read as `orphan` while being entirely live. Verify before deleting anything. This package also publishes to npm, so an export nothing uses in-repo may still be public API for an external caller.
 
@@ -18,7 +18,7 @@ Every tracked TypeScript file in the repository — **546 files** — not just t
 | other | 2 |
 | reachable | 231 |
 | template | 5 |
-| test | 280 |
+| test | 281 |
 | tool | 14 |
 
 ## Per-area counts
@@ -27,9 +27,9 @@ Every tracked TypeScript file in the repository — **546 files** — not just t
 |---|---|---|
 | config | 2 | 52 |
 | docs | 2 | 1,828 |
-| src | 243 | 114,108 |
+| src | 243 | 114,110 |
 | templates | 5 | 692 |
-| tests | 280 | 102,329 |
+| tests | 281 | 102,410 |
 | tools | 14 | 4,626 |
 
 ## All files
@@ -108,7 +108,7 @@ Every tracked TypeScript file in the repository — **546 files** — not just t
 | `src/modes/handlers/ComputabilityHandler.ts` | src | 415 | reachable |
 | `src/modes/handlers/ConstraintHandler.ts` | src | 503 | reachable |
 | `src/modes/handlers/CounterfactualHandler.ts` | src | 416 | reachable |
-| `src/modes/handlers/CritiqueHandler.ts` | src | 427 | reachable |
+| `src/modes/handlers/CritiqueHandler.ts` | src | 429 | reachable |
 | `src/modes/handlers/CryptanalyticHandler.ts` | src | 391 | reachable |
 | `src/modes/handlers/CustomHandler.ts` | src | 353 | reachable |
 | `src/modes/handlers/DeductiveHandler.ts` | src | 227 | reachable |
@@ -296,6 +296,7 @@ Every tracked TypeScript file in the repository — **546 files** — not just t
 | `tests/integration/analytical-contract.test.ts` | tests | 236 | test |
 | `tests/integration/causal-contract.test.ts` | tests | 189 | test |
 | `tests/integration/core-contract.test.ts` | tests | 144 | test |
+| `tests/integration/critique-critiqued-work.test.ts` | tests | 87 | test |
 | `tests/integration/dist-bundle-validators.test.ts` | tests | 191 | test |
 | `tests/integration/engineering-contract.test.ts` | tests | 461 | test |
 | `tests/integration/error-handling.test.ts` | tests | 545 | test |
@@ -531,7 +532,7 @@ Every tracked TypeScript file in the repository — **546 files** — not just t
 | `tests/unit/tools/schemas/analyze-custom-modes.test.ts` | tests | 65 | test |
 | `tests/unit/tools/schemas/bounded-inputs.test.ts` | tests | 115 | test |
 | `tests/unit/tools/schemas/bounds.test.ts` | tests | 539 | test |
-| `tests/unit/tools/schemas/field-reach.test.ts` | tests | 505 | test |
+| `tests/unit/tools/schemas/field-reach.test.ts` | tests | 499 | test |
 | `tests/unit/tools/schemas/schema-contract.test.ts` | tests | 423 | test |
 | `tests/unit/tools/schemas/schema-validation.test.ts` | tests | 233 | test |
 | `tests/unit/tools/schemas/tool-definitions.test.ts` | tests | 325 | test |

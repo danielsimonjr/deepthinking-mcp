@@ -143,8 +143,8 @@ counts differ for that reason.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalTypeScriptFiles | 550 | repo-tools map (whole repository) |
-| totalLinesOfCode | 223601 | repo-tools map (whole repository) |
+| totalTypeScriptFiles | 551 | repo-tools map (whole repository) |
+| totalLinesOfCode | 223683 | repo-tools map (whole repository) |
 | totalExports | 2123 | repo-tools map (whole repository) |
 | totalModules | 5 | repo-tools map (whole repository) |
 | entryRoots | 1 | repo-tools map (whole repository) |
