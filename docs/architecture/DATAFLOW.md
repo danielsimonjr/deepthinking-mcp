@@ -911,7 +911,7 @@ counts differ for that reason.
 |---|---|---|
 | totalTypeScriptFiles | 541 | repo-tools map (whole repository) |
 | entryRoots | 1 | repo-tools map (whole repository) |
-| reachableFiles | 236 | repo-tools map (whole repository) |
+| reachableFiles | 235 | repo-tools map (whole repository) |
 | runtimeCircularDeps | 0 | repo-tools map (whole repository) |
 | typeOnlyCircularDeps | 97 | repo-tools map (whole repository) |
 

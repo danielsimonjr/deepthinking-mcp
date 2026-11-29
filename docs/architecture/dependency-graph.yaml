@@ -2,9 +2,9 @@ metadata:
   name: deepthinking-mcp
   version: 10.0.2
   lastUpdated: '2026-11-29'
-  totalFiles: 244
+  totalFiles: 243
   totalModules: 14
-  totalExports: 1167
+  totalExports: 1166
 entryPoints:
   - file: src/index.ts
     type: main
@@ -2769,10 +2769,6 @@ modules:
           imports:
             - '*'
           reExport: true
-        - file: ./latex-mermaid-integration.js
-          imports:
-            - '*'
-          reExport: true
       exports: []
       reExported:
         - '* from ./mermaid.js'
@@ -2787,7 +2783,6 @@ modules:
         - '* from ./json.js'
         - '* from ./markdown.js'
         - '* from ./latex.js'
-        - '* from ./latex-mermaid-integration.js'
     src/export/visual/utils/json.ts:
       description: JSON Visual Export Utilities (v8.5.0)
       externalDependencies: []
@@ -2827,29 +2822,6 @@ modules:
         - generateNetworkJson
         - generateBayesianJson
         - generateCausalJson
-    src/export/visual/utils/latex-mermaid-integration.ts:
-      description: LaTeX-Mermaid Integration (v3.4.0)
-      externalDependencies: []
-      nodeDependencies: []
-      internalDependencies:
-        - file: ../../../types/index.js
-          imports:
-            - ThinkingSession
-            - Thought
-          typeOnly: true
-        - file: ../types.js
-          imports:
-            - VisualExportOptions
-          typeOnly: true
-        - file: ../visual-exporter.js
-          imports:
-            - VisualExporter
-      exports:
-        - LatexMermaidIntegrator
-      classes:
-        - LatexMermaidIntegrator
-      interfaces:
-        - MermaidLatexOptions
     src/export/visual/utils/latex.ts:
       description: LaTeX Export Module (v3.2.0)
       externalDependencies: []
@@ -11256,7 +11228,6 @@ dependencyGraph:
         - src/export/visual/utils/html.ts
         - src/export/visual/utils/index.ts
         - src/export/visual/utils/json.ts
-        - src/export/visual/utils/latex-mermaid-integration.ts
         - src/export/visual/utils/latex.ts
         - src/export/visual/utils/markdown.ts
         - src/export/visual/utils/mermaid.ts
@@ -11481,18 +11452,18 @@ dependencyGraph:
         - src/validation/validators/registry.ts
         - src/validation/validators/validation-utils.ts
 statistics:
-  totalTypeScriptFiles: 244
+  totalTypeScriptFiles: 243
   totalModules: 14
-  totalLinesOfCode: 111726
-  totalExports: 1167
-  totalClasses: 143
-  totalInterfaces: 536
+  totalLinesOfCode: 111323
+  totalExports: 1166
+  totalClasses: 142
+  totalInterfaces: 535
   totalFunctions: 385
   totalTypeGuards: 52
   totalEnums: 3
   totalConstants: 135
-  totalReExports: 516
-  totalTypeOnlyImports: 338
+  totalReExports: 515
+  totalTypeOnlyImports: 336
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 58
   unusedFilesCount: 12
