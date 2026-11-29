@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 539,
+    "totalFiles": 541,
     "byArea": {
       "docs": {
         "files": 2,
@@ -8,15 +8,15 @@
       },
       "src": {
         "files": 249,
-        "loc": 119485
+        "loc": 119453
       },
       "templates": {
         "files": 5,
         "loc": 758
       },
       "tests": {
-        "files": 267,
-        "loc": 109873
+        "files": 269,
+        "loc": 110019
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 237,
       "orphan": 12,
       "template": 5,
-      "test": 267,
+      "test": 269,
       "tool": 14,
       "config": 2
     }
@@ -497,7 +497,7 @@
     {
       "path": "src/modes/handlers/ConstraintHandler.ts",
       "area": "src",
-      "loc": 639,
+      "loc": 661,
       "disposition": "reachable"
     },
     {
@@ -587,7 +587,7 @@
     {
       "path": "src/modes/handlers/MathematicsHandler.ts",
       "area": "src",
-      "loc": 487,
+      "loc": 490,
       "disposition": "reachable"
     },
     {
@@ -605,7 +605,7 @@
     {
       "path": "src/modes/handlers/ModeHandler.ts",
       "area": "src",
-      "loc": 397,
+      "loc": 404,
       "disposition": "reachable"
     },
     {
@@ -617,7 +617,7 @@
     {
       "path": "src/modes/handlers/PhysicsHandler.ts",
       "area": "src",
-      "loc": 528,
+      "loc": 531,
       "disposition": "reachable"
     },
     {
@@ -695,7 +695,7 @@
     {
       "path": "src/modes/registry.ts",
       "area": "src",
-      "loc": 412,
+      "loc": 335,
       "disposition": "reachable"
     },
     {
@@ -1535,7 +1535,7 @@
     {
       "path": "src/validation/validators/registry.ts",
       "area": "src",
-      "loc": 349,
+      "loc": 359,
       "disposition": "reachable"
     },
     {
@@ -2459,7 +2459,7 @@
     {
       "path": "tests/unit/modes/handlers/ConstraintHandler.test.ts",
       "area": "tests",
-      "loc": 498,
+      "loc": 550,
       "disposition": "test"
     },
     {
@@ -2694,6 +2694,12 @@
       "path": "tests/unit/modes/registry-base-fields.test.ts",
       "area": "tests",
       "loc": 114,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/modes/registry-supported-thought-types.test.ts",
+      "area": "tests",
+      "loc": 46,
       "disposition": "test"
     },
     {
@@ -2975,7 +2981,7 @@
     {
       "path": "tests/unit/tools/schemas/field-reach.test.ts",
       "area": "tests",
-      "loc": 516,
+      "loc": 505,
       "disposition": "test"
     },
     {
@@ -3048,6 +3054,12 @@
       "path": "tests/unit/validation/validator-file-coverage.test.ts",
       "area": "tests",
       "loc": 105,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/validation/validator-load-failure.test.ts",
+      "area": "tests",
+      "loc": 59,
       "disposition": "test"
     },
     {

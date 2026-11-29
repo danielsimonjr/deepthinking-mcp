@@ -40,7 +40,7 @@ export class ExampleModeHandler implements ModeHandler {
    * Supported thought types for this mode
    * TODO: Define your mode's thought sub-types
    */
-  private readonly supportedThoughtTypes = [
+  readonly supportedThoughtTypes = [
     'step_type_1',
     'step_type_2',
     'step_type_3',
