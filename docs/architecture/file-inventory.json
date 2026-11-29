@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 547,
+    "totalFiles": 548,
     "byArea": {
       "docs": {
         "files": 2,
@@ -8,15 +8,15 @@
       },
       "src": {
         "files": 243,
-        "loc": 114110
+        "loc": 114113
       },
       "templates": {
         "files": 5,
         "loc": 692
       },
       "tests": {
-        "files": 281,
-        "loc": 102410
+        "files": 282,
+        "loc": 102497
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 231,
       "orphan": 12,
       "template": 5,
-      "test": 281,
+      "test": 282,
       "tool": 14,
       "config": 2
     }
@@ -443,7 +443,7 @@
     {
       "path": "src/modes/handlers/BayesianHandler.ts",
       "area": "src",
-      "loc": 473,
+      "loc": 476,
       "disposition": "reachable"
     },
     {
@@ -1584,6 +1584,12 @@
       "path": "tests/integration/analytical-contract.test.ts",
       "area": "tests",
       "loc": 236,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/integration/bayesian-alternatives.test.ts",
+      "area": "tests",
+      "loc": 87,
       "disposition": "test"
     },
     {

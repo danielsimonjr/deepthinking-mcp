@@ -66,13 +66,16 @@ export class BayesianHandler implements ModeHandler {
 
     // Phase 12 fix: Map hypotheses array from API to alternatives
     // The API accepts hypotheses[] which should populate hypothesis.alternatives
-    let alternatives: BayesianHypothesis[] = [];
+    // alternatives is string[]: keep each hypothesis id, or its text
+    let alternatives: string[] = [];
     if (inputAny.hypotheses && Array.isArray(inputAny.hypotheses)) {
-      alternatives = inputAny.hypotheses.map((h: any) => ({
-        id: h.id || randomUUID(),
-        statement: h.description || h.explanation || h.statement || "",
-        probability: h.probability,
-      }));
+      alternatives = inputAny.hypotheses
+        .map((h: any) =>
+          typeof h === "string"
+            ? h
+            : h?.id || h?.description || h?.explanation || h?.statement || "",
+        )
+        .filter((a: string) => a !== "");
     }
 
     // Extract Bayesian components from input

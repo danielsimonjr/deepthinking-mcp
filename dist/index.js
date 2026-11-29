@@ -4430,11 +4430,9 @@ var init_BayesianHandler = __esm({
         const inputAny = input;
         let alternatives = [];
         if (inputAny.hypotheses && Array.isArray(inputAny.hypotheses)) {
-          alternatives = inputAny.hypotheses.map((h) => ({
-            id: h.id || randomUUID(),
-            statement: h.description || h.explanation || h.statement || "",
-            probability: h.probability
-          }));
+          alternatives = inputAny.hypotheses.map(
+            (h) => typeof h === "string" ? h : h?.id || h?.description || h?.explanation || h?.statement || ""
+          ).filter((a) => a !== "");
         }
         const hypothesis = inputAny.hypothesis || {
           id: randomUUID(),

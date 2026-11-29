@@ -5,7 +5,7 @@
 
 # Complete File Inventory
 
-Every tracked TypeScript file in the repository — **547 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
+Every tracked TypeScript file in the repository — **548 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
 
 > **Disposition is not a deletion list.** `orphan` means no static import path was found from an entry root. A file reached only through a dynamic `import()` is invisible to a static parser and will read as `orphan` while being entirely live. Verify before deleting anything. This package also publishes to npm, so an export nothing uses in-repo may still be public API for an external caller.
 
@@ -18,7 +18,7 @@ Every tracked TypeScript file in the repository — **547 files** — not just t
 | other | 2 |
 | reachable | 231 |
 | template | 5 |
-| test | 281 |
+| test | 282 |
 | tool | 14 |
 
 ## Per-area counts
@@ -27,9 +27,9 @@ Every tracked TypeScript file in the repository — **547 files** — not just t
 |---|---|---|
 | config | 2 | 52 |
 | docs | 2 | 1,828 |
-| src | 243 | 114,110 |
+| src | 243 | 114,113 |
 | templates | 5 | 692 |
-| tests | 281 | 102,410 |
+| tests | 282 | 102,497 |
 | tools | 14 | 4,626 |
 
 ## All files
@@ -103,7 +103,7 @@ Every tracked TypeScript file in the repository — **547 files** — not just t
 | `src/modes/handlers/AnalogicalHandler.ts` | src | 341 | reachable |
 | `src/modes/handlers/AnalysisHandler.ts` | src | 469 | reachable |
 | `src/modes/handlers/ArgumentationHandler.ts` | src | 538 | reachable |
-| `src/modes/handlers/BayesianHandler.ts` | src | 473 | reachable |
+| `src/modes/handlers/BayesianHandler.ts` | src | 476 | reachable |
 | `src/modes/handlers/CausalHandler.ts` | src | 348 | reachable |
 | `src/modes/handlers/ComputabilityHandler.ts` | src | 415 | reachable |
 | `src/modes/handlers/ConstraintHandler.ts` | src | 503 | reachable |
@@ -294,6 +294,7 @@ Every tracked TypeScript file in the repository — **547 files** — not just t
 | `tests/edge-cases/type-validation.test.ts` | tests | 211 | test |
 | `tests/integration/algorithmic-contract.test.ts` | tests | 783 | test |
 | `tests/integration/analytical-contract.test.ts` | tests | 236 | test |
+| `tests/integration/bayesian-alternatives.test.ts` | tests | 87 | test |
 | `tests/integration/causal-contract.test.ts` | tests | 189 | test |
 | `tests/integration/core-contract.test.ts` | tests | 144 | test |
 | `tests/integration/critique-critiqued-work.test.ts` | tests | 87 | test |
