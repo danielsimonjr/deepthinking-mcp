@@ -20,6 +20,29 @@ import {
   resolveThoughtType,
 } from "./ModeHandler.js";
 
+/**
+ * Convert a modal-shape proposition to the formal-logic shape.
+ *
+ * The scientific tool declares `propositions` in the modal shape (`id`,
+ * `content`, `truthValue`), because modal logic shares the name. An item with
+ * `content` and no `statement` gets `symbol` and `statement` from `id` and
+ * `content`. Any other item passes unchanged.
+ *
+ * @param p - One proposition the client sent
+ * @returns The proposition in the formal-logic shape
+ */
+function toFormalProposition(p: any): any {
+  if (!p || typeof p !== "object" || p.statement !== undefined) return p;
+  if (p.content === undefined) return p;
+  return {
+    id: p.id,
+    symbol: p.symbol ?? p.id,
+    statement: p.content,
+    truthValue: p.truthValue,
+    type: "atomic",
+  };
+}
+
 type FormalLogicThoughtType =
   | "proposition_definition"
   | "inference_derivation"
@@ -72,7 +95,7 @@ export class FormalLogicHandler implements ModeHandler {
       revisesThought: input.revisesThought,
       mode: ThinkingMode.FORMALLOGIC,
       thoughtType,
-      propositions: inputAny.propositions || [],
+      propositions: (inputAny.propositions || []).map(toFormalProposition),
       logicalInferences: inputAny.logicalInferences || [],
       proof: inputAny.proof,
       truthTable: inputAny.truthTable,

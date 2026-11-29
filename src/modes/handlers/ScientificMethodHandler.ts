@@ -20,6 +20,30 @@ import {
   resolveThoughtType,
 } from "./ModeHandler.js";
 
+/**
+ * Convert the declared text form of `conclusion` to a conclusion object.
+ *
+ * The scientific tool declares `conclusion` as text, because formal logic shares
+ * the name. A text value becomes the statement; an object passes unchanged.
+ *
+ * @param value - The `conclusion` the client sent
+ * @returns The conclusion object, or `undefined` when none was sent
+ */
+function toConclusion(value: unknown): ScientificMethodThought["conclusion"] {
+  if (typeof value !== "string") {
+    return value as ScientificMethodThought["conclusion"];
+  }
+  return {
+    id: "conclusion",
+    statement: value,
+    supportedHypotheses: [],
+    rejectedHypotheses: [],
+    limitations: [],
+    futureDirections: [],
+    replicationConsiderations: [],
+  } as unknown as ScientificMethodThought["conclusion"];
+}
+
 type ScientificMethodThoughtType =
   | "question_formulation"
   | "hypothesis_generation"
@@ -79,7 +103,7 @@ export class ScientificMethodHandler implements ModeHandler {
       experiment: inputAny.experiment,
       data: inputAny.data,
       analysis: inputAny.analysis,
-      conclusion: inputAny.conclusion,
+      conclusion: toConclusion(inputAny.conclusion),
     };
   }
 

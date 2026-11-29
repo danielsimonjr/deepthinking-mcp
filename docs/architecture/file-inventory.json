@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 551,
+    "totalFiles": 552,
     "byArea": {
       "docs": {
         "files": 2,
@@ -8,15 +8,15 @@
       },
       "src": {
         "files": 243,
-        "loc": 114136
+        "loc": 114183
       },
       "templates": {
         "files": 5,
         "loc": 692
       },
       "tests": {
-        "files": 285,
-        "loc": 102719
+        "files": 286,
+        "loc": 102824
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 231,
       "orphan": 12,
       "template": 5,
-      "test": 285,
+      "test": 286,
       "tool": 14,
       "config": 2
     }
@@ -515,7 +515,7 @@
     {
       "path": "src/modes/handlers/FormalLogicHandler.ts",
       "area": "src",
-      "loc": 150,
+      "loc": 173,
       "disposition": "reachable"
     },
     {
@@ -593,7 +593,7 @@
     {
       "path": "src/modes/handlers/ScientificMethodHandler.ts",
       "area": "src",
-      "loc": 176,
+      "loc": 200,
       "disposition": "reachable"
     },
     {
@@ -1860,6 +1860,12 @@
       "path": "tests/integration/scientific-contract.test.ts",
       "area": "tests",
       "loc": 237,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/integration/scientific-shared-names.test.ts",
+      "area": "tests",
+      "loc": 105,
       "disposition": "test"
     },
     {
