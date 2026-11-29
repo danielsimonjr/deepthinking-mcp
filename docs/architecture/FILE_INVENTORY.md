@@ -5,7 +5,7 @@
 
 # Complete File Inventory
 
-Every tracked TypeScript file in the repository — **535 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
+Every tracked TypeScript file in the repository — **536 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
 
 > **Disposition is not a deletion list.** `orphan` means no static import path was found from an entry root. A file reached only through a dynamic `import()` is invisible to a static parser and will read as `orphan` while being entirely live. Verify before deleting anything. This package also publishes to npm, so an export nothing uses in-repo may still be public API for an external caller.
 
@@ -18,7 +18,7 @@ Every tracked TypeScript file in the repository — **535 files** — not just t
 | other | 2 |
 | reachable | 231 |
 | template | 5 |
-| test | 269 |
+| test | 270 |
 | tool | 14 |
 
 ## Per-area counts
@@ -27,9 +27,9 @@ Every tracked TypeScript file in the repository — **535 files** — not just t
 |---|---|---|
 | config | 2 | 52 |
 | docs | 2 | 1,828 |
-| src | 243 | 111,272 |
+| src | 243 | 111,207 |
 | templates | 5 | 692 |
-| tests | 269 | 100,390 |
+| tests | 270 | 100,414 |
 | tools | 14 | 4,626 |
 
 ## All files
@@ -87,7 +87,7 @@ Every tracked TypeScript file in the repository — **535 files** — not just t
 | `src/export/visual/utils/modelica.ts` | src | 558 | reachable |
 | `src/export/visual/utils/svg.ts` | src | 1195 | reachable |
 | `src/export/visual/utils/tikz.ts` | src | 1025 | reachable |
-| `src/export/visual/utils/uml.ts` | src | 991 | reachable |
+| `src/export/visual/utils/uml.ts` | src | 926 | reachable |
 | `src/export/visual/visual-exporter.ts` | src | 230 | reachable |
 | `src/index.ts` | src | 1058 | reachable |
 | `src/interfaces/ILogger.ts` | src | 179 | reachable |
@@ -397,6 +397,7 @@ Every tracked TypeScript file in the repository — **535 files** — not just t
 | `tests/unit/export/latex.test.ts` | tests | 599 | test |
 | `tests/unit/export/mode-exporter-format-matrix.test.ts` | tests | 196 | test |
 | `tests/unit/export/no-dead-latex-mermaid.test.ts` | tests | 41 | test |
+| `tests/unit/export/no-dead-uml-builders.test.ts` | tests | 24 | test |
 | `tests/unit/export/profiles.test.ts` | tests | 534 | test |
 | `tests/unit/export/proof-decomposition-visual.test.ts` | tests | 450 | test |
 | `tests/unit/export/visual/modes/dispatch-wiring.test.ts` | tests | 225 | test |

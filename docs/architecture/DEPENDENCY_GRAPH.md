@@ -1004,7 +1004,7 @@ The codebase is organized into the following modules:
 **Exports:**
 - Classes: `UMLBuilder`
 - Interfaces: `UmlNode`, `UmlEdge`, `UmlOptions`, `UMLClassDef`, `UMLInterfaceDef`, `UMLRelationDef`, `UMLNoteDef`, `UMLBuilderOptions`
-- Functions: `sanitizeUmlId`, `escapeUml`, `generateUmlHeader`, `generateUmlFooter`, `renderUmlNode`, `renderUmlEdge`, `generateUmlDiagram`, `generateClassDiagram`, `generateComponentDiagram`, `generateActivityDiagram`, `generateStateDiagram`, `generateUseCaseDiagram`
+- Functions: `sanitizeUmlId`, `escapeUml`, `generateUmlHeader`, `generateUmlFooter`, `renderUmlNode`, `renderUmlEdge`, `generateUmlDiagram`, `generateActivityDiagram`, `generateStateDiagram`, `generateUseCaseDiagram`
 
 ---
 
@@ -4463,12 +4463,12 @@ graph TD
 |----------|-------|
 | Total TypeScript Files | 243 |
 | Total Modules | 14 |
-| Total Lines of Code | 111272 |
-| Total Exports | 1168 |
+| Total Lines of Code | 111207 |
+| Total Exports | 1166 |
 | Total Re-exports | 515 |
 | Total Classes | 142 |
 | Total Interfaces | 535 |
-| Total Functions | 387 |
+| Total Functions | 385 |
 | Total Type Guards | 52 |
 | Total Enums | 3 |
 | Type-only Imports | 336 |

@@ -2722,9 +2722,9 @@ counts differ for that reason.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalTypeScriptFiles | 539 | repo-tools map (whole repository) |
-| totalLinesOfCode | 218837 | repo-tools map (whole repository) |
-| totalExports | 2122 | repo-tools map (whole repository) |
+| totalTypeScriptFiles | 540 | repo-tools map (whole repository) |
+| totalLinesOfCode | 218795 | repo-tools map (whole repository) |
+| totalExports | 2120 | repo-tools map (whole repository) |
 | totalModules | 5 | repo-tools map (whole repository) |
 | reachableFiles | 235 | repo-tools map (whole repository) |
 | orphanedFiles | 12 | repo-tools map (whole repository) |
