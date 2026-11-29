@@ -6683,6 +6683,20 @@ var init_SystemsThinkingHandler = __esm({
 });
 
 // src/modes/handlers/ScientificMethodHandler.ts
+function toConclusion(value) {
+  if (typeof value !== "string") {
+    return value;
+  }
+  return {
+    id: "conclusion",
+    statement: value,
+    supportedHypotheses: [],
+    rejectedHypotheses: [],
+    limitations: [],
+    futureDirections: [],
+    replicationConsiderations: []
+  };
+}
 var ScientificMethodHandler;
 var init_ScientificMethodHandler = __esm({
   "src/modes/handlers/ScientificMethodHandler.ts"() {
@@ -6721,7 +6735,7 @@ var init_ScientificMethodHandler = __esm({
           experiment: inputAny.experiment,
           data: inputAny.data,
           analysis: inputAny.analysis,
-          conclusion: inputAny.conclusion
+          conclusion: toConclusion(inputAny.conclusion)
         };
       }
       /**
@@ -6801,6 +6815,17 @@ var init_ScientificMethodHandler = __esm({
 });
 
 // src/modes/handlers/FormalLogicHandler.ts
+function toFormalProposition(p) {
+  if (!p || typeof p !== "object" || p.statement !== void 0) return p;
+  if (p.content === void 0) return p;
+  return {
+    id: p.id,
+    symbol: p.symbol ?? p.id,
+    statement: p.content,
+    truthValue: p.truthValue,
+    type: "atomic"
+  };
+}
 var FormalLogicHandler;
 var init_FormalLogicHandler = __esm({
   "src/modes/handlers/FormalLogicHandler.ts"() {
@@ -6833,7 +6858,7 @@ var init_FormalLogicHandler = __esm({
           revisesThought: input.revisesThought,
           mode: "formallogic" /* FORMALLOGIC */,
           thoughtType,
-          propositions: inputAny.propositions || [],
+          propositions: (inputAny.propositions || []).map(toFormalProposition),
           logicalInferences: inputAny.logicalInferences || [],
           proof: inputAny.proof,
           truthTable: inputAny.truthTable,
