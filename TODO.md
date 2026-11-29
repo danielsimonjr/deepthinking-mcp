@@ -68,7 +68,8 @@ with the entry.
   - Three exporters in `src/export/visual/modes/` keep their own `switch (format)`.
     `proof-decomposition` has no GraphML or TikZ case and passes other arguments to SVG.
     `computability` and `historical` render the shared graph model in a `default:` case.
-  - About 120 pairs scored 0.6 to 0.8 are unread.
+  - The pairs scored 0.6 to 0.8 and the containment pairs are not read. A sample of 25 gave 3 real
+    duplicates, so a full read costs more than it removes.
   - Left alone on purpose: `CausalHandler.findEntryNodes` and `findExitNodes`, and the two default
     tables of `GenericModeHandler`.
 - [ ] **A release bump must update the prose mentions, not only the manifests.** That is exactly
