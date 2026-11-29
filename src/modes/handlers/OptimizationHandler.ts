@@ -329,6 +329,10 @@ export class OptimizationHandler implements ModeHandler {
    * Normalize constraint
    */
   private normalizeConstraint(constraint: any): Constraint {
+    // The schema declares constraints as strings: keep the text as the description
+    if (typeof constraint === "string") {
+      constraint = { description: constraint };
+    }
     return {
       id: constraint.id || randomUUID(),
       name: constraint.name || "",

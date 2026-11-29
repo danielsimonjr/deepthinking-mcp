@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 549,
+    "totalFiles": 552,
     "byArea": {
       "docs": {
         "files": 2,
@@ -8,15 +8,15 @@
       },
       "src": {
         "files": 243,
-        "loc": 114125
+        "loc": 114041
       },
       "templates": {
         "files": 5,
         "loc": 692
       },
       "tests": {
-        "files": 283,
-        "loc": 102591
+        "files": 286,
+        "loc": 102750
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 231,
       "orphan": 12,
       "template": 5,
-      "test": 283,
+      "test": 286,
       "tool": 14,
       "config": 2
     }
@@ -527,7 +527,7 @@
     {
       "path": "src/modes/handlers/GenericModeHandler.ts",
       "area": "src",
-      "loc": 379,
+      "loc": 284,
       "disposition": "reachable"
     },
     {
@@ -575,7 +575,7 @@
     {
       "path": "src/modes/handlers/OptimizationHandler.ts",
       "area": "src",
-      "loc": 412,
+      "loc": 416,
       "disposition": "reachable"
     },
     {
@@ -1241,7 +1241,7 @@
     {
       "path": "src/utils/type-guards.ts",
       "area": "src",
-      "loc": 155,
+      "loc": 162,
       "disposition": "reachable"
     },
     {
@@ -1806,6 +1806,12 @@
       "path": "tests/integration/multi-session.test.ts",
       "area": "tests",
       "loc": 572,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/integration/optimization-constraints.test.ts",
+      "area": "tests",
+      "loc": 70,
       "disposition": "test"
     },
     {
@@ -2664,6 +2670,18 @@
       "path": "tests/unit/modes/handlers/causal-fields.test.ts",
       "area": "tests",
       "loc": 310,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/modes/handlers/generic-handler-names.test.ts",
+      "area": "tests",
+      "loc": 31,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/modes/handlers/hybrid-thought-types.test.ts",
+      "area": "tests",
+      "loc": 58,
       "disposition": "test"
     },
     {

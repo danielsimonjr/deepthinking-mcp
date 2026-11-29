@@ -5,7 +5,7 @@
 
 # Complete File Inventory
 
-Every tracked TypeScript file in the repository — **549 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
+Every tracked TypeScript file in the repository — **552 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
 
 > **Disposition is not a deletion list.** `orphan` means no static import path was found from an entry root. A file reached only through a dynamic `import()` is invisible to a static parser and will read as `orphan` while being entirely live. Verify before deleting anything. This package also publishes to npm, so an export nothing uses in-repo may still be public API for an external caller.
 
@@ -18,7 +18,7 @@ Every tracked TypeScript file in the repository — **549 files** — not just t
 | other | 2 |
 | reachable | 231 |
 | template | 5 |
-| test | 283 |
+| test | 286 |
 | tool | 14 |
 
 ## Per-area counts
@@ -27,9 +27,9 @@ Every tracked TypeScript file in the repository — **549 files** — not just t
 |---|---|---|
 | config | 2 | 52 |
 | docs | 2 | 1,828 |
-| src | 243 | 114,125 |
+| src | 243 | 114,041 |
 | templates | 5 | 692 |
-| tests | 283 | 102,591 |
+| tests | 286 | 102,750 |
 | tools | 14 | 4,626 |
 
 ## All files
@@ -117,7 +117,7 @@ Every tracked TypeScript file in the repository — **549 files** — not just t
 | `src/modes/handlers/FirstPrinciplesHandler.ts` | src | 134 | reachable |
 | `src/modes/handlers/FormalLogicHandler.ts` | src | 150 | reachable |
 | `src/modes/handlers/GameTheoryHandler.ts` | src | 695 | reachable |
-| `src/modes/handlers/GenericModeHandler.ts` | src | 379 | reachable |
+| `src/modes/handlers/GenericModeHandler.ts` | src | 284 | reachable |
 | `src/modes/handlers/HistoricalHandler.ts` | src | 370 | reachable |
 | `src/modes/handlers/HybridHandler.ts` | src | 543 | reachable |
 | `src/modes/handlers/InductiveHandler.ts` | src | 200 | reachable |
@@ -125,7 +125,7 @@ Every tracked TypeScript file in the repository — **549 files** — not just t
 | `src/modes/handlers/MetaReasoningHandler.ts` | src | 402 | reachable |
 | `src/modes/handlers/ModalHandler.ts` | src | 406 | reachable |
 | `src/modes/handlers/ModeHandler.ts` | src | 361 | reachable |
-| `src/modes/handlers/OptimizationHandler.ts` | src | 412 | reachable |
+| `src/modes/handlers/OptimizationHandler.ts` | src | 416 | reachable |
 | `src/modes/handlers/PhysicsHandler.ts` | src | 368 | reachable |
 | `src/modes/handlers/RecursiveHandler.ts` | src | 416 | reachable |
 | `src/modes/handlers/ScientificMethodHandler.ts` | src | 176 | reachable |
@@ -236,7 +236,7 @@ Every tracked TypeScript file in the repository — **549 files** — not just t
 | `src/utils/logger-types.ts` | src | 37 | reachable |
 | `src/utils/logger.ts` | src | 180 | reachable |
 | `src/utils/sanitization.ts` | src | 210 | reachable |
-| `src/utils/type-guards.ts` | src | 155 | reachable |
+| `src/utils/type-guards.ts` | src | 162 | reachable |
 | `src/validation/advisory.ts` | src | 107 | reachable |
 | `src/validation/cache.ts` | src | 202 | reachable |
 | `src/validation/constants.ts` | src | 108 | reachable |
@@ -331,6 +331,7 @@ Every tracked TypeScript file in the repository — **549 files** — not just t
 | `tests/integration/mcp-protocol.test.ts` | tests | 752 | test |
 | `tests/integration/mode-handler-delegation.test.ts` | tests | 1155 | test |
 | `tests/integration/multi-session.test.ts` | tests | 572 | test |
+| `tests/integration/optimization-constraints.test.ts` | tests | 70 | test |
 | `tests/integration/probabilistic-contract.test.ts` | tests | 182 | test |
 | `tests/integration/proof/decomposition.test.ts` | tests | 409 | test |
 | `tests/integration/recursive-contract.test.ts` | tests | 525 | test |
@@ -474,6 +475,8 @@ Every tracked TypeScript file in the repository — **549 files** — not just t
 | `tests/unit/modes/handlers/SystemsThinkingHandler.test.ts` | tests | 334 | test |
 | `tests/unit/modes/handlers/TemporalHandler.test.ts` | tests | 491 | test |
 | `tests/unit/modes/handlers/causal-fields.test.ts` | tests | 310 | test |
+| `tests/unit/modes/handlers/generic-handler-names.test.ts` | tests | 31 | test |
+| `tests/unit/modes/handlers/hybrid-thought-types.test.ts` | tests | 58 | test |
 | `tests/unit/modes/handlers/input-warnings.test.ts` | tests | 123 | test |
 | `tests/unit/modes/handlers/mode-name-resolution.test.ts` | tests | 85 | test |
 | `tests/unit/modes/handlers/mode-name-warning.test.ts` | tests | 151 | test |
