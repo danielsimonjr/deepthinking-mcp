@@ -14,7 +14,6 @@ import {
   ModeHandler,
   ValidationResult,
   ValidationWarning,
-  ModeEnhancements,
   createThoughtBase,
   validationSuccess,
   createValidationWarning,
@@ -23,7 +22,7 @@ import {
 /**
  * FirstPrinciplesHandler - Specialized handler for first principles reasoning
  *
- * Provides semantic validation and enhancement:
+ * Provides semantic validation:
  * - Validates derivation chains from fundamentals
  * - Identifies hidden assumptions
  * - Checks for circular reasoning
@@ -125,77 +124,6 @@ export class FirstPrinciplesHandler implements ModeHandler {
     }
 
     return validationSuccess(warnings);
-  }
-
-  /**
-   * Get mode-specific enhancements
-   */
-  getEnhancements(thought: FirstPrinciplesThought): ModeEnhancements {
-    const enhancements: ModeEnhancements = {
-      suggestions: [],
-      relatedModes: [
-        ThinkingMode.DEDUCTIVE,
-        ThinkingMode.ABDUCTIVE,
-        ThinkingMode.FORMALLOGIC,
-      ],
-      metrics: {},
-      guidingQuestions: [],
-      mentalModels: [
-        "Elon Musk's First Principles Method",
-        "Socratic Questioning",
-        "Aristotelian Axioms",
-        "Foundationalism",
-        "Decomposition and Reconstruction",
-      ],
-    };
-
-    const principles = thought.principles || [];
-    const derivationSteps = thought.derivationSteps || [];
-
-    // Calculate metrics
-    enhancements.metrics = {
-      principleCount: principles.length,
-      derivationStepCount: derivationSteps.length,
-      conclusionCertainty: thought.conclusion?.certainty || 0,
-      alternativeCount: thought.alternativeInterpretations?.length || 0,
-    };
-
-    // Suggestions
-    if (principles.length === 0) {
-      enhancements.suggestions!.push(
-        'Start by asking "What do we know for certain?"',
-      );
-    }
-
-    if (principles.length > 0 && derivationSteps.length === 0) {
-      enhancements.suggestions!.push(
-        "Build up from principles to derive new insights",
-      );
-    }
-
-    if (!thought.question) {
-      enhancements.suggestions!.push(
-        "Define the fundamental question you are investigating",
-      );
-    }
-
-    if (!thought.conclusion || !thought.conclusion.statement) {
-      enhancements.suggestions!.push(
-        "Formulate a conclusion based on your derivation",
-      );
-    }
-
-    // Guiding questions (Socratic method)
-    enhancements.guidingQuestions = [
-      "What is the most fundamental truth here?",
-      "What assumptions am I making that could be wrong?",
-      "Can this be broken down further?",
-      "What would have to be true for this to work?",
-      "Am I reasoning from facts or from analogy/convention?",
-      "What would someone with no prior knowledge need to understand this?",
-    ];
-
-    return enhancements;
   }
 
   supportsThoughtType(_thoughtType: string): boolean {

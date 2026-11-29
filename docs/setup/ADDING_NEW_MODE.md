@@ -253,7 +253,6 @@ This is the **core of v9.x architecture**. Each mode has a specialized handler.
  * Specialized handler for YourMode reasoning with:
  * - Mode-specific thought creation
  * - Semantic validation beyond schema validation
- * - Contextual enhancements and suggestions
  */
 
 import { ThinkingMode, YourModeThought } from '../../types/core.js';
@@ -261,7 +260,6 @@ import type { ThinkingToolInput } from '../../tools/thinking.js';
 import {
   ModeHandler,
   ValidationResult,
-  ModeEnhancements,
   ValidationWarning,
   validationSuccess,
   createThoughtBase,
@@ -323,29 +321,6 @@ export class YourModeHandler implements ModeHandler {
     //   warnings.push(createValidationWarning('field', 'Message', 'Suggestion'));
 
     return validationSuccess(warnings);
-  }
-
-  /**
-   * Get mode-specific enhancements
-   */
-  getEnhancements(_thought: YourModeThought): ModeEnhancements {
-    // Rename _thought to thought when your enhancements read it
-    return {
-      suggestions: [
-        // Context-aware suggestions based on thought content
-      ],
-      relatedModes: [
-        // Suggest complementary modes
-        // ThinkingMode.CAUSAL, ThinkingMode.BAYESIAN
-      ],
-      guidingQuestions: [
-        // Questions to prompt deeper thinking
-      ],
-      warnings: [],
-      mentalModels: [
-        // Relevant mental models for this mode
-      ],
-    };
   }
 
   /**
@@ -736,25 +711,6 @@ describe('YourModeHandler', () => {
     });
   });
 
-  describe('getEnhancements', () => {
-    it('should return enhancements object', () => {
-      const thought = {
-        id: 'test-id',
-        sessionId: 'session-123',
-        mode: ThinkingMode.YOURMODE,
-        thoughtNumber: 1,
-        totalThoughts: 3,
-        content: 'Test content',
-        timestamp: new Date(),
-        nextThoughtNeeded: true,
-      };
-
-      const enhancements = handler.getEnhancements(thought);
-      expect(enhancements).toBeDefined();
-      expect(enhancements.relatedModes).toBeDefined();
-    });
-  });
-
   describe('supportsThoughtType', () => {
     it('should support defined thought types', () => {
       expect(handler.supportsThoughtType('analysis')).toBe(true);
@@ -903,7 +859,7 @@ Before submitting your new mode, verify:
 - [ ] Handler created in `src/modes/handlers/YourModeHandler.ts`
 - [ ] Handler implements `ModeHandler` interface
 - [ ] Handler registered in `src/modes/index.ts` via `registerAllHandlers()`
-- [ ] Handler has `createThought()`, `validate()`, and `getEnhancements()` methods
+- [ ] Handler has `createThought()` and `validate()` methods
 
 **MCP Integration**
 - [ ] Mode added to appropriate tool group in `src/tools/json-schemas.ts`
@@ -974,7 +930,6 @@ interface ModeHandler {
 
   createThought(input: ThinkingToolInput, sessionId: string): Thought;
   validate(input: ThinkingToolInput): ValidationResult;
-  getEnhancements?(thought: Thought): ModeEnhancements;
   supportsThoughtType?(thoughtType: string): boolean;
 }
 ```

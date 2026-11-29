@@ -274,109 +274,6 @@ describe('ModalHandler', () => {
     });
   });
 
-  describe('getEnhancements', () => {
-    const createThought = (overrides: any = {}) => {
-      const baseInput: ThinkingToolInput = {
-        thought: 'Modal analysis',
-        thoughtNumber: 1,
-        totalThoughts: 5,
-        nextThoughtNeeded: true,
-        mode: 'modal',
-        ...overrides,
-      };
-      return handler.createThought(baseInput, 'session-123');
-    };
-
-    it('should include related modes', () => {
-      const thought = createThought();
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.relatedModes).toContain(ThinkingMode.FORMALLOGIC);
-      expect(enhancements.relatedModes).toContain(ThinkingMode.COUNTERFACTUAL);
-      expect(enhancements.relatedModes).toContain(ThinkingMode.DEDUCTIVE);
-    });
-
-    it('should include mental models', () => {
-      const thought = createThought();
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.mentalModels).toContain('Possible Worlds Semantics');
-      expect(enhancements.mentalModels).toContain('Kripke Frames');
-      expect(enhancements.mentalModels).toContain('Accessibility Relations');
-    });
-
-    it('should calculate metrics', () => {
-      const thought = createThought({
-        worlds: [{ id: 'w1' }, { id: 'w2' }, { id: 'w3' }],
-        propositions: [{ content: 'p' }, { content: 'q' }],
-        accessibilityRelations: [{ fromWorld: 'w1', toWorld: 'w2' }],
-        inferences: [{ premises: ['p'], conclusion: 'q', valid: true }],
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.metrics!.worldCount).toBe(3);
-      expect(enhancements.metrics!.propositionCount).toBe(2);
-      expect(enhancements.metrics!.relationCount).toBe(1);
-      expect(enhancements.metrics!.inferenceCount).toBe(1);
-    });
-
-    it('should provide logic system properties', () => {
-      const thought = createThought({ modalLogicType: 'S5' });
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.suggestions!.some((s) => s.includes('S5'))).toBe(true);
-      expect(enhancements.suggestions!.some((s) => s.includes('reflexive'))).toBe(true);
-    });
-
-    it('should provide world definition guidance', () => {
-      const thought = createThought({ thoughtType: 'world_definition' });
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('propositions are true'))).toBe(true);
-    });
-
-    it('should provide necessity proof guidance', () => {
-      const thought = createThought({ thoughtType: 'necessity_proof' });
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('ALL accessible worlds'))).toBe(true);
-    });
-
-    it('should provide possibility proof guidance', () => {
-      const thought = createThought({ thoughtType: 'possibility_proof' });
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('AT LEAST ONE'))).toBe(true);
-    });
-
-    it('should provide epistemic domain guidance', () => {
-      const thought = createThought({ modalDomain: 'epistemic' });
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.suggestions!.some((s) => s.includes('agent knows'))).toBe(true);
-      expect(enhancements.mentalModels).toContain('Knowledge States');
-    });
-
-    it('should provide deontic domain guidance', () => {
-      const thought = createThought({ modalDomain: 'deontic' });
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.suggestions!.some((s) => s.includes('obligatory'))).toBe(true);
-      expect(enhancements.mentalModels).toContain('Moral Obligations');
-    });
-
-    it('should warn about single world collapsing distinctions', () => {
-      const thought = createThought({
-        worlds: [{ id: 'w1', isActual: true }],
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.warnings!.some((w) => w.includes('Only one world'))).toBe(true);
-    });
-  });
-
   describe('supportsThoughtType', () => {
     it('should support world_definition', () => {
       expect(handler.supportsThoughtType('world_definition')).toBe(true);
@@ -442,12 +339,10 @@ describe('ModalHandler', () => {
 
       const thought = handler.createThought(input, sessionId);
       const validation = handler.validate(input);
-      const enhancements = handler.getEnhancements(thought);
 
       expect(thought.modalLogicType).toBe('S5');
       expect(thought.worlds).toHaveLength(3);
       expect(validation.valid).toBe(true);
-      expect(enhancements.suggestions!.some((s) => s.includes('S5'))).toBe(true);
     });
 
     it('should handle epistemic reasoning', () => {
@@ -477,11 +372,8 @@ describe('ModalHandler', () => {
       } as any;
 
       const thought = handler.createThought(input, sessionId);
-      const enhancements = handler.getEnhancements(thought);
 
       expect(thought.modalDomain).toBe('epistemic');
-      expect(enhancements.suggestions!.some((s) => s.includes('agent knows'))).toBe(true);
-      expect(enhancements.mentalModels).toContain('Knowledge States');
     });
 
     it('should handle countermodel construction', () => {
@@ -508,11 +400,9 @@ describe('ModalHandler', () => {
       } as any;
 
       const thought = handler.createThought(input, sessionId);
-      const enhancements = handler.getEnhancements(thought);
 
       expect(thought.thoughtType).toBe('countermodel');
       expect(thought.modalLogicType).toBe('K');
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('falsifies'))).toBe(true);
     });
   });
 });

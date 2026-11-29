@@ -29,7 +29,6 @@ import type { ThinkingToolInput } from "../../tools/thinking.js";
 import {
   ModeHandler,
   ValidationResult,
-  ModeEnhancements,
   ModeStatus,
   checkThoughtBasics,
   createThoughtBase,
@@ -269,19 +268,6 @@ export class GenericModeHandler implements ModeHandler {
   }
 
   /**
-   * Get mode-specific enhancements
-   *
-   * The generic handler returns minimal enhancements.
-   * Specialized handlers can provide richer context.
-   */
-  getEnhancements(thought: Thought): ModeEnhancements {
-    return {
-      suggestions: [],
-      relatedModes: this.getRelatedModes(thought.mode),
-    };
-  }
-
-  /**
    * Get mode status information
    */
   getModeStatus(): ModeStatus {
@@ -293,139 +279,6 @@ export class GenericModeHandler implements ModeHandler {
         ? undefined
         : "This mode is experimental with limited runtime implementation",
     };
-  }
-
-  /**
-   * Get related modes for suggestions
-   */
-  protected getRelatedModes(mode: ThinkingMode): ThinkingMode[] {
-    const relatedModes: Record<ThinkingMode, ThinkingMode[]> = {
-      [ThinkingMode.SEQUENTIAL]: [ThinkingMode.HYBRID, ThinkingMode.SHANNON],
-      [ThinkingMode.SHANNON]: [
-        ThinkingMode.SEQUENTIAL,
-        ThinkingMode.MATHEMATICS,
-      ],
-      [ThinkingMode.MATHEMATICS]: [
-        ThinkingMode.PHYSICS,
-        ThinkingMode.ALGORITHMIC,
-      ],
-      [ThinkingMode.PHYSICS]: [
-        ThinkingMode.MATHEMATICS,
-        ThinkingMode.ENGINEERING,
-      ],
-      [ThinkingMode.HYBRID]: [
-        ThinkingMode.SEQUENTIAL,
-        ThinkingMode.METAREASONING,
-      ],
-      [ThinkingMode.CAUSAL]: [
-        ThinkingMode.BAYESIAN,
-        ThinkingMode.COUNTERFACTUAL,
-      ],
-      [ThinkingMode.BAYESIAN]: [ThinkingMode.CAUSAL, ThinkingMode.EVIDENTIAL],
-      [ThinkingMode.INDUCTIVE]: [
-        ThinkingMode.DEDUCTIVE,
-        ThinkingMode.ABDUCTIVE,
-      ],
-      [ThinkingMode.DEDUCTIVE]: [
-        ThinkingMode.INDUCTIVE,
-        ThinkingMode.FORMALLOGIC,
-      ],
-      [ThinkingMode.ABDUCTIVE]: [ThinkingMode.INDUCTIVE, ThinkingMode.CAUSAL],
-      [ThinkingMode.COUNTERFACTUAL]: [
-        ThinkingMode.CAUSAL,
-        ThinkingMode.GAMETHEORY,
-      ],
-      [ThinkingMode.ANALOGICAL]: [
-        ThinkingMode.INDUCTIVE,
-        ThinkingMode.FIRSTPRINCIPLES,
-      ],
-      [ThinkingMode.TEMPORAL]: [ThinkingMode.CAUSAL, ThinkingMode.SEQUENTIAL],
-      [ThinkingMode.HISTORICAL]: [
-        ThinkingMode.TEMPORAL,
-        ThinkingMode.CAUSAL,
-        ThinkingMode.SYNTHESIS,
-      ],
-      [ThinkingMode.GAMETHEORY]: [
-        ThinkingMode.OPTIMIZATION,
-        ThinkingMode.COUNTERFACTUAL,
-      ],
-      [ThinkingMode.EVIDENTIAL]: [
-        ThinkingMode.BAYESIAN,
-        ThinkingMode.SCIENTIFICMETHOD,
-      ],
-      [ThinkingMode.FIRSTPRINCIPLES]: [
-        ThinkingMode.DEDUCTIVE,
-        ThinkingMode.ANALOGICAL,
-      ],
-      [ThinkingMode.SYSTEMSTHINKING]: [
-        ThinkingMode.CAUSAL,
-        ThinkingMode.OPTIMIZATION,
-      ],
-      [ThinkingMode.SCIENTIFICMETHOD]: [
-        ThinkingMode.EVIDENTIAL,
-        ThinkingMode.SYNTHESIS,
-      ],
-      [ThinkingMode.FORMALLOGIC]: [
-        ThinkingMode.DEDUCTIVE,
-        ThinkingMode.MATHEMATICS,
-      ],
-      [ThinkingMode.METAREASONING]: [
-        ThinkingMode.HYBRID,
-        ThinkingMode.CRITIQUE,
-      ],
-      [ThinkingMode.RECURSIVE]: [
-        ThinkingMode.ALGORITHMIC,
-        ThinkingMode.MATHEMATICS,
-      ],
-      [ThinkingMode.MODAL]: [
-        ThinkingMode.FORMALLOGIC,
-        ThinkingMode.COUNTERFACTUAL,
-      ],
-      [ThinkingMode.STOCHASTIC]: [
-        ThinkingMode.BAYESIAN,
-        ThinkingMode.OPTIMIZATION,
-      ],
-      [ThinkingMode.CONSTRAINT]: [
-        ThinkingMode.OPTIMIZATION,
-        ThinkingMode.FORMALLOGIC,
-      ],
-      [ThinkingMode.OPTIMIZATION]: [
-        ThinkingMode.CONSTRAINT,
-        ThinkingMode.GAMETHEORY,
-      ],
-      [ThinkingMode.ENGINEERING]: [
-        ThinkingMode.OPTIMIZATION,
-        ThinkingMode.SYSTEMSTHINKING,
-      ],
-      [ThinkingMode.COMPUTABILITY]: [
-        ThinkingMode.ALGORITHMIC,
-        ThinkingMode.FORMALLOGIC,
-      ],
-      [ThinkingMode.CRYPTANALYTIC]: [
-        ThinkingMode.BAYESIAN,
-        ThinkingMode.ALGORITHMIC,
-      ],
-      [ThinkingMode.ALGORITHMIC]: [
-        ThinkingMode.MATHEMATICS,
-        ThinkingMode.OPTIMIZATION,
-      ],
-      [ThinkingMode.SYNTHESIS]: [ThinkingMode.CRITIQUE, ThinkingMode.ANALYSIS],
-      [ThinkingMode.ARGUMENTATION]: [
-        ThinkingMode.CRITIQUE,
-        ThinkingMode.FORMALLOGIC,
-      ],
-      [ThinkingMode.CRITIQUE]: [
-        ThinkingMode.ARGUMENTATION,
-        ThinkingMode.SYNTHESIS,
-      ],
-      [ThinkingMode.ANALYSIS]: [
-        ThinkingMode.SYNTHESIS,
-        ThinkingMode.SCIENTIFICMETHOD,
-      ],
-      [ThinkingMode.CUSTOM]: [ThinkingMode.HYBRID],
-    };
-
-    return relatedModes[mode] || [ThinkingMode.HYBRID];
   }
 
   /**

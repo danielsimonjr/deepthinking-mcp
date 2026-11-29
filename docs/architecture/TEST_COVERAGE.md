@@ -498,8 +498,8 @@ counts differ for that reason.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalTypeScriptFiles | 546 | repo-tools map (whole repository) |
-| testOnlyFiles | 2 | repo-tools map (whole repository) |
+| totalTypeScriptFiles | 547 | repo-tools map (whole repository) |
+| testOnlyFiles | 7 | repo-tools map (whole repository) |
 | orphanedFiles | 12 | repo-tools map (whole repository) |
 
 The test-file counts are **source-measured**: direct directory listings, and the file list from

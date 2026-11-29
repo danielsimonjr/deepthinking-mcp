@@ -128,30 +128,6 @@ describe('GameTheoryHandler Integration Tests', () => {
   // T-HDL-014: Nash equilibria detection
   // ===========================================================================
   describe('T-HDL-014: Nash Equilibria Detection', () => {
-    it('should provide enhancements for game analysis', () => {
-      const input = createInput({
-        players: [
-          { id: 'p1', name: 'Player 1', isRational: true, availableStrategies: ['C', 'D'] },
-          { id: 'p2', name: 'Player 2', isRational: true, availableStrategies: ['C', 'D'] },
-        ],
-        payoffMatrix: {
-          players: ['p1', 'p2'],
-          dimensions: [2, 2],
-          payoffs: [
-            { strategyProfile: ['C', 'C'], payoffs: [3, 3] },
-            { strategyProfile: ['C', 'D'], payoffs: [0, 5] },
-            { strategyProfile: ['D', 'C'], payoffs: [5, 0] },
-            { strategyProfile: ['D', 'D'], payoffs: [1, 1] },
-          ],
-        },
-      });
-
-      const thought = handler.createThought(input, 'session-1');
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements).toBeDefined();
-      expect(enhancements.relatedModes).toContain(ThinkingMode.OPTIMIZATION);
-    });
 
     it('should analyze prisoner dilemma structure', () => {
       const input = createInput({
@@ -218,38 +194,6 @@ describe('GameTheoryHandler Integration Tests', () => {
 
       const thought = handler.createThought(input, 'session-1');
       expect(thought.strategies?.some(s => !s.isPure)).toBe(true);
-    });
-
-    it('should include guiding questions for strategic analysis', () => {
-      const input = createInput({
-        players: [
-          { id: 'p1', name: 'Player 1', isRational: true, availableStrategies: ['A'] },
-          { id: 'p2', name: 'Player 2', isRational: true, availableStrategies: ['B'] },
-        ],
-        game: {
-          type: 'cooperative',
-        },
-      });
-
-      const thought = handler.createThought(input, 'session-1');
-      const enhancements = handler.getEnhancements(thought);
-
-      // Guiding questions are added for cooperative games
-      expect(enhancements.guidingQuestions?.length).toBeGreaterThan(0);
-    });
-
-    it('should track game type in metrics', () => {
-      const input = createInput({
-        players: [
-          { id: 'p1', name: 'Player 1', isRational: true, availableStrategies: ['A', 'B'] },
-          { id: 'p2', name: 'Player 2', isRational: true, availableStrategies: ['X', 'Y'] },
-        ],
-      });
-
-      const thought = handler.createThought(input, 'session-1');
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.metrics?.playerCount).toBe(2);
     });
   });
 });

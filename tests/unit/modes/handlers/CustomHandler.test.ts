@@ -453,180 +453,6 @@ describe('CustomHandler', () => {
     });
   });
 
-  describe('getEnhancements', () => {
-    const createThought = (overrides: any = {}) => {
-      const baseInput: ThinkingToolInput = {
-        thought: 'Custom reasoning step',
-        thoughtNumber: 1,
-        totalThoughts: 5,
-        nextThoughtNeeded: true,
-        mode: 'custom',
-        ...overrides,
-      };
-      return handler.createThought(baseInput, 'session-123');
-    };
-
-    it('should include mental models', () => {
-      const thought = createThought();
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.mentalModels).toContain('Domain-Specific Reasoning');
-      expect(enhancements.mentalModels).toContain('Custom Frameworks');
-    });
-
-    it('should include related modes from basedOnModes', () => {
-      const thought = createThought({
-        basedOnModes: ['bayesian', 'temporal'],
-      });
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.relatedModes).toContain(ThinkingMode.BAYESIAN);
-      expect(enhancements.relatedModes).toContain(ThinkingMode.TEMPORAL);
-    });
-
-    it('should default to sequential mode when no basedOnModes', () => {
-      const thought = createThought();
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.relatedModes).toContain(ThinkingMode.SEQUENTIAL);
-    });
-
-    it('should include custom mode name in suggestions', () => {
-      const thought = createThought({ customModeName: 'Business Analyzer' });
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.suggestions!.some((s) => s.includes('Business Analyzer'))).toBe(true);
-    });
-
-    it('should include mode description in suggestions', () => {
-      const thought = createThought({
-        customModeName: 'Analyzer',
-        customModeDescription: 'Analyzes business metrics',
-      });
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.suggestions!.some((s) => s.includes('business metrics'))).toBe(true);
-    });
-
-    it('should calculate stage progress', () => {
-      const thought = createThought({
-        stages: [
-          { id: 's1', name: 'Stage 1', completed: true },
-          { id: 's2', name: 'Stage 2', completed: true },
-          { id: 's3', name: 'Stage 3', completed: false },
-        ],
-      });
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.suggestions!.some((s) => s.includes('2/3'))).toBe(true);
-      expect(enhancements.suggestions!.some((s) => s.includes('67%'))).toBe(true);
-    });
-
-    it('should identify current stage', () => {
-      const thought = createThought({
-        stages: [
-          { id: 'init', name: 'Initialize' },
-          { id: 'process', name: 'Processing' },
-        ],
-        currentStage: 'process',
-      });
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.suggestions!.some((s) => s.includes('Current stage: Processing'))).toBe(
-        true
-      );
-    });
-
-    it('should identify next incomplete stage', () => {
-      const thought = createThought({
-        stages: [
-          { id: 's1', name: 'Stage 1', completed: true },
-          { id: 's2', name: 'Stage 2', completed: false },
-        ],
-        currentStage: 's1',
-      });
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.suggestions!.some((s) => s.includes('Next stage: Stage 2'))).toBe(true);
-    });
-
-    it('should count custom fields', () => {
-      const thought = createThought({
-        customFields: [
-          { name: 'field1', type: 'string', value: 'hello' },
-          { name: 'field2', type: 'number', value: 42 },
-          { name: 'field3', type: 'boolean', value: undefined },
-        ],
-      });
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.suggestions!.some((s) => s.includes('2/3 populated'))).toBe(true);
-      expect(enhancements.metrics!.fieldCount).toBe(3);
-    });
-
-    it('should warn about missing required fields', () => {
-      const thought = createThought({
-        customFields: [
-          { name: 'optional', type: 'string', value: 'test' },
-          { name: 'required_one', type: 'string', required: true, value: undefined },
-          { name: 'required_two', type: 'number', required: true, value: null },
-        ],
-      });
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(
-        enhancements.warnings!.some((w) => w.includes('Missing required fields'))
-      ).toBe(true);
-      expect(enhancements.warnings!.some((w) => w.includes('required_one'))).toBe(true);
-    });
-
-    it('should provide guiding questions', () => {
-      const thought = createThought();
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('fields defined'))).toBe(true);
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('predefined modes'))).toBe(
-        true
-      );
-    });
-
-    it('should provide current stage guiding questions', () => {
-      const thought = createThought({
-        stages: [{ id: 'analysis', name: 'Analysis Phase' }],
-        currentStage: 'analysis',
-      });
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(
-        enhancements.guidingQuestions!.some((q) => q.includes('Analysis Phase'))
-      ).toBe(true);
-    });
-
-    it('should show based-on modes in suggestions', () => {
-      const thought = createThought({
-        basedOnModes: ['bayesian', 'causal', 'temporal'],
-      });
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.suggestions!.some((s) => s.includes('Based on:'))).toBe(true);
-      expect(enhancements.mentalModels).toContain('Mode Composition');
-    });
-
-    it('should track metrics', () => {
-      const thought = createThought({
-        customFields: [{ name: 'f1', value: 1 }, { name: 'f2', value: 2 }],
-        stages: [{ id: 's1', completed: true }, { id: 's2', completed: false }],
-        metadata: { key1: 'value1', key2: 'value2', key3: 'value3' },
-      });
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.metrics!.fieldCount).toBe(2);
-      expect(enhancements.metrics!.stageCount).toBe(2);
-      expect(enhancements.metrics!.completedStages).toBe(1);
-      expect(enhancements.metrics!.metadataKeys).toBe(3);
-    });
-  });
-
   describe('supportsThoughtType', () => {
     it('should support any thought type', () => {
       expect(handler.supportsThoughtType('custom_analysis')).toBe(true);
@@ -675,7 +501,6 @@ describe('CustomHandler', () => {
 
       const thought = handler.createThought(input, sessionId);
       const validation = handler.validate(input);
-      const enhancements = handler.getEnhancements(thought);
 
       // Verify thought creation
       expect(thought.customModeName).toBe('Project Risk Analyzer');
@@ -685,13 +510,6 @@ describe('CustomHandler', () => {
 
       // Verify validation passes
       expect(validation.valid).toBe(true);
-
-      // Verify enhancements
-      expect(enhancements.metrics!.fieldCount).toBe(4);
-      expect(enhancements.metrics!.stageCount).toBe(3);
-      expect(enhancements.metrics!.completedStages).toBe(1);
-      expect(enhancements.suggestions!.some((s) => s.includes('1/3'))).toBe(true);
-      expect(enhancements.suggestions!.some((s) => s.includes('Risk Analysis'))).toBe(true);
     });
 
     it('should detect validation rule failures', () => {
@@ -741,12 +559,8 @@ describe('CustomHandler', () => {
       } as any;
 
       const thought = handler.createThought(input, sessionId);
-      const enhancements = handler.getEnhancements(thought);
 
       expect(thought.basedOnModes).toHaveLength(4);
-      expect(enhancements.relatedModes).toContain(ThinkingMode.BAYESIAN);
-      expect(enhancements.relatedModes).toContain(ThinkingMode.GAMETHEORY);
-      expect(enhancements.mentalModels).toContain('Mode Composition');
     });
   });
 });

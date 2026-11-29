@@ -279,131 +279,6 @@ describe('OptimizationHandler', () => {
     });
   });
 
-  describe('getEnhancements', () => {
-    const createThought = (overrides: any = {}) => {
-      const baseInput: ThinkingToolInput = {
-        thought: 'Optimization reasoning',
-        thoughtNumber: 1,
-        totalThoughts: 5,
-        nextThoughtNeeded: true,
-        mode: 'optimization',
-        ...overrides,
-      };
-      return handler.createThought(baseInput, 'session-123');
-    };
-
-    it('should include related modes', () => {
-      const thought = createThought();
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.relatedModes).toContain(ThinkingMode.MATHEMATICS);
-      expect(enhancements.relatedModes).toContain(ThinkingMode.ALGORITHMIC);
-      expect(enhancements.relatedModes).toContain(ThinkingMode.ENGINEERING);
-    });
-
-    it('should include mental models', () => {
-      const thought = createThought();
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.mentalModels).toContain('Linear Programming');
-      expect(enhancements.mentalModels).toContain('Pareto Optimality');
-      expect(enhancements.mentalModels).toContain('Sensitivity Analysis');
-    });
-
-    it('should calculate metrics', () => {
-      const thought = createThought({
-        variables: [{ name: 'x1' }, { name: 'x2' }],
-        constraints: [{ formula: 'x1 + x2 <= 10' }],
-        objectives: [{ formula: 'x1 + x2', type: 'maximize' }],
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.metrics!.variableCount).toBe(2);
-      expect(enhancements.metrics!.constraintCount).toBe(1);
-      expect(enhancements.metrics!.objectiveCount).toBe(1);
-    });
-
-    it('should provide problem formulation guidance', () => {
-      const thought = createThought({
-        thoughtType: 'problem_formulation',
-        problem: { type: 'linear', approach: 'simplex' },
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('optimize'))).toBe(true);
-      expect(enhancements.suggestions!.some((s) => s.includes('linear'))).toBe(true);
-    });
-
-    it('should provide solution search feedback', () => {
-      const thought = createThought({
-        thoughtType: 'solution_search',
-        solution: {
-          type: 'optimal',
-          quality: 0.95,
-          guarantees: ['global optimum'],
-        },
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.suggestions!.some((s) => s.includes('optimal'))).toBe(true);
-      expect(enhancements.suggestions!.some((s) => s.includes('Guarantees'))).toBe(true);
-    });
-
-    it('should warn about infeasible solutions', () => {
-      const thought = createThought({
-        thoughtType: 'solution_search',
-        solution: { type: 'infeasible' },
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.warnings!.some((w) => w.includes('infeasible'))).toBe(true);
-    });
-
-    it('should warn about unbounded problems', () => {
-      const thought = createThought({
-        thoughtType: 'solution_search',
-        solution: { type: 'unbounded' },
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.warnings!.some((w) => w.includes('unbounded'))).toBe(true);
-    });
-
-    it('should provide sensitivity analysis feedback', () => {
-      const thought = createThought({
-        thoughtType: 'sensitivity_analysis',
-        analysis: {
-          robustness: 0.3,
-          criticalConstraints: ['Resource A', 'Resource B'],
-        },
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.warnings!.some((w) => w.includes('Low solution robustness'))).toBe(true);
-      expect(enhancements.suggestions!.some((s) => s.includes('Critical constraints'))).toBe(true);
-    });
-
-    it('should warn about multi-objective without weights', () => {
-      const thought = createThought({
-        problem: { type: 'multi_objective' },
-        objectives: [
-          { formula: 'x1', type: 'maximize' },
-          { formula: 'x2', type: 'minimize' },
-        ],
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.warnings!.some((w) => w.includes('Pareto'))).toBe(true);
-    });
-  });
-
   describe('supportsThoughtType', () => {
     it('should support problem_formulation', () => {
       expect(handler.supportsThoughtType('problem_formulation')).toBe(true);
@@ -473,13 +348,10 @@ describe('OptimizationHandler', () => {
 
       const thought = handler.createThought(input, sessionId);
       const validation = handler.validate(input);
-      const enhancements = handler.getEnhancements(thought);
 
       expect(thought.problem!.type).toBe('linear');
       expect(thought.solution!.type).toBe('optimal');
       expect(validation.valid).toBe(true);
-      expect(enhancements.metrics!.variableCount).toBe(2);
-      expect(enhancements.metrics!.constraintCount).toBe(2);
     });
 
     it('should handle multi-objective optimization', () => {
@@ -508,11 +380,9 @@ describe('OptimizationHandler', () => {
       } as any;
 
       const thought = handler.createThought(input, sessionId);
-      const enhancements = handler.getEnhancements(thought);
 
       expect(thought.problem!.type).toBe('multi_objective');
       expect(thought.objectives).toHaveLength(2);
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('conflicting objectives'))).toBe(true);
     });
   });
 });

@@ -986,10 +986,10 @@ var init_recommendations = __esm({
        * Recommends combinations of reasoning modes that work well together
        */
       recommendCombinations(characteristics) {
-        const combinations2 = [];
+        const combinations = [];
         const isPhilosophical = characteristics.domain.toLowerCase().includes("metaphysics") || characteristics.domain.toLowerCase().includes("theology") || characteristics.domain.toLowerCase().includes("philosophy") || characteristics.domain.toLowerCase().includes("epistemology") || characteristics.domain.toLowerCase().includes("ethics");
         if (isPhilosophical || characteristics.complexity === "high" && characteristics.requiresExplanation && characteristics.hasAlternatives) {
-          combinations2.push({
+          combinations.push({
             modes: [
               "inductive" /* INDUCTIVE */,
               "deductive" /* DEDUCTIVE */,
@@ -1012,7 +1012,7 @@ var init_recommendations = __esm({
           });
         }
         if (characteristics.timeDependent && characteristics.requiresExplanation) {
-          combinations2.push({
+          combinations.push({
             modes: ["temporal" /* TEMPORAL */, "causal" /* CAUSAL */],
             sequence: "sequential",
             rationale: "Build timeline first, then analyze causal relationships",
@@ -1027,7 +1027,7 @@ var init_recommendations = __esm({
           });
         }
         if (characteristics.requiresExplanation && characteristics.requiresQuantification) {
-          combinations2.push({
+          combinations.push({
             modes: ["abductive" /* ABDUCTIVE */, "bayesian" /* BAYESIAN */],
             sequence: "sequential",
             rationale: "Generate hypotheses, then quantify with probabilities",
@@ -1042,7 +1042,7 @@ var init_recommendations = __esm({
           });
         }
         if (characteristics.multiAgent && characteristics.hasAlternatives) {
-          combinations2.push({
+          combinations.push({
             modes: ["gametheory" /* GAMETHEORY */, "counterfactual" /* COUNTERFACTUAL */],
             sequence: "hybrid",
             rationale: "Analyze equilibria, then explore alternative strategies",
@@ -1057,7 +1057,7 @@ var init_recommendations = __esm({
           });
         }
         if (characteristics.hasIncompleteInfo && characteristics.timeDependent) {
-          combinations2.push({
+          combinations.push({
             modes: ["evidential" /* EVIDENTIAL */, "causal" /* CAUSAL */],
             sequence: "parallel",
             rationale: "Combine uncertain evidence while modeling causal structure",
@@ -1072,7 +1072,7 @@ var init_recommendations = __esm({
           });
         }
         if (characteristics.timeDependent && characteristics.multiAgent) {
-          combinations2.push({
+          combinations.push({
             modes: ["temporal" /* TEMPORAL */, "gametheory" /* GAMETHEORY */],
             sequence: "sequential",
             rationale: "Model event sequences, then analyze strategic interactions over time",
@@ -1084,7 +1084,7 @@ var init_recommendations = __esm({
           });
         }
         if (characteristics.requiresProof && characteristics.complexity === "high") {
-          combinations2.push({
+          combinations.push({
             modes: ["shannon" /* SHANNON */, "mathematics" /* MATHEMATICS */],
             sequence: "hybrid",
             rationale: "Use Shannon methodology to structure complex mathematical proofs",
@@ -1099,7 +1099,7 @@ var init_recommendations = __esm({
           });
         }
         if ((characteristics.domain === "engineering" || characteristics.domain === "software") && characteristics.hasAlternatives) {
-          combinations2.push({
+          combinations.push({
             modes: ["engineering" /* ENGINEERING */, "optimization" /* OPTIMIZATION */],
             sequence: "sequential",
             rationale: "Design system architecture, then optimize for performance/cost",
@@ -1115,7 +1115,7 @@ var init_recommendations = __esm({
           });
         }
         if (characteristics.requiresQuantification && characteristics.hasAlternatives && (characteristics.domain === "engineering" || characteristics.domain === "software")) {
-          combinations2.push({
+          combinations.push({
             modes: ["constraint" /* CONSTRAINT */, "engineering" /* ENGINEERING */],
             sequence: "sequential",
             rationale: "Identify constraints first, then design within those boundaries",
@@ -1131,7 +1131,7 @@ var init_recommendations = __esm({
           });
         }
         if (characteristics.complexity === "high" && characteristics.requiresExplanation) {
-          combinations2.push({
+          combinations.push({
             modes: ["firstprinciples" /* FIRSTPRINCIPLES */, "systemsthinking" /* SYSTEMSTHINKING */],
             sequence: "sequential",
             rationale: "Build from fundamental truths, then analyze systemic interactions",
@@ -1143,7 +1143,7 @@ var init_recommendations = __esm({
           });
         }
         if (characteristics.hasIncompleteInfo && characteristics.requiresQuantification) {
-          combinations2.push({
+          combinations.push({
             modes: ["scientificmethod" /* SCIENTIFICMETHOD */, "bayesian" /* BAYESIAN */],
             sequence: "hybrid",
             rationale: "Design experiments and update beliefs with Bayesian inference",
@@ -1159,7 +1159,7 @@ var init_recommendations = __esm({
           });
         }
         if (characteristics.requiresProof && !characteristics.hasIncompleteInfo) {
-          combinations2.push({
+          combinations.push({
             modes: ["formallogic" /* FORMALLOGIC */, "deductive" /* DEDUCTIVE */],
             sequence: "hybrid",
             rationale: "Use formal logic systems with deductive derivation",
@@ -1175,7 +1175,7 @@ var init_recommendations = __esm({
           });
         }
         if (characteristics.complexity === "high" && characteristics.hasAlternatives) {
-          combinations2.push({
+          combinations.push({
             modes: ["recursive" /* RECURSIVE */, "optimization" /* OPTIMIZATION */],
             sequence: "hybrid",
             rationale: "Decompose problem recursively, optimize at each level",
@@ -1191,7 +1191,7 @@ var init_recommendations = __esm({
           });
         }
         if (characteristics.uncertainty === "high" && characteristics.requiresQuantification) {
-          combinations2.push({
+          combinations.push({
             modes: ["stochastic" /* STOCHASTIC */, "bayesian" /* BAYESIAN */],
             sequence: "parallel",
             rationale: "Model random processes while updating beliefs probabilistically",
@@ -1207,7 +1207,7 @@ var init_recommendations = __esm({
           });
         }
         if (characteristics.domain === "computer science" && characteristics.requiresProof) {
-          combinations2.push({
+          combinations.push({
             modes: ["computability" /* COMPUTABILITY */, "formallogic" /* FORMALLOGIC */],
             sequence: "hybrid",
             rationale: "Analyze computational limits with formal logical proofs",
@@ -1223,7 +1223,7 @@ var init_recommendations = __esm({
           });
         }
         if (characteristics.domain === "security" && characteristics.uncertainty === "high") {
-          combinations2.push({
+          combinations.push({
             modes: ["cryptanalytic" /* CRYPTANALYTIC */, "stochastic" /* STOCHASTIC */],
             sequence: "parallel",
             rationale: "Analyze cryptographic systems with probabilistic attack modeling",
@@ -1239,7 +1239,7 @@ var init_recommendations = __esm({
           });
         }
         if (characteristics.complexity === "high" && (characteristics.multiAgent || characteristics.timeDependent)) {
-          combinations2.push({
+          combinations.push({
             modes: ["systemsthinking" /* SYSTEMSTHINKING */, "engineering" /* ENGINEERING */],
             sequence: "sequential",
             rationale: "Understand system dynamics holistically, then engineer solutions",
@@ -1255,7 +1255,7 @@ var init_recommendations = __esm({
           });
         }
         if (characteristics.hasAlternatives && characteristics.uncertainty === "high") {
-          combinations2.push({
+          combinations.push({
             modes: ["modal" /* MODAL */, "counterfactual" /* COUNTERFACTUAL */],
             sequence: "parallel",
             rationale: "Analyze possible worlds and counterfactual scenarios together",
@@ -1271,7 +1271,7 @@ var init_recommendations = __esm({
           });
         }
         if (characteristics.complexity === "high" && characteristics.hasAlternatives) {
-          combinations2.push({
+          combinations.push({
             modes: ["metareasoning" /* METAREASONING */, "optimization" /* OPTIMIZATION */],
             sequence: "hybrid",
             rationale: "Monitor reasoning strategies and optimize approach selection",
@@ -1287,7 +1287,7 @@ var init_recommendations = __esm({
           });
         }
         if (characteristics.requiresExplanation && characteristics.hasAlternatives) {
-          combinations2.push({
+          combinations.push({
             modes: [
               "metareasoning" /* METAREASONING */,
               "formallogic" /* FORMALLOGIC */,
@@ -1309,7 +1309,7 @@ var init_recommendations = __esm({
           });
         }
         if (characteristics.hasAlternatives && characteristics.uncertainty !== "low") {
-          combinations2.push({
+          combinations.push({
             modes: ["metareasoning" /* METAREASONING */, "counterfactual" /* COUNTERFACTUAL */],
             sequence: "parallel",
             rationale: "Self-reflect on reasoning while exploring alternative scenarios to counter biases",
@@ -1325,7 +1325,7 @@ var init_recommendations = __esm({
           });
         }
         if (characteristics.domain === "computer science" && characteristics.requiresProof) {
-          combinations2.push({
+          combinations.push({
             modes: ["algorithmic" /* ALGORITHMIC */, "computability" /* COMPUTABILITY */],
             sequence: "hybrid",
             rationale: "Combine algorithm design with computability analysis for theoretical completeness",
@@ -1341,7 +1341,7 @@ var init_recommendations = __esm({
           });
         }
         if (characteristics.hasAlternatives && characteristics.requiresQuantification) {
-          combinations2.push({
+          combinations.push({
             modes: ["algorithmic" /* ALGORITHMIC */, "optimization" /* OPTIMIZATION */],
             sequence: "sequential",
             rationale: "Design algorithm first, then optimize for performance",
@@ -1357,7 +1357,7 @@ var init_recommendations = __esm({
           });
         }
         if (characteristics.requiresProof && characteristics.domain !== "philosophy") {
-          combinations2.push({
+          combinations.push({
             modes: ["algorithmic" /* ALGORITHMIC */, "mathematics" /* MATHEMATICS */],
             sequence: "hybrid",
             rationale: "Combine algorithm design with mathematical proof techniques",
@@ -1373,7 +1373,7 @@ var init_recommendations = __esm({
           });
         }
         if (characteristics.complexity === "high" && characteristics.hasAlternatives) {
-          combinations2.push({
+          combinations.push({
             modes: ["algorithmic" /* ALGORITHMIC */, "recursive" /* RECURSIVE */],
             sequence: "parallel",
             rationale: "Apply divide-and-conquer paradigm with recursive decomposition",
@@ -1389,7 +1389,7 @@ var init_recommendations = __esm({
           });
         }
         if (characteristics.uncertainty !== "low" && characteristics.requiresQuantification) {
-          combinations2.push({
+          combinations.push({
             modes: ["algorithmic" /* ALGORITHMIC */, "stochastic" /* STOCHASTIC */],
             sequence: "parallel",
             rationale: "Design randomized algorithms with probabilistic analysis",
@@ -1405,7 +1405,7 @@ var init_recommendations = __esm({
           });
         }
         if (characteristics.domain === "research" || characteristics.domain === "academic") {
-          combinations2.push({
+          combinations.push({
             modes: ["synthesis" /* SYNTHESIS */, "critique" /* CRITIQUE */],
             sequence: "sequential",
             rationale: "Synthesize literature first, then critically evaluate the synthesized findings",
@@ -1421,7 +1421,7 @@ var init_recommendations = __esm({
           });
         }
         if (characteristics.hasIncompleteInfo && characteristics.requiresExplanation) {
-          combinations2.push({
+          combinations.push({
             modes: ["synthesis" /* SYNTHESIS */, "analysis" /* ANALYSIS */],
             sequence: "hybrid",
             rationale: "Combine literature synthesis with qualitative analysis methods",
@@ -1434,7 +1434,7 @@ var init_recommendations = __esm({
           });
         }
         if (characteristics.requiresExplanation && characteristics.hasAlternatives) {
-          combinations2.push({
+          combinations.push({
             modes: ["argumentation" /* ARGUMENTATION */, "critique" /* CRITIQUE */],
             sequence: "parallel",
             rationale: "Build arguments while critically evaluating opposing views",
@@ -1450,7 +1450,7 @@ var init_recommendations = __esm({
           });
         }
         if (characteristics.requiresProof && characteristics.requiresExplanation) {
-          combinations2.push({
+          combinations.push({
             modes: ["argumentation" /* ARGUMENTATION */, "deductive" /* DEDUCTIVE */],
             sequence: "hybrid",
             rationale: "Combine Toulmin argumentation with deductive logical rigor",
@@ -1463,7 +1463,7 @@ var init_recommendations = __esm({
           });
         }
         if (characteristics.hasIncompleteInfo && !characteristics.requiresProof) {
-          combinations2.push({
+          combinations.push({
             modes: ["analysis" /* ANALYSIS */, "inductive" /* INDUCTIVE */],
             sequence: "sequential",
             rationale: "Apply qualitative analysis then generalize through inductive reasoning",
@@ -1476,7 +1476,7 @@ var init_recommendations = __esm({
           });
         }
         if (characteristics.complexity === "high" && characteristics.requiresExplanation) {
-          combinations2.push({
+          combinations.push({
             modes: ["critique" /* CRITIQUE */, "metareasoning" /* METAREASONING */],
             sequence: "parallel",
             rationale: "Critically analyze while monitoring own biases and reasoning quality",
@@ -1492,7 +1492,7 @@ var init_recommendations = __esm({
           });
         }
         if (characteristics.requiresQuantification && characteristics.hasIncompleteInfo) {
-          combinations2.push({
+          combinations.push({
             modes: ["synthesis" /* SYNTHESIS */, "bayesian" /* BAYESIAN */],
             sequence: "hybrid",
             rationale: "Synthesize literature while quantifying evidence strength",
@@ -1504,7 +1504,7 @@ var init_recommendations = __esm({
             synergies: ["Synthesis gathers evidence", "Bayesian weights findings"]
           });
         }
-        return combinations2;
+        return combinations;
       }
       /**
        * Get a simple mode recommendation based on a few key characteristics
@@ -2411,18 +2411,6 @@ var init_GenericModeHandler = __esm({
         return validationSuccess(warnings);
       }
       /**
-       * Get mode-specific enhancements
-       *
-       * The generic handler returns minimal enhancements.
-       * Specialized handlers can provide richer context.
-       */
-      getEnhancements(thought) {
-        return {
-          suggestions: [],
-          relatedModes: this.getRelatedModes(thought.mode)
-        };
-      }
-      /**
        * Get mode status information
        */
       getModeStatus() {
@@ -2433,137 +2421,6 @@ var init_GenericModeHandler = __esm({
           // GenericHandler is not specialized
           note: isFullyImplemented(this.mode) ? void 0 : "This mode is experimental with limited runtime implementation"
         };
-      }
-      /**
-       * Get related modes for suggestions
-       */
-      getRelatedModes(mode) {
-        const relatedModes = {
-          ["sequential" /* SEQUENTIAL */]: ["hybrid" /* HYBRID */, "shannon" /* SHANNON */],
-          ["shannon" /* SHANNON */]: [
-            "sequential" /* SEQUENTIAL */,
-            "mathematics" /* MATHEMATICS */
-          ],
-          ["mathematics" /* MATHEMATICS */]: [
-            "physics" /* PHYSICS */,
-            "algorithmic" /* ALGORITHMIC */
-          ],
-          ["physics" /* PHYSICS */]: [
-            "mathematics" /* MATHEMATICS */,
-            "engineering" /* ENGINEERING */
-          ],
-          ["hybrid" /* HYBRID */]: [
-            "sequential" /* SEQUENTIAL */,
-            "metareasoning" /* METAREASONING */
-          ],
-          ["causal" /* CAUSAL */]: [
-            "bayesian" /* BAYESIAN */,
-            "counterfactual" /* COUNTERFACTUAL */
-          ],
-          ["bayesian" /* BAYESIAN */]: ["causal" /* CAUSAL */, "evidential" /* EVIDENTIAL */],
-          ["inductive" /* INDUCTIVE */]: [
-            "deductive" /* DEDUCTIVE */,
-            "abductive" /* ABDUCTIVE */
-          ],
-          ["deductive" /* DEDUCTIVE */]: [
-            "inductive" /* INDUCTIVE */,
-            "formallogic" /* FORMALLOGIC */
-          ],
-          ["abductive" /* ABDUCTIVE */]: ["inductive" /* INDUCTIVE */, "causal" /* CAUSAL */],
-          ["counterfactual" /* COUNTERFACTUAL */]: [
-            "causal" /* CAUSAL */,
-            "gametheory" /* GAMETHEORY */
-          ],
-          ["analogical" /* ANALOGICAL */]: [
-            "inductive" /* INDUCTIVE */,
-            "firstprinciples" /* FIRSTPRINCIPLES */
-          ],
-          ["temporal" /* TEMPORAL */]: ["causal" /* CAUSAL */, "sequential" /* SEQUENTIAL */],
-          ["historical" /* HISTORICAL */]: [
-            "temporal" /* TEMPORAL */,
-            "causal" /* CAUSAL */,
-            "synthesis" /* SYNTHESIS */
-          ],
-          ["gametheory" /* GAMETHEORY */]: [
-            "optimization" /* OPTIMIZATION */,
-            "counterfactual" /* COUNTERFACTUAL */
-          ],
-          ["evidential" /* EVIDENTIAL */]: [
-            "bayesian" /* BAYESIAN */,
-            "scientificmethod" /* SCIENTIFICMETHOD */
-          ],
-          ["firstprinciples" /* FIRSTPRINCIPLES */]: [
-            "deductive" /* DEDUCTIVE */,
-            "analogical" /* ANALOGICAL */
-          ],
-          ["systemsthinking" /* SYSTEMSTHINKING */]: [
-            "causal" /* CAUSAL */,
-            "optimization" /* OPTIMIZATION */
-          ],
-          ["scientificmethod" /* SCIENTIFICMETHOD */]: [
-            "evidential" /* EVIDENTIAL */,
-            "synthesis" /* SYNTHESIS */
-          ],
-          ["formallogic" /* FORMALLOGIC */]: [
-            "deductive" /* DEDUCTIVE */,
-            "mathematics" /* MATHEMATICS */
-          ],
-          ["metareasoning" /* METAREASONING */]: [
-            "hybrid" /* HYBRID */,
-            "critique" /* CRITIQUE */
-          ],
-          ["recursive" /* RECURSIVE */]: [
-            "algorithmic" /* ALGORITHMIC */,
-            "mathematics" /* MATHEMATICS */
-          ],
-          ["modal" /* MODAL */]: [
-            "formallogic" /* FORMALLOGIC */,
-            "counterfactual" /* COUNTERFACTUAL */
-          ],
-          ["stochastic" /* STOCHASTIC */]: [
-            "bayesian" /* BAYESIAN */,
-            "optimization" /* OPTIMIZATION */
-          ],
-          ["constraint" /* CONSTRAINT */]: [
-            "optimization" /* OPTIMIZATION */,
-            "formallogic" /* FORMALLOGIC */
-          ],
-          ["optimization" /* OPTIMIZATION */]: [
-            "constraint" /* CONSTRAINT */,
-            "gametheory" /* GAMETHEORY */
-          ],
-          ["engineering" /* ENGINEERING */]: [
-            "optimization" /* OPTIMIZATION */,
-            "systemsthinking" /* SYSTEMSTHINKING */
-          ],
-          ["computability" /* COMPUTABILITY */]: [
-            "algorithmic" /* ALGORITHMIC */,
-            "formallogic" /* FORMALLOGIC */
-          ],
-          ["cryptanalytic" /* CRYPTANALYTIC */]: [
-            "bayesian" /* BAYESIAN */,
-            "algorithmic" /* ALGORITHMIC */
-          ],
-          ["algorithmic" /* ALGORITHMIC */]: [
-            "mathematics" /* MATHEMATICS */,
-            "optimization" /* OPTIMIZATION */
-          ],
-          ["synthesis" /* SYNTHESIS */]: ["critique" /* CRITIQUE */, "analysis" /* ANALYSIS */],
-          ["argumentation" /* ARGUMENTATION */]: [
-            "critique" /* CRITIQUE */,
-            "formallogic" /* FORMALLOGIC */
-          ],
-          ["critique" /* CRITIQUE */]: [
-            "argumentation" /* ARGUMENTATION */,
-            "synthesis" /* SYNTHESIS */
-          ],
-          ["analysis" /* ANALYSIS */]: [
-            "synthesis" /* SYNTHESIS */,
-            "scientificmethod" /* SCIENTIFICMETHOD */
-          ],
-          ["custom" /* CUSTOM */]: ["hybrid" /* HYBRID */]
-        };
-        return relatedModes[mode] || ["hybrid" /* HYBRID */];
       }
       /**
        * Get default mode name
@@ -2744,74 +2601,6 @@ var init_SequentialHandler = __esm({
         return validationSuccess(warnings);
       }
       /**
-       * Get sequential-specific enhancements
-       */
-      getEnhancements(thought) {
-        const enhancements = {
-          suggestions: [],
-          relatedModes: [
-            "hybrid" /* HYBRID */,
-            "shannon" /* SHANNON */,
-            "metareasoning" /* METAREASONING */
-          ],
-          guidingQuestions: [],
-          warnings: [],
-          metrics: {
-            thoughtNumber: thought.thoughtNumber,
-            totalThoughts: thought.totalThoughts,
-            progress: thought.thoughtNumber / thought.totalThoughts
-          },
-          mentalModels: [
-            "Iterative Refinement",
-            "Step-by-Step Analysis",
-            "Progressive Elaboration"
-          ]
-        };
-        const progress = thought.thoughtNumber / thought.totalThoughts;
-        if (progress < 0.3) {
-          enhancements.guidingQuestions.push(
-            "What are the key elements to explore in this problem?"
-          );
-          enhancements.suggestions.push(
-            "Focus on understanding the problem space before diving into solutions"
-          );
-        } else if (progress < 0.7) {
-          enhancements.guidingQuestions.push(
-            "Are there alternative approaches worth considering?"
-          );
-          if (!thought.branchId) {
-            enhancements.suggestions.push(
-              "Consider branching to explore alternative reasoning paths"
-            );
-          }
-        } else {
-          enhancements.guidingQuestions.push(
-            "What conclusions can be drawn from the reasoning so far?"
-          );
-          enhancements.suggestions.push(
-            "Start synthesizing findings into actionable conclusions"
-          );
-        }
-        if (thought.isRevision) {
-          enhancements.metrics.isRevision = 1;
-          if (!thought.revisionReason) {
-            enhancements.warnings.push(
-              "This revision lacks a documented reason - consider adding one for clarity"
-            );
-          }
-        }
-        if (thought.branchId) {
-          enhancements.metrics.hasBranch = 1;
-          enhancements.suggestions.push(
-            `Currently on branch: ${thought.branchId}`
-          );
-        }
-        if (thought.dependencies && thought.dependencies.length > 0) {
-          enhancements.metrics.dependencyCount = thought.dependencies.length;
-        }
-        return enhancements;
-      }
-      /**
        * Check if this handler supports a specific thought type
        */
       supportsThoughtType(thoughtType) {
@@ -2951,124 +2740,6 @@ var init_ShannonHandler = __esm({
           return validationFailure(errors, warnings);
         }
         return validationSuccess(warnings);
-      }
-      /**
-       * Get Shannon-specific enhancements
-       */
-      getEnhancements(thought) {
-        const enhancements = {
-          suggestions: [],
-          relatedModes: [
-            "sequential" /* SEQUENTIAL */,
-            "mathematics" /* MATHEMATICS */,
-            "engineering" /* ENGINEERING */
-          ],
-          guidingQuestions: [],
-          warnings: [],
-          metrics: {
-            stageIndex: STAGE_ORDER.indexOf(thought.stage),
-            uncertainty: thought.uncertainty,
-            dependencyCount: thought.dependencies?.length || 0,
-            assumptionCount: thought.assumptions?.length || 0
-          },
-          mentalModels: [
-            "Shannon's Problem-Solving",
-            "Systematic Decomposition",
-            "Constraint-Based Design",
-            "Proof-First Development"
-          ]
-        };
-        switch (thought.stage) {
-          case "problem_definition" /* PROBLEM_DEFINITION */:
-            enhancements.guidingQuestions.push(
-              "What is the essential problem we are trying to solve?",
-              "What would a solution look like?",
-              "What are the inputs and outputs?"
-            );
-            enhancements.suggestions.push(
-              "Focus on clearly stating what success looks like before moving to constraints"
-            );
-            break;
-          case "constraints" /* CONSTRAINTS */:
-            enhancements.guidingQuestions.push(
-              "What are the hard constraints that cannot be violated?",
-              "What are the soft constraints we should optimize for?",
-              "Are there any hidden constraints we might be missing?"
-            );
-            enhancements.suggestions.push(
-              "Document all constraints explicitly - implicit constraints often cause problems later"
-            );
-            break;
-          case "model" /* MODEL */:
-            enhancements.guidingQuestions.push(
-              "Does the model capture all essential aspects of the problem?",
-              "Is the model simple enough to reason about formally?",
-              "What assumptions does the model make?"
-            );
-            enhancements.suggestions.push(
-              "Consider creating multiple models and comparing their trade-offs"
-            );
-            break;
-          case "proof" /* PROOF */:
-            enhancements.guidingQuestions.push(
-              "What property are we trying to prove?",
-              "What technique is most appropriate for this proof?",
-              "Are there edge cases we need to handle?"
-            );
-            enhancements.suggestions.push(
-              "Start with the simplest case and build up to the general proof"
-            );
-            enhancements.relatedModes = [
-              "mathematics" /* MATHEMATICS */,
-              "formallogic" /* FORMALLOGIC */,
-              "deductive" /* DEDUCTIVE */
-            ];
-            break;
-          case "implementation" /* IMPLEMENTATION */:
-            enhancements.guidingQuestions.push(
-              "How does the implementation map to the formal model?",
-              "What practical constraints affect the implementation?",
-              "How will we verify the implementation matches the proof?"
-            );
-            enhancements.suggestions.push(
-              "Create a clear mapping between model elements and implementation components"
-            );
-            enhancements.relatedModes = [
-              "engineering" /* ENGINEERING */,
-              "algorithmic" /* ALGORITHMIC */
-            ];
-            break;
-        }
-        if (thought.uncertainty > 0.7) {
-          enhancements.warnings.push(
-            "High uncertainty detected - consider revisiting assumptions or gathering more information"
-          );
-        } else if (thought.uncertainty < 0.2) {
-          enhancements.suggestions.push(
-            "Low uncertainty suggests good progress - consider moving to the next stage"
-          );
-        }
-        if (thought.confidenceFactors) {
-          const cf = thought.confidenceFactors;
-          enhancements.metrics.dataQuality = cf.dataQuality;
-          enhancements.metrics.methodologyRobustness = cf.methodologyRobustness;
-          enhancements.metrics.assumptionValidity = cf.assumptionValidity;
-          const avgConfidence = (cf.dataQuality + cf.methodologyRobustness + cf.assumptionValidity) / 3;
-          enhancements.metrics.overallConfidence = avgConfidence;
-          if (cf.assumptionValidity < 0.5) {
-            enhancements.warnings.push(
-              "Low assumption validity - validate assumptions before proceeding"
-            );
-          }
-        }
-        if (thought.alternativeApproaches && thought.alternativeApproaches.length > 0) {
-          enhancements.metrics.alternativeCount = thought.alternativeApproaches.length;
-        } else if (thought.stage !== "implementation" /* IMPLEMENTATION */) {
-          enhancements.suggestions.push(
-            "Consider documenting alternative approaches for comparison"
-          );
-        }
-        return enhancements;
       }
       /**
        * Check if this handler supports a specific thought type
@@ -3227,143 +2898,6 @@ var init_MathematicsHandler = __esm({
           return validationFailure(errors, warnings);
         }
         return validationSuccess(warnings);
-      }
-      /**
-       * Get mathematics-specific enhancements
-       */
-      getEnhancements(thought) {
-        const enhancements = {
-          suggestions: [],
-          relatedModes: [
-            "physics" /* PHYSICS */,
-            "formallogic" /* FORMALLOGIC */,
-            "deductive" /* DEDUCTIVE */
-          ],
-          guidingQuestions: [],
-          warnings: [],
-          metrics: {
-            dependencyCount: thought.dependencies?.length || 0,
-            assumptionCount: thought.assumptions?.length || 0,
-            uncertainty: thought.uncertainty
-          },
-          mentalModels: [
-            "Axiomatic Reasoning",
-            "Proof by Induction",
-            "Proof by Contradiction",
-            "Constructive Proof",
-            "Symbolic Manipulation"
-          ]
-        };
-        switch (thought.thoughtType) {
-          case "axiom_definition":
-            enhancements.guidingQuestions.push(
-              "Is this axiom consistent with existing axioms?",
-              "Is this axiom independent from other axioms?"
-            );
-            break;
-          case "theorem_statement":
-            enhancements.guidingQuestions.push(
-              "What is the simplest case of this theorem?",
-              "Are there known counterexamples to consider?"
-            );
-            enhancements.suggestions.push(
-              "State the theorem precisely with all quantifiers explicit"
-            );
-            break;
-          case "proof_construction":
-            if (thought.proofStrategy) {
-              enhancements.suggestions.push(
-                `Using ${thought.proofStrategy.type} proof strategy`
-              );
-              if (thought.proofStrategy.completeness < 0.5) {
-                enhancements.warnings.push(
-                  "Proof is less than 50% complete - continue developing steps"
-                );
-              }
-            }
-            enhancements.guidingQuestions.push(
-              "What is the key insight that makes this proof work?"
-            );
-            break;
-          case "lemma_derivation":
-            enhancements.suggestions.push(
-              "Ensure the lemma is general enough to be reusable"
-            );
-            enhancements.guidingQuestions.push(
-              "Is this lemma necessary, or can it be simplified?"
-            );
-            break;
-          case "counterexample":
-            enhancements.guidingQuestions.push(
-              "Does this counterexample apply to the general case?",
-              "What conditions would make the original statement true?"
-            );
-            break;
-          case "proof_decomposition":
-            enhancements.relatedModes = [
-              "algorithmic" /* ALGORITHMIC */,
-              "formallogic" /* FORMALLOGIC */
-            ];
-            enhancements.suggestions.push(
-              "Break the proof into atomic, independently verifiable steps"
-            );
-            break;
-          case "consistency_check":
-            enhancements.guidingQuestions.push(
-              "Are there any hidden assumptions?",
-              "Do all definitions agree with standard usage?"
-            );
-            break;
-          case "gap_identification":
-            enhancements.suggestions.push(
-              "Document each gap with its severity and suggested fix"
-            );
-            break;
-        }
-        if (thought.mathematicalModel) {
-          enhancements.metrics.hasModel = 1;
-          if (thought.mathematicalModel.validated) {
-            enhancements.metrics.modelValidated = 1;
-          } else {
-            enhancements.suggestions.push(
-              "Consider validating the mathematical model"
-            );
-          }
-        }
-        if (thought.proofStrategy) {
-          enhancements.metrics.proofType = thought.proofStrategy.type;
-          enhancements.metrics.proofCompleteness = thought.proofStrategy.completeness;
-          if (thought.proofStrategy.type === "induction") {
-            if (!thought.proofStrategy.baseCase) {
-              enhancements.warnings.push("Induction proof missing base case");
-            }
-            if (!thought.proofStrategy.inductiveStep) {
-              enhancements.warnings.push("Induction proof missing inductive step");
-            }
-          }
-        }
-        if (thought.decomposition) {
-          enhancements.metrics.atomCount = thought.decomposition.atomCount;
-          enhancements.metrics.completeness = thought.decomposition.completeness;
-          enhancements.metrics.rigorLevel = thought.decomposition.rigorLevel;
-        }
-        if (thought.consistencyReport) {
-          if (!thought.consistencyReport.isConsistent) {
-            enhancements.warnings.push(
-              `Inconsistency detected: ${thought.consistencyReport.inconsistencies.length} issue(s)`
-            );
-          }
-          enhancements.metrics.consistencyScore = thought.consistencyReport.overallScore;
-        }
-        if (thought.gapAnalysis) {
-          if (thought.gapAnalysis.gaps.length > 0) {
-            enhancements.warnings.push(
-              `${thought.gapAnalysis.gaps.length} gap(s) identified in reasoning`
-            );
-          }
-          enhancements.metrics.gapCount = thought.gapAnalysis.gaps.length;
-        }
-        return enhancements;
       }
       /** The thought types this handler accepts. */
       supportedThoughtTypes = VALID_THOUGHT_TYPES2;
@@ -3588,143 +3122,6 @@ var init_PhysicsHandler = __esm({
           return validationFailure(errors, warnings);
         }
         return validationSuccess(warnings);
-      }
-      /**
-       * Get physics-specific enhancements
-       */
-      getEnhancements(thought) {
-        const enhancements = {
-          suggestions: [],
-          relatedModes: [
-            "mathematics" /* MATHEMATICS */,
-            "engineering" /* ENGINEERING */,
-            "systemsthinking" /* SYSTEMSTHINKING */
-          ],
-          guidingQuestions: [],
-          warnings: [],
-          metrics: {
-            dependencyCount: thought.dependencies?.length || 0,
-            assumptionCount: thought.assumptions?.length || 0,
-            uncertainty: thought.uncertainty
-          },
-          mentalModels: [
-            "Tensor Analysis",
-            "Conservation Principles",
-            "Symmetry and Invariance",
-            "Dimensional Analysis",
-            "Lagrangian Mechanics"
-          ]
-        };
-        switch (thought.thoughtType) {
-          case "symmetry_analysis":
-            enhancements.guidingQuestions.push(
-              "What symmetries are present in the system?",
-              "What conservation laws follow from these symmetries (Noether)?"
-            );
-            enhancements.suggestions.push(
-              "Apply Noether's theorem to derive conservation laws from symmetries"
-            );
-            break;
-          case "gauge_theory":
-            enhancements.guidingQuestions.push(
-              "What is the gauge group?",
-              "What are the gauge fields and their transformations?"
-            );
-            enhancements.relatedModes = [
-              "mathematics" /* MATHEMATICS */,
-              "formallogic" /* FORMALLOGIC */
-            ];
-            break;
-          case "field_equations":
-            enhancements.guidingQuestions.push(
-              "What are the sources in these field equations?",
-              "Are the equations linear or nonlinear?"
-            );
-            break;
-          case "lagrangian":
-            enhancements.guidingQuestions.push(
-              "What are the generalized coordinates?",
-              "Are there any constraints on the system?"
-            );
-            enhancements.suggestions.push(
-              "Derive equations of motion using Euler-Lagrange equations"
-            );
-            break;
-          case "hamiltonian":
-            enhancements.guidingQuestions.push(
-              "What are the canonical coordinates and momenta?",
-              "Is the Hamiltonian time-independent (energy conserved)?"
-            );
-            break;
-          case "conservation_law":
-            enhancements.guidingQuestions.push(
-              "What quantity is conserved?",
-              "What symmetry gives rise to this conservation law?"
-            );
-            enhancements.suggestions.push(
-              "Express the conservation law in both differential and integral forms"
-            );
-            break;
-          case "dimensional_analysis":
-            enhancements.guidingQuestions.push(
-              "What are the fundamental dimensions involved?",
-              "Are all terms dimensionally consistent?"
-            );
-            enhancements.suggestions.push(
-              "Use the Buckingham \u03C0 theorem for non-dimensionalization"
-            );
-            break;
-          case "tensor_formulation":
-            enhancements.guidingQuestions.push(
-              "What is the tensor rank and index structure?",
-              "Is the tensor covariant under the required transformations?"
-            );
-            break;
-          case "differential_geometry":
-            enhancements.guidingQuestions.push(
-              "What is the manifold structure?",
-              "What are the relevant curvature invariants?"
-            );
-            enhancements.relatedModes = ["mathematics" /* MATHEMATICS */];
-            break;
-        }
-        if (thought.tensorProperties) {
-          const tp = thought.tensorProperties;
-          enhancements.metrics.tensorRank = tp.rank[0] + tp.rank[1];
-          enhancements.metrics.symmetryCount = tp.symmetries?.length || 0;
-          enhancements.metrics.invariantCount = tp.invariants?.length || 0;
-          if (tp.symmetries && tp.symmetries.length > 0) {
-            enhancements.suggestions.push(
-              `Tensor has ${tp.symmetries.length} symmetr${tp.symmetries.length > 1 ? "ies" : "y"}: ${tp.symmetries.slice(0, 3).join(", ")}`
-            );
-          }
-        }
-        if (thought.physicalInterpretation) {
-          const pi = thought.physicalInterpretation;
-          enhancements.metrics.conservationLawCount = pi.conservationLaws?.length || 0;
-          if (pi.conservationLaws && pi.conservationLaws.length > 0) {
-            enhancements.suggestions.push(
-              `Conservation laws: ${pi.conservationLaws.join(", ")}`
-            );
-          }
-          if (pi.constraints && pi.constraints.length > 0) {
-            enhancements.metrics.constraintCount = pi.constraints.length;
-          }
-        }
-        if (thought.fieldTheoryContext) {
-          const ft = thought.fieldTheoryContext;
-          enhancements.metrics.fieldCount = ft.fields?.length || 0;
-          enhancements.metrics.interactionCount = ft.interactions?.length || 0;
-          if (ft.symmetryGroup) {
-            enhancements.suggestions.push(`Symmetry group: ${ft.symmetryGroup}`);
-          }
-        }
-        if (thought.uncertainty > 0.7) {
-          enhancements.warnings.push(
-            "High uncertainty - consider reviewing assumptions or adding constraints"
-          );
-        }
-        return enhancements;
       }
       /** The thought types this handler accepts. */
       supportedThoughtTypes = VALID_THOUGHT_TYPES3;
@@ -4105,142 +3502,6 @@ var init_HybridHandler = __esm({
         return validationSuccess(warnings);
       }
       /**
-       * Get hybrid-specific enhancements
-       */
-      getEnhancements(thought) {
-        const enhancements = {
-          suggestions: [],
-          relatedModes: thought.activeModes.filter(
-            (m) => m !== "hybrid" /* HYBRID */
-          ),
-          guidingQuestions: [],
-          warnings: [],
-          metrics: {
-            activeModeCount: thought.activeModes.length,
-            overallConfidence: thought.overallConfidence,
-            targetConfidence: TARGET_CONFIDENCE,
-            convergenceScore: thought.convergenceStatus.convergenceScore,
-            modesAgreeing: thought.convergenceStatus.modesAgreeing
-          },
-          mentalModels: [
-            "Convergent Validation",
-            "Multi-Modal Synthesis",
-            "Triangulation",
-            "Complementary Reasoning",
-            "Confidence Aggregation"
-          ]
-        };
-        enhancements.suggestions.push(
-          `Active modes: ${thought.activeModes.join(", ")}`
-        );
-        enhancements.suggestions.push(`Strategy: ${thought.synthesisStrategy}`);
-        const confidencePercent = (thought.overallConfidence * 100).toFixed(1);
-        const targetPercent = (TARGET_CONFIDENCE * 100).toFixed(0);
-        enhancements.suggestions.push(
-          `Confidence: ${confidencePercent}% / ${targetPercent}% target`
-        );
-        if (thought.convergenceStatus.achieved) {
-          enhancements.suggestions.push(
-            `Convergence achieved (${thought.convergenceStatus.modesAgreeing}/${thought.convergenceStatus.totalModes} modes agree)`
-          );
-        } else {
-          enhancements.warnings.push(
-            `Convergence not yet achieved (${thought.convergenceStatus.modesAgreeing}/${thought.convergenceStatus.totalModes} modes agree)`
-          );
-        }
-        for (const contrib of thought.modeContributions) {
-          if (contrib.confidence > 0.7) {
-            enhancements.suggestions.push(
-              `${contrib.mode}: high confidence (${(contrib.confidence * 100).toFixed(0)}%)`
-            );
-          } else if (contrib.confidence < 0.4) {
-            enhancements.warnings.push(
-              `${contrib.mode}: low confidence (${(contrib.confidence * 100).toFixed(0)}%)`
-            );
-          }
-        }
-        switch (thought.thoughtType) {
-          case "mode_selection":
-            enhancements.guidingQuestions.push(
-              "Which modes are most relevant for this problem?",
-              "Are there complementary reasoning approaches to combine?",
-              "What are the problem characteristics?"
-            );
-            if (thought.selectedRecommendations) {
-              for (const rec of thought.selectedRecommendations.slice(0, 3)) {
-                enhancements.suggestions.push(
-                  `Recommended: ${rec.mode} (score: ${(rec.score * 100).toFixed(0)}%)`
-                );
-              }
-            }
-            break;
-          case "parallel_analysis":
-            enhancements.guidingQuestions.push(
-              "What does each mode contribute?",
-              "Are there conflicting conclusions?",
-              "Which mode has the strongest evidence?"
-            );
-            break;
-          case "sequential_analysis":
-            enhancements.guidingQuestions.push(
-              "What order should modes be applied?",
-              "How does each mode build on previous insights?",
-              "Are there dependencies between modes?"
-            );
-            break;
-          case "convergence_check":
-            enhancements.guidingQuestions.push(
-              "Do multiple modes reach the same conclusion?",
-              "Where do the modes disagree?",
-              "What would increase confidence?"
-            );
-            break;
-          case "synthesis":
-            enhancements.guidingQuestions.push(
-              "How can insights be combined?",
-              "What is the synthesized conclusion?",
-              "Does the synthesis preserve key insights from each mode?"
-            );
-            break;
-          case "confidence_assessment":
-            enhancements.guidingQuestions.push(
-              "What is the overall confidence level?",
-              "Which mode contributes most to confidence?",
-              "Are there gaps that reduce confidence?"
-            );
-            break;
-          case "mode_switching":
-            enhancements.guidingQuestions.push(
-              "Should we add or remove a mode?",
-              "Is the current combination optimal?",
-              "What would improve the analysis?"
-            );
-            break;
-        }
-        if (thought.synthesisStrategy === "parallel") {
-          enhancements.mentalModels.push("Independence", "Ensemble Methods");
-        } else if (thought.synthesisStrategy === "sequential") {
-          enhancements.mentalModels.push("Bayesian Updating", "Evidence Chain");
-        } else if (thought.synthesisStrategy === "weighted") {
-          enhancements.mentalModels.push("Expert Aggregation", "Delphi Method");
-        }
-        if (thought.overallConfidence < TARGET_CONFIDENCE) {
-          const gap = TARGET_CONFIDENCE - thought.overallConfidence;
-          if (gap > 0.2) {
-            enhancements.suggestions.push(
-              "Consider adding another complementary mode"
-            );
-          } else if (gap > 0.1) {
-            enhancements.suggestions.push("Focus on resolving mode disagreements");
-          } else {
-            enhancements.suggestions.push(
-              "Strengthen evidence in highest-contributing mode"
-            );
-          }
-        }
-        return enhancements;
-      }
-      /**
        * Check if this handler supports a specific thought type
        */
       supportsThoughtType(thoughtType) {
@@ -4513,106 +3774,6 @@ var init_InductiveHandler = __esm({
         return validationSuccess(warnings);
       }
       /**
-       * Get inductive-specific enhancements
-       */
-      getEnhancements(thought) {
-        const enhancements = {
-          suggestions: [],
-          relatedModes: [
-            "deductive" /* DEDUCTIVE */,
-            "abductive" /* ABDUCTIVE */,
-            "scientificmethod" /* SCIENTIFICMETHOD */
-          ],
-          guidingQuestions: [],
-          warnings: [],
-          metrics: {
-            observationCount: thought.observations?.length || 0,
-            confidence: thought.confidence,
-            counterexampleCount: thought.counterexamples?.length || 0
-          },
-          mentalModels: [
-            "Pattern Recognition",
-            "Enumeration Induction",
-            "Statistical Generalization",
-            "Analogical Reasoning",
-            "Mill's Methods"
-          ]
-        };
-        const obsCount = thought.observations?.length || 0;
-        const counterCount = thought.counterexamples?.length || 0;
-        if (obsCount === 0) {
-          enhancements.suggestions.push(
-            "Start by collecting specific observations or examples"
-          );
-          enhancements.guidingQuestions.push(
-            "What specific instances or cases have you observed?"
-          );
-        } else if (obsCount < 5) {
-          enhancements.suggestions.push(
-            "Consider gathering more observations to strengthen the induction"
-          );
-          enhancements.guidingQuestions.push(
-            "Are there other examples that could confirm or challenge the pattern?"
-          );
-        }
-        if (obsCount >= 3 && !thought.pattern) {
-          enhancements.suggestions.push(
-            "Look for common features or relationships among observations"
-          );
-          enhancements.guidingQuestions.push(
-            "What do all these observations have in common?"
-          );
-        }
-        if (thought.pattern && !thought.generalization) {
-          enhancements.suggestions.push(
-            "Formulate a general principle from the identified pattern"
-          );
-          enhancements.guidingQuestions.push(
-            "What general rule or principle does this pattern suggest?"
-          );
-        }
-        if (counterCount > 0) {
-          enhancements.warnings.push(
-            `${counterCount} counterexample(s) exist - consider refining the generalization`
-          );
-          enhancements.guidingQuestions.push(
-            "Can the generalization be modified to account for counterexamples?"
-          );
-          const suggestedConfidence = Math.max(
-            0.3,
-            thought.confidence - counterCount * 0.1
-          );
-          if (thought.confidence > suggestedConfidence + 0.2) {
-            enhancements.warnings.push(
-              `Consider lowering confidence given counterexamples (suggested: ${suggestedConfidence.toFixed(2)})`
-            );
-          }
-        }
-        if (thought.confidence > 0.9 && obsCount < 10) {
-          enhancements.warnings.push(
-            "Very high confidence with limited sample size - consider more evidence"
-          );
-        } else if (thought.confidence < 0.3 && obsCount > 10 && counterCount === 0) {
-          enhancements.suggestions.push(
-            "Low confidence despite good sample size and no counterexamples - pattern may be stronger than assessed"
-          );
-        }
-        if (thought.sampleSize) {
-          enhancements.metrics.sampleSize = thought.sampleSize;
-          if (thought.sampleSize >= 30) {
-            enhancements.suggestions.push(
-              "Sample size sufficient for statistical analysis - consider calculating significance"
-            );
-          }
-        }
-        if (thought.generalization && thought.confidence > 0.7) {
-          enhancements.suggestions.push(
-            "Consider testing this generalization deductively on new cases"
-          );
-        }
-        return enhancements;
-      }
-      /**
        * Check if this handler supports a specific thought type
        */
       supportsThoughtType(thoughtType) {
@@ -4763,119 +3924,6 @@ var init_DeductiveHandler = __esm({
         return validationSuccess(warnings);
       }
       /**
-       * Get deductive-specific enhancements
-       */
-      getEnhancements(thought) {
-        const enhancements = {
-          suggestions: [],
-          relatedModes: [
-            "inductive" /* INDUCTIVE */,
-            "formallogic" /* FORMALLOGIC */,
-            "mathematics" /* MATHEMATICS */
-          ],
-          guidingQuestions: [],
-          warnings: [],
-          metrics: {
-            premiseCount: thought.premises?.length || 0,
-            isValid: thought.validityCheck ? 1 : 0,
-            isSound: thought.soundnessCheck ? 1 : 0
-          },
-          mentalModels: [
-            "Syllogistic Logic",
-            "Propositional Logic",
-            "Predicate Logic",
-            "Formal Proof",
-            "Logical Implication"
-          ]
-        };
-        const premiseCount = thought.premises?.length || 0;
-        if (premiseCount === 0) {
-          enhancements.suggestions.push(
-            "State the general principles or axioms from which to reason"
-          );
-          enhancements.guidingQuestions.push(
-            "What general truths or established facts can serve as premises?"
-          );
-        } else if (premiseCount === 1) {
-          enhancements.suggestions.push(
-            "Consider whether a second premise is needed for the inference"
-          );
-          enhancements.guidingQuestions.push(
-            "What additional premise connects this to the conclusion?"
-          );
-        }
-        if (!thought.conclusion && premiseCount >= 2) {
-          enhancements.suggestions.push(
-            "Derive the conclusion that logically follows from the premises"
-          );
-          enhancements.guidingQuestions.push(
-            "What necessarily follows from these premises?"
-          );
-        }
-        if (thought.logicForm) {
-          enhancements.metrics.logicForm = thought.logicForm;
-          enhancements.suggestions.push(
-            `Using ${thought.logicForm} argument form`
-          );
-          switch (thought.logicForm.toLowerCase().replace(/\s+/g, "_")) {
-            case "modus_ponens":
-              enhancements.suggestions.push("Structure: P \u2192 Q, P, therefore Q");
-              break;
-            case "modus_tollens":
-              enhancements.suggestions.push("Structure: P \u2192 Q, \xACQ, therefore \xACP");
-              break;
-            case "hypothetical_syllogism":
-              enhancements.suggestions.push(
-                "Structure: P \u2192 Q, Q \u2192 R, therefore P \u2192 R"
-              );
-              break;
-            case "disjunctive_syllogism":
-              enhancements.suggestions.push("Structure: P \u2228 Q, \xACP, therefore Q");
-              break;
-            case "reductio_ad_absurdum":
-              enhancements.suggestions.push(
-                "Assume the negation, derive a contradiction"
-              );
-              break;
-          }
-        }
-        if (thought.validityCheck) {
-          enhancements.suggestions.push(
-            "\u2713 Argument is logically valid - conclusion follows from premises"
-          );
-          if (thought.soundnessCheck) {
-            enhancements.suggestions.push(
-              "\u2713 Argument is sound - premises are true and conclusion follows"
-            );
-          } else if (thought.soundnessCheck === false) {
-            enhancements.warnings.push(
-              "Argument is valid but NOT sound - one or more premises may be false"
-            );
-            enhancements.guidingQuestions.push(
-              "Which premise(s) might be false or questionable?"
-            );
-          } else {
-            enhancements.guidingQuestions.push(
-              "Are all the premises actually true?"
-            );
-          }
-        } else if (thought.validityCheck === false) {
-          enhancements.warnings.push(
-            "Argument is NOT valid - conclusion does not follow from premises"
-          );
-          enhancements.guidingQuestions.push(
-            "What hidden premise would make this argument valid?",
-            "Is there a logical fallacy in the reasoning?"
-          );
-        }
-        if (thought.premises?.length >= 2 && thought.conclusion && !thought.validityCheck) {
-          enhancements.suggestions.push(
-            "Check for common fallacies: affirming the consequent, denying the antecedent"
-          );
-        }
-        return enhancements;
-      }
-      /**
        * Check if this handler supports a specific thought type
        */
       supportsThoughtType(thoughtType) {
@@ -4981,61 +4029,6 @@ var init_AbductiveHandler = __esm({
         return validationSuccess(warnings);
       }
       /**
-       * Get mode-specific enhancements
-       */
-      getEnhancements(thought) {
-        const enhancements = {
-          suggestions: [],
-          relatedModes: [
-            "inductive" /* INDUCTIVE */,
-            "bayesian" /* BAYESIAN */,
-            "causal" /* CAUSAL */
-          ],
-          metrics: {},
-          guidingQuestions: [],
-          mentalModels: [
-            "Occam's Razor - prefer simpler explanations",
-            "Inference to Best Explanation (IBE)",
-            "Peirce's abductive logic",
-            "Consilience of inductions"
-          ]
-        };
-        const hypotheses = thought.hypotheses || [];
-        const observations = thought.observations || [];
-        const evidence = thought.evidence || [];
-        enhancements.metrics = {
-          hypothesisCount: hypotheses.length,
-          observationCount: observations.length,
-          evidenceCount: evidence.length,
-          avgScore: this.calculateAverageScore(hypotheses),
-          parsimony: thought.evaluationCriteria?.parsimony || 0,
-          explanatoryPower: thought.evaluationCriteria?.explanatoryPower || 0
-        };
-        if (hypotheses.length < 2) {
-          enhancements.suggestions.push(
-            "Generate alternative hypotheses to compare explanatory power"
-          );
-        }
-        if (observations.length < 3) {
-          enhancements.suggestions.push(
-            "Gather more observations to differentiate between hypotheses"
-          );
-        }
-        if (evidence.length === 0) {
-          enhancements.suggestions.push(
-            "Collect evidence to support or refute hypotheses"
-          );
-        }
-        enhancements.guidingQuestions = [
-          "Which hypothesis best explains ALL observations?",
-          "Are there observations that rule out any hypothesis?",
-          "What additional evidence would differentiate the hypotheses?",
-          "Is the simplest explanation sufficient, or is complexity warranted?",
-          "Could multiple hypotheses be combined into a unified explanation?"
-        ];
-        return enhancements;
-      }
-      /**
        * Process raw observations into Observation[] format
        */
       processObservations(raw) {
@@ -5139,14 +4132,6 @@ var init_AbductiveHandler = __esm({
         return hypotheses.reduce((a, b) => a.score > b.score ? a : b);
       }
       /**
-       * Calculate average score across hypotheses
-       */
-      calculateAverageScore(hypotheses) {
-        if (hypotheses.length === 0) return 0;
-        const sum = hypotheses.reduce((acc, h) => acc + h.score, 0);
-        return sum / hypotheses.length;
-      }
-      /**
        * Get default evaluation criteria
        */
       getDefaultCriteria() {
@@ -5161,777 +4146,6 @@ var init_AbductiveHandler = __esm({
   }
 });
 
-// src/modes/causal/graph/algorithms/centrality.ts
-function buildAdjacencyList(graph, directed = true) {
-  const outgoing = /* @__PURE__ */ new Map();
-  const incoming = /* @__PURE__ */ new Map();
-  for (const node of graph.nodes) {
-    outgoing.set(node.id, []);
-    incoming.set(node.id, []);
-  }
-  for (const edge of graph.edges) {
-    outgoing.get(edge.from)?.push(edge.to);
-    incoming.get(edge.to)?.push(edge.from);
-    if (!directed || edge.type === "undirected" || edge.type === "bidirected") {
-      outgoing.get(edge.to)?.push(edge.from);
-      incoming.get(edge.from)?.push(edge.to);
-    }
-  }
-  return { outgoing, incoming };
-}
-function computeDegreeCentrality(graph, normalize = true) {
-  const { outgoing, incoming } = buildAdjacencyList(graph);
-  const n = graph.nodes.length;
-  const normFactor = normalize && n > 1 ? n - 1 : 1;
-  const degree = /* @__PURE__ */ new Map();
-  const inDegree = /* @__PURE__ */ new Map();
-  const outDegree = /* @__PURE__ */ new Map();
-  for (const node of graph.nodes) {
-    const outDeg = (outgoing.get(node.id) || []).length;
-    const inDeg = (incoming.get(node.id) || []).length;
-    outDegree.set(node.id, outDeg / normFactor);
-    inDegree.set(node.id, inDeg / normFactor);
-    degree.set(node.id, (outDeg + inDeg) / normFactor);
-  }
-  return { degree, inDegree, outDegree };
-}
-function computeBetweennessCentrality(graph, normalize = true) {
-  const { outgoing } = buildAdjacencyList(graph, false);
-  const n = graph.nodes.length;
-  const betweenness = /* @__PURE__ */ new Map();
-  for (const node of graph.nodes) {
-    betweenness.set(node.id, 0);
-  }
-  for (const s of graph.nodes) {
-    const stack = [];
-    const pred = /* @__PURE__ */ new Map();
-    const sigma = /* @__PURE__ */ new Map();
-    const dist = /* @__PURE__ */ new Map();
-    const delta = /* @__PURE__ */ new Map();
-    for (const v of graph.nodes) {
-      pred.set(v.id, []);
-      sigma.set(v.id, 0);
-      dist.set(v.id, -1);
-      delta.set(v.id, 0);
-    }
-    sigma.set(s.id, 1);
-    dist.set(s.id, 0);
-    const queue = [s.id];
-    while (queue.length > 0) {
-      const v = queue.shift();
-      stack.push(v);
-      for (const w of outgoing.get(v) || []) {
-        if (dist.get(w) < 0) {
-          dist.set(w, dist.get(v) + 1);
-          queue.push(w);
-        }
-        if (dist.get(w) === dist.get(v) + 1) {
-          sigma.set(w, sigma.get(w) + sigma.get(v));
-          pred.get(w).push(v);
-        }
-      }
-    }
-    while (stack.length > 0) {
-      const w = stack.pop();
-      for (const v of pred.get(w)) {
-        const contribution = sigma.get(v) / sigma.get(w) * (1 + delta.get(w));
-        delta.set(v, delta.get(v) + contribution);
-      }
-      if (w !== s.id) {
-        betweenness.set(w, betweenness.get(w) + delta.get(w));
-      }
-    }
-  }
-  if (normalize && n > 2) {
-    const normFactor = (n - 1) * (n - 2);
-    for (const [node, value] of betweenness) {
-      betweenness.set(node, value * 2 / normFactor);
-    }
-  }
-  return betweenness;
-}
-function computeClosenessCentrality(graph, normalize = true) {
-  const { outgoing } = buildAdjacencyList(graph, false);
-  const n = graph.nodes.length;
-  const closeness = /* @__PURE__ */ new Map();
-  for (const source of graph.nodes) {
-    const dist = /* @__PURE__ */ new Map();
-    for (const node of graph.nodes) {
-      dist.set(node.id, Infinity);
-    }
-    dist.set(source.id, 0);
-    const queue = [source.id];
-    while (queue.length > 0) {
-      const current = queue.shift();
-      for (const neighbor of outgoing.get(current) || []) {
-        if (dist.get(neighbor) === Infinity) {
-          dist.set(neighbor, dist.get(current) + 1);
-          queue.push(neighbor);
-        }
-      }
-    }
-    let totalDist = 0;
-    let reachable = 0;
-    for (const d of dist.values()) {
-      if (d !== Infinity && d > 0) {
-        totalDist += d;
-        reachable++;
-      }
-    }
-    if (reachable > 0 && totalDist > 0) {
-      const cc = reachable / totalDist;
-      closeness.set(source.id, normalize && n > 1 ? cc * (n - 1) / n : cc);
-    } else {
-      closeness.set(source.id, 0);
-    }
-  }
-  return closeness;
-}
-function computePageRank(graph, dampingFactor = 0.85, maxIterations = 100, tolerance = 1e-6) {
-  const { outgoing } = buildAdjacencyList(graph);
-  const n = graph.nodes.length;
-  if (n === 0) return /* @__PURE__ */ new Map();
-  let pageRank = /* @__PURE__ */ new Map();
-  for (const node of graph.nodes) {
-    pageRank.set(node.id, 1 / n);
-  }
-  for (let iter = 0; iter < maxIterations; iter++) {
-    const newPageRank = /* @__PURE__ */ new Map();
-    for (const node of graph.nodes) {
-      newPageRank.set(node.id, (1 - dampingFactor) / n);
-    }
-    for (const node of graph.nodes) {
-      const neighbors = outgoing.get(node.id) || [];
-      const outDegree = neighbors.length;
-      if (outDegree > 0) {
-        const contribution = dampingFactor * pageRank.get(node.id) / outDegree;
-        for (const neighbor of neighbors) {
-          newPageRank.set(neighbor, newPageRank.get(neighbor) + contribution);
-        }
-      } else {
-        const contribution = dampingFactor * pageRank.get(node.id) / n;
-        for (const other of graph.nodes) {
-          newPageRank.set(other.id, newPageRank.get(other.id) + contribution);
-        }
-      }
-    }
-    let maxDiff = 0;
-    for (const node of graph.nodes) {
-      maxDiff = Math.max(
-        maxDiff,
-        Math.abs(newPageRank.get(node.id) - pageRank.get(node.id))
-      );
-    }
-    pageRank = newPageRank;
-    if (maxDiff < tolerance) {
-      break;
-    }
-  }
-  return pageRank;
-}
-function computeEigenvectorCentrality(graph, maxIterations = 100, tolerance = 1e-6) {
-  const { incoming } = buildAdjacencyList(graph, false);
-  const n = graph.nodes.length;
-  if (n === 0) return /* @__PURE__ */ new Map();
-  let centrality = /* @__PURE__ */ new Map();
-  for (const node of graph.nodes) {
-    centrality.set(node.id, 1 / Math.sqrt(n));
-  }
-  for (let iter = 0; iter < maxIterations; iter++) {
-    const newCentrality = /* @__PURE__ */ new Map();
-    for (const node of graph.nodes) {
-      let sum = 0;
-      for (const neighbor of incoming.get(node.id) || []) {
-        sum += centrality.get(neighbor);
-      }
-      newCentrality.set(node.id, sum);
-    }
-    let norm = 0;
-    for (const value of newCentrality.values()) {
-      norm += value * value;
-    }
-    norm = Math.sqrt(norm);
-    if (norm > 0) {
-      for (const [node, value] of newCentrality) {
-        newCentrality.set(node, value / norm);
-      }
-    }
-    let maxDiff = 0;
-    for (const node of graph.nodes) {
-      maxDiff = Math.max(
-        maxDiff,
-        Math.abs(newCentrality.get(node.id) - centrality.get(node.id))
-      );
-    }
-    centrality = newCentrality;
-    if (maxDiff < tolerance) {
-      break;
-    }
-  }
-  return centrality;
-}
-function computeKatzCentrality(graph, alpha = 0.1, beta = 1, maxIterations = 100, tolerance = 1e-6) {
-  const { incoming } = buildAdjacencyList(graph);
-  const n = graph.nodes.length;
-  if (n === 0) return /* @__PURE__ */ new Map();
-  let centrality = /* @__PURE__ */ new Map();
-  for (const node of graph.nodes) {
-    centrality.set(node.id, 0);
-  }
-  for (let iter = 0; iter < maxIterations; iter++) {
-    const newCentrality = /* @__PURE__ */ new Map();
-    for (const node of graph.nodes) {
-      let sum = beta;
-      for (const neighbor of incoming.get(node.id) || []) {
-        sum += alpha * centrality.get(neighbor);
-      }
-      newCentrality.set(node.id, sum);
-    }
-    let maxDiff = 0;
-    for (const node of graph.nodes) {
-      maxDiff = Math.max(
-        maxDiff,
-        Math.abs(newCentrality.get(node.id) - centrality.get(node.id))
-      );
-    }
-    centrality = newCentrality;
-    if (maxDiff < tolerance) {
-      break;
-    }
-  }
-  let maxVal = 0;
-  for (const value of centrality.values()) {
-    maxVal = Math.max(maxVal, value);
-  }
-  if (maxVal > 0) {
-    for (const [node, value] of centrality) {
-      centrality.set(node, value / maxVal);
-    }
-  }
-  return centrality;
-}
-function getMostCentralNode(graph, measure = "pagerank") {
-  let centralityMap;
-  switch (measure) {
-    case "degree":
-    case "in_degree":
-    case "out_degree": {
-      const { degree, inDegree, outDegree } = computeDegreeCentrality(graph);
-      centralityMap = measure === "in_degree" ? inDegree : measure === "out_degree" ? outDegree : degree;
-      break;
-    }
-    case "betweenness":
-      centralityMap = computeBetweennessCentrality(graph);
-      break;
-    case "closeness":
-      centralityMap = computeClosenessCentrality(graph);
-      break;
-    case "pagerank":
-      centralityMap = computePageRank(graph);
-      break;
-    case "eigenvector":
-      centralityMap = computeEigenvectorCentrality(graph);
-      break;
-    case "katz":
-      centralityMap = computeKatzCentrality(graph);
-      break;
-    default:
-      return null;
-  }
-  if (centralityMap.size === 0) return null;
-  let maxNode = null;
-  let maxScore = -Infinity;
-  for (const [nodeId, score] of centralityMap) {
-    if (score > maxScore) {
-      maxScore = score;
-      maxNode = nodeId;
-    }
-  }
-  return maxNode ? { nodeId: maxNode, score: maxScore } : null;
-}
-var init_centrality = __esm({
-  "src/modes/causal/graph/algorithms/centrality.ts"() {
-    init_esm_shims();
-  }
-});
-
-// src/modes/causal/graph/algorithms/graph-utils.ts
-function collectReachable(graph, nodeId, near, far) {
-  const reached = /* @__PURE__ */ new Set();
-  const stack = [nodeId];
-  while (stack.length > 0) {
-    const current = stack.pop();
-    for (const edge of graph.edges) {
-      if (edge[near] === current && !reached.has(edge[far])) {
-        reached.add(edge[far]);
-        stack.push(edge[far]);
-      }
-    }
-  }
-  return reached;
-}
-function getDescendants(graph, nodeId) {
-  return collectReachable(graph, nodeId, "from", "to");
-}
-function getAncestors(graph, nodeId) {
-  return collectReachable(graph, nodeId, "to", "from");
-}
-function* combinations(arr, k) {
-  if (k === 0) {
-    yield [];
-    return;
-  }
-  for (let i = 0; i <= arr.length - k; i++) {
-    for (const rest of combinations(arr.slice(i + 1), k - 1)) {
-      yield [arr[i], ...rest];
-    }
-  }
-}
-var init_graph_utils = __esm({
-  "src/modes/causal/graph/algorithms/graph-utils.ts"() {
-    init_esm_shims();
-  }
-});
-
-// src/modes/causal/graph/algorithms/d-separation.ts
-function buildBidirectionalAdjacency(graph) {
-  const adj = /* @__PURE__ */ new Map();
-  for (const node of graph.nodes) {
-    adj.set(node.id, []);
-  }
-  for (const edge of graph.edges) {
-    adj.get(edge.from)?.push({ neighbor: edge.to, edge, direction: "forward" });
-    adj.get(edge.to)?.push({ neighbor: edge.from, edge, direction: "backward" });
-  }
-  return adj;
-}
-function getParents(graph, nodeId) {
-  return graph.edges.filter((e) => e.to === nodeId && e.type !== "bidirected").map((e) => e.from);
-}
-function findVStructures(graph) {
-  const vStructures = [];
-  for (const node of graph.nodes) {
-    const parents = getParents(graph, node.id);
-    if (parents.length >= 2) {
-      for (let i = 0; i < parents.length; i++) {
-        for (let j = i + 1; j < parents.length; j++) {
-          const connected = graph.edges.some(
-            (e) => e.from === parents[i] && e.to === parents[j] || e.from === parents[j] && e.to === parents[i]
-          );
-          if (!connected) {
-            vStructures.push({
-              parent1: parents[i],
-              collider: node.id,
-              parent2: parents[j],
-              activatedWhenConditioned: true
-            });
-          }
-        }
-      }
-    }
-  }
-  return vStructures;
-}
-function isColliderOnPath(pathEdges, nodeIndex) {
-  if (nodeIndex <= 0 || nodeIndex >= pathEdges.length) {
-    return false;
-  }
-  const incomingEdge = pathEdges[nodeIndex - 1];
-  const outgoingEdge = pathEdges[nodeIndex];
-  return incomingEdge.direction === "forward" && outgoingEdge.direction === "backward";
-}
-function findAllPaths(graph, sourceNodes, targetNodes, maxLength = 10) {
-  const adj = buildBidirectionalAdjacency(graph);
-  const targetSet = new Set(targetNodes);
-  const allPaths = [];
-  function dfs(current, visited, pathNodes, pathEdges) {
-    if (pathNodes.length > maxLength) return;
-    if (targetSet.has(current) && pathNodes.length > 1) {
-      allPaths.push({
-        nodes: [...pathNodes],
-        edges: [...pathEdges],
-        length: pathNodes.length - 1
-      });
-      return;
-    }
-    for (const { neighbor, edge, direction } of adj.get(current) || []) {
-      if (!visited.has(neighbor)) {
-        visited.add(neighbor);
-        pathNodes.push(neighbor);
-        pathEdges.push({
-          from: direction === "forward" ? edge.from : edge.to,
-          to: direction === "forward" ? edge.to : edge.from,
-          direction,
-          edgeType: edge.type || "directed"
-        });
-        dfs(neighbor, visited, pathNodes, pathEdges);
-        pathNodes.pop();
-        pathEdges.pop();
-        visited.delete(neighbor);
-      }
-    }
-  }
-  for (const source of sourceNodes) {
-    const visited = /* @__PURE__ */ new Set([source]);
-    dfs(source, visited, [source], []);
-  }
-  return allPaths;
-}
-function isPathBlocked(graph, path5, conditioningSet) {
-  const nodes = path5.nodes;
-  const edges = path5.edges;
-  if (nodes.length < 3) {
-    if (conditioningSet.has(nodes[0]) || conditioningSet.has(nodes[nodes.length - 1])) {
-      return { blocked: true, reason: "Source or target is conditioned" };
-    }
-    return { blocked: false, reason: "" };
-  }
-  for (let i = 1; i < nodes.length - 1; i++) {
-    const node = nodes[i];
-    const isCollider = isColliderOnPath(edges, i);
-    if (isCollider) {
-      const descendants = getDescendants(graph, node);
-      const colliderOrDescendantConditioned = conditioningSet.has(node) || Array.from(descendants).some((d) => conditioningSet.has(d));
-      if (!colliderOrDescendantConditioned) {
-        return { blocked: true, reason: `Collider ${node} not conditioned` };
-      }
-    } else {
-      if (conditioningSet.has(node)) {
-        return { blocked: true, reason: `Non-collider ${node} is conditioned` };
-      }
-    }
-  }
-  return { blocked: false, reason: "" };
-}
-function checkDSeparation(graph, request, config = {}) {
-  const maxPathLength = config.maxPathLength ?? 10;
-  const conditioningSet = new Set(request.z);
-  const allPaths = findAllPaths(graph, request.x, request.y, maxPathLength);
-  const blockingPaths = [];
-  const openPaths = [];
-  for (const path5 of allPaths) {
-    const { blocked, reason } = isPathBlocked(graph, path5, conditioningSet);
-    if (blocked) {
-      path5.isBlocked = true;
-      path5.blockingReason = reason;
-      blockingPaths.push(path5);
-    } else {
-      path5.isBlocked = false;
-      openPaths.push(path5);
-    }
-  }
-  const separated = openPaths.length === 0;
-  let explanation;
-  if (separated) {
-    if (allPaths.length === 0) {
-      explanation = `No paths exist between {${request.x.join(", ")}} and {${request.y.join(", ")}}`;
-    } else {
-      explanation = `All ${allPaths.length} path(s) are blocked by conditioning on {${request.z.join(", ")}}`;
-    }
-  } else {
-    explanation = `${openPaths.length} of ${allPaths.length} path(s) remain open after conditioning on {${request.z.join(", ")}}`;
-  }
-  return {
-    separated,
-    blockingPaths: config.includePathDetails ? blockingPaths : [],
-    openPaths: config.includePathDetails ? openPaths : [],
-    conditioningSet: request.z,
-    explanation
-  };
-}
-function isValidBackdoorAdjustment(graph, treatment, outcome, adjustmentSet) {
-  const treatmentDescendants = getDescendants(graph, treatment);
-  for (const z16 of adjustmentSet) {
-    if (treatmentDescendants.has(z16)) {
-      return false;
-    }
-  }
-  const backdoorPaths = findBackdoorPaths(graph, treatment, outcome);
-  const conditioningSet = new Set(adjustmentSet);
-  for (const path5 of backdoorPaths) {
-    const { blocked } = isPathBlocked(graph, path5, conditioningSet);
-    if (!blocked) {
-      return false;
-    }
-  }
-  return true;
-}
-function findBackdoorPaths(graph, treatment, outcome, maxLength = 10) {
-  const adj = buildBidirectionalAdjacency(graph);
-  const paths = [];
-  function dfs(current, visited2, pathNodes, pathEdges, _startedBackward) {
-    if (pathNodes.length > maxLength) return;
-    if (current === outcome && pathNodes.length > 1) {
-      paths.push({
-        nodes: [...pathNodes],
-        edges: [...pathEdges],
-        length: pathNodes.length - 1
-      });
-      return;
-    }
-    for (const { neighbor, edge, direction } of adj.get(current) || []) {
-      if (!visited2.has(neighbor)) {
-        if (pathNodes.length === 1 && direction !== "backward") {
-          continue;
-        }
-        visited2.add(neighbor);
-        pathNodes.push(neighbor);
-        pathEdges.push({
-          from: direction === "forward" ? edge.from : edge.to,
-          to: direction === "forward" ? edge.to : edge.from,
-          direction,
-          edgeType: edge.type || "directed"
-        });
-        dfs(neighbor, visited2, pathNodes, pathEdges);
-        pathNodes.pop();
-        pathEdges.pop();
-        visited2.delete(neighbor);
-      }
-    }
-  }
-  const visited = /* @__PURE__ */ new Set([treatment]);
-  dfs(treatment, visited, [treatment], []);
-  return paths;
-}
-function findBackdoorAdjustmentSet(graph, treatment, outcome) {
-  const treatmentDescendants = getDescendants(graph, treatment);
-  const candidates = graph.nodes.map((n) => n.id).filter(
-    (id) => id !== treatment && id !== outcome && !treatmentDescendants.has(id)
-  );
-  for (let size = 0; size <= candidates.length; size++) {
-    const result = findBackdoorSetOfSize(
-      graph,
-      treatment,
-      outcome,
-      candidates,
-      size
-    );
-    if (result !== null) {
-      return result;
-    }
-  }
-  return null;
-}
-function findBackdoorSetOfSize(graph, treatment, outcome, candidates, size) {
-  for (const subset of combinations(candidates, size)) {
-    if (isValidBackdoorAdjustment(graph, treatment, outcome, subset)) {
-      return subset;
-    }
-  }
-  return null;
-}
-var init_d_separation = __esm({
-  "src/modes/causal/graph/algorithms/d-separation.ts"() {
-    init_esm_shims();
-    init_graph_utils();
-  }
-});
-
-// src/modes/causal/graph/algorithms/intervention.ts
-function createMutilatedGraph(graph, interventions) {
-  const intervenedVars = new Set(interventions.map((i) => i.variable));
-  const newEdges = graph.edges.filter((edge) => !intervenedVars.has(edge.to));
-  return {
-    ...graph,
-    id: `${graph.id}_mutilated`,
-    edges: newEdges,
-    metadata: {
-      ...graph.metadata,
-      description: `Mutilated graph with interventions on: ${Array.from(intervenedVars).join(", ")}`
-    }
-  };
-}
-function isIdentifiable(graph, treatment, outcome) {
-  const backdoorSet = findBackdoorAdjustmentSet(graph, treatment, outcome);
-  if (backdoorSet !== null) {
-    return {
-      identifiable: true,
-      reason: "Backdoor criterion satisfied",
-      method: "backdoor"
-    };
-  }
-  const frontdoorResult = checkFrontdoorCriterion(graph, treatment, outcome);
-  if (frontdoorResult.satisfied) {
-    return {
-      identifiable: true,
-      reason: "Frontdoor criterion satisfied",
-      method: "frontdoor"
-    };
-  }
-  const instrumentalResult = findInstrumentalVariable(
-    graph,
-    treatment,
-    outcome
-  );
-  if (instrumentalResult !== null) {
-    return {
-      identifiable: true,
-      reason: "Instrumental variable available",
-      method: "instrumental"
-    };
-  }
-  const generalResult = checkGeneralIdentifiability(graph, treatment, outcome);
-  if (generalResult.identifiable) {
-    return {
-      identifiable: true,
-      reason: "Identifiable via do-calculus",
-      method: "general"
-    };
-  }
-  return {
-    identifiable: false,
-    reason: "No valid adjustment set found and frontdoor criterion not satisfied"
-  };
-}
-function findAllBackdoorSets(graph, treatment, outcome, maxSize = 5) {
-  const treatmentDescendants = getDescendants(graph, treatment);
-  const candidates = graph.nodes.map((n) => n.id).filter(
-    (id) => id !== treatment && id !== outcome && !treatmentDescendants.has(id)
-  );
-  const validSets = [];
-  for (let size = 0; size <= Math.min(maxSize, candidates.length); size++) {
-    for (const subset of combinations(candidates, size)) {
-      if (isValidBackdoorAdjustment(graph, treatment, outcome, subset)) {
-        validSets.push(subset);
-      }
-    }
-  }
-  return validSets;
-}
-function checkFrontdoorCriterion(graph, treatment, outcome) {
-  const mediators = findMediators(graph, treatment, outcome);
-  if (mediators.length === 0) {
-    return { satisfied: false, mediators: [] };
-  }
-  for (const m of mediators) {
-    if (!interceptsAllDirectedPaths(graph, treatment, outcome, [m])) {
-      continue;
-    }
-    const mutilatedForXM = createMutilatedGraph(graph, [
-      { variable: treatment, value: 0, type: "atomic" }
-    ]);
-    checkDSeparation(graph, { x: [treatment], y: [m], z: [] });
-    checkDSeparation(mutilatedForXM, { x: [treatment], y: [m], z: [] });
-    const backdoorMY = checkDSeparation(graph, {
-      x: [m],
-      y: [outcome],
-      z: [treatment]
-    });
-    if (backdoorMY.separated) {
-      return { satisfied: true, mediators: [m] };
-    }
-  }
-  return { satisfied: false, mediators: [] };
-}
-function findMediators(graph, treatment, outcome) {
-  const mediators = [];
-  const descendants = getDescendants(graph, treatment);
-  const ancestors = getAncestors(graph, outcome);
-  for (const nodeId of descendants) {
-    if (nodeId !== outcome && ancestors.has(nodeId)) {
-      mediators.push(nodeId);
-    }
-  }
-  return mediators;
-}
-function interceptsAllDirectedPaths(graph, treatment, outcome, mediators) {
-  const mediatorSet = new Set(mediators);
-  function dfs(current, visited) {
-    if (current === outcome) {
-      return false;
-    }
-    if (mediatorSet.has(current) && current !== treatment) {
-      return true;
-    }
-    for (const edge of graph.edges) {
-      if (edge.from === current && !visited.has(edge.to)) {
-        visited.add(edge.to);
-        if (!dfs(edge.to, visited)) {
-          return false;
-        }
-        visited.delete(edge.to);
-      }
-    }
-    return true;
-  }
-  return dfs(treatment, /* @__PURE__ */ new Set([treatment]));
-}
-function findInstrumentalVariable(graph, treatment, outcome) {
-  for (const node of graph.nodes) {
-    if (node.id === treatment || node.id === outcome) continue;
-    const affectsX = graph.edges.some(
-      (e) => e.from === node.id && e.to === treatment
-    );
-    if (!affectsX) continue;
-    const affectsYDirectly = graph.edges.some(
-      (e) => e.from === node.id && e.to === outcome
-    );
-    if (affectsYDirectly) continue;
-    const mutilated = createMutilatedGraph(graph, [
-      { variable: treatment, value: 0, type: "atomic" }
-    ]);
-    const independentOfY = checkDSeparation(mutilated, {
-      x: [node.id],
-      y: [outcome],
-      z: []
-    });
-    if (independentOfY.separated) {
-      return node.id;
-    }
-  }
-  return null;
-}
-function checkGeneralIdentifiability(graph, treatment, outcome) {
-  const hasBidirected = graph.edges.some((e) => e.type === "bidirected");
-  if (!hasBidirected) {
-    return {
-      identifiable: true,
-      formula: `P(${outcome}|do(${treatment}))`
-    };
-  }
-  const bidirectedConnected = areBidirectedConnected(graph, treatment, outcome);
-  if (!bidirectedConnected) {
-    return {
-      identifiable: true,
-      formula: `P(${outcome}|do(${treatment}))`
-    };
-  }
-  return { identifiable: false };
-}
-function areBidirectedConnected(graph, node1, node2) {
-  const bidirectedAdj = /* @__PURE__ */ new Map();
-  for (const node of graph.nodes) {
-    bidirectedAdj.set(node.id, []);
-  }
-  for (const edge of graph.edges) {
-    if (edge.type === "bidirected") {
-      bidirectedAdj.get(edge.from)?.push(edge.to);
-      bidirectedAdj.get(edge.to)?.push(edge.from);
-    }
-  }
-  const visited = /* @__PURE__ */ new Set();
-  const queue = [node1];
-  visited.add(node1);
-  while (queue.length > 0) {
-    const current = queue.shift();
-    if (current === node2) return true;
-    for (const neighbor of bidirectedAdj.get(current) || []) {
-      if (!visited.has(neighbor)) {
-        visited.add(neighbor);
-        queue.push(neighbor);
-      }
-    }
-  }
-  return false;
-}
-var init_intervention = __esm({
-  "src/modes/causal/graph/algorithms/intervention.ts"() {
-    init_esm_shims();
-    init_d_separation();
-    init_graph_utils();
-  }
-});
-
 // src/modes/handlers/CausalHandler.ts
 var CausalHandler;
 var init_CausalHandler = __esm({
@@ -5939,9 +4153,6 @@ var init_CausalHandler = __esm({
     init_esm_shims();
     init_ModeHandler();
     init_causal_fields();
-    init_centrality();
-    init_d_separation();
-    init_intervention();
     CausalHandler = class {
       mode = "causal" /* CAUSAL */;
       modeName = "Causal Analysis";
@@ -6021,202 +4232,6 @@ var init_CausalHandler = __esm({
           return validationFailure(errors, warnings);
         }
         return validationSuccess(warnings);
-      }
-      /**
-       * Get causal-specific enhancements
-       */
-      getEnhancements(thought) {
-        const enhancements = {
-          suggestions: [],
-          relatedModes: ["bayesian" /* BAYESIAN */, "counterfactual" /* COUNTERFACTUAL */],
-          guidingQuestions: [],
-          warnings: [],
-          mentalModels: [
-            "Causal Diagrams",
-            "Do-Calculus",
-            "Structural Equation Models"
-          ]
-        };
-        if (thought.causalGraph) {
-          const nodeCount = thought.causalGraph.nodes.length;
-          const edgeCount = thought.causalGraph.edges.length;
-          if (nodeCount > 0 && edgeCount === 0) {
-            enhancements.suggestions.push(
-              "Add causal edges to connect your nodes and establish causal relationships"
-            );
-          }
-          if (edgeCount > nodeCount * 2) {
-            enhancements.suggestions.push(
-              "Graph is densely connected. Consider identifying the most significant causal paths"
-            );
-          }
-          enhancements.metrics = {
-            nodeCount,
-            edgeCount,
-            density: nodeCount > 1 ? edgeCount / (nodeCount * (nodeCount - 1)) : 0
-          };
-          const entryNodes = this.findEntryNodes(thought.causalGraph);
-          const exitNodes = this.findExitNodes(thought.causalGraph);
-          if (entryNodes.length > 0) {
-            enhancements.guidingQuestions.push(
-              `What external factors influence the root causes: ${entryNodes.join(", ")}?`
-            );
-          }
-          if (exitNodes.length > 0) {
-            enhancements.guidingQuestions.push(
-              `What are the downstream consequences of ${exitNodes.join(", ")}?`
-            );
-          }
-          if (nodeCount >= 2 && edgeCount >= 1) {
-            const advancedAnalysis = this.performAdvancedGraphAnalysis(
-              thought.causalGraph
-            );
-            if (advancedAnalysis.centralNode) {
-              enhancements.suggestions.push(
-                `Node "${advancedAnalysis.centralNode}" is most central (highest PageRank). Consider its importance in causal pathways.`
-              );
-            }
-            if (advancedAnalysis.vStructures.length > 0) {
-              enhancements.warnings.push(
-                `Detected ${advancedAnalysis.vStructures.length} v-structure(s)/collider(s) that affect d-separation analysis.`
-              );
-            }
-            if (advancedAnalysis.identifiability && entryNodes.length > 0 && exitNodes.length > 0) {
-              if (advancedAnalysis.identifiability.identifiable) {
-                enhancements.suggestions.push(
-                  `Causal effect is identifiable via ${advancedAnalysis.identifiability.method || "standard methods"}.`
-                );
-              } else {
-                enhancements.warnings.push(
-                  `Causal effect may not be identifiable: ${advancedAnalysis.identifiability.reason}`
-                );
-              }
-            }
-            if (advancedAnalysis.backdoorSets && advancedAnalysis.backdoorSets.length > 0) {
-              const setDescription = advancedAnalysis.backdoorSets[0].length === 0 ? "No adjustment needed" : `Adjust for: ${advancedAnalysis.backdoorSets[0].join(", ")}`;
-              enhancements.suggestions.push(
-                `Valid backdoor adjustment set found. ${setDescription}`
-              );
-            }
-            if (advancedAnalysis.centralityMetrics) {
-              enhancements.metrics = {
-                ...enhancements.metrics,
-                ...advancedAnalysis.centralityMetrics
-              };
-            }
-          }
-        }
-        if (!thought.interventions || thought.interventions.length === 0) {
-          enhancements.guidingQuestions.push(
-            "What interventions could be tested to verify causal relationships?"
-          );
-        }
-        if (!thought.confounders || thought.confounders.length === 0) {
-          enhancements.guidingQuestions.push(
-            "Are there any hidden common causes (confounders) that might affect multiple variables?"
-          );
-        }
-        return enhancements;
-      }
-      /**
-       * Perform advanced graph analysis using Sprint 6 algorithms
-       */
-      performAdvancedGraphAnalysis(graph) {
-        const graphForAnalysis = this.toGraphAnalysisFormat(graph);
-        let centralNode = null;
-        let centralityMetrics = null;
-        try {
-          const mostCentral = getMostCentralNode(graphForAnalysis, "pagerank");
-          if (mostCentral) {
-            centralNode = mostCentral.nodeId;
-            const { degree } = computeDegreeCentrality(graphForAnalysis);
-            centralityMetrics = {
-              maxDegree: Math.max(...Array.from(degree.values())),
-              maxPageRank: mostCentral.score,
-              avgDegree: Array.from(degree.values()).reduce((a, b) => a + b, 0) / degree.size
-            };
-          }
-        } catch {
-        }
-        let vStructures = [];
-        try {
-          vStructures = findVStructures(graphForAnalysis);
-        } catch {
-        }
-        let identifiability = null;
-        let backdoorSets = null;
-        const entryNodes = this.findEntryNodes(graph);
-        const exitNodes = this.findExitNodes(graph);
-        if (entryNodes.length > 0 && exitNodes.length > 0) {
-          const treatment = graph.nodes.find(
-            (n) => n.name === entryNodes[0] || n.id === entryNodes[0]
-          )?.id;
-          const outcome = graph.nodes.find(
-            (n) => n.name === exitNodes[0] || n.id === exitNodes[0]
-          )?.id;
-          if (treatment && outcome) {
-            try {
-              identifiability = isIdentifiable(
-                graphForAnalysis,
-                treatment,
-                outcome
-              );
-              backdoorSets = findAllBackdoorSets(
-                graphForAnalysis,
-                treatment,
-                outcome,
-                3
-              );
-            } catch {
-            }
-          }
-        }
-        return {
-          centralNode,
-          vStructures,
-          identifiability,
-          backdoorSets,
-          centralityMetrics
-        };
-      }
-      /**
-       * Convert internal CausalGraph to graph analysis format
-       */
-      toGraphAnalysisFormat(graph) {
-        return {
-          id: "analysis-graph",
-          nodes: graph.nodes.map((n) => ({
-            id: n.id,
-            name: n.name || n.id,
-            description: n.description,
-            // Map internal type to graph analysis type
-            type: this.mapNodeType(n.type)
-          })),
-          edges: graph.edges.map((e) => ({
-            from: e.from,
-            to: e.to,
-            type: "directed",
-            // CausalEdge doesn't have type, assume directed
-            weight: e.strength
-          }))
-        };
-      }
-      /**
-       * Map internal node type to graph analysis type
-       */
-      mapNodeType(type) {
-        switch (type) {
-          case "cause":
-            return "observed";
-          case "effect":
-            return "outcome";
-          case "mediator":
-            return "observed";
-          case "confounder":
-            return "latent";
-          default:
-            return void 0;
-        }
       }
       /**
        * Check if this handler supports a specific thought type
@@ -6383,20 +4398,6 @@ var init_CausalHandler = __esm({
         }
         return cycles;
       }
-      /**
-       * Find entry nodes (nodes with no incoming edges)
-       */
-      findEntryNodes(graph) {
-        const hasIncoming = new Set(graph.edges.map((e) => e.to));
-        return graph.nodes.filter((n) => !hasIncoming.has(n.id)).map((n) => n.name || n.id);
-      }
-      /**
-       * Find exit nodes (nodes with no outgoing edges)
-       */
-      findExitNodes(graph) {
-        const hasOutgoing = new Set(graph.edges.map((e) => e.from));
-        return graph.nodes.filter((n) => !hasOutgoing.has(n.id)).map((n) => n.name || n.id);
-      }
     };
   }
 });
@@ -6555,74 +4556,6 @@ var init_BayesianHandler = __esm({
           return validationFailure(errors, warnings);
         }
         return validationSuccess(warnings);
-      }
-      /**
-       * Get Bayesian-specific enhancements
-       */
-      getEnhancements(thought) {
-        const enhancements = {
-          suggestions: [],
-          relatedModes: ["causal" /* CAUSAL */, "evidential" /* EVIDENTIAL */],
-          guidingQuestions: [],
-          warnings: [],
-          metrics: {},
-          mentalModels: [
-            "Bayes Theorem",
-            "Prior Updating",
-            "Likelihood Ratio",
-            "Base Rate Fallacy"
-          ]
-        };
-        enhancements.metrics = {
-          priorProbability: thought.prior.probability,
-          likelihoodProbability: thought.likelihood.probability,
-          posteriorProbability: thought.posterior.probability,
-          evidenceCount: thought.evidence.length
-        };
-        if (thought.bayesFactor !== void 0) {
-          enhancements.metrics.bayesFactor = thought.bayesFactor;
-          const bf = thought.bayesFactor;
-          let strength;
-          if (bf < 1) {
-            strength = bf < 0.1 ? "Strong evidence against" : bf < 0.33 ? "Moderate evidence against" : "Weak evidence against";
-          } else {
-            strength = bf > 10 ? "Strong evidence for" : bf > 3 ? "Moderate evidence for" : "Weak evidence for";
-          }
-          enhancements.suggestions.push(
-            `Bayes factor (${bf.toFixed(2)}) indicates: ${strength} the hypothesis`
-          );
-        }
-        const shift = Math.abs(
-          thought.posterior.probability - thought.prior.probability
-        );
-        if (shift < 0.05) {
-          enhancements.suggestions.push(
-            "Small prior-to-posterior shift. Consider seeking more diagnostic evidence."
-          );
-        } else if (shift > 0.4) {
-          enhancements.warnings.push(
-            "Large belief update. Verify evidence quality and likelihood estimates."
-          );
-        }
-        if (thought.posterior.probability > 0.9) {
-          enhancements.guidingQuestions.push(
-            "What evidence could potentially disconfirm this high-confidence belief?"
-          );
-        } else if (thought.posterior.probability < 0.1) {
-          enhancements.guidingQuestions.push(
-            "What new evidence would be needed to revive this hypothesis?"
-          );
-        } else {
-          enhancements.guidingQuestions.push(
-            "What additional evidence could help resolve the remaining uncertainty?"
-          );
-        }
-        if (!thought.sensitivity) {
-          enhancements.guidingQuestions.push(
-            "How sensitive is the posterior to changes in the prior probability?"
-          );
-        }
-        return enhancements;
       }
       /**
        * Check if this handler supports a specific thought type
@@ -6943,77 +4876,6 @@ var init_CounterfactualHandler = __esm({
         return validationSuccess(warnings);
       }
       /**
-       * Get counterfactual-specific enhancements
-       */
-      getEnhancements(thought) {
-        const enhancements = {
-          suggestions: [],
-          relatedModes: [
-            "causal" /* CAUSAL */,
-            "bayesian" /* BAYESIAN */,
-            "temporal" /* TEMPORAL */
-          ],
-          guidingQuestions: [],
-          warnings: [],
-          mentalModels: [
-            "Possible Worlds",
-            "Nearest World Semantics",
-            "Intervention Calculus"
-          ]
-        };
-        const actualConditions = thought.actual?.conditions?.length || 0;
-        const counterfactualCount = thought.counterfactuals?.length || 0;
-        const totalInterventions = this.countInterventions(thought);
-        enhancements.metrics = {
-          actualConditions,
-          counterfactualCount,
-          totalInterventions,
-          comparisonDepth: this.calculateComparisonDepth(thought.comparison)
-        };
-        if (counterfactualCount === 0) {
-          enhancements.suggestions.push(
-            "Define at least one counterfactual scenario to explore alternatives"
-          );
-        } else if (counterfactualCount === 1) {
-          enhancements.suggestions.push(
-            "Consider adding more counterfactual scenarios to explore the decision space"
-          );
-        }
-        if (totalInterventions === 0 && counterfactualCount > 0) {
-          enhancements.suggestions.push(
-            "Mark which conditions were changed from actual using isIntervention: true"
-          );
-        }
-        if (thought.actual && thought.actual.outcomes && thought.actual.outcomes.length > 0) {
-          enhancements.guidingQuestions.push(
-            "What single change would have most altered the actual outcome?"
-          );
-        }
-        if (thought.interventionPoint && thought.interventionPoint.description) {
-          enhancements.guidingQuestions.push(
-            `Is the intervention point "${thought.interventionPoint.description}" the earliest possible point of change?`
-          );
-        }
-        if (!thought.causalChains || thought.causalChains.length === 0) {
-          enhancements.guidingQuestions.push(
-            "What causal chain led from conditions to outcome?"
-          );
-        }
-        if (thought.comparison) {
-          if (thought.comparison.insights.length === 0) {
-            enhancements.warnings.push(
-              "No insights extracted from comparison. What did the counterfactual analysis reveal?"
-            );
-          }
-          if (thought.comparison.lessons.length === 0) {
-            enhancements.guidingQuestions.push(
-              "What actionable lessons can be drawn from this counterfactual analysis?"
-            );
-          }
-        }
-        return enhancements;
-      }
-      /**
        * Check if this handler supports a specific thought type
        */
       supportsThoughtType(thoughtType) {
@@ -7186,33 +5048,6 @@ var init_CounterfactualHandler = __esm({
         }
         return validationSuccess(warnings);
       }
-      /**
-       * Count total interventions across all counterfactual scenarios
-       */
-      countInterventions(thought) {
-        let count = 0;
-        if (thought.counterfactuals) {
-          for (const cf of thought.counterfactuals) {
-            if (cf.conditions) {
-              count += cf.conditions.filter(
-                (c) => c.isIntervention === true
-              ).length;
-            }
-          }
-        }
-        return count;
-      }
-      /**
-       * Calculate comparison depth based on fields populated
-       */
-      calculateComparisonDepth(comparison) {
-        if (!comparison) return 0;
-        let depth = 0;
-        if (comparison.differences && comparison.differences.length > 0) depth++;
-        if (comparison.insights && comparison.insights.length > 0) depth++;
-        if (comparison.lessons && comparison.lessons.length > 0) depth++;
-        return depth;
-      }
     };
   }
 });
@@ -7312,56 +5147,6 @@ var init_TemporalHandler = __esm({
           return validationFailure(errors, warnings);
         }
         return validationSuccess(warnings);
-      }
-      /**
-       * Get mode-specific enhancements
-       */
-      getEnhancements(thought) {
-        const enhancements = {
-          suggestions: [],
-          relatedModes: [
-            "causal" /* CAUSAL */,
-            "sequential" /* SEQUENTIAL */,
-            "counterfactual" /* COUNTERFACTUAL */
-          ],
-          metrics: {},
-          guidingQuestions: [],
-          mentalModels: [
-            "Allen's Interval Algebra",
-            "Timeline Visualization",
-            "Temporal Constraint Propagation",
-            "Event Calculus",
-            "Point vs. Interval Semantics"
-          ]
-        };
-        const events = thought.events || [];
-        const relations = thought.relations || [];
-        enhancements.metrics = {
-          eventCount: events.length,
-          relationCount: relations.length,
-          constraintDensity: events.length > 1 ? relations.length / (events.length * (events.length - 1) / 2) : 0,
-          instantEvents: events.filter((e) => e.type === "instant").length,
-          intervalEvents: events.filter((e) => e.type === "interval").length
-        };
-        if (events.length > 1 && relations.length === 0) {
-          enhancements.suggestions.push(
-            "Define temporal relations between events"
-          );
-        }
-        const expectedRelations = events.length * (events.length - 1) / 2;
-        if (relations.length < expectedRelations * 0.3 && events.length > 2) {
-          enhancements.suggestions.push(
-            "Timeline may be under-constrained - consider adding more relations"
-          );
-        }
-        enhancements.guidingQuestions = [
-          "Which events must occur before others?",
-          "Are there events that can overlap or must be disjoint?",
-          "What are the duration constraints on intervals?",
-          "Are there causal dependencies implied by the temporal order?",
-          "What happens if the timeline constraints are violated?"
-        ];
-        return enhancements;
       }
       supportsThoughtType(thoughtType) {
         return this.supportedThoughtTypes.includes(
@@ -7571,84 +5356,6 @@ var init_HistoricalHandler = __esm({
         }
         return validationSuccess(warnings);
       }
-      /**
-       * Get mode-specific enhancements
-       */
-      getEnhancements(thought) {
-        const enhancements = {
-          suggestions: [],
-          relatedModes: [
-            "temporal" /* TEMPORAL */,
-            "causal" /* CAUSAL */,
-            "synthesis" /* SYNTHESIS */
-          ],
-          metrics: {},
-          guidingQuestions: [],
-          mentalModels: [
-            "Source Criticism",
-            "Historiographical Schools",
-            "Causal Analysis",
-            "Periodization",
-            "Counterfactual History",
-            "Longue Dur\xE9e",
-            "Microhistory"
-          ]
-        };
-        const events = thought.events || [];
-        const sources = thought.sources || [];
-        const periods = thought.periods || [];
-        const causalChains = thought.causalChains || [];
-        const actors = thought.actors || [];
-        enhancements.metrics = {
-          eventCount: events.length,
-          sourceCount: sources.length,
-          periodCount: periods.length,
-          causalChainCount: causalChains.length,
-          actorCount: actors.length,
-          primarySourceRatio: sources.length > 0 ? sources.filter((s) => s.type === "primary").length / sources.length : 0,
-          averageSourceReliability: thought.aggregateReliability || 0,
-          transformativeEventCount: events.filter(
-            (e) => e.significance === "transformative"
-          ).length
-        };
-        if (sources.length === 0) {
-          enhancements.suggestions.push(
-            "Add historical sources to support your analysis"
-          );
-        }
-        if (sources.length > 0 && sources.filter((s) => s.type === "primary").length === 0) {
-          enhancements.suggestions.push(
-            "Consider adding primary sources for more direct evidence"
-          );
-        }
-        if (events.length > 3 && causalChains.length === 0) {
-          enhancements.suggestions.push(
-            "Consider tracing causal chains between major events"
-          );
-        }
-        if (events.length > 5 && periods.length === 0) {
-          enhancements.suggestions.push(
-            "Consider organizing events into historical periods"
-          );
-        }
-        if (actors.length === 0 && events.length > 0) {
-          enhancements.suggestions.push(
-            "Identify key historical actors involved in these events"
-          );
-        }
-        const uncorroboratedSources = sources.filter(
-          (s) => (!s.corroboratedBy || s.corroboratedBy.length === 0) && s.type === "primary"
-        );
-        if (uncorroboratedSources.length > 0) {
-          enhancements.suggestions.push(
-            `${uncorroboratedSources.length} primary source(s) lack corroboration`
-          );
-        }
-        enhancements.guidingQuestions = this.getGuidingQuestions(
-          thought.thoughtType
-        );
-        return enhancements;
-      }
       supportsThoughtType(thoughtType) {
         return this.supportedThoughtTypes.includes(
           thoughtType
@@ -7734,61 +5441,6 @@ var init_HistoricalHandler = __esm({
           });
         }
         return patterns;
-      }
-      /**
-       * Get guiding questions based on thought type
-       */
-      getGuidingQuestions(thoughtType) {
-        switch (thoughtType) {
-          case "event_analysis":
-            return [
-              "What were the immediate causes of this event?",
-              "What were the long-term consequences?",
-              "Who were the key actors involved?",
-              "How does this event fit into broader historical trends?",
-              "What sources document this event?"
-            ];
-          case "source_evaluation":
-            return [
-              "Is this a primary or secondary source?",
-              "What biases might the author have?",
-              "Can this source be corroborated by others?",
-              "What is the provenance of this source?",
-              "What limitations does this source have?"
-            ];
-          case "pattern_identification":
-            return [
-              "What recurring patterns emerge across events?",
-              "Are these patterns cyclical, linear, or dialectical?",
-              "What exceptions exist to the identified patterns?",
-              "How do structural factors influence these patterns?",
-              "What contingent factors disrupted expected patterns?"
-            ];
-          case "causal_chain":
-            return [
-              "What evidence supports this causal link?",
-              "Are there alternative explanations?",
-              "What mechanisms connect cause to effect?",
-              "What counterfactuals help test this causal claim?",
-              "How confident are we in this causal chain?"
-            ];
-          case "periodization":
-            return [
-              "What characteristics define this period?",
-              "What events mark the beginning and end?",
-              "How does this periodization compare to others?",
-              "What continuities span period boundaries?",
-              "Is this periodization Eurocentric or universal?"
-            ];
-          default:
-            return [
-              "What sources support this historical claim?",
-              "What alternative interpretations exist?",
-              "How does context shape our understanding?",
-              "What biases might affect this analysis?",
-              "What further evidence is needed?"
-            ];
-        }
       }
     };
   }
@@ -7930,99 +5582,6 @@ var init_GameTheoryHandler = __esm({
           return validationFailure(errors, warnings);
         }
         return validationSuccess(warnings);
-      }
-      /**
-       * Get game theory-specific enhancements
-       */
-      getEnhancements(thought) {
-        const enhancements = {
-          suggestions: [],
-          relatedModes: ["optimization" /* OPTIMIZATION */, "counterfactual" /* COUNTERFACTUAL */],
-          guidingQuestions: [],
-          warnings: [],
-          metrics: {},
-          mentalModels: [
-            "Nash Equilibrium",
-            "Dominant Strategy",
-            "Pareto Efficiency",
-            "Minimax Theorem",
-            "Prisoner's Dilemma"
-          ]
-        };
-        if (thought.players) {
-          enhancements.metrics.playerCount = thought.players.length;
-        }
-        if (thought.strategies) {
-          enhancements.metrics.strategyCount = thought.strategies.length;
-        }
-        if (thought.payoffMatrix) {
-          enhancements.metrics.payoffEntries = thought.payoffMatrix.payoffs.length;
-          const isZeroSum = this.isZeroSumGame(thought.payoffMatrix);
-          enhancements.metrics.isZeroSum = isZeroSum ? 1 : 0;
-          if (isZeroSum) {
-            enhancements.suggestions.push(
-              "This is a zero-sum game. Consider minimax strategies."
-            );
-            enhancements.relatedModes.unshift("optimization" /* OPTIMIZATION */);
-          }
-        }
-        if (thought.nashEquilibria && thought.nashEquilibria.length > 0) {
-          enhancements.metrics.nashEquilibriaCount = thought.nashEquilibria.length;
-          if (thought.nashEquilibria.length > 1) {
-            enhancements.suggestions.push(
-              `Multiple Nash equilibria found (${thought.nashEquilibria.length}). Consider coordination mechanisms or focal points.`
-            );
-            enhancements.guidingQuestions.push(
-              "Which equilibrium is most likely to emerge? Are there Schelling focal points?"
-            );
-          }
-          const paretoOptimal = this.checkParetoOptimality(
-            thought.nashEquilibria,
-            thought.payoffMatrix
-          );
-          if (!paretoOptimal) {
-            enhancements.warnings.push(
-              "Nash equilibrium may not be Pareto optimal (like in Prisoner's Dilemma)"
-            );
-            enhancements.guidingQuestions.push(
-              "Is there a mechanism to achieve a Pareto-superior outcome through cooperation?"
-            );
-          }
-        } else if (thought.payoffMatrix) {
-          enhancements.suggestions.push(
-            "No pure strategy Nash equilibria found. Consider mixed strategies."
-          );
-          enhancements.guidingQuestions.push(
-            "What are the optimal mixed strategy probabilities for each player?"
-          );
-        }
-        if (thought.dominantStrategies && thought.dominantStrategies.length > 0) {
-          enhancements.metrics.dominantStrategyCount = thought.dominantStrategies.length;
-          enhancements.suggestions.push(
-            `${thought.dominantStrategies.length} dominant strategy(ies) identified. These simplify equilibrium analysis.`
-          );
-        }
-        if (thought.game) {
-          if (thought.game.type === "cooperative") {
-            enhancements.guidingQuestions.push(
-              "What coalitions might form? How should payoffs be divided fairly?"
-            );
-            enhancements.mentalModels.push(
-              "Shapley Value",
-              "Core",
-              "Coalition Formation"
-            );
-          } else if (thought.game.type === "extensive_form") {
-            enhancements.guidingQuestions.push(
-              "What is the subgame perfect equilibrium? Use backward induction."
-            );
-            enhancements.mentalModels.push(
-              "Backward Induction",
-              "Subgame Perfect Equilibrium"
-            );
-          }
-        }
-        return enhancements;
       }
       /**
        * Check if this handler supports a specific thought type
@@ -8369,48 +5928,6 @@ var init_GameTheoryHandler = __esm({
         }
         return dominates;
       }
-      /**
-       * Check if game is zero-sum
-       */
-      isZeroSumGame(matrix) {
-        if (matrix.players.length !== 2) {
-          return false;
-        }
-        for (const entry of matrix.payoffs) {
-          const sum = entry.payoffs.reduce((a, b) => a + b, 0);
-          if (Math.abs(sum) > 1e-3) {
-            return false;
-          }
-        }
-        return true;
-      }
-      /**
-       * Check if Nash equilibria are Pareto optimal
-       */
-      checkParetoOptimality(equilibria, matrix) {
-        if (!matrix || equilibria.length === 0) {
-          return true;
-        }
-        for (const eq of equilibria) {
-          for (const entry of matrix.payoffs) {
-            let paretoDominates = true;
-            let strictlyBetter = false;
-            for (let i = 0; i < entry.payoffs.length; i++) {
-              if (entry.payoffs[i] < eq.payoffs[i]) {
-                paretoDominates = false;
-                break;
-              }
-              if (entry.payoffs[i] > eq.payoffs[i]) {
-                strictlyBetter = true;
-              }
-            }
-            if (paretoDominates && strictlyBetter) {
-              return false;
-            }
-          }
-        }
-        return true;
-      }
     };
   }
 });
@@ -8529,63 +6046,6 @@ var init_EvidentialHandler = __esm({
         }
         return validationSuccess(warnings);
       }
-      /**
-       * Get mode-specific enhancements
-       */
-      getEnhancements(thought) {
-        const enhancements = {
-          suggestions: [],
-          relatedModes: ["bayesian" /* BAYESIAN */, "abductive" /* ABDUCTIVE */],
-          metrics: {},
-          guidingQuestions: [],
-          mentalModels: [
-            "Dempster-Shafer Theory",
-            "Belief vs. Plausibility",
-            "Mass Function Assignment",
-            "Evidence Combination",
-            "Uncertainty Intervals [Bel, Pls]"
-          ]
-        };
-        const frame = thought.frameOfDiscernment || [];
-        const evidence = thought.evidence || [];
-        const beliefFunctions = thought.beliefFunctions || [];
-        const hypotheses = thought.hypotheses || [];
-        enhancements.metrics = {
-          frameSize: frame.length,
-          hypothesisCount: hypotheses.length,
-          evidenceCount: evidence.length,
-          beliefFunctionCount: beliefFunctions.length,
-          hasCombinedBelief: thought.combinedBelief ? 1 : 0
-        };
-        if (hypotheses.length === 0) {
-          enhancements.suggestions.push(
-            "Define hypotheses in the frame of discernment"
-          );
-        }
-        if (evidence.length === 0) {
-          enhancements.suggestions.push(
-            "Collect evidence supporting or contradicting hypotheses"
-          );
-        }
-        if (evidence.length > 0 && beliefFunctions.length === 0) {
-          enhancements.suggestions.push(
-            "Assign belief functions based on evidence"
-          );
-        }
-        if (beliefFunctions.length > 1 && !thought.combinedBelief) {
-          enhancements.suggestions.push(
-            "Combine belief functions using Dempster's rule"
-          );
-        }
-        enhancements.guidingQuestions = [
-          "What evidence supports each hypothesis?",
-          "How reliable is each piece of evidence?",
-          "Can evidence from different sources be combined using Dempster's rule?",
-          "What is the uncertainty interval [Bel(H), Pls(H)] for each hypothesis?",
-          "Is the conflict between evidence sources acceptable?"
-        ];
-        return enhancements;
-      }
       supportsThoughtType(thoughtType) {
         return this.supportedThoughtTypes.includes(
           thoughtType
@@ -8692,75 +6152,6 @@ var init_AnalogicalHandler = __esm({
           }
         }
         return validationSuccess(warnings);
-      }
-      /**
-       * Get mode-specific enhancements
-       */
-      getEnhancements(thought) {
-        const enhancements = {
-          suggestions: [],
-          relatedModes: [
-            "abductive" /* ABDUCTIVE */,
-            "inductive" /* INDUCTIVE */,
-            "causal" /* CAUSAL */
-          ],
-          metrics: {},
-          guidingQuestions: [],
-          mentalModels: [
-            "Structure Mapping Theory (Gentner)",
-            "Analogical Transfer",
-            "Surface vs. Structural Similarity",
-            "Negative Transfer Awareness",
-            "Multi-constraint Theory"
-          ]
-        };
-        const mapping = thought.mapping || [];
-        const sourceDomain = thought.sourceDomain;
-        const targetDomain = thought.targetDomain;
-        enhancements.metrics = {
-          mappingCount: mapping.length,
-          avgConfidence: this.calculateAverageConfidence(mapping),
-          sourceEntityCount: sourceDomain?.entities?.length || 0,
-          targetEntityCount: targetDomain?.entities?.length || 0,
-          insightCount: thought.insights?.length || 0,
-          inferenceCount: thought.inferences?.length || 0,
-          analogyStrength: thought.analogyStrength || 0
-        };
-        if (sourceDomain?.entities && targetDomain?.entities) {
-          const unmappedSource = this.findUnmappedEntities(
-            sourceDomain.entities,
-            mapping,
-            "source"
-          );
-          const unmappedTarget = this.findUnmappedEntities(
-            targetDomain.entities,
-            mapping,
-            "target"
-          );
-          if (unmappedSource.length > 0) {
-            enhancements.suggestions.push(
-              `Consider mapping source entities: ${unmappedSource.slice(0, 3).join(", ")}`
-            );
-          }
-          if (unmappedTarget.length > 0) {
-            enhancements.suggestions.push(
-              `Target entities without mappings: ${unmappedTarget.slice(0, 3).join(", ")}`
-            );
-          }
-        }
-        if ((thought.analogyStrength || 0) < 0.5) {
-          enhancements.warnings = [
-            "Low analogy strength - potential for negative transfer"
-          ];
-        }
-        enhancements.guidingQuestions = [
-          "What structural relations are preserved across domains?",
-          "Are there systematic mappings or just surface similarities?",
-          "What aspects of the source domain DON'T transfer?",
-          "What new inferences can be drawn from the analogy?",
-          "Are there competing analogies that might be more appropriate?"
-        ];
-        return enhancements;
       }
       /**
        * Process a domain from input
@@ -8902,17 +6293,6 @@ var init_AnalogicalHandler = __esm({
         return sum / mappings.length;
       }
       /**
-       * Find entities not yet mapped
-       */
-      findUnmappedEntities(entities, mappings, side) {
-        const mappedIds = new Set(
-          mappings.map(
-            (m) => side === "source" ? m.sourceEntityId : m.targetEntityId
-          )
-        );
-        return entities.filter((e) => !mappedIds.has(e.id)).map((e) => e.name);
-      }
-      /**
        * Identify potential limitations of the analogy
        */
       identifyLimitations(mappings) {
@@ -9017,65 +6397,6 @@ var init_FirstPrinciplesHandler = __esm({
         }
         return validationSuccess(warnings);
       }
-      /**
-       * Get mode-specific enhancements
-       */
-      getEnhancements(thought) {
-        const enhancements = {
-          suggestions: [],
-          relatedModes: [
-            "deductive" /* DEDUCTIVE */,
-            "abductive" /* ABDUCTIVE */,
-            "formallogic" /* FORMALLOGIC */
-          ],
-          metrics: {},
-          guidingQuestions: [],
-          mentalModels: [
-            "Elon Musk's First Principles Method",
-            "Socratic Questioning",
-            "Aristotelian Axioms",
-            "Foundationalism",
-            "Decomposition and Reconstruction"
-          ]
-        };
-        const principles = thought.principles || [];
-        const derivationSteps = thought.derivationSteps || [];
-        enhancements.metrics = {
-          principleCount: principles.length,
-          derivationStepCount: derivationSteps.length,
-          conclusionCertainty: thought.conclusion?.certainty || 0,
-          alternativeCount: thought.alternativeInterpretations?.length || 0
-        };
-        if (principles.length === 0) {
-          enhancements.suggestions.push(
-            'Start by asking "What do we know for certain?"'
-          );
-        }
-        if (principles.length > 0 && derivationSteps.length === 0) {
-          enhancements.suggestions.push(
-            "Build up from principles to derive new insights"
-          );
-        }
-        if (!thought.question) {
-          enhancements.suggestions.push(
-            "Define the fundamental question you are investigating"
-          );
-        }
-        if (!thought.conclusion || !thought.conclusion.statement) {
-          enhancements.suggestions.push(
-            "Formulate a conclusion based on your derivation"
-          );
-        }
-        enhancements.guidingQuestions = [
-          "What is the most fundamental truth here?",
-          "What assumptions am I making that could be wrong?",
-          "Can this be broken down further?",
-          "What would have to be true for this to work?",
-          "Am I reasoning from facts or from analogy/convention?",
-          "What would someone with no prior knowledge need to understand this?"
-        ];
-        return enhancements;
-      }
       supportsThoughtType(_thoughtType) {
         return true;
       }
@@ -9084,145 +6405,15 @@ var init_FirstPrinciplesHandler = __esm({
 });
 
 // src/modes/handlers/SystemsThinkingHandler.ts
-var SYSTEMS_ARCHETYPES, SystemsThinkingHandler;
+var SystemsThinkingHandler;
 var init_SystemsThinkingHandler = __esm({
   "src/modes/handlers/SystemsThinkingHandler.ts"() {
     init_esm_shims();
     init_ModeHandler();
-    SYSTEMS_ARCHETYPES = [
-      {
-        name: "Fixes that Fail",
-        description: "A quick fix creates unintended consequences that make the problem worse",
-        pattern: "Solution \u2192 Short-term relief \u2192 Unintended consequences \u2192 Original problem worsened",
-        warningSigns: [
-          "Quick fixes that keep recurring",
-          "Side effects appearing after solution",
-          "Escalating interventions required"
-        ],
-        interventions: [
-          "Address root cause instead of symptoms",
-          "Consider long-term consequences before acting",
-          "Monitor for unintended side effects"
-        ],
-        loopSignature: { reinforcingCount: 1, balancingCount: 1, hasDelay: true }
-      },
-      {
-        name: "Shifting the Burden",
-        description: "A symptomatic solution undermines the fundamental solution",
-        pattern: "Symptom \u2192 Quick fix AND Fundamental solution, Quick fix erodes capacity for fundamental solution",
-        warningSigns: [
-          "Increasing dependence on quick fixes",
-          "Atrophying fundamental capabilities",
-          "Growing gap between symptoms and root causes"
-        ],
-        interventions: [
-          "Strengthen the fundamental solution",
-          "Reduce reliance on symptomatic solutions",
-          "Build capacity while managing symptoms"
-        ],
-        loopSignature: { reinforcingCount: 1, balancingCount: 2, hasDelay: true }
-      },
-      {
-        name: "Limits to Growth",
-        description: "Growth approaches a limit which slows or stops further growth",
-        pattern: "Growth process \u2192 Success \u2192 Limiting condition activated \u2192 Growth slows/stops",
-        warningSigns: [
-          "Initial rapid growth",
-          "Gradual slowdown despite continued effort",
-          "Diminishing returns on investment"
-        ],
-        interventions: [
-          "Identify and address limiting factors early",
-          "Prepare for growth constraints",
-          "Shift focus from pushing growth to removing limits"
-        ],
-        loopSignature: { reinforcingCount: 1, balancingCount: 1, hasDelay: false }
-      },
-      {
-        name: "Success to the Successful",
-        description: "Success breeds more success, starving other activities",
-        pattern: "Initial advantage \u2192 More resources allocated \u2192 Greater success \u2192 Competitors starved",
-        warningSigns: [
-          "Winner-take-all dynamics",
-          "Declining diversity of options",
-          "Concentration of resources"
-        ],
-        interventions: [
-          "Ensure fair resource allocation",
-          "Support weaker parties",
-          "Maintain diverse options"
-        ],
-        loopSignature: { reinforcingCount: 2, balancingCount: 0, hasDelay: false }
-      },
-      {
-        name: "Tragedy of the Commons",
-        description: "Individual overuse depletes a shared resource",
-        pattern: "Shared resource \u2192 Individual exploitation \u2192 Resource depletion \u2192 Harm to all",
-        warningSigns: [
-          "Declining shared resource",
-          "Increasing individual consumption",
-          "Rational individual behavior leading to collective harm"
-        ],
-        interventions: [
-          "Establish governance mechanisms",
-          "Create feedback on individual impact",
-          "Align individual incentives with collective good"
-        ],
-        loopSignature: { reinforcingCount: 1, balancingCount: 1, hasDelay: true }
-      },
-      {
-        name: "Escalation",
-        description: "Two parties compete, each responding to the other's actions",
-        pattern: "Party A acts \u2192 Party B perceives threat \u2192 Party B responds \u2192 Party A perceives threat \u2192 Cycle",
-        warningSigns: [
-          "Competitive actions and reactions",
-          "Each side feeling justified",
-          "Escalating intensity over time"
-        ],
-        interventions: [
-          "Break the cycle unilaterally",
-          "Establish communication channels",
-          "Find mutual benefit solutions"
-        ],
-        loopSignature: { reinforcingCount: 2, balancingCount: 0, hasDelay: false }
-      },
-      {
-        name: "Growth and Underinvestment",
-        description: "Growth is limited by underinvestment in capacity",
-        pattern: "Demand grows \u2192 Capacity stretched \u2192 Performance drops \u2192 Investment deferred \u2192 Limits growth",
-        warningSigns: [
-          "Quality declining with growth",
-          "Deferred investment in capacity",
-          "Performance standards lowered"
-        ],
-        interventions: [
-          "Invest in capacity ahead of demand",
-          "Maintain performance standards",
-          "Plan for growth requirements"
-        ],
-        loopSignature: { reinforcingCount: 1, balancingCount: 2, hasDelay: true }
-      },
-      {
-        name: "Eroding Goals",
-        description: "Under pressure, goals are lowered rather than addressing the gap",
-        pattern: "Gap between goals and reality \u2192 Pressure \u2192 Goals lowered \u2192 Gap closed artificially",
-        warningSigns: [
-          "Gradual lowering of standards",
-          "Rationalization of declining performance",
-          "Short-term pressure driving decisions"
-        ],
-        interventions: [
-          "Hold firm on essential goals",
-          "Address root causes of gaps",
-          "Distinguish essential from negotiable goals"
-        ],
-        loopSignature: { reinforcingCount: 1, balancingCount: 1, hasDelay: false }
-      }
-    ];
     SystemsThinkingHandler = class {
       mode = "systemsthinking" /* SYSTEMSTHINKING */;
       modeName = "Systems Thinking";
-      description = "Systems analysis with archetype detection, feedback loops, and leverage point identification";
+      description = "Systems analysis with feedback loops and leverage point identification";
       /**
        * Supported thought types for systems thinking mode
        */
@@ -9305,107 +6496,6 @@ var init_SystemsThinkingHandler = __esm({
           return validationFailure(errors, warnings);
         }
         return validationSuccess(warnings);
-      }
-      /**
-       * Get systems thinking-specific enhancements
-       */
-      getEnhancements(thought) {
-        const enhancements = {
-          suggestions: [],
-          relatedModes: [
-            "causal" /* CAUSAL */,
-            "optimization" /* OPTIMIZATION */,
-            "scientificmethod" /* SCIENTIFICMETHOD */
-          ],
-          guidingQuestions: [],
-          warnings: [],
-          mentalModels: [
-            "Feedback Loops",
-            "Stock and Flow",
-            "Systems Archetypes",
-            "Leverage Points",
-            "Emergence"
-          ]
-        };
-        const componentCount = thought.components?.length || 0;
-        const feedbackLoopCount = thought.feedbackLoops?.length || 0;
-        const leveragePointCount = thought.leveragePoints?.length || 0;
-        const behaviorCount = thought.behaviors?.length || 0;
-        const reinforcingLoops = (thought.feedbackLoops || []).filter(
-          (l) => l.type === "reinforcing"
-        ).length;
-        const balancingLoops = (thought.feedbackLoops || []).filter(
-          (l) => l.type === "balancing"
-        ).length;
-        enhancements.metrics = {
-          componentCount,
-          feedbackLoopCount,
-          reinforcingLoops,
-          balancingLoops,
-          leveragePointCount,
-          behaviorCount
-        };
-        const detectedArchetypesResult = this.detectArchetypes(thought);
-        if (detectedArchetypesResult.length > 0) {
-          enhancements.detectedArchetypes = detectedArchetypesResult.map(
-            (a) => ({
-              name: a.name,
-              confidence: a.confidence,
-              matchedPatterns: a.archetype.warningSigns
-            })
-          );
-          for (const detected of detectedArchetypesResult) {
-            if (detected.confidence > 0.5) {
-              enhancements.warnings.push(
-                `Potential "${detected.name}" archetype detected. Watch for: ${detected.archetype.warningSigns[0]}`
-              );
-            }
-          }
-        }
-        if (componentCount === 0) {
-          enhancements.suggestions.push(
-            "Define system components (stocks, flows, variables) to model the system"
-          );
-        }
-        if (componentCount >= 2 && feedbackLoopCount === 0) {
-          enhancements.suggestions.push(
-            "Identify feedback loops connecting your components"
-          );
-        }
-        if (reinforcingLoops > 0 && balancingLoops === 0) {
-          enhancements.warnings.push(
-            "Only reinforcing loops detected. System may be unstable without balancing feedback."
-          );
-        }
-        if (feedbackLoopCount >= 2 && leveragePointCount === 0) {
-          enhancements.suggestions.push(
-            "Identify leverage points where small changes could have large effects"
-          );
-        }
-        if (thought.system) {
-          enhancements.guidingQuestions.push(
-            "What is the system optimizing for? Is that the intended goal?"
-          );
-        }
-        if (feedbackLoopCount > 0) {
-          enhancements.guidingQuestions.push(
-            "Which feedback loop is currently dominant in the system behavior?"
-          );
-        }
-        const delayedLoops = (thought.feedbackLoops || []).filter(
-          (l) => l.delay && l.delay > 0
-        );
-        if (delayedLoops.length > 0) {
-          enhancements.guidingQuestions.push(
-            "How do delays in feedback affect system predictability?"
-          );
-        }
-        if (componentCount >= 3 && behaviorCount === 0) {
-          enhancements.guidingQuestions.push(
-            "What emergent behaviors arise from the interaction of these components?"
-          );
-        }
-        return enhancements;
       }
       /**
        * Check if this handler supports a specific thought type
@@ -9577,50 +6667,6 @@ var init_SystemsThinkingHandler = __esm({
         }
         return validationSuccess(warnings);
       }
-      /**
-       * Detect systems archetypes based on structure
-       */
-      detectArchetypes(thought) {
-        const detected = [];
-        const loops = thought.feedbackLoops || [];
-        const reinforcingCount = loops.filter(
-          (l) => l.type === "reinforcing"
-        ).length;
-        const balancingCount = loops.filter((l) => l.type === "balancing").length;
-        const hasDelay = loops.some((l) => l.delay && l.delay > 0);
-        for (const archetype of SYSTEMS_ARCHETYPES) {
-          let confidence = 0;
-          const sig = archetype.loopSignature;
-          if (sig.reinforcingCount !== void 0) {
-            if (reinforcingCount === sig.reinforcingCount) {
-              confidence += 0.4;
-            } else if (Math.abs(reinforcingCount - sig.reinforcingCount) === 1) {
-              confidence += 0.2;
-            }
-          }
-          if (sig.balancingCount !== void 0) {
-            if (balancingCount === sig.balancingCount) {
-              confidence += 0.4;
-            } else if (Math.abs(balancingCount - sig.balancingCount) === 1) {
-              confidence += 0.2;
-            }
-          }
-          if (sig.hasDelay !== void 0) {
-            if (hasDelay === sig.hasDelay) {
-              confidence += 0.2;
-            }
-          }
-          if (confidence >= 0.4) {
-            detected.push({
-              name: archetype.name,
-              confidence: Math.min(confidence, 1),
-              archetype
-            });
-          }
-        }
-        detected.sort((a, b) => b.confidence - a.confidence);
-        return detected.slice(0, 3);
-      }
     };
   }
 });
@@ -9734,76 +6780,6 @@ var init_ScientificMethodHandler = __esm({
         }
         return validationSuccess(warnings);
       }
-      /**
-       * Get mode-specific enhancements
-       */
-      getEnhancements(thought) {
-        const enhancements = {
-          suggestions: [],
-          relatedModes: [
-            "abductive" /* ABDUCTIVE */,
-            "inductive" /* INDUCTIVE */,
-            "bayesian" /* BAYESIAN */
-          ],
-          metrics: {},
-          guidingQuestions: [],
-          mentalModels: [
-            "Popperian Falsificationism",
-            "Hypothetico-Deductive Method",
-            "Control Variables",
-            "Reproducibility",
-            "Statistical Significance",
-            "Null Hypothesis Testing"
-          ]
-        };
-        const hypotheses = thought.scientificHypotheses || [];
-        const hasExperiment = !!thought.experiment;
-        const hasData = !!thought.data;
-        const hasAnalysis = !!thought.analysis;
-        const hasConclusion = !!thought.conclusion;
-        enhancements.metrics = {
-          hypothesisCount: hypotheses.length,
-          hasResearchQuestion: thought.researchQuestion ? 1 : 0,
-          hasExperiment: hasExperiment ? 1 : 0,
-          hasData: hasData ? 1 : 0,
-          hasAnalysis: hasAnalysis ? 1 : 0,
-          hasConclusion: hasConclusion ? 1 : 0
-        };
-        if (!thought.researchQuestion) {
-          enhancements.suggestions.push(
-            "Start by formulating a clear research question"
-          );
-        } else if (hypotheses.length === 0) {
-          enhancements.suggestions.push(
-            "Derive specific, testable hypotheses from your research question"
-          );
-        } else if (!hasExperiment) {
-          enhancements.suggestions.push(
-            "Design an experiment to test your hypotheses"
-          );
-        } else if (!hasData) {
-          enhancements.suggestions.push(
-            "Collect data according to your experimental design"
-          );
-        } else if (!hasAnalysis) {
-          enhancements.suggestions.push(
-            "Analyze data using appropriate statistical methods"
-          );
-        } else if (!hasConclusion) {
-          enhancements.suggestions.push(
-            "Draw conclusions based on your analysis results"
-          );
-        }
-        enhancements.guidingQuestions = [
-          "What would falsify this hypothesis?",
-          "Are there confounding variables to control for?",
-          "Is the experiment reproducible by others?",
-          "What is the null hypothesis?",
-          "How large a sample size is needed for significance?",
-          "Are there alternative hypotheses that explain the same observations?"
-        ];
-        return enhancements;
-      }
       supportsThoughtType(thoughtType) {
         return this.supportedThoughtTypes.includes(
           thoughtType
@@ -9903,61 +6879,6 @@ var init_FormalLogicHandler = __esm({
         }
         return validationSuccess(warnings);
       }
-      /**
-       * Get mode-specific enhancements
-       */
-      getEnhancements(thought) {
-        const enhancements = {
-          suggestions: [],
-          relatedModes: [
-            "deductive" /* DEDUCTIVE */,
-            "mathematics" /* MATHEMATICS */,
-            "firstprinciples" /* FIRSTPRINCIPLES */
-          ],
-          metrics: {},
-          guidingQuestions: [],
-          mentalModels: [
-            "Propositional Logic",
-            "Predicate Logic",
-            "Natural Deduction",
-            "Truth Tables",
-            "Proof by Contradiction",
-            "Logical Equivalences"
-          ]
-        };
-        const propositions = thought.propositions || [];
-        const inferences = thought.logicalInferences || [];
-        const proof = thought.proof;
-        enhancements.metrics = {
-          propositionCount: propositions.length,
-          inferenceCount: inferences.length,
-          validInferences: inferences.filter((i) => i.valid).length,
-          proofStepCount: proof?.steps?.length || 0,
-          proofCompleteness: proof?.completeness || 0
-        };
-        if (propositions.length === 0) {
-          enhancements.suggestions.push("Start by defining atomic propositions");
-        } else if (inferences.length === 0 && !proof) {
-          enhancements.suggestions.push(
-            "Apply inference rules to derive new conclusions"
-          );
-        } else if (proof && proof.completeness < 1) {
-          enhancements.suggestions.push(
-            "Continue building the proof with additional steps"
-          );
-        }
-        enhancements.guidingQuestions = [
-          "Are all propositions clearly stated?",
-          "Which inference rule justifies each step?",
-          "Can the argument be formalized in symbolic logic?",
-          "Is the proof complete and valid?",
-          "What are the truth conditions for the conclusion?"
-        ];
-        enhancements.suggestions.push(
-          "Available inference rules: modus_ponens, modus_tollens, hypothetical_syllogism, disjunctive_syllogism, conjunction, simplification, addition, resolution"
-        );
-        return enhancements;
-      }
       supportsThoughtType(thoughtType) {
         return this.supportedThoughtTypes.includes(
           thoughtType
@@ -10029,7 +6950,7 @@ var init_SynthesisHandler = __esm({
           assumptions: inputAny.assumptions || [],
           uncertainty: inputAny.uncertainty ?? 0.5,
           keyInsight: inputAny.keyInsight,
-          // Store calculated metrics in a way accessible to enhancements
+          // The calculated coverage stays on the thought; no code under src reads it
           _sourceCoverage: sourceCoverage
         };
       }
@@ -10115,91 +7036,6 @@ var init_SynthesisHandler = __esm({
           return validationFailure(errors, warnings);
         }
         return validationSuccess(warnings);
-      }
-      /**
-       * Get synthesis-specific enhancements
-       */
-      getEnhancements(thought) {
-        const enhancements = {
-          suggestions: [],
-          relatedModes: [
-            "critique" /* CRITIQUE */,
-            "argumentation" /* ARGUMENTATION */,
-            "analysis" /* ANALYSIS */
-          ],
-          guidingQuestions: [],
-          warnings: [],
-          mentalModels: [
-            "Thematic Analysis",
-            "Systematic Review",
-            "Conceptual Framework",
-            "Evidence Synthesis"
-          ]
-        };
-        const sourceCount = thought.sources?.length || 0;
-        const themeCount = thought.themes?.length || 0;
-        const contradictionCount = thought.contradictions?.length || 0;
-        const gapCount = thought.gaps?.length || 0;
-        const coverage = this.calculateSourceCoverage(
-          thought.sources || [],
-          thought.themes || []
-        );
-        enhancements.metrics = {
-          sourceCount,
-          themeCount,
-          contradictionCount,
-          gapCount,
-          sourceCoverage: coverage.coverageRatio,
-          uncoveredSources: coverage.uncoveredSources.length
-        };
-        if (sourceCount === 0) {
-          enhancements.suggestions.push(
-            "Add sources to synthesize. Include bibliographic details and quality assessments."
-          );
-        } else if (sourceCount < 5) {
-          enhancements.suggestions.push(
-            "Consider adding more sources for comprehensive synthesis (typically 10+ for reviews)"
-          );
-        }
-        if (sourceCount >= 2 && themeCount === 0) {
-          enhancements.suggestions.push(
-            "Extract common themes across your sources to begin synthesis"
-          );
-        }
-        if (coverage.uncoveredSources.length > 0) {
-          enhancements.warnings.push(
-            `${coverage.uncoveredSources.length} source(s) not referenced in any theme: consider their contribution`
-          );
-        }
-        if (sourceCount >= 3 && contradictionCount === 0) {
-          enhancements.guidingQuestions.push(
-            "Are there any disagreements or contradictions between sources?"
-          );
-        }
-        if (themeCount >= 2 && gapCount === 0) {
-          enhancements.guidingQuestions.push(
-            "What gaps exist in the current literature? What questions remain unanswered?"
-          );
-        }
-        const weakConsensus = (thought.themes || []).filter(
-          (t) => t.consensus === "weak" || t.consensus === "contested"
-        );
-        if (weakConsensus.length > 0) {
-          enhancements.warnings.push(
-            `${weakConsensus.length} theme(s) have weak/contested consensus. Consider exploring why.`
-          );
-        }
-        if (themeCount >= 3 && !thought.framework) {
-          enhancements.suggestions.push(
-            "Consider developing a conceptual framework to organize themes and relationships"
-          );
-        }
-        if (themeCount >= 2 && (!thought.conclusions || thought.conclusions.length === 0)) {
-          enhancements.guidingQuestions.push(
-            "What synthesized conclusions can you draw from the themes identified?"
-          );
-        }
-        return enhancements;
       }
       /**
        * Check if this handler supports a specific thought type
@@ -10617,117 +7453,6 @@ var init_ArgumentationHandler = __esm({
         }
         return validationSuccess(warnings);
       }
-      /**
-       * Get mode-specific enhancements
-       */
-      getEnhancements(thought) {
-        const enhancements = {
-          suggestions: [],
-          relatedModes: [
-            "formallogic" /* FORMALLOGIC */,
-            "deductive" /* DEDUCTIVE */,
-            "critique" /* CRITIQUE */
-          ],
-          metrics: {},
-          guidingQuestions: [],
-          mentalModels: [
-            "Toulmin Model",
-            "Dialectic Method",
-            "Rhetorical Triangle (Ethos, Pathos, Logos)",
-            "Logical Validity",
-            "Counter-argument Analysis"
-          ]
-        };
-        const claims = thought.claims || [];
-        const grounds = thought.grounds || [];
-        const warrants = thought.warrants || [];
-        const rebuttals = thought.rebuttals || [];
-        const arguments_ = thought.arguments || [];
-        const fallacies = thought.fallacies || [];
-        const groundsToClaimRatio = claims.length > 0 ? grounds.length / claims.length : 0;
-        const warrantsPerClaim = claims.length > 0 ? warrants.length / claims.length : 0;
-        const rebuttalCoverage = arguments_.length > 0 ? rebuttals.length / arguments_.length : 0;
-        const avgGroundsReliability = grounds.length > 0 ? grounds.reduce((sum, g) => sum + (g.reliability || 0), 0) / grounds.length : 0;
-        enhancements.metrics = {
-          claimCount: claims.length,
-          groundsCount: grounds.length,
-          warrantsCount: warrants.length,
-          rebuttalCount: rebuttals.length,
-          argumentCount: arguments_.length,
-          fallacyCount: fallacies.length,
-          argumentStrength: thought.argumentStrength,
-          groundsToClaimRatio,
-          warrantsPerClaim,
-          rebuttalCoverage,
-          avgGroundsReliability
-        };
-        const thoughtType = thought.thoughtType;
-        if (thoughtType === "claim_formulation") {
-          enhancements.suggestions.push(
-            "Ensure claim is specific, debatable, and significant"
-          );
-          enhancements.guidingQuestions.push(
-            "Is this claim falsifiable and not self-evident?"
-          );
-        }
-        if (thoughtType === "grounds_identification") {
-          enhancements.suggestions.push(
-            "Gather diverse types of evidence: empirical, statistical, testimonial"
-          );
-          if (avgGroundsReliability < 0.6) {
-            enhancements.suggestions.push(
-              "Consider strengthening evidence reliability"
-            );
-          }
-        }
-        if (thoughtType === "warrant_construction") {
-          const implicitWarrants = warrants.filter((w) => w.implicit);
-          if (implicitWarrants.length > warrants.length * 0.5) {
-            enhancements.suggestions.push(
-              "Many warrants are implicit - consider making them explicit"
-            );
-          }
-        }
-        if (thoughtType === "rebuttal_anticipation") {
-          enhancements.suggestions.push(
-            "Consider rebuttals targeting each Toulmin element"
-          );
-          enhancements.guidingQuestions.push(
-            "What would a skeptic say about this argument?"
-          );
-        }
-        if (thoughtType === "dialectic_analysis" && thought.dialectic) {
-          if (!thought.dialectic.synthesis) {
-            enhancements.suggestions.push(
-              "Develop a synthesis that transcends thesis and antithesis"
-            );
-          }
-        }
-        if (fallacies.length > 0) {
-          enhancements.warnings = enhancements.warnings || [];
-          for (const fallacy of fallacies) {
-            enhancements.warnings.push(
-              `${fallacy.severity} fallacy: ${fallacy.name} - ${fallacy.description}`
-            );
-          }
-        }
-        if (thought.argumentStrength < 0.5) {
-          enhancements.suggestions.push(
-            "Argument strength is low - consider adding more grounds or strengthening warrants"
-          );
-        } else if (thought.argumentStrength > 0.8) {
-          enhancements.suggestions.push(
-            "Strong argument - consider addressing potential rebuttals"
-          );
-        }
-        enhancements.guidingQuestions.push(
-          "Is the evidence sufficient and relevant to the claim?",
-          "Are there unstated assumptions in the warrants?",
-          "What are the strongest counter-arguments?",
-          "Does the qualifier appropriately limit the claim's scope?"
-        );
-        return enhancements;
-      }
       supportsThoughtType(thoughtType) {
         return this.supportedThoughtTypes.includes(
           thoughtType
@@ -10914,89 +7639,15 @@ var init_ArgumentationHandler = __esm({
     };
   }
 });
-var SOCRATIC_CATEGORIES, CritiqueHandler;
+var CritiqueHandler;
 var init_CritiqueHandler = __esm({
   "src/modes/handlers/CritiqueHandler.ts"() {
     init_esm_shims();
     init_ModeHandler();
-    SOCRATIC_CATEGORIES = [
-      {
-        name: "Clarification",
-        description: "Questions that probe for clarity and understanding",
-        purpose: "Ensure clear understanding before critique",
-        exampleQuestions: [
-          "What do you mean by...?",
-          "Could you put that another way?",
-          "What is your main point?",
-          "Could you give me an example?",
-          "Can you explain that term?"
-        ]
-      },
-      {
-        name: "Assumptions",
-        description: "Questions that probe underlying assumptions",
-        purpose: "Uncover hidden assumptions that may be flawed",
-        exampleQuestions: [
-          "What are you assuming here?",
-          "Is that always the case?",
-          "Why would you assume that?",
-          "What could we assume instead?",
-          "What if the opposite were true?"
-        ]
-      },
-      {
-        name: "Evidence",
-        description: "Questions that probe reasons and evidence",
-        purpose: "Evaluate the quality and relevance of evidence",
-        exampleQuestions: [
-          "What evidence supports this?",
-          "How do you know this is true?",
-          "What would change your mind?",
-          "Is there counter-evidence?",
-          "How reliable is this source?"
-        ]
-      },
-      {
-        name: "Perspectives",
-        description: "Questions that probe viewpoints and perspectives",
-        purpose: "Consider alternative viewpoints",
-        exampleQuestions: [
-          "What would X say about this?",
-          "How might others view this?",
-          "What is an alternative interpretation?",
-          "Who benefits from this view?",
-          "What perspective is missing?"
-        ]
-      },
-      {
-        name: "Implications",
-        description: "Questions that probe implications and consequences",
-        purpose: "Explore logical consequences of claims",
-        exampleQuestions: [
-          "What follows from this?",
-          "What are the consequences?",
-          "How does this affect...?",
-          "If this is true, what else must be true?",
-          "What are the risks?"
-        ]
-      },
-      {
-        name: "Meta",
-        description: "Questions about the question itself",
-        purpose: "Examine the reasoning process",
-        exampleQuestions: [
-          "Why is this question important?",
-          "What makes this hard to answer?",
-          "What do we need to know to answer this?",
-          "How can we find out?",
-          "What assumptions underlie this question?"
-        ]
-      }
-    ];
     CritiqueHandler = class {
       mode = "critique" /* CRITIQUE */;
       modeName = "Critical Analysis";
-      description = "Scholarly critique with Socratic questioning, balanced evaluation, and methodology assessment";
+      description = "Scholarly critique with balanced evaluation and methodology assessment";
       /**
        * Supported thought types for critique mode
        */
@@ -11129,101 +7780,6 @@ var init_CritiqueHandler = __esm({
           return validationFailure(errors, warnings);
         }
         return validationSuccess(warnings);
-      }
-      /**
-       * Get critique-specific enhancements with Socratic questions
-       */
-      getEnhancements(thought) {
-        const enhancements = {
-          suggestions: [],
-          relatedModes: [
-            "argumentation" /* ARGUMENTATION */,
-            "synthesis" /* SYNTHESIS */,
-            "analysis" /* ANALYSIS */
-          ],
-          guidingQuestions: [],
-          warnings: [],
-          mentalModels: [
-            "Socratic Questioning",
-            "Peer Review Framework",
-            "Toulmin Model",
-            "Critical Thinking"
-          ]
-        };
-        const critiquePointCount = thought.critiquePoints?.length || 0;
-        const improvementCount = thought.improvements?.length || 0;
-        enhancements.metrics = {
-          strengthsIdentified: thought.strengthsIdentified,
-          weaknessesIdentified: thought.weaknessesIdentified,
-          balanceRatio: thought.balanceRatio,
-          critiquePointCount,
-          improvementCount,
-          hasVerdict: thought.verdict ? 1 : 0
-        };
-        const socraticCategories = this.getSocraticQuestions(thought.thoughtType);
-        const socraticQuestionsRecord = {};
-        for (const category of socraticCategories) {
-          socraticQuestionsRecord[category.name] = category.exampleQuestions;
-        }
-        enhancements.socraticQuestions = socraticQuestionsRecord;
-        for (const category of socraticCategories.slice(0, 2)) {
-          enhancements.guidingQuestions.push(category.exampleQuestions[0]);
-        }
-        if (thought.balanceRatio < 0.2) {
-          enhancements.warnings.push(
-            "Critique appears heavily weighted toward weaknesses. Consider identifying strengths."
-          );
-        } else if (thought.balanceRatio > 0.8) {
-          enhancements.warnings.push(
-            "Critique appears heavily weighted toward strengths. Consider identifying limitations."
-          );
-        }
-        if (!thought.methodologyEvaluation && thought.work?.type === "empirical_study") {
-          enhancements.suggestions.push(
-            "Consider adding methodology evaluation for empirical work"
-          );
-        }
-        if (!thought.argumentCritique && thought.work?.type === "theoretical_paper") {
-          enhancements.suggestions.push(
-            "Consider adding argument structure analysis for theoretical work"
-          );
-        }
-        if (critiquePointCount >= 5 && !thought.verdict) {
-          enhancements.suggestions.push(
-            "Consider providing an overall verdict summarizing the critique"
-          );
-        }
-        if (thought.weaknessesIdentified > 0 && improvementCount === 0) {
-          enhancements.suggestions.push(
-            "Consider adding constructive improvement suggestions for identified weaknesses"
-          );
-        }
-        if (thought.work) {
-          if (!thought.work.researchQuestion && thought.work.type === "empirical_study") {
-            enhancements.guidingQuestions.push(
-              "What is the research question being addressed?"
-            );
-          }
-        }
-        if (thought.critiquePoints && thought.critiquePoints.length > 0) {
-          const criticalCount = thought.critiquePoints.filter(
-            (p) => p.severity === "critical"
-          ).length;
-          const majorCount = thought.critiquePoints.filter(
-            (p) => p.severity === "major"
-          ).length;
-          if (criticalCount > 0 && thought.verdict?.recommendation === "accept") {
-            enhancements.warnings.push(
-              "Accept recommendation despite critical issues. Verify this is intentional."
-            );
-          }
-          if (criticalCount === 0 && majorCount === 0 && thought.verdict?.recommendation === "reject") {
-            enhancements.warnings.push(
-              "Reject recommendation with no critical/major issues. Consider revising verdict."
-            );
-          }
-        }
-        return enhancements;
       }
       /**
        * Check if this handler supports a specific thought type
@@ -11398,26 +7954,6 @@ var init_CritiqueHandler = __esm({
           );
         }
         return validationSuccess(warnings);
-      }
-      /**
-       * Get Socratic questions based on thought type
-       */
-      getSocraticQuestions(thoughtType) {
-        const typeToCategories = {
-          work_characterization: ["Clarification", "Meta"],
-          methodology_evaluation: ["Evidence", "Assumptions"],
-          argument_analysis: ["Assumptions", "Implications"],
-          evidence_assessment: ["Evidence", "Perspectives"],
-          contribution_evaluation: ["Implications", "Perspectives"],
-          limitation_identification: ["Assumptions", "Evidence"],
-          strength_recognition: ["Clarification", "Implications"],
-          improvement_suggestion: ["Perspectives", "Meta"]
-        };
-        const categoryNames = typeToCategories[thoughtType] || [
-          "Clarification",
-          "Evidence"
-        ];
-        return SOCRATIC_CATEGORIES.filter((c) => categoryNames.includes(c.name));
       }
     };
   }
@@ -11639,101 +8175,6 @@ var init_AnalysisHandler = __esm({
           return validationFailure(errors, warnings);
         }
         return validationSuccess(warnings);
-      }
-      /**
-       * Get mode-specific enhancements
-       */
-      getEnhancements(thought) {
-        const enhancements = {
-          suggestions: [],
-          relatedModes: [
-            "synthesis" /* SYNTHESIS */,
-            "critique" /* CRITIQUE */,
-            "inductive" /* INDUCTIVE */
-          ],
-          metrics: {},
-          guidingQuestions: [],
-          mentalModels: [
-            "Qualitative Rigor (Guba & Lincoln)",
-            "Theoretical Saturation",
-            "Constant Comparative Method",
-            "Thick Description",
-            "Reflexivity"
-          ]
-        };
-        const codebook = thought.codebook;
-        const themes = thought.themes || [];
-        const methodology = thought.methodology;
-        const codeCount = codebook?.codes?.length || 0;
-        const themeCount = themes.length;
-        const dataSourceCount = thought.dataSources?.length || 0;
-        const segmentsCoded = thought.codingProgress?.segmentsCoded || 0;
-        const totalSegments = thought.codingProgress?.totalSegments || 0;
-        enhancements.metrics = {
-          codeCount,
-          themeCount,
-          dataSourceCount,
-          segmentsCoded,
-          codingProgress: totalSegments > 0 ? segmentsCoded / totalSegments : 0,
-          intercoderReliability: codebook?.intercoderReliability || 0,
-          avgThemePrevalence: themes.length > 0 ? themes.reduce((sum, t) => sum + t.prevalence, 0) / themes.length : 0
-        };
-        if (methodology && METHODOLOGY_GUIDANCE[methodology]) {
-          const guide = METHODOLOGY_GUIDANCE[methodology];
-          enhancements.suggestions.push(`Using ${guide.description}`);
-          enhancements.guidingQuestions.push(
-            `Have you completed: ${guide.keySteps.join(" \u2192 ")}?`
-          );
-        }
-        const thoughtType = thought.thoughtType;
-        if (thoughtType === "initial_coding" && codeCount < 10) {
-          enhancements.suggestions.push(
-            "Continue generating initial codes - aim for breadth"
-          );
-        }
-        if (thoughtType === "focused_coding" && codeCount > 50) {
-          enhancements.suggestions.push(
-            "Consider consolidating codes into higher-level categories"
-          );
-        }
-        if (thoughtType === "theme_development" && themeCount === 0) {
-          enhancements.suggestions.push(
-            "Group related codes into candidate themes"
-          );
-        }
-        if (thoughtType === "saturation_assessment") {
-          const rigor = thought.rigorAssessment;
-          if (rigor?.saturation?.newCodesLastN !== void 0 && rigor.saturation.newCodesLastN > 3) {
-            enhancements.suggestions.push(
-              "New codes still emerging - saturation not yet achieved"
-            );
-          } else if (rigor?.saturation?.achieved) {
-            enhancements.suggestions.push(
-              "Theoretical saturation achieved - ready for final analysis"
-            );
-          }
-        }
-        if (thought.rigorAssessment) {
-          const rigor = thought.rigorAssessment;
-          if (rigor.credibility.rating < 0.5) {
-            enhancements.warnings = enhancements.warnings || [];
-            enhancements.warnings.push(
-              "Low credibility rating - consider member checking or triangulation"
-            );
-          }
-          if (!rigor.confirmability.reflexivity) {
-            enhancements.suggestions.push(
-              "Document researcher reflexivity for confirmability"
-            );
-          }
-        }
-        enhancements.guidingQuestions.push(
-          "Are the codes consistently applied across all data?",
-          "Do the themes capture the full meaning of the data?",
-          "What alternative interpretations have been considered?",
-          "How does researcher positionality affect the analysis?"
-        );
-        return enhancements;
       }
       supportsThoughtType(thoughtType) {
         return this.supportedThoughtTypes.includes(
@@ -12013,118 +8454,6 @@ var init_EngineeringHandler = __esm({
           return validationFailure(errors, warnings);
         }
         return validationSuccess(warnings);
-      }
-      /**
-       * Get engineering-specific enhancements
-       */
-      getEnhancements(thought) {
-        const enhancements = {
-          suggestions: [],
-          relatedModes: [
-            "algorithmic" /* ALGORITHMIC */,
-            "systemsthinking" /* SYSTEMSTHINKING */,
-            "optimization" /* OPTIMIZATION */
-          ],
-          guidingQuestions: [],
-          warnings: [],
-          metrics: {},
-          mentalModels: [
-            "Systems Engineering V-Model",
-            "Trade Study Matrix",
-            "FMEA Risk Priority",
-            "Architecture Decision Records",
-            "Requirements Traceability"
-          ]
-        };
-        switch (thought.analysisType) {
-          case "requirements":
-            enhancements.guidingQuestions.push(
-              "Are all requirements traceable to source?",
-              "What verification method will be used for each requirement?",
-              "Are there any conflicting requirements?"
-            );
-            if (thought.requirements) {
-              enhancements.metrics.totalRequirements = thought.requirements.requirements.length;
-              const coverage = thought.requirements.coverage;
-              if (coverage) {
-                enhancements.metrics.coverageTotal = coverage.total;
-                enhancements.metrics.coverageVerified = coverage.verified;
-              }
-            }
-            break;
-          case "trade-study":
-            enhancements.guidingQuestions.push(
-              "Do criteria weights sum to 1.0?",
-              "Are all alternatives fairly scored?",
-              "Is sensitivity analysis needed?"
-            );
-            if (thought.tradeStudy) {
-              enhancements.metrics.alternativeCount = thought.tradeStudy.alternatives.length;
-              enhancements.metrics.criteriaCount = thought.tradeStudy.criteria.length;
-              enhancements.suggestions.push(
-                `Recommendation: ${thought.tradeStudy.recommendation}`
-              );
-            }
-            break;
-          case "fmea":
-            enhancements.guidingQuestions.push(
-              "Are all failure modes identified?",
-              "Are RPN values accurately calculated?",
-              "Do high-RPN items have mitigation plans?"
-            );
-            if (thought.fmea) {
-              const fmea = thought.fmea;
-              enhancements.metrics.totalModes = fmea.summary.totalModes;
-              enhancements.metrics.criticalModes = fmea.summary.criticalModes;
-              enhancements.metrics.maxRPN = fmea.summary.maxRpn;
-              enhancements.metrics.avgRPN = fmea.summary.averageRpn;
-              if (fmea.summary.criticalModes > 0) {
-                enhancements.warnings.push(
-                  `${fmea.summary.criticalModes} failure mode(s) exceed RPN threshold of ${fmea.rpnThreshold}`
-                );
-              }
-            }
-            break;
-          case "design-decision":
-            enhancements.guidingQuestions.push(
-              "Have all alternatives been considered?",
-              "Are consequences documented?",
-              "Who are the stakeholders affected?"
-            );
-            if (thought.designDecisions) {
-              enhancements.metrics.decisionCount = thought.designDecisions.decisions.length;
-              const accepted = thought.designDecisions.decisions.filter(
-                (d) => d.status === "accepted"
-              ).length;
-              enhancements.metrics.acceptedDecisions = accepted;
-            }
-            break;
-          case "comprehensive":
-            enhancements.suggestions.push(
-              "Comprehensive analysis covers all engineering artifacts"
-            );
-            enhancements.guidingQuestions.push(
-              "Are all analysis types appropriately addressed?",
-              "Is the design challenge fully characterized?"
-            );
-            break;
-        }
-        if (thought.assessment) {
-          enhancements.metrics.confidence = thought.assessment.confidence;
-          enhancements.metrics.riskCount = thought.assessment.keyRisks.length;
-          enhancements.metrics.openIssues = thought.assessment.openIssues.length;
-          if (thought.assessment.confidence < 0.6) {
-            enhancements.warnings.push(
-              "Low confidence - consider gathering more data or conducting additional analysis"
-            );
-          }
-          if (thought.assessment.keyRisks.length > 0) {
-            enhancements.suggestions.push(
-              `Key risks identified: ${thought.assessment.keyRisks.length}`
-            );
-          }
-        }
-        return enhancements;
       }
       /**
        * Check if this handler supports a specific thought type
@@ -12494,138 +8823,6 @@ var init_ComputabilityHandler = __esm({
         return validationSuccess(warnings);
       }
       /**
-       * Get computability-specific enhancements
-       */
-      getEnhancements(thought) {
-        const enhancements = {
-          suggestions: [],
-          relatedModes: [
-            "mathematics" /* MATHEMATICS */,
-            "algorithmic" /* ALGORITHMIC */,
-            "formallogic" /* FORMALLOGIC */
-          ],
-          guidingQuestions: [],
-          warnings: [],
-          metrics: {
-            machineCount: thought.machines?.length || 0,
-            problemCount: thought.problems?.length || 0,
-            reductionCount: thought.reductions?.length || 0,
-            uncertainty: thought.uncertainty
-          },
-          mentalModels: [
-            "Turing Machine Model",
-            "Church-Turing Thesis",
-            "Halting Problem",
-            "Diagonalization",
-            "Reduction Technique",
-            "Rice's Theorem"
-          ]
-        };
-        switch (thought.thoughtType) {
-          case "machine_definition":
-            enhancements.guidingQuestions.push(
-              "Is the transition function fully specified?",
-              "Are accept and reject states properly defined?",
-              "What language does this machine recognize?"
-            );
-            if (thought.currentMachine) {
-              enhancements.metrics.stateCount = thought.currentMachine.states.length;
-              enhancements.metrics.transitionCount = thought.currentMachine.transitions.length;
-              enhancements.suggestions.push(
-                `Machine type: ${thought.currentMachine.type}`
-              );
-            }
-            break;
-          case "computation_trace":
-            enhancements.guidingQuestions.push(
-              "Does the computation terminate?",
-              "How many steps are required?",
-              "What is the space usage?"
-            );
-            if (thought.computationTrace) {
-              enhancements.metrics.totalSteps = thought.computationTrace.totalSteps;
-              enhancements.metrics.spaceUsed = thought.computationTrace.spaceUsed;
-              enhancements.suggestions.push(
-                `Result: ${thought.computationTrace.result}`
-              );
-            }
-            break;
-          case "decidability_proof":
-            enhancements.guidingQuestions.push(
-              "What is the proof method?",
-              "Is the reduction valid?",
-              "Are all cases covered?"
-            );
-            if (thought.decidabilityProof) {
-              enhancements.suggestions.push(
-                `Conclusion: ${thought.decidabilityProof.conclusion}`,
-                `Method: ${thought.decidabilityProof.method}`
-              );
-            }
-            break;
-          case "reduction_construction":
-            enhancements.guidingQuestions.push(
-              "Is the reduction computable?",
-              "Does it preserve membership?",
-              "What is the reduction complexity?"
-            );
-            if (thought.reductions && thought.reductions.length > 0) {
-              const r = thought.reductions[0];
-              enhancements.suggestions.push(
-                `Reduction type: ${r.type}`,
-                `${r.fromProblem} \u2264 ${r.toProblem}`
-              );
-            }
-            break;
-          case "complexity_analysis":
-            enhancements.guidingQuestions.push(
-              "What complexity class does this belong to?",
-              "Is it complete for its class?",
-              "Are there known lower bounds?"
-            );
-            if (thought.complexityAnalysis) {
-              enhancements.metrics.complexityClass = thought.complexityAnalysis.complexityClass;
-            }
-            break;
-          case "oracle_reasoning":
-            enhancements.guidingQuestions.push(
-              "What oracle is being used?",
-              "Does the result relativize?",
-              "What are the implications for P vs NP?"
-            );
-            enhancements.suggestions.push(
-              "Consider Baker-Gill-Solovay relativization barriers"
-            );
-            break;
-          case "diagonalization":
-            enhancements.guidingQuestions.push(
-              "What is being enumerated?",
-              "How is the diagonal element constructed?",
-              "What contradiction arises?"
-            );
-            if (thought.diagonalization) {
-              enhancements.suggestions.push(
-                `Pattern: ${thought.diagonalization.pattern}`
-              );
-            }
-            break;
-        }
-        if (thought.classicProblems && thought.classicProblems.length > 0) {
-          enhancements.suggestions.push(
-            `References: ${thought.classicProblems.join(", ")}`
-          );
-        }
-        if (thought.keyInsight) {
-          enhancements.suggestions.push(`Key insight: ${thought.keyInsight}`);
-        }
-        if (thought.uncertainty > 0.7) {
-          enhancements.warnings.push(
-            "High uncertainty - verify proof steps carefully"
-          );
-        }
-        return enhancements;
-      }
-      /**
        * Check if this handler supports a specific thought type
        */
       supportsThoughtType(thoughtType) {
@@ -12939,152 +9136,6 @@ var init_CryptanalyticHandler = __esm({
           return validationFailure(errors, warnings);
         }
         return validationSuccess(warnings);
-      }
-      /**
-       * Get cryptanalytic-specific enhancements
-       */
-      getEnhancements(thought) {
-        const enhancements = {
-          suggestions: [],
-          relatedModes: [
-            "bayesian" /* BAYESIAN */,
-            "evidential" /* EVIDENTIAL */,
-            "inductive" /* INDUCTIVE */
-          ],
-          guidingQuestions: [],
-          warnings: [],
-          metrics: {
-            hypothesisCount: thought.hypotheses?.length || 0,
-            evidenceChainCount: thought.evidenceChains?.length || 0,
-            uncertainty: thought.uncertainty
-          },
-          mentalModels: [
-            "Turing's Deciban System",
-            "Bayesian Hypothesis Testing",
-            "Index of Coincidence",
-            "Banburismus",
-            "Frequency Analysis",
-            "Known-Plaintext Attack"
-          ]
-        };
-        switch (thought.thoughtType) {
-          case "hypothesis_formation":
-            enhancements.guidingQuestions.push(
-              "What cipher system is most likely?",
-              "What are the prior probabilities for each hypothesis?",
-              "What evidence would confirm or refute each hypothesis?"
-            );
-            break;
-          case "evidence_accumulation":
-            enhancements.guidingQuestions.push(
-              "What is the likelihood ratio for this evidence?",
-              "How many decibans does this evidence contribute?",
-              "Have we reached the confirmation threshold?"
-            );
-            if (thought.evidenceChains) {
-              for (const chain of thought.evidenceChains) {
-                enhancements.metrics[`${chain.hypothesis}_decibans`] = chain.totalDecibans;
-                if (chain.conclusion !== "inconclusive") {
-                  enhancements.suggestions.push(
-                    `Hypothesis "${chain.hypothesis}": ${chain.conclusion} (${chain.totalDecibans.toFixed(1)} db)`
-                  );
-                }
-              }
-            }
-            break;
-          case "frequency_analysis":
-            enhancements.guidingQuestions.push(
-              "Does the frequency distribution match any known language?",
-              "What is the index of coincidence?",
-              "Are there significant deviations from expected frequencies?"
-            );
-            if (thought.frequencyAnalysis) {
-              enhancements.metrics.indexOfCoincidence = thought.frequencyAnalysis.indexOfCoincidence;
-              enhancements.metrics.chiSquared = thought.frequencyAnalysis.chiSquared;
-            }
-            break;
-          case "key_elimination":
-            enhancements.guidingQuestions.push(
-              "What portion of the key space has been eliminated?",
-              "What methods were used for elimination?",
-              "How many candidate keys remain?"
-            );
-            if (thought.keySpaceAnalysis) {
-              const ks = thought.keySpaceAnalysis;
-              enhancements.metrics.reductionFactor = ks.reductionFactor;
-              enhancements.suggestions.push(
-                `Key space reduced by factor of ${ks.reductionFactor.toFixed(2)}`
-              );
-            }
-            break;
-          case "banburismus":
-            enhancements.guidingQuestions.push(
-              "Are there significant coincidences at any offset?",
-              "What does this suggest about the wheel order?",
-              "Can we chain multiple Banburismus results?"
-            );
-            if (thought.banburismusAnalysis) {
-              const significant = thought.banburismusAnalysis.filter(
-                (b) => b.isSignificant
-              );
-              enhancements.metrics.significantOffsets = significant.length;
-              for (const b of significant) {
-                enhancements.suggestions.push(
-                  `Significant at offset ${b.offset}: ${b.decibanScore.toFixed(1)} db`
-                );
-              }
-            }
-            break;
-          case "crib_analysis":
-            enhancements.guidingQuestions.push(
-              "Is the crib position viable?",
-              "Are there any contradictions?",
-              "What constraints does this crib impose?"
-            );
-            if (thought.cribAnalysis) {
-              const viable = thought.cribAnalysis.filter((c) => c.isViable);
-              enhancements.metrics.viablePositions = viable.length;
-            }
-            break;
-          case "isomorphism_detection":
-            enhancements.guidingQuestions.push(
-              "What patterns have been detected?",
-              "Do patterns suggest repeated words?",
-              "What deciban contribution do patterns provide?"
-            );
-            if (thought.patterns) {
-              enhancements.metrics.patternCount = thought.patterns.length;
-            }
-            break;
-        }
-        if (thought.currentHypothesis) {
-          const h = thought.currentHypothesis;
-          enhancements.metrics.currentDecibanScore = h.decibanScore;
-          enhancements.metrics.posteriorProbability = h.posteriorProbability;
-          if (h.decibanScore >= CONFIRMATION_THRESHOLD) {
-            enhancements.suggestions.push(
-              `\u2713 Hypothesis "${h.description}" CONFIRMED (${h.decibanScore.toFixed(1)} db)`
-            );
-          } else if (h.decibanScore <= REFUTATION_THRESHOLD) {
-            enhancements.warnings.push(
-              `\u2717 Hypothesis "${h.description}" REFUTED (${h.decibanScore.toFixed(1)} db)`
-            );
-          } else {
-            enhancements.suggestions.push(
-              `Hypothesis "${h.description}": ${h.decibanScore.toFixed(1)} db (inconclusive, need \xB1${CONFIRMATION_THRESHOLD} db)`
-            );
-          }
-        }
-        if (thought.cipherType) {
-          enhancements.suggestions.push(`Cipher type: ${thought.cipherType}`);
-        }
-        if (thought.keyInsight) {
-          enhancements.suggestions.push(`Key insight: ${thought.keyInsight}`);
-        }
-        if (thought.uncertainty > 0.7) {
-          enhancements.warnings.push("High uncertainty - gather more evidence");
-        }
-        return enhancements;
       }
       /**
        * Check if this handler supports a specific thought type
@@ -13438,187 +9489,6 @@ var init_AlgorithmicHandler = __esm({
           return validationFailure(errors, warnings);
         }
         return validationSuccess(warnings);
-      }
-      /**
-       * Get algorithmic-specific enhancements
-       */
-      getEnhancements(thought) {
-        const enhancements = {
-          suggestions: [],
-          relatedModes: [
-            "mathematics" /* MATHEMATICS */,
-            "computability" /* COMPUTABILITY */,
-            "optimization" /* OPTIMIZATION */
-          ],
-          guidingQuestions: [],
-          warnings: [],
-          metrics: {
-            dependencyCount: thought.dependencies?.length || 0,
-            assumptionCount: thought.assumptions?.length || 0,
-            uncertainty: thought.uncertainty
-          },
-          mentalModels: [
-            "Divide and Conquer",
-            "Dynamic Programming",
-            "Greedy Choice Property",
-            "Master Theorem",
-            "Loop Invariants",
-            "Amortized Analysis"
-          ]
-        };
-        switch (thought.thoughtType) {
-          case "algorithm_definition":
-            enhancements.guidingQuestions.push(
-              "What is the input/output specification?",
-              "What design pattern does this follow?",
-              "Is the algorithm correct for all valid inputs?"
-            );
-            break;
-          case "complexity_analysis":
-            enhancements.guidingQuestions.push(
-              "What is the dominant operation?",
-              "Can we apply the Master Theorem?",
-              "Is the analysis tight (\u0398) or just upper bound (O)?"
-            );
-            if (thought.timeComplexity) {
-              enhancements.metrics.worstCase = thought.timeComplexity.worstCase;
-              enhancements.suggestions.push(
-                `Time: ${thought.timeComplexity.worstCase}`
-              );
-            }
-            if (thought.spaceComplexity) {
-              enhancements.metrics.spaceComplexity = thought.spaceComplexity.auxiliary;
-            }
-            break;
-          case "recurrence_solving":
-            enhancements.guidingQuestions.push(
-              "Which method applies: Master Theorem, substitution, or recursion tree?",
-              "What is the recurrence relation?",
-              "Is the solution tight?"
-            );
-            if (thought.recurrence) {
-              enhancements.suggestions.push(
-                `Recurrence: ${thought.recurrence.formula}`
-              );
-              if (thought.recurrence.solution) {
-                enhancements.suggestions.push(
-                  `Solution: ${thought.recurrence.solution}`
-                );
-              }
-            }
-            break;
-          case "correctness_proof":
-            enhancements.guidingQuestions.push(
-              "What are the preconditions and postconditions?",
-              "What is the loop invariant?",
-              "Why does the algorithm terminate?"
-            );
-            if (thought.correctnessProof) {
-              enhancements.suggestions.push(
-                `Proof method: ${thought.correctnessProof.method}`
-              );
-            }
-            break;
-          case "invariant_identification":
-            enhancements.guidingQuestions.push(
-              "Does the invariant hold at initialization?",
-              "Is it maintained through each iteration?",
-              "What does the invariant imply at termination?"
-            );
-            if (thought.loopInvariants) {
-              enhancements.metrics.invariantCount = thought.loopInvariants.length;
-            }
-            break;
-          case "divide_and_conquer":
-            enhancements.guidingQuestions.push(
-              "How is the problem divided?",
-              "What are the subproblems?",
-              "How are solutions combined?"
-            );
-            enhancements.suggestions.push(
-              "Apply recurrence analysis using Master Theorem"
-            );
-            break;
-          case "dynamic_programming":
-            enhancements.guidingQuestions.push(
-              "What is the optimal substructure?",
-              "Are there overlapping subproblems?",
-              "What is the recurrence relation?"
-            );
-            if (thought.dpFormulation) {
-              enhancements.suggestions.push(
-                `State space: ${thought.dpFormulation.recursiveDefinition.stateSpace}`,
-                `Complexity: ${thought.dpFormulation.complexity.total}`
-              );
-            }
-            break;
-          case "greedy_choice":
-            enhancements.guidingQuestions.push(
-              "What is the greedy choice?",
-              "Why is the greedy choice safe?",
-              "Is there optimal substructure?"
-            );
-            if (thought.greedyProof) {
-              enhancements.suggestions.push("Greedy choice property verified");
-            }
-            break;
-          case "amortized_analysis":
-            enhancements.guidingQuestions.push(
-              "Which method: aggregate, accounting, or potential?",
-              "What is the amortized cost per operation?",
-              "Is the credit/potential always non-negative?"
-            );
-            if (thought.amortizedAnalysis) {
-              if (thought.amortizedAnalysis.method) {
-                enhancements.suggestions.push(
-                  `Method: ${thought.amortizedAnalysis.method}`
-                );
-              }
-              enhancements.suggestions.push(
-                `Amortized cost: ${thought.amortizedAnalysis.result}`
-              );
-            }
-            break;
-          case "graph_traversal":
-          case "shortest_path":
-          case "minimum_spanning_tree":
-          case "network_flow":
-            if (thought.graphContext) {
-              const { graphType, weighted } = thought.graphContext;
-              if (graphType) enhancements.metrics.graphType = graphType;
-              enhancements.metrics.weighted = weighted ? 1 : 0;
-              enhancements.suggestions.push(
-                `Graph: ${[graphType, weighted ? "weighted" : "unweighted"].filter(Boolean).join(", ")}`
-              );
-            }
-            break;
-        }
-        if (thought.designPattern) {
-          enhancements.metrics.designPattern = thought.designPattern;
-          enhancements.suggestions.push(
-            `Design pattern: ${thought.designPattern}`
-          );
-        }
-        if (thought.clrsAlgorithm) {
-          enhancements.suggestions.push(
-            `CLRS Algorithm: ${thought.clrsAlgorithm}`
-          );
-        }
-        if (thought.clrsCategory) {
-          enhancements.metrics.clrsCategory = thought.clrsCategory;
-        }
-        if (thought.comparison) {
-          enhancements.metrics.alternativeCount = thought.comparison.algorithms.length;
-        }
-        if (thought.keyInsight) {
-          enhancements.suggestions.push(`Key insight: ${thought.keyInsight}`);
-        }
-        if (thought.uncertainty > 0.7) {
-          enhancements.warnings.push(
-            "High uncertainty - verify analysis carefully"
-          );
-        }
-        return enhancements;
       }
       /**
        * Check if this handler supports a specific thought type
@@ -14193,100 +10063,6 @@ var init_MetaReasoningHandler = __esm({
         return validationSuccess(warnings);
       }
       /**
-       * Get meta-reasoning-specific enhancements
-       */
-      getEnhancements(thought) {
-        const enhancements = {
-          suggestions: [],
-          relatedModes: ["hybrid" /* HYBRID */, "sequential" /* SEQUENTIAL */],
-          guidingQuestions: [],
-          warnings: [],
-          metrics: {
-            effectiveness: thought.strategyEvaluation.effectiveness,
-            efficiency: thought.strategyEvaluation.efficiency,
-            confidence: thought.strategyEvaluation.confidence,
-            qualityScore: thought.strategyEvaluation.qualityScore,
-            alternativeCount: thought.alternativeStrategies.length
-          },
-          mentalModels: [
-            "Metacognition",
-            "Strategy Selection",
-            "Resource Allocation",
-            "Progress Monitoring",
-            "Cognitive Load Management"
-          ]
-        };
-        enhancements.suggestions.push(
-          `Current strategy: ${thought.currentStrategy.mode} (${thought.currentStrategy.approach})`
-        );
-        enhancements.metrics.thoughtsSpent = thought.currentStrategy.thoughtsSpent;
-        if (thought.strategyEvaluation.effectiveness < 0.4) {
-          enhancements.warnings.push(
-            "Low effectiveness - consider switching strategies"
-          );
-        } else if (thought.strategyEvaluation.effectiveness > 0.8) {
-          enhancements.suggestions.push("\u2713 Current strategy is highly effective");
-        }
-        if (thought.strategyEvaluation.efficiency < 0.4) {
-          enhancements.warnings.push(
-            "Low efficiency - consider more direct approaches"
-          );
-        }
-        if (thought.strategyEvaluation.issues.length > 0) {
-          enhancements.warnings.push(
-            `Issues identified: ${thought.strategyEvaluation.issues.slice(0, 2).join(", ")}`
-          );
-        }
-        if (thought.strategyEvaluation.strengths.length > 0) {
-          enhancements.suggestions.push(
-            `Strengths: ${thought.strategyEvaluation.strengths.slice(0, 2).join(", ")}`
-          );
-        }
-        enhancements.suggestions.push(
-          `Recommendation: ${thought.recommendation.action} (confidence: ${(thought.recommendation.confidence * 100).toFixed(0)}%)`
-        );
-        if (thought.recommendation.action === "SWITCH" && thought.recommendation.targetMode) {
-          enhancements.suggestions.push(
-            `Switch to: ${thought.recommendation.targetMode}`
-          );
-        }
-        if (thought.alternativeStrategies.length > 0) {
-          const bestAlt = thought.alternativeStrategies.reduce(
-            (a, b) => a.recommendationScore > b.recommendationScore ? a : b
-          );
-          enhancements.suggestions.push(
-            `Best alternative: ${bestAlt.mode} (score: ${(bestAlt.recommendationScore * 100).toFixed(0)}%)`
-          );
-        }
-        enhancements.metrics.complexityLevel = thought.resourceAllocation.complexityLevel;
-        enhancements.metrics.urgency = thought.resourceAllocation.urgency;
-        enhancements.metrics.thoughtsRemaining = thought.resourceAllocation.thoughtsRemaining;
-        if (thought.resourceAllocation.thoughtsRemaining < 3) {
-          enhancements.warnings.push(
-            "Few thoughts remaining - focus on conclusions"
-          );
-        }
-        enhancements.metrics.overallQuality = thought.qualityMetrics.overallQuality;
-        if (thought.qualityMetrics.logicalConsistency < 0.6) {
-          enhancements.warnings.push(
-            "Low logical consistency - review reasoning chain"
-          );
-        }
-        if (thought.qualityMetrics.completeness < 0.5) {
-          enhancements.warnings.push(
-            "Low completeness - ensure all aspects are addressed"
-          );
-        }
-        enhancements.guidingQuestions = [
-          "Is the current strategy making progress toward the goal?",
-          "Would a different reasoning mode be more effective here?",
-          "Are we allocating cognitive effort optimally?",
-          "What are the key insights so far?",
-          "What remains to be addressed?"
-        ];
-        return enhancements;
-      }
-      /**
        * Check if this handler supports a specific thought type
        */
       supportsThoughtType(thoughtType) {
@@ -14431,7 +10207,7 @@ var init_MetaReasoningHandler = __esm({
     };
   }
 });
-var VALID_THOUGHT_TYPES8, RECURRENCE_THOUGHT_TYPES, VALID_STRATEGIES2, DEFAULT_THOUGHT_TYPE2, DEFAULT_STRATEGY, SUBPROBLEM_STATUSES, IGNORED_RECURRENCE_MEMBERS, isThoughtType, isStrategy, RecursiveHandler;
+var VALID_THOUGHT_TYPES8, VALID_STRATEGIES2, DEFAULT_THOUGHT_TYPE2, DEFAULT_STRATEGY, SUBPROBLEM_STATUSES, IGNORED_RECURRENCE_MEMBERS, isThoughtType, isStrategy, RecursiveHandler;
 var init_RecursiveHandler = __esm({
   "src/modes/handlers/RecursiveHandler.ts"() {
     init_esm_shims();
@@ -14446,11 +10222,6 @@ var init_RecursiveHandler = __esm({
       "subproblem_solution",
       "solution_combination",
       "termination_analysis"
-    ];
-    RECURRENCE_THOUGHT_TYPES = [
-      "recursive_case_definition",
-      "recurrence_formulation",
-      "recursive_step"
     ];
     VALID_STRATEGIES2 = [
       "divide_and_conquer",
@@ -14607,157 +10378,6 @@ var init_RecursiveHandler = __esm({
           return validationFailure(errors, warnings);
         }
         return validationSuccess(warnings);
-      }
-      /**
-       * Get recursive-specific enhancements
-       */
-      getEnhancements(thought) {
-        const recThought = thought;
-        const enhancements = {
-          suggestions: [],
-          relatedModes: [
-            "algorithmic" /* ALGORITHMIC */,
-            "mathematics" /* MATHEMATICS */,
-            "optimization" /* OPTIMIZATION */
-          ],
-          guidingQuestions: [],
-          warnings: [],
-          metrics: {
-            currentDepth: recThought.currentDepth,
-            subproblemCount: recThought.subproblems?.length || 0,
-            baseCaseCount: recThought.baseCases?.length || 0,
-            baseCaseReached: recThought.baseCaseReached ? 1 : 0
-          },
-          mentalModels: [
-            "Divide and Conquer",
-            "Mathematical Induction",
-            "Tree Traversal",
-            "Master Theorem",
-            "Recursive Problem Structure"
-          ]
-        };
-        if (recThought.maxDepth !== void 0) {
-          enhancements.metrics.maxDepth = recThought.maxDepth;
-        }
-        enhancements.suggestions.push(
-          `Strategy: ${recThought.strategy.replace(/_/g, " ")}`
-        );
-        switch (recThought.thoughtType) {
-          case "problem_decomposition":
-            enhancements.guidingQuestions.push(
-              "Can this problem be divided into smaller similar problems?",
-              "What is the relationship between subproblems?",
-              "Is there overlap between subproblems (memoization opportunity)?"
-            );
-            if (recThought.subproblems) {
-              const pendingCount = recThought.subproblems.filter(
-                (s) => s.status === "pending"
-              ).length;
-              const solvedCount = recThought.subproblems.filter(
-                (s) => s.status === "solved"
-              ).length;
-              enhancements.suggestions.push(
-                `Subproblems: ${solvedCount} solved, ${pendingCount} pending`
-              );
-            }
-            break;
-          case "base_case_identification":
-            enhancements.guidingQuestions.push(
-              "What are the smallest/simplest instances of the problem?",
-              "Can all base cases be solved directly?",
-              "Do base cases cover all termination conditions?"
-            );
-            if (recThought.baseCases) {
-              const verifiedCount = recThought.baseCases.filter(
-                (b) => b.verified
-              ).length;
-              enhancements.suggestions.push(
-                `Base cases: ${verifiedCount}/${recThought.baseCases.length} verified`
-              );
-            }
-            break;
-          case "recursive_case_definition":
-            enhancements.guidingQuestions.push(
-              "How does the recursive case reduce the problem to smaller instances?",
-              "Does every recursive call move toward a base case?",
-              "How are the results of the recursive calls combined?"
-            );
-            break;
-          case "recurrence_formulation":
-            enhancements.guidingQuestions.push(
-              "What is the recurrence relation?",
-              "Which base case ends the recurrence?",
-              "Does the formula give a closed form or a complexity?"
-            );
-            break;
-          case "recursive_step":
-            enhancements.guidingQuestions.push(
-              "How do we reduce the problem to smaller instances?",
-              "Is progress guaranteed toward base case?",
-              "What is the recurrence relation?"
-            );
-            break;
-          case "subproblem_solution":
-            enhancements.guidingQuestions.push(
-              "Does the subproblem solution satisfy requirements?",
-              "Can this solution be reused (memoization)?",
-              "What is the time/space cost of this solution?"
-            );
-            break;
-          case "solution_combination":
-            enhancements.guidingQuestions.push(
-              "How are subproblem solutions combined?",
-              "Is the combination step efficient?",
-              "Does the combined solution maintain correctness?"
-            );
-            if (recThought.divisionFactor) {
-              enhancements.suggestions.push(
-                `Division factor: ${recThought.divisionFactor}`
-              );
-            }
-            break;
-          case "termination_analysis":
-            enhancements.guidingQuestions.push(
-              "Is termination guaranteed for all inputs?",
-              "What is the maximum recursion depth?",
-              "Are there potential stack overflow risks?"
-            );
-            if (recThought.recurrence?.complexity) {
-              enhancements.suggestions.push(
-                `Time complexity: ${recThought.recurrence.complexity}`
-              );
-            }
-            break;
-        }
-        if (recThought.recurrence && RECURRENCE_THOUGHT_TYPES.includes(recThought.thoughtType)) {
-          enhancements.suggestions.push(
-            `Recurrence: ${recThought.recurrence.formula}`
-          );
-          if (recThought.recurrence.closedForm) {
-            enhancements.suggestions.push(
-              `Closed form: ${recThought.recurrence.closedForm}`
-            );
-          }
-        }
-        if (recThought.maxDepth !== void 0 && recThought.currentDepth > recThought.maxDepth * 0.8) {
-          enhancements.warnings.push(
-            `High recursion depth (${recThought.currentDepth}/${recThought.maxDepth}) - nearing limit`
-          );
-        }
-        if (!recThought.baseCaseReached && recThought.currentDepth > 0) {
-          if (!recThought.baseCases || recThought.baseCases.length === 0) {
-            enhancements.warnings.push(
-              "No base cases defined - ensure termination condition exists"
-            );
-          }
-        }
-        if (recThought.strategy === "dynamic_programming") {
-          enhancements.suggestions.push(
-            "Consider memoization to avoid redundant computation"
-          );
-          enhancements.relatedModes.push("optimization" /* OPTIMIZATION */);
-        }
-        return enhancements;
       }
       /**
        * Check if this handler supports a specific thought type
@@ -15000,165 +10620,6 @@ var init_ModalHandler = __esm({
         return validationSuccess(warnings);
       }
       /**
-       * Get modal-specific enhancements
-       */
-      getEnhancements(thought) {
-        const modalThought = thought;
-        const worlds = modalThought.worlds || [];
-        const propositions = modalThought.propositions || [];
-        const accessibilityRelations = modalThought.accessibilityRelations || [];
-        const enhancements = {
-          suggestions: [],
-          relatedModes: [
-            "formallogic" /* FORMALLOGIC */,
-            "counterfactual" /* COUNTERFACTUAL */,
-            "deductive" /* DEDUCTIVE */
-          ],
-          guidingQuestions: [],
-          warnings: [],
-          metrics: {
-            worldCount: worlds.length,
-            propositionCount: propositions.length,
-            relationCount: accessibilityRelations.length,
-            inferenceCount: modalThought.inferences?.length || 0
-          },
-          mentalModels: [
-            "Possible Worlds Semantics",
-            "Kripke Frames",
-            "Necessity vs Possibility",
-            "Accessibility Relations",
-            "Modal Validity"
-          ]
-        };
-        const logicType = modalThought.modalLogicType || modalThought.logicSystem || "K";
-        enhancements.suggestions.push(
-          `Logic system: ${logicType} (${modalThought.modalDomain})`
-        );
-        const systemProperties = this.getLogicSystemProperties(logicType);
-        if (systemProperties.length > 0) {
-          enhancements.suggestions.push(
-            `Properties: ${systemProperties.join(", ")}`
-          );
-        }
-        switch (modalThought.thoughtType) {
-          case "world_definition":
-            enhancements.guidingQuestions.push(
-              "What propositions are true in each world?",
-              "Which world represents the actual state of affairs?",
-              "How are the worlds related (accessibility)?"
-            );
-            enhancements.suggestions.push(
-              `Defined ${worlds.length} possible world(s)`
-            );
-            break;
-          case "proposition_analysis": {
-            enhancements.guidingQuestions.push(
-              "Is the proposition necessarily true (true in all accessible worlds)?",
-              "Is the proposition possibly true (true in some accessible world)?",
-              "Is the proposition contingent (could be true or false)?"
-            );
-            const necessaryCount = propositions.filter(
-              (p) => p.operator === "necessary"
-            ).length;
-            const possibleCount = propositions.filter(
-              (p) => p.operator === "possible"
-            ).length;
-            enhancements.suggestions.push(
-              `Propositions: ${necessaryCount} necessary, ${possibleCount} possible`
-            );
-            break;
-          }
-          case "accessibility_analysis":
-            enhancements.guidingQuestions.push(
-              "Is the accessibility relation reflexive (every world accesses itself)?",
-              "Is the relation symmetric (if w1 accesses w2, does w2 access w1)?",
-              "Is the relation transitive (if w1\u2192w2\u2192w3, does w1\u2192w3)?"
-            );
-            break;
-          case "necessity_proof":
-            enhancements.guidingQuestions.push(
-              "Is the proposition true in ALL accessible worlds?",
-              "Are there any counterexample worlds?",
-              "Does necessity hold under the current logic system?"
-            );
-            break;
-          case "possibility_proof":
-            enhancements.guidingQuestions.push(
-              "Is the proposition true in AT LEAST ONE accessible world?",
-              "Can we construct a world where it holds?",
-              "What makes this possibility genuine vs. merely apparent?"
-            );
-            break;
-          case "modal_inference":
-            enhancements.guidingQuestions.push(
-              "Is the inference valid in the current modal logic?",
-              "Does the rule preserve truth across all frames?",
-              "Are there countermodels to this inference?"
-            );
-            if (modalThought.inferences) {
-              const validCount = modalThought.inferences.filter(
-                (i) => i.valid
-              ).length;
-              enhancements.suggestions.push(
-                `Inferences: ${validCount}/${modalThought.inferences.length} valid`
-              );
-            }
-            break;
-          case "countermodel":
-            enhancements.guidingQuestions.push(
-              "What world/truth-value assignment falsifies the claim?",
-              "Are the accessibility relations satisfied?",
-              "Is this a minimal countermodel?"
-            );
-            break;
-        }
-        switch (modalThought.modalDomain) {
-          case "epistemic":
-            enhancements.suggestions.push(
-              "Epistemic: \u25A1p = agent knows p, \u25C7p = p is compatible with knowledge"
-            );
-            enhancements.mentalModels.push("Knowledge States", "Belief Revision");
-            break;
-          case "deontic":
-            enhancements.suggestions.push(
-              "Deontic: \u25A1p = p is obligatory, \u25C7p = p is permissible"
-            );
-            enhancements.mentalModels.push(
-              "Moral Obligations",
-              "Permission Logic"
-            );
-            break;
-          case "temporal":
-            enhancements.suggestions.push(
-              "Temporal: \u25A1p = always p, \u25C7p = eventually p"
-            );
-            enhancements.mentalModels.push(
-              "Temporal Ordering",
-              "Future Possibilities"
-            );
-            break;
-          case "alethic":
-            enhancements.suggestions.push(
-              "Alethic: \u25A1p = necessarily p, \u25C7p = possibly p"
-            );
-            break;
-        }
-        if (worlds.length === 1) {
-          enhancements.warnings.push(
-            "Only one world defined - modal distinctions may collapse"
-          );
-        }
-        if (logicType === "S5" && accessibilityRelations.length > 0) {
-          const hasUniversalAccess = this.checkUniversalAccessibility(modalThought);
-          if (!hasUniversalAccess) {
-            enhancements.warnings.push(
-              "S5 requires universal accessibility - not all worlds are connected"
-            );
-          }
-        }
-        return enhancements;
-      }
-      /**
        * Check if this handler supports a specific thought type
        */
       supportsThoughtType(thoughtType) {
@@ -15181,21 +10642,6 @@ var init_ModalHandler = __esm({
           return domain;
         }
         return "alethic";
-      }
-      /**
-       * Get properties of a logic system
-       */
-      getLogicSystemProperties(system) {
-        const properties = {
-          K: ["basic modal logic"],
-          T: ["reflexive"],
-          S4: ["reflexive", "transitive"],
-          S5: ["reflexive", "symmetric", "transitive"],
-          D: ["serial"],
-          B: ["reflexive", "symmetric"],
-          custom: ["user-defined"]
-        };
-        return properties[system] || [];
       }
       /**
        * Create a default world
@@ -15269,36 +10715,6 @@ var init_ModalHandler = __esm({
           valid: inf.valid ?? false,
           justification: inf.justification || ""
         };
-      }
-      /**
-       * Check if all worlds are mutually accessible (for S5)
-       */
-      checkUniversalAccessibility(thought) {
-        const worlds = thought.worlds || [];
-        const relations = thought.accessibilityRelations || [];
-        const worldIds = new Set(worlds.map((w) => w.id));
-        const accessMap = /* @__PURE__ */ new Map();
-        for (const id of worldIds) {
-          accessMap.set(id, /* @__PURE__ */ new Set([id]));
-        }
-        for (const rel of relations) {
-          const fromWorld = rel.fromWorld || "";
-          const toWorld = rel.toWorld || "";
-          if (fromWorld && accessMap.has(fromWorld)) {
-            accessMap.get(fromWorld).add(toWorld);
-          }
-          if (toWorld && accessMap.has(toWorld)) {
-            accessMap.get(toWorld).add(fromWorld);
-          }
-        }
-        for (const w1 of worldIds) {
-          for (const w2 of worldIds) {
-            if (!accessMap.get(w1)?.has(w2)) {
-              return false;
-            }
-          }
-        }
-        return true;
       }
     };
   }
@@ -15598,179 +11014,6 @@ var init_StochasticHandler = __esm({
           return validationFailure(errors, warnings);
         }
         return validationSuccess(warnings);
-      }
-      /**
-       * Get stochastic-specific enhancements
-       */
-      getEnhancements(thought) {
-        const stochThought = thought;
-        const thoughtAny = thought;
-        const markovChain = thoughtAny.markovChain;
-        const enhancements = {
-          suggestions: [],
-          relatedModes: [
-            "bayesian" /* BAYESIAN */,
-            "optimization" /* OPTIMIZATION */,
-            "temporal" /* TEMPORAL */
-          ],
-          guidingQuestions: [],
-          warnings: [],
-          metrics: {
-            stateCount: markovChain?.states.length || 0,
-            transitionCount: markovChain?.transitions.length || 0,
-            randomVariableCount: thoughtAny.randomVariables?.length || 0,
-            stepCount: stochThought.stepCount
-          },
-          mentalModels: [
-            "Markov Property",
-            "Law of Large Numbers",
-            "Central Limit Theorem",
-            "Ergodic Theory",
-            "Queuing Theory"
-          ]
-        };
-        enhancements.suggestions.push(
-          `Process type: ${stochThought.processType.replace(/_/g, " ")}`
-        );
-        switch (stochThought.thoughtType) {
-          case "process_definition":
-            enhancements.guidingQuestions.push(
-              "What are the states of the process?",
-              "Are transitions time-homogeneous?",
-              "Does the process satisfy the Markov property?"
-            );
-            if (markovChain) {
-              enhancements.suggestions.push(
-                `States: ${markovChain.states.length}, Transitions: ${markovChain.transitions.length}`
-              );
-            }
-            break;
-          case "transition_analysis":
-            enhancements.guidingQuestions.push(
-              "What is the probability of transitioning from state A to state B?",
-              "Are there absorbing states?",
-              "What is the expected number of steps to reach a target state?"
-            );
-            if (markovChain) {
-              const absorbingCount = markovChain.states.filter(
-                (s) => s.isAbsorbing
-              ).length;
-              if (absorbingCount > 0) {
-                enhancements.suggestions.push(
-                  `Absorbing states: ${absorbingCount}`
-                );
-              }
-            }
-            break;
-          case "steady_state_analysis":
-            enhancements.guidingQuestions.push(
-              "Does a stationary distribution exist?",
-              "Is the chain irreducible and aperiodic?",
-              "What are the long-run probabilities?"
-            );
-            if (markovChain) {
-              if (markovChain.isErgodic) {
-                enhancements.suggestions.push(
-                  "Chain is ergodic - unique stationary distribution exists"
-                );
-              } else if (markovChain.isIrreducible === false) {
-                enhancements.warnings.push(
-                  "Chain is reducible - multiple stationary distributions possible"
-                );
-              }
-              if (markovChain.period && markovChain.period > 1) {
-                enhancements.warnings.push(
-                  `Chain is periodic (period=${markovChain.period}) - no stationary distribution`
-                );
-              }
-            }
-            break;
-          case "random_variable_definition":
-            enhancements.guidingQuestions.push(
-              "What is the expected value of the random variable?",
-              "What is the variance?",
-              "Are there any constraints on the variable?"
-            );
-            if (thoughtAny.randomVariables) {
-              for (const rv of thoughtAny.randomVariables) {
-                if (rv.expectedValue !== void 0) {
-                  enhancements.suggestions.push(
-                    `${rv.name}: E[X] = ${rv.expectedValue.toFixed(4)}, Var[X] = ${rv.variance?.toFixed(4) || "unknown"}`
-                  );
-                }
-              }
-            }
-            break;
-          case "monte_carlo_simulation":
-            enhancements.guidingQuestions.push(
-              "How many iterations are sufficient?",
-              "What is the confidence interval?",
-              "Has the simulation converged?"
-            );
-            if (thoughtAny.simulationResults) {
-              for (const sr of thoughtAny.simulationResults) {
-                enhancements.suggestions.push(
-                  `Simulation (n=${sr.iterations}): mean=${sr.mean.toFixed(4)}, var=${sr.variance.toFixed(4)}`
-                );
-                if (sr.confidenceInterval) {
-                  enhancements.suggestions.push(
-                    `95% CI: [${sr.confidenceInterval[0].toFixed(4)}, ${sr.confidenceInterval[1].toFixed(4)}]`
-                  );
-                }
-              }
-            }
-            break;
-          case "convergence_analysis":
-            enhancements.guidingQuestions.push(
-              "At what rate does the process converge?",
-              "Is convergence guaranteed?",
-              "What is the mixing time?"
-            );
-            if (thoughtAny.convergenceRate !== void 0) {
-              enhancements.suggestions.push(
-                `Convergence rate: ${thoughtAny.convergenceRate.toFixed(4)}`
-              );
-            }
-            break;
-          case "hitting_time_analysis":
-            enhancements.guidingQuestions.push(
-              "What is the expected time to reach a target state?",
-              "What is the probability of reaching the target before returning to start?",
-              "Are there multiple paths to consider?"
-            );
-            break;
-        }
-        switch (stochThought.processType) {
-          case "queueing":
-            enhancements.mentalModels.push(
-              "Little's Law",
-              "M/M/1 Queue",
-              "Birth-Death Process"
-            );
-            enhancements.suggestions.push(
-              "Consider arrival rate \u03BB and service rate \u03BC"
-            );
-            break;
-          case "random_walk":
-            enhancements.mentalModels.push(
-              "Gambler's Ruin",
-              "Recurrence",
-              "Transience"
-            );
-            break;
-          case "birth_death":
-            enhancements.mentalModels.push(
-              "Population Dynamics",
-              "Balance Equations"
-            );
-            break;
-        }
-        if (stochThought.stepCount < 10 && stochThought.thoughtType === "convergence_analysis") {
-          enhancements.warnings.push(
-            "Low step count - convergence analysis may be unreliable"
-          );
-        }
-        return enhancements;
       }
       /**
        * Check if this handler supports a specific thought type
@@ -16185,168 +11428,6 @@ var init_ConstraintHandler = __esm({
         return validationSuccess(warnings);
       }
       /**
-       * Get constraint-specific enhancements
-       */
-      getEnhancements(thought) {
-        const cspThought = thought;
-        const enhancements = {
-          suggestions: [],
-          relatedModes: [
-            "optimization" /* OPTIMIZATION */,
-            "algorithmic" /* ALGORITHMIC */,
-            "formallogic" /* FORMALLOGIC */
-          ],
-          guidingQuestions: [],
-          warnings: [],
-          metrics: {
-            variableCount: cspThought.variables.length,
-            constraintCount: cspThought.constraints.length,
-            assignedCount: Object.keys(cspThought.currentAssignments).length,
-            backtrackCount: cspThought.backtracks,
-            searchStep: cspThought.searchStep || 0,
-            solutionCount: cspThought.solutionCount || 0
-          },
-          mentalModels: [
-            "Constraint Propagation",
-            "Arc Consistency",
-            "Backtracking Search",
-            "Domain Reduction",
-            "Conflict-Directed Backjumping"
-          ]
-        };
-        enhancements.suggestions.push(
-          `Status: ${cspThought.solutionStatus || "unknown"}`
-        );
-        if (cspThought.isArcConsistent) {
-          enhancements.suggestions.push("Problem is arc-consistent");
-        } else {
-          enhancements.warnings.push(
-            "Problem is not arc-consistent - consider propagation"
-          );
-        }
-        switch (cspThought.thoughtType) {
-          case "problem_formulation":
-            enhancements.guidingQuestions.push(
-              "What are the decision variables?",
-              "What constraints must be satisfied?",
-              "Are there any global constraints?"
-            );
-            break;
-          case "variable_definition": {
-            enhancements.guidingQuestions.push(
-              "What is the domain of each variable?",
-              "Are domains finite and discrete?",
-              "Can domains be reduced initially?"
-            );
-            const avgDomainSize = cspThought.variables.length > 0 ? cspThought.variables.reduce(
-              (sum, v) => sum + v.domain.length,
-              0
-            ) / cspThought.variables.length : 0;
-            enhancements.suggestions.push(
-              `Average domain size: ${avgDomainSize.toFixed(1)}`
-            );
-            break;
-          }
-          case "constraint_definition": {
-            enhancements.guidingQuestions.push(
-              "Are all constraints necessary?",
-              "Are there redundant constraints?",
-              "Can constraints be tightened?"
-            );
-            const requiredCount = cspThought.constraints.filter(
-              (c) => c.priority === "required"
-            ).length;
-            const softCount = cspThought.constraints.length - requiredCount;
-            enhancements.suggestions.push(
-              `Constraints: ${requiredCount} required, ${softCount} soft`
-            );
-            break;
-          }
-          case "domain_reduction": {
-            enhancements.guidingQuestions.push(
-              "Which values can be pruned?",
-              "Are there singleton domains?",
-              "Has propagation been exhausted?"
-            );
-            const reducedCount = cspThought.variables.filter(
-              (v) => v.domainReduced
-            ).length;
-            enhancements.suggestions.push(
-              `Variables with reduced domains: ${reducedCount}`
-            );
-            break;
-          }
-          case "arc_consistency":
-            enhancements.guidingQuestions.push(
-              "Are all arcs consistent?",
-              "Which arcs need revision?",
-              "Has a fixpoint been reached?"
-            );
-            if (cspThought.arcs) {
-              enhancements.suggestions.push(`Arcs: ${cspThought.arcs.length}`);
-            }
-            break;
-          case "propagation":
-            enhancements.guidingQuestions.push(
-              "What can be inferred from current assignments?",
-              "Are there forced assignments?",
-              "Can we detect early failure?"
-            );
-            break;
-          case "solution_search": {
-            enhancements.guidingQuestions.push(
-              "Which variable should be assigned next?",
-              "What value should be tried first?",
-              "Is the current partial solution extensible?"
-            );
-            const progress = cspThought.variables.length > 0 ? Object.keys(cspThought.currentAssignments).length / cspThought.variables.length * 100 : 0;
-            enhancements.suggestions.push(
-              `Search progress: ${progress.toFixed(1)}%`
-            );
-            break;
-          }
-          case "backtracking":
-            enhancements.guidingQuestions.push(
-              "Why did the current assignment fail?",
-              "What is the most recent decision point?",
-              "Can we learn from this failure (nogood)?"
-            );
-            enhancements.suggestions.push(
-              `Backtracks so far: ${cspThought.backtracks}`
-            );
-            break;
-          case "feasibility_check":
-            enhancements.guidingQuestions.push(
-              "Is the problem satisfiable?",
-              "Are there inconsistent constraints?",
-              "What is the minimal unsatisfiable subset?"
-            );
-            break;
-        }
-        const emptyDomainVars = cspThought.variables.filter(
-          (v) => v.domain.length === 0
-        );
-        if (emptyDomainVars.length > 0) {
-          enhancements.warnings.push(
-            `${emptyDomainVars.length} variable(s) have empty domains - problem is infeasible`
-          );
-        }
-        const searchStep = cspThought.searchStep || 0;
-        if (searchStep > 0 && cspThought.backtracks / searchStep > 0.5) {
-          enhancements.warnings.push(
-            "High backtrack rate - consider better variable/value ordering"
-          );
-        }
-        if (cspThought.thoughtType === "solution_search") {
-          enhancements.mentalModels.push(
-            "MRV (Minimum Remaining Values)",
-            "Degree Heuristic",
-            "LCV (Least Constraining Value)"
-          );
-        }
-        return enhancements;
-      }
-      /**
        * Check if this handler supports a specific thought type
        */
       supportsThoughtType(thoughtType) {
@@ -16652,151 +11733,6 @@ var init_OptimizationHandler = __esm({
         return validationSuccess(warnings);
       }
       /**
-       * Get optimization-specific enhancements
-       */
-      getEnhancements(thought) {
-        const enhancements = {
-          suggestions: [],
-          relatedModes: [
-            "mathematics" /* MATHEMATICS */,
-            "algorithmic" /* ALGORITHMIC */,
-            "engineering" /* ENGINEERING */
-          ],
-          guidingQuestions: [],
-          warnings: [],
-          metrics: {
-            variableCount: thought.variables?.length || 0,
-            constraintCount: thought.optimizationConstraints?.length || 0,
-            objectiveCount: thought.objectives?.length || 0
-          },
-          mentalModels: [
-            "Linear Programming",
-            "Constraint Satisfaction",
-            "Pareto Optimality",
-            "Sensitivity Analysis",
-            "Lagrangian Relaxation"
-          ]
-        };
-        switch (thought.thoughtType) {
-          case "problem_formulation":
-            enhancements.guidingQuestions.push(
-              "What are we trying to optimize?",
-              "What constraints must be satisfied?",
-              "Is this a single or multi-objective problem?"
-            );
-            if (thought.problem) {
-              enhancements.suggestions.push(
-                `Problem type: ${thought.problem.type}`,
-                `Approach: ${thought.problem.approach || "not specified"}`
-              );
-              if (thought.problem.complexity) {
-                enhancements.metrics.complexity = thought.problem.complexity;
-              }
-            }
-            break;
-          case "variable_definition":
-            enhancements.guidingQuestions.push(
-              "Are all decision variables identified?",
-              "What are the variable domains?",
-              "Are there any implicit variables?"
-            );
-            if (thought.variables) {
-              const types = thought.variables.map((v) => v.type);
-              const uniqueTypes = [...new Set(types)];
-              enhancements.suggestions.push(
-                `Variable types: ${uniqueTypes.join(", ")}`
-              );
-            }
-            break;
-          case "constraint_identification":
-            enhancements.guidingQuestions.push(
-              "Are all constraints identified?",
-              "Which constraints are hard vs soft?",
-              "Are the constraints consistent?"
-            );
-            if (thought.optimizationConstraints) {
-              const hard = thought.optimizationConstraints.filter(
-                (c) => c.type === "hard"
-              ).length;
-              const soft = thought.optimizationConstraints.length - hard;
-              enhancements.suggestions.push(
-                `Constraints: ${hard} hard, ${soft} soft`
-              );
-            }
-            break;
-          case "objective_setting":
-            enhancements.guidingQuestions.push(
-              "Is the objective function well-defined?",
-              "Are there conflicting objectives?",
-              "How will trade-offs be handled?"
-            );
-            if (thought.objectives) {
-              const maxCount = thought.objectives.filter(
-                (o) => o.type === "maximize"
-              ).length;
-              const minCount = thought.objectives.length - maxCount;
-              enhancements.suggestions.push(
-                `Objectives: ${maxCount} maximize, ${minCount} minimize`
-              );
-            }
-            break;
-          case "solution_search":
-            enhancements.guidingQuestions.push(
-              "Is the solution feasible?",
-              "Is the solution optimal or approximate?",
-              "What method was used to find it?"
-            );
-            if (thought.solution) {
-              enhancements.suggestions.push(
-                `Solution type: ${thought.solution.type}`
-              );
-              enhancements.metrics.solutionQuality = thought.solution.quality;
-              if (thought.solution.type === "infeasible") {
-                enhancements.warnings.push(
-                  "Solution is infeasible - check constraint compatibility"
-                );
-              } else if (thought.solution.type === "unbounded") {
-                enhancements.warnings.push(
-                  "Problem is unbounded - add missing constraints"
-                );
-              }
-              if (thought.solution.guarantees) {
-                enhancements.suggestions.push(
-                  `Guarantees: ${thought.solution.guarantees.join(", ")}`
-                );
-              }
-            }
-            break;
-          case "sensitivity_analysis":
-            enhancements.guidingQuestions.push(
-              "How robust is the solution?",
-              "Which constraints are binding?",
-              "What are the shadow prices?"
-            );
-            if (thought.analysis) {
-              enhancements.metrics.robustness = thought.analysis.robustness;
-              enhancements.metrics.criticalConstraintCount = thought.analysis.criticalConstraints.length;
-              if (thought.analysis.robustness < 0.5) {
-                enhancements.warnings.push(
-                  "Low solution robustness - small changes may significantly affect results"
-                );
-              }
-              if (thought.analysis.criticalConstraints.length > 0) {
-                enhancements.suggestions.push(
-                  `Critical constraints: ${thought.analysis.criticalConstraints.length}`
-                );
-              }
-            }
-            break;
-        }
-        if (thought.problem?.type === "multi_objective" && !thought.objectives?.some((o) => o.weight !== void 0)) {
-          enhancements.warnings.push(
-            "Multi-objective problem without weights - consider Pareto analysis"
-          );
-        }
-        return enhancements;
-      }
-      /**
        * Check if this handler supports a specific thought type
        */
       supportsThoughtType(thoughtType) {
@@ -17053,89 +11989,6 @@ var init_CustomHandler = __esm({
           return validationFailure(errors, warnings);
         }
         return validationSuccess(warnings);
-      }
-      /**
-       * Get custom-specific enhancements
-       */
-      getEnhancements(thought) {
-        const enhancements = {
-          suggestions: [],
-          relatedModes: thought.basedOnModes || ["sequential" /* SEQUENTIAL */],
-          guidingQuestions: [],
-          warnings: [],
-          metrics: {
-            fieldCount: thought.customFields.length,
-            stageCount: thought.stages?.length || 0,
-            completedStages: thought.stages?.filter((s) => s.completed).length || 0,
-            metadataKeys: Object.keys(thought.metadata).length
-          },
-          mentalModels: [
-            "Domain-Specific Reasoning",
-            "Custom Frameworks",
-            "Flexible Analysis",
-            "User-Defined Logic"
-          ]
-        };
-        enhancements.suggestions.push(`Custom mode: ${thought.customModeName}`);
-        if (thought.customModeDescription) {
-          enhancements.suggestions.push(
-            `Description: ${thought.customModeDescription}`
-          );
-        }
-        if (thought.stages && thought.stages.length > 0) {
-          const completed = thought.stages.filter((s) => s.completed).length;
-          const total = thought.stages.length;
-          const progress = (completed / total * 100).toFixed(0);
-          enhancements.suggestions.push(
-            `Stage progress: ${completed}/${total} (${progress}%)`
-          );
-          if (thought.currentStage) {
-            const current = thought.stages.find(
-              (s) => s.id === thought.currentStage
-            );
-            if (current) {
-              enhancements.suggestions.push(`Current stage: ${current.name}`);
-              enhancements.guidingQuestions.push(
-                `What is needed to complete "${current.name}"?`
-              );
-            }
-          }
-          const nextStage = thought.stages.find((s) => !s.completed);
-          if (nextStage && nextStage.id !== thought.currentStage) {
-            enhancements.suggestions.push(`Next stage: ${nextStage.name}`);
-          }
-        }
-        if (thought.customFields.length > 0) {
-          const filledFields = thought.customFields.filter(
-            (f) => f.value !== void 0 && f.value !== null
-          ).length;
-          enhancements.suggestions.push(
-            `Fields: ${filledFields}/${thought.customFields.length} populated`
-          );
-          const missingRequired = thought.customFields.filter(
-            (f) => f.required && (f.value === void 0 || f.value === null)
-          );
-          if (missingRequired.length > 0) {
-            enhancements.warnings.push(
-              `Missing required fields: ${missingRequired.map((f) => f.name).join(", ")}`
-            );
-          }
-        }
-        enhancements.guidingQuestions.push(
-          "Are all necessary fields defined?",
-          "Does the custom structure fit the problem?",
-          "Would predefined modes work better?"
-        );
-        if (thought.basedOnModes && thought.basedOnModes.length > 0) {
-          enhancements.suggestions.push(
-            `Based on: ${thought.basedOnModes.join(", ")}`
-          );
-          enhancements.mentalModels.push("Mode Composition");
-        }
-        if (Object.keys(thought.metadata).length > 0) {
-          enhancements.metrics.metadataKeys = Object.keys(thought.metadata).length;
-        }
-        return enhancements;
       }
       /**
        * Check if this handler supports a specific thought type
@@ -59641,17 +54494,17 @@ var MultiModalAnalyzer = class {
         dominantMode = mode;
       }
     }
-    const combinations2 = this.detectCombinations(session);
+    const combinations = this.detectCombinations(session);
     const flowComplexity = this.calculateFlowComplexity(
       transitions,
       session.thoughts.length
     );
-    const coherence = this.calculateCoherence(transitions, combinations2);
+    const coherence = this.calculateCoherence(transitions, combinations);
     const adaptability = this.calculateAdaptability(transitions, session);
     return {
       session,
       transitions,
-      combinations: combinations2,
+      combinations,
       dominantMode,
       modeDistribution,
       categoryDistribution,
@@ -59704,15 +54557,15 @@ var MultiModalAnalyzer = class {
    * Detect mode combinations
    */
   detectCombinations(session) {
-    const combinations2 = /* @__PURE__ */ new Map();
+    const combinations = /* @__PURE__ */ new Map();
     const windowSize = 3;
     for (let i = 0; i <= session.thoughts.length - windowSize; i++) {
       const window = session.thoughts.slice(i, i + windowSize);
       const modes = window.map((t) => t.mode);
       const key = modes.join("->");
-      if (!combinations2.has(key)) {
+      if (!combinations.has(key)) {
         const synergy = this.calculateCombinationSynergy(modes);
-        combinations2.set(key, {
+        combinations.set(key, {
           modes,
           frequency: 1,
           effectiveness: synergy,
@@ -59721,12 +54574,12 @@ var MultiModalAnalyzer = class {
           examples: [window[0].id]
         });
       } else {
-        const combo = combinations2.get(key);
+        const combo = combinations.get(key);
         combo.frequency++;
         combo.examples.push(window[0].id);
       }
     }
-    return Array.from(combinations2.values()).sort(
+    return Array.from(combinations.values()).sort(
       (a, b) => b.frequency - a.frequency
     );
   }
@@ -59760,11 +54613,11 @@ var MultiModalAnalyzer = class {
   /**
    * Calculate coherence
    */
-  calculateCoherence(transitions, combinations2) {
+  calculateCoherence(transitions, combinations) {
     if (transitions.length === 0) return 1;
     const avgEffectiveness = transitions.reduce((sum, t) => sum + t.effectiveness, 0) / transitions.length;
-    const maxFreq = Math.max(...combinations2.map((c) => c.frequency), 1);
-    const patternStrength = combinations2.length > 0 ? combinations2[0].frequency / maxFreq : 0.5;
+    const maxFreq = Math.max(...combinations.map((c) => c.frequency), 1);
+    const patternStrength = combinations.length > 0 ? combinations[0].frequency / maxFreq : 0.5;
     return avgEffectiveness * 0.7 + patternStrength * 0.3;
   }
   /**

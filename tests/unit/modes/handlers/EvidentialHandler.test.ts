@@ -241,109 +241,6 @@ describe('EvidentialHandler', () => {
     });
   });
 
-  describe('getEnhancements', () => {
-    const createThought = (overrides: any = {}) => {
-      const baseInput: ThinkingToolInput = {
-        thought: 'Evidential reasoning',
-        thoughtNumber: 1,
-        totalThoughts: 5,
-        nextThoughtNeeded: true,
-        mode: 'evidential',
-        ...overrides,
-      };
-      return handler.createThought(baseInput, 'session-123');
-    };
-
-    it('should include related modes', () => {
-      const thought = createThought();
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.relatedModes).toContain(ThinkingMode.BAYESIAN);
-      expect(enhancements.relatedModes).toContain(ThinkingMode.ABDUCTIVE);
-    });
-
-    it('should include mental models', () => {
-      const thought = createThought();
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.mentalModels).toContain('Dempster-Shafer Theory');
-      expect(enhancements.mentalModels).toContain('Belief vs. Plausibility');
-      expect(enhancements.mentalModels).toContain('Mass Function Assignment');
-    });
-
-    it('should calculate metrics', () => {
-      const thought = createThought({
-        frameOfDiscernment: ['H1', 'H2', 'H3'],
-        hypotheses: [{ id: 'H1' }, { id: 'H2' }],
-        evidence: [{ id: 'E1' }, { id: 'E2' }, { id: 'E3' }],
-        beliefFunctions: [{ id: 'BF1' }],
-        combinedBelief: { method: 'dempster' },
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.metrics!.frameSize).toBe(3);
-      expect(enhancements.metrics!.hypothesisCount).toBe(2);
-      expect(enhancements.metrics!.evidenceCount).toBe(3);
-      expect(enhancements.metrics!.beliefFunctionCount).toBe(1);
-      expect(enhancements.metrics!.hasCombinedBelief).toBe(1);
-    });
-
-    it('should suggest defining hypotheses when empty', () => {
-      const thought = createThought({
-        hypotheses: [],
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.suggestions!.some((s) => s.includes('Define hypotheses'))).toBe(true);
-    });
-
-    it('should suggest collecting evidence when none present', () => {
-      const thought = createThought({
-        hypotheses: [{ id: 'H1' }],
-        evidence: [],
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.suggestions!.some((s) => s.includes('Collect evidence'))).toBe(true);
-    });
-
-    it('should suggest assigning belief functions when evidence exists but no functions', () => {
-      const thought = createThought({
-        evidence: [{ id: 'E1', reliability: 0.8 }],
-        beliefFunctions: [],
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.suggestions!.some((s) => s.includes('Assign belief functions'))).toBe(true);
-    });
-
-    it('should suggest combining beliefs when multiple functions exist', () => {
-      const thought = createThought({
-        beliefFunctions: [
-          { id: 'BF1', massAssignments: [] },
-          { id: 'BF2', massAssignments: [] },
-        ],
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.suggestions!.some((s) => s.includes("Dempster's rule"))).toBe(true);
-    });
-
-    it('should include guiding questions', () => {
-      const thought = createThought();
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('evidence supports'))).toBe(true);
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('reliable'))).toBe(true);
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('uncertainty interval'))).toBe(true);
-    });
-  });
-
   describe('supportsThoughtType', () => {
     it('should support hypothesis_definition', () => {
       expect(handler.supportsThoughtType('hypothesis_definition')).toBe(true);
@@ -463,11 +360,9 @@ describe('EvidentialHandler', () => {
       } as any;
 
       const thought3 = handler.createThought(step3Input, sessionId);
-      const enhancements3 = handler.getEnhancements(thought3);
 
       expect(thought3.combinedBelief).toBeDefined();
       expect(thought3.combinedBelief.belief.Disease_A).toBe(0.58);
-      expect(enhancements3.metrics!.hasCombinedBelief).toBe(1);
 
       // Decision analysis
       const step4Input = {
@@ -541,12 +436,10 @@ describe('EvidentialHandler', () => {
 
       const thought = handler.createThought(input, sessionId);
       const validation = handler.validate(input);
-      const enhancements = handler.getEnhancements(thought);
 
       expect(thought.evidence).toHaveLength(3);
       expect(thought.beliefFunctions).toHaveLength(3);
       expect(validation.valid).toBe(true);
-      expect(enhancements.metrics!.evidenceCount).toBe(3);
     });
   });
 });

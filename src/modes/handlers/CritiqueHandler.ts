@@ -2,7 +2,6 @@
  * CritiqueHandler - Phase 10 Sprint 2B (v8.2.0)
  *
  * Specialized handler for Critique reasoning mode with:
- * - Socratic question framework (6 categories)
  * - Balanced critique tracking (strengths vs weaknesses)
  * - Methodology evaluation validation
  * - Argument structure analysis
@@ -24,7 +23,6 @@ import {
   ValidationResult,
   HandlerValidationError,
   ValidationWarning,
-  ModeEnhancements,
   checkThoughtBasics,
   createThoughtBase,
   validationSuccess,
@@ -34,97 +32,10 @@ import {
 } from "./ModeHandler.js";
 
 /**
- * Socratic Question Categories
- * Based on Richard Paul's taxonomy of Socratic questioning
- */
-interface SocraticCategory {
-  name: string;
-  description: string;
-  purpose: string;
-  exampleQuestions: string[];
-}
-
-const SOCRATIC_CATEGORIES: SocraticCategory[] = [
-  {
-    name: "Clarification",
-    description: "Questions that probe for clarity and understanding",
-    purpose: "Ensure clear understanding before critique",
-    exampleQuestions: [
-      "What do you mean by...?",
-      "Could you put that another way?",
-      "What is your main point?",
-      "Could you give me an example?",
-      "Can you explain that term?",
-    ],
-  },
-  {
-    name: "Assumptions",
-    description: "Questions that probe underlying assumptions",
-    purpose: "Uncover hidden assumptions that may be flawed",
-    exampleQuestions: [
-      "What are you assuming here?",
-      "Is that always the case?",
-      "Why would you assume that?",
-      "What could we assume instead?",
-      "What if the opposite were true?",
-    ],
-  },
-  {
-    name: "Evidence",
-    description: "Questions that probe reasons and evidence",
-    purpose: "Evaluate the quality and relevance of evidence",
-    exampleQuestions: [
-      "What evidence supports this?",
-      "How do you know this is true?",
-      "What would change your mind?",
-      "Is there counter-evidence?",
-      "How reliable is this source?",
-    ],
-  },
-  {
-    name: "Perspectives",
-    description: "Questions that probe viewpoints and perspectives",
-    purpose: "Consider alternative viewpoints",
-    exampleQuestions: [
-      "What would X say about this?",
-      "How might others view this?",
-      "What is an alternative interpretation?",
-      "Who benefits from this view?",
-      "What perspective is missing?",
-    ],
-  },
-  {
-    name: "Implications",
-    description: "Questions that probe implications and consequences",
-    purpose: "Explore logical consequences of claims",
-    exampleQuestions: [
-      "What follows from this?",
-      "What are the consequences?",
-      "How does this affect...?",
-      "If this is true, what else must be true?",
-      "What are the risks?",
-    ],
-  },
-  {
-    name: "Meta",
-    description: "Questions about the question itself",
-    purpose: "Examine the reasoning process",
-    exampleQuestions: [
-      "Why is this question important?",
-      "What makes this hard to answer?",
-      "What do we need to know to answer this?",
-      "How can we find out?",
-      "What assumptions underlie this question?",
-    ],
-  },
-];
-
-/**
  * CritiqueHandler - Specialized handler for critical analysis
  *
  * Provides semantic validation beyond schema validation:
  * - Validates critique balance (strengths vs weaknesses)
- * - Generates Socratic questions based on critique type
  * - Validates methodology evaluation ratings
  * - Checks argument structure for completeness
  */
@@ -132,7 +43,7 @@ export class CritiqueHandler implements ModeHandler {
   readonly mode = ThinkingMode.CRITIQUE;
   readonly modeName = "Critical Analysis";
   readonly description =
-    "Scholarly critique with Socratic questioning, balanced evaluation, and methodology assessment";
+    "Scholarly critique with balanced evaluation and methodology assessment";
 
   /**
    * Supported thought types for critique mode
@@ -292,136 +203,6 @@ export class CritiqueHandler implements ModeHandler {
     }
 
     return validationSuccess(warnings);
-  }
-
-  /**
-   * Get critique-specific enhancements with Socratic questions
-   */
-  getEnhancements(thought: CritiqueThought): ModeEnhancements {
-    const enhancements: ModeEnhancements = {
-      suggestions: [],
-      relatedModes: [
-        ThinkingMode.ARGUMENTATION,
-        ThinkingMode.SYNTHESIS,
-        ThinkingMode.ANALYSIS,
-      ],
-      guidingQuestions: [],
-      warnings: [],
-      mentalModels: [
-        "Socratic Questioning",
-        "Peer Review Framework",
-        "Toulmin Model",
-        "Critical Thinking",
-      ],
-    };
-
-    // Calculate metrics
-    const critiquePointCount = thought.critiquePoints?.length || 0;
-    const improvementCount = thought.improvements?.length || 0;
-
-    enhancements.metrics = {
-      strengthsIdentified: thought.strengthsIdentified,
-      weaknessesIdentified: thought.weaknessesIdentified,
-      balanceRatio: thought.balanceRatio,
-      critiquePointCount,
-      improvementCount,
-      hasVerdict: thought.verdict ? 1 : 0,
-    };
-
-    // Add Socratic questions based on thought type
-    const socraticCategories = this.getSocraticQuestions(thought.thoughtType);
-    const socraticQuestionsRecord: Record<string, string[]> = {};
-    for (const category of socraticCategories) {
-      socraticQuestionsRecord[category.name] = category.exampleQuestions;
-    }
-    enhancements.socraticQuestions = socraticQuestionsRecord;
-
-    // Add selected questions to guiding questions
-    for (const category of socraticCategories.slice(0, 2)) {
-      enhancements.guidingQuestions!.push(category.exampleQuestions[0]);
-    }
-
-    // Balance warnings
-    if (thought.balanceRatio < 0.2) {
-      enhancements.warnings!.push(
-        "Critique appears heavily weighted toward weaknesses. Consider identifying strengths.",
-      );
-    } else if (thought.balanceRatio > 0.8) {
-      enhancements.warnings!.push(
-        "Critique appears heavily weighted toward strengths. Consider identifying limitations.",
-      );
-    }
-
-    // Suggestions based on content
-    if (
-      !thought.methodologyEvaluation &&
-      thought.work?.type === "empirical_study"
-    ) {
-      enhancements.suggestions!.push(
-        "Consider adding methodology evaluation for empirical work",
-      );
-    }
-
-    if (
-      !thought.argumentCritique &&
-      thought.work?.type === "theoretical_paper"
-    ) {
-      enhancements.suggestions!.push(
-        "Consider adding argument structure analysis for theoretical work",
-      );
-    }
-
-    if (critiquePointCount >= 5 && !thought.verdict) {
-      enhancements.suggestions!.push(
-        "Consider providing an overall verdict summarizing the critique",
-      );
-    }
-
-    if (thought.weaknessesIdentified > 0 && improvementCount === 0) {
-      enhancements.suggestions!.push(
-        "Consider adding constructive improvement suggestions for identified weaknesses",
-      );
-    }
-
-    // Check for common critique completeness
-    if (thought.work) {
-      if (
-        !thought.work.researchQuestion &&
-        thought.work.type === "empirical_study"
-      ) {
-        enhancements.guidingQuestions!.push(
-          "What is the research question being addressed?",
-        );
-      }
-    }
-
-    // Severity distribution analysis
-    if (thought.critiquePoints && thought.critiquePoints.length > 0) {
-      const criticalCount = thought.critiquePoints.filter(
-        (p) => p.severity === "critical",
-      ).length;
-      const majorCount = thought.critiquePoints.filter(
-        (p) => p.severity === "major",
-      ).length;
-
-      if (criticalCount > 0 && thought.verdict?.recommendation === "accept") {
-        enhancements.warnings!.push(
-          "Accept recommendation despite critical issues. Verify this is intentional.",
-        );
-      }
-
-      if (
-        criticalCount === 0 &&
-        majorCount === 0 &&
-        thought.verdict?.recommendation === "reject"
-      ) {
-        enhancements.warnings!.push(
-          "Reject recommendation with no critical/major issues. Consider revising verdict.",
-        );
-      }
-    }
-
-    return enhancements;
   }
 
   /**
@@ -641,30 +422,5 @@ export class CritiqueHandler implements ModeHandler {
     }
 
     return validationSuccess(warnings);
-  }
-
-  /**
-   * Get Socratic questions based on thought type
-   */
-  private getSocraticQuestions(
-    thoughtType: CritiqueThoughtType,
-  ): SocraticCategory[] {
-    // Map thought types to most relevant Socratic categories
-    const typeToCategories: Record<CritiqueThoughtType, string[]> = {
-      work_characterization: ["Clarification", "Meta"],
-      methodology_evaluation: ["Evidence", "Assumptions"],
-      argument_analysis: ["Assumptions", "Implications"],
-      evidence_assessment: ["Evidence", "Perspectives"],
-      contribution_evaluation: ["Implications", "Perspectives"],
-      limitation_identification: ["Assumptions", "Evidence"],
-      strength_recognition: ["Clarification", "Implications"],
-      improvement_suggestion: ["Perspectives", "Meta"],
-    };
-
-    const categoryNames = typeToCategories[thoughtType] || [
-      "Clarification",
-      "Evidence",
-    ];
-    return SOCRATIC_CATEGORIES.filter((c) => categoryNames.includes(c.name));
   }
 }

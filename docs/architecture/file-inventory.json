@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 542,
+    "totalFiles": 543,
     "byArea": {
       "docs": {
         "files": 2,
@@ -8,15 +8,15 @@
       },
       "src": {
         "files": 249,
-        "loc": 119454
+        "loc": 114095
       },
       "templates": {
         "files": 5,
-        "loc": 758
+        "loc": 692
       },
       "tests": {
-        "files": 270,
-        "loc": 109022
+        "files": 271,
+        "loc": 102596
       },
       "tools": {
         "files": 14,
@@ -29,10 +29,10 @@
     },
     "byDisposition": {
       "other": 2,
-      "reachable": 237,
-      "orphan": 12,
+      "reachable": 235,
+      "orphan": 14,
       "template": 5,
-      "test": 270,
+      "test": 271,
       "tool": 14,
       "config": 2
     }
@@ -378,7 +378,7 @@
       "path": "src/modes/causal/graph/algorithms/centrality.ts",
       "area": "src",
       "loc": 610,
-      "disposition": "reachable"
+      "disposition": "orphan"
     },
     {
       "path": "src/modes/causal/graph/algorithms/d-separation.ts",
@@ -396,7 +396,7 @@
       "path": "src/modes/causal/graph/algorithms/intervention.ts",
       "area": "src",
       "loc": 682,
-      "disposition": "reachable"
+      "disposition": "orphan"
     },
     {
       "path": "src/modes/causal/graph/types.ts",
@@ -449,223 +449,223 @@
     {
       "path": "src/modes/handlers/AbductiveHandler.ts",
       "area": "src",
-      "loc": 347,
+      "loc": 271,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/AlgorithmicHandler.ts",
       "area": "src",
-      "loc": 1158,
+      "loc": 951,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/AnalogicalHandler.ts",
       "area": "src",
-      "loc": 440,
+      "loc": 341,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/AnalysisHandler.ts",
       "area": "src",
-      "loc": 588,
+      "loc": 469,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/ArgumentationHandler.ts",
       "area": "src",
-      "loc": 676,
+      "loc": 538,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/BayesianHandler.ts",
       "area": "src",
-      "loc": 566,
+      "loc": 473,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/CausalHandler.ts",
       "area": "src",
-      "loc": 655,
+      "loc": 348,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/ComputabilityHandler.ts",
       "area": "src",
-      "loc": 568,
+      "loc": 415,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/ConstraintHandler.ts",
       "area": "src",
-      "loc": 661,
+      "loc": 468,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/CounterfactualHandler.ts",
       "area": "src",
-      "loc": 537,
+      "loc": 416,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/CritiqueHandler.ts",
       "area": "src",
-      "loc": 671,
+      "loc": 427,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/CryptanalyticHandler.ts",
       "area": "src",
-      "loc": 560,
+      "loc": 391,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/CustomHandler.ts",
       "area": "src",
-      "loc": 457,
+      "loc": 353,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/DeductiveHandler.ts",
       "area": "src",
-      "loc": 361,
+      "loc": 227,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/EngineeringHandler.ts",
       "area": "src",
-      "loc": 666,
+      "loc": 536,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/EvidentialHandler.ts",
       "area": "src",
-      "loc": 254,
+      "loc": 184,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/FirstPrinciplesHandler.ts",
       "area": "src",
-      "loc": 206,
+      "loc": 134,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/FormalLogicHandler.ts",
       "area": "src",
-      "loc": 217,
+      "loc": 150,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/GameTheoryHandler.ts",
       "area": "src",
-      "loc": 862,
+      "loc": 695,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/GenericModeHandler.ts",
       "area": "src",
-      "loc": 526,
+      "loc": 379,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/HistoricalHandler.ts",
       "area": "src",
-      "loc": 528,
+      "loc": 370,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/HybridHandler.ts",
       "area": "src",
-      "loc": 702,
+      "loc": 543,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/InductiveHandler.ts",
       "area": "src",
-      "loc": 326,
+      "loc": 200,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/MathematicsHandler.ts",
       "area": "src",
-      "loc": 490,
+      "loc": 328,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/MetaReasoningHandler.ts",
       "area": "src",
-      "loc": 526,
+      "loc": 402,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/ModalHandler.ts",
       "area": "src",
-      "loc": 626,
+      "loc": 388,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/ModeHandler.ts",
       "area": "src",
-      "loc": 404,
+      "loc": 361,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/OptimizationHandler.ts",
       "area": "src",
-      "loc": 577,
+      "loc": 412,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/PhysicsHandler.ts",
       "area": "src",
-      "loc": 531,
+      "loc": 368,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/RecursiveHandler.ts",
       "area": "src",
-      "loc": 604,
+      "loc": 416,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/ScientificMethodHandler.ts",
       "area": "src",
-      "loc": 256,
+      "loc": 176,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/SequentialHandler.ts",
       "area": "src",
-      "loc": 222,
+      "loc": 142,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/ShannonHandler.ts",
       "area": "src",
-      "loc": 391,
+      "loc": 250,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/StochasticHandler.ts",
       "area": "src",
-      "loc": 822,
+      "loc": 627,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/SynthesisHandler.ts",
       "area": "src",
-      "loc": 598,
+      "loc": 490,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/SystemsThinkingHandler.ts",
       "area": "src",
-      "loc": 732,
+      "loc": 381,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/TemporalHandler.ts",
       "area": "src",
-      "loc": 246,
+      "loc": 181,
       "disposition": "reachable"
     },
     {
@@ -689,7 +689,7 @@
     {
       "path": "src/modes/index.ts",
       "area": "src",
-      "loc": 219,
+      "loc": 217,
       "disposition": "reachable"
     },
     {
@@ -1037,7 +1037,7 @@
     {
       "path": "src/types/index.ts",
       "area": "src",
-      "loc": 272,
+      "loc": 271,
       "disposition": "reachable"
     },
     {
@@ -1547,7 +1547,7 @@
     {
       "path": "templates/mode-scaffolding/example-mode.handler.ts",
       "area": "templates",
-      "loc": 250,
+      "loc": 184,
       "disposition": "template"
     },
     {
@@ -1709,43 +1709,43 @@
     {
       "path": "tests/integration/handlers/bayesian.handler.test.ts",
       "area": "tests",
-      "loc": 316,
+      "loc": 303,
       "disposition": "test"
     },
     {
       "path": "tests/integration/handlers/causal.handler.test.ts",
       "area": "tests",
-      "loc": 333,
+      "loc": 270,
       "disposition": "test"
     },
     {
       "path": "tests/integration/handlers/counterfactual.handler.test.ts",
       "area": "tests",
-      "loc": 287,
+      "loc": 230,
       "disposition": "test"
     },
     {
       "path": "tests/integration/handlers/critique.handler.test.ts",
       "area": "tests",
-      "loc": 476,
+      "loc": 254,
       "disposition": "test"
     },
     {
       "path": "tests/integration/handlers/gametheory.handler.test.ts",
       "area": "tests",
-      "loc": 256,
+      "loc": 200,
       "disposition": "test"
     },
     {
       "path": "tests/integration/handlers/synthesis.handler.test.ts",
       "area": "tests",
-      "loc": 264,
+      "loc": 162,
       "disposition": "test"
     },
     {
       "path": "tests/integration/handlers/systemsthinking.handler.test.ts",
       "area": "tests",
-      "loc": 297,
+      "loc": 244,
       "disposition": "test"
     },
     {
@@ -1943,7 +1943,7 @@
     {
       "path": "tests/integration/tools/core-inductive.test.ts",
       "area": "tests",
-      "loc": 585,
+      "loc": 547,
       "disposition": "test"
     },
     {
@@ -2417,109 +2417,109 @@
     {
       "path": "tests/unit/modes/handlers/AbductiveHandler.test.ts",
       "area": "tests",
-      "loc": 567,
+      "loc": 450,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/AlgorithmicHandler.test.ts",
       "area": "tests",
-      "loc": 1190,
+      "loc": 877,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/AnalogicalHandler.test.ts",
       "area": "tests",
-      "loc": 584,
+      "loc": 460,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/AnalysisHandler.test.ts",
       "area": "tests",
-      "loc": 990,
+      "loc": 752,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/ArgumentationHandler.test.ts",
       "area": "tests",
-      "loc": 855,
+      "loc": 655,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/BayesianHandler.test.ts",
       "area": "tests",
-      "loc": 479,
+      "loc": 374,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/CausalHandler.test.ts",
       "area": "tests",
-      "loc": 400,
+      "loc": 322,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/ComputabilityHandler.test.ts",
       "area": "tests",
-      "loc": 1034,
+      "loc": 749,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/ConstraintHandler.test.ts",
       "area": "tests",
-      "loc": 550,
+      "loc": 434,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/CounterfactualHandler.test.ts",
       "area": "tests",
-      "loc": 369,
+      "loc": 300,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/CritiqueHandler.test.ts",
       "area": "tests",
-      "loc": 491,
+      "loc": 332,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/CryptanalyticHandler.test.ts",
       "area": "tests",
-      "loc": 891,
+      "loc": 642,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/CustomHandler.test.ts",
       "area": "tests",
-      "loc": 753,
+      "loc": 567,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/DeductiveHandler.test.ts",
       "area": "tests",
-      "loc": 626,
+      "loc": 425,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/EngineeringHandler.test.ts",
       "area": "tests",
-      "loc": 973,
+      "loc": 792,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/EvidentialHandler.test.ts",
       "area": "tests",
-      "loc": 553,
+      "loc": 446,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/FirstPrinciplesHandler.test.ts",
       "area": "tests",
-      "loc": 558,
+      "loc": 418,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/FormalLogicHandler.test.ts",
       "area": "tests",
-      "loc": 635,
+      "loc": 463,
       "disposition": "test"
     },
     {
@@ -2531,49 +2531,49 @@
     {
       "path": "tests/unit/modes/handlers/GameTheoryHandler.test.ts",
       "area": "tests",
-      "loc": 494,
+      "loc": 382,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/GenericModeHandler.test.ts",
       "area": "tests",
-      "loc": 365,
+      "loc": 345,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/HistoricalHandler.test.ts",
       "area": "tests",
-      "loc": 861,
+      "loc": 624,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/HybridHandler.test.ts",
       "area": "tests",
-      "loc": 801,
+      "loc": 636,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/InductiveHandler.test.ts",
       "area": "tests",
-      "loc": 597,
+      "loc": 439,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/MathematicsHandler.test.ts",
       "area": "tests",
-      "loc": 574,
+      "loc": 436,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/MetaReasoningHandler.test.ts",
       "area": "tests",
-      "loc": 729,
+      "loc": 496,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/ModalHandler.test.ts",
       "area": "tests",
-      "loc": 519,
+      "loc": 409,
       "disposition": "test"
     },
     {
@@ -2585,61 +2585,61 @@
     {
       "path": "tests/unit/modes/handlers/OptimizationHandler.test.ts",
       "area": "tests",
-      "loc": 519,
+      "loc": 389,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/PhysicsHandler.test.ts",
       "area": "tests",
-      "loc": 872,
+      "loc": 597,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/RecursiveHandler.test.ts",
       "area": "tests",
-      "loc": 821,
+      "loc": 579,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/ScientificMethodHandler.test.ts",
       "area": "tests",
-      "loc": 629,
+      "loc": 485,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/SequentialHandler.test.ts",
       "area": "tests",
-      "loc": 571,
+      "loc": 412,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/ShannonHandler.test.ts",
       "area": "tests",
-      "loc": 743,
+      "loc": 547,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/StochasticHandler.test.ts",
       "area": "tests",
-      "loc": 456,
+      "loc": 359,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/SynthesisHandler.test.ts",
       "area": "tests",
-      "loc": 434,
+      "loc": 322,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/SystemsThinkingHandler.test.ts",
       "area": "tests",
-      "loc": 465,
+      "loc": 334,
       "disposition": "test"
     },
     {
       "path": "tests/unit/modes/handlers/TemporalHandler.test.ts",
       "area": "tests",
-      "loc": 661,
+      "loc": 491,
       "disposition": "test"
     },
     {
@@ -2664,6 +2664,12 @@
       "path": "tests/unit/modes/handlers/mode-name-warning.test.ts",
       "area": "tests",
       "loc": 151,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/modes/handlers/no-dead-enhancements.test.ts",
+      "area": "tests",
+      "loc": 47,
       "disposition": "test"
     },
     {

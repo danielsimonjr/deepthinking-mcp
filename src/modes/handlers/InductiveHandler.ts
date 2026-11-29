@@ -13,7 +13,6 @@ import type { ThinkingToolInput } from "../../tools/thinking.js";
 import {
   ModeHandler,
   ValidationResult,
-  ModeEnhancements,
   checkThoughtBasics,
   createThoughtBase,
   validationSuccess,
@@ -167,131 +166,6 @@ export class InductiveHandler implements ModeHandler {
     }
 
     return validationSuccess(warnings);
-  }
-
-  /**
-   * Get inductive-specific enhancements
-   */
-  getEnhancements(thought: InductiveThought): ModeEnhancements {
-    const enhancements: ModeEnhancements = {
-      suggestions: [],
-      relatedModes: [
-        ThinkingMode.DEDUCTIVE,
-        ThinkingMode.ABDUCTIVE,
-        ThinkingMode.SCIENTIFICMETHOD,
-      ],
-      guidingQuestions: [],
-      warnings: [],
-      metrics: {
-        observationCount: thought.observations?.length || 0,
-        confidence: thought.confidence,
-        counterexampleCount: thought.counterexamples?.length || 0,
-      },
-      mentalModels: [
-        "Pattern Recognition",
-        "Enumeration Induction",
-        "Statistical Generalization",
-        "Analogical Reasoning",
-        "Mill's Methods",
-      ],
-    };
-
-    const obsCount = thought.observations?.length || 0;
-    const counterCount = thought.counterexamples?.length || 0;
-
-    // Observation-based guidance
-    if (obsCount === 0) {
-      enhancements.suggestions!.push(
-        "Start by collecting specific observations or examples",
-      );
-      enhancements.guidingQuestions!.push(
-        "What specific instances or cases have you observed?",
-      );
-    } else if (obsCount < 5) {
-      enhancements.suggestions!.push(
-        "Consider gathering more observations to strengthen the induction",
-      );
-      enhancements.guidingQuestions!.push(
-        "Are there other examples that could confirm or challenge the pattern?",
-      );
-    }
-
-    // Pattern identification guidance
-    if (obsCount >= 3 && !thought.pattern) {
-      enhancements.suggestions!.push(
-        "Look for common features or relationships among observations",
-      );
-      enhancements.guidingQuestions!.push(
-        "What do all these observations have in common?",
-      );
-    }
-
-    // Generalization guidance
-    if (thought.pattern && !thought.generalization) {
-      enhancements.suggestions!.push(
-        "Formulate a general principle from the identified pattern",
-      );
-      enhancements.guidingQuestions!.push(
-        "What general rule or principle does this pattern suggest?",
-      );
-    }
-
-    // Counterexample handling
-    if (counterCount > 0) {
-      enhancements.warnings!.push(
-        `${counterCount} counterexample(s) exist - consider refining the generalization`,
-      );
-      enhancements.guidingQuestions!.push(
-        "Can the generalization be modified to account for counterexamples?",
-      );
-
-      // Adjust suggested confidence
-      const suggestedConfidence = Math.max(
-        0.3,
-        thought.confidence - counterCount * 0.1,
-      );
-      if (thought.confidence > suggestedConfidence + 0.2) {
-        enhancements.warnings!.push(
-          `Consider lowering confidence given counterexamples (suggested: ${suggestedConfidence.toFixed(2)})`,
-        );
-      }
-    }
-
-    // Confidence analysis
-    if (thought.confidence > 0.9 && obsCount < 10) {
-      enhancements.warnings!.push(
-        "Very high confidence with limited sample size - consider more evidence",
-      );
-    } else if (
-      thought.confidence < 0.3 &&
-      obsCount > 10 &&
-      counterCount === 0
-    ) {
-      enhancements.suggestions!.push(
-        "Low confidence despite good sample size and no counterexamples - pattern may be stronger than assessed",
-      );
-    }
-
-    // Sample size analysis
-    if (thought.sampleSize) {
-      enhancements.metrics!.sampleSize = thought.sampleSize;
-
-      // Suggest statistical significance
-      if (thought.sampleSize >= 30) {
-        enhancements.suggestions!.push(
-          "Sample size sufficient for statistical analysis - consider calculating significance",
-        );
-      }
-    }
-
-    // Suggest deductive validation
-    if (thought.generalization && thought.confidence > 0.7) {
-      enhancements.suggestions!.push(
-        "Consider testing this generalization deductively on new cases",
-      );
-    }
-
-    return enhancements;
   }
 
   /**

@@ -5,7 +5,6 @@
  * - Domain mapping validation
  * - Structural alignment checking
  * - Analogy strength scoring
- * - Transfer inference suggestions
  */
 
 import { ThinkingMode } from "../../types/core.js";
@@ -24,7 +23,6 @@ import {
   ModeHandler,
   ValidationResult,
   ValidationWarning,
-  ModeEnhancements,
   createThoughtBase,
   validationSuccess,
   createValidationWarning,
@@ -33,7 +31,7 @@ import {
 /**
  * AnalogicalHandler - Specialized handler for analogical reasoning
  *
- * Provides semantic validation and enhancement:
+ * Provides semantic validation:
  * - Validates structural alignment between domains
  * - Scores analogy strength based on mapping coverage
  * - Identifies potential negative transfer
@@ -163,87 +161,6 @@ export class AnalogicalHandler implements ModeHandler {
     }
 
     return validationSuccess(warnings);
-  }
-
-  /**
-   * Get mode-specific enhancements
-   */
-  getEnhancements(thought: AnalogicalThought): ModeEnhancements {
-    const enhancements: ModeEnhancements = {
-      suggestions: [],
-      relatedModes: [
-        ThinkingMode.ABDUCTIVE,
-        ThinkingMode.INDUCTIVE,
-        ThinkingMode.CAUSAL,
-      ],
-      metrics: {},
-      guidingQuestions: [],
-      mentalModels: [
-        "Structure Mapping Theory (Gentner)",
-        "Analogical Transfer",
-        "Surface vs. Structural Similarity",
-        "Negative Transfer Awareness",
-        "Multi-constraint Theory",
-      ],
-    };
-
-    const mapping = thought.mapping || [];
-    const sourceDomain = thought.sourceDomain;
-    const targetDomain = thought.targetDomain;
-
-    // Calculate metrics
-    enhancements.metrics = {
-      mappingCount: mapping.length,
-      avgConfidence: this.calculateAverageConfidence(mapping),
-      sourceEntityCount: sourceDomain?.entities?.length || 0,
-      targetEntityCount: targetDomain?.entities?.length || 0,
-      insightCount: thought.insights?.length || 0,
-      inferenceCount: thought.inferences?.length || 0,
-      analogyStrength: thought.analogyStrength || 0,
-    };
-
-    // Generate suggestions
-    if (sourceDomain?.entities && targetDomain?.entities) {
-      const unmappedSource = this.findUnmappedEntities(
-        sourceDomain.entities,
-        mapping,
-        "source",
-      );
-      const unmappedTarget = this.findUnmappedEntities(
-        targetDomain.entities,
-        mapping,
-        "target",
-      );
-
-      if (unmappedSource.length > 0) {
-        enhancements.suggestions!.push(
-          `Consider mapping source entities: ${unmappedSource.slice(0, 3).join(", ")}`,
-        );
-      }
-      if (unmappedTarget.length > 0) {
-        enhancements.suggestions!.push(
-          `Target entities without mappings: ${unmappedTarget.slice(0, 3).join(", ")}`,
-        );
-      }
-    }
-
-    // Check for potential negative transfer
-    if ((thought.analogyStrength || 0) < 0.5) {
-      enhancements.warnings = [
-        "Low analogy strength - potential for negative transfer",
-      ];
-    }
-
-    // Guiding questions
-    enhancements.guidingQuestions = [
-      "What structural relations are preserved across domains?",
-      "Are there systematic mappings or just surface similarities?",
-      "What aspects of the source domain DON'T transfer?",
-      "What new inferences can be drawn from the analogy?",
-      "Are there competing analogies that might be more appropriate?",
-    ];
-
-    return enhancements;
   }
 
   /**
@@ -401,22 +318,6 @@ export class AnalogicalHandler implements ModeHandler {
     if (mappings.length === 0) return 0;
     const sum = mappings.reduce((acc, m) => acc + (m.confidence || 0.5), 0);
     return sum / mappings.length;
-  }
-
-  /**
-   * Find entities not yet mapped
-   */
-  private findUnmappedEntities(
-    entities: Entity[],
-    mappings: Mapping[],
-    side: "source" | "target",
-  ): string[] {
-    const mappedIds = new Set(
-      mappings.map((m) =>
-        side === "source" ? m.sourceEntityId : m.targetEntityId,
-      ),
-    );
-    return entities.filter((e) => !mappedIds.has(e.id)).map((e) => e.name);
   }
 
   /**

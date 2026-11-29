@@ -50,19 +50,6 @@ describe('SystemsThinkingHandler Integration Tests', () => {
       const thought = handler.createThought(input, 'session-1');
       expect(thought.feedbackLoops).toHaveLength(2);
     });
-
-    it('should provide archetype-specific suggestions', () => {
-      const input = createInput({
-        feedbackLoops: [
-          { type: 'positive', components: ['A', 'B', 'A'] },
-        ],
-      });
-
-      const thought = handler.createThought(input, 'session-1');
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.mentalModels).toContain('Systems Archetypes');
-    });
   });
 
   // ===========================================================================
@@ -230,21 +217,6 @@ describe('SystemsThinkingHandler Integration Tests', () => {
       const thought = handler.createThought(input, 'session-1');
       expect(thought.feedbackLoops?.[0].type).toBe('negative');
     });
-
-    it('should provide feedback loop metrics', () => {
-      const input = createInput({
-        feedbackLoops: [
-          { type: 'positive', components: ['A', 'B'] },
-          { type: 'negative', components: ['C', 'D'] },
-          { type: 'positive', components: ['E', 'F'] },
-        ],
-      });
-
-      const thought = handler.createThought(input, 'session-1');
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.metrics?.feedbackLoopCount).toBe(3);
-    });
   });
 
   // ===========================================================================
@@ -266,31 +238,6 @@ describe('SystemsThinkingHandler Integration Tests', () => {
       const thought = handler.createThought(input, 'session-1');
       expect(thought.components).toHaveLength(3);
       expect(thought.feedbackLoops).toHaveLength(1);
-    });
-
-    it('should provide component metrics', () => {
-      const input = createInput({
-        components: [
-          { id: 'c1', name: 'C1', role: 'role1' },
-          { id: 'c2', name: 'C2', role: 'role2' },
-        ],
-      });
-
-      const thought = handler.createThought(input, 'session-1');
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.metrics?.componentCount).toBe(2);
-    });
-
-    it('should suggest related analytical modes', () => {
-      const input = createInput({
-        components: [{ id: 'c1', name: 'C1', role: 'role' }],
-      });
-
-      const thought = handler.createThought(input, 'session-1');
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.relatedModes).toContain(ThinkingMode.CAUSAL);
     });
   });
 });

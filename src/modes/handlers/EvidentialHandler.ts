@@ -15,7 +15,6 @@ import {
   ValidationResult,
   HandlerValidationError,
   ValidationWarning,
-  ModeEnhancements,
   createThoughtBase,
   validationSuccess,
   validationFailure,
@@ -34,7 +33,7 @@ type EvidentialThoughtType =
 /**
  * EvidentialHandler - Specialized handler for Dempster-Shafer theory
  *
- * Provides semantic validation and enhancement:
+ * Provides semantic validation:
  * - Validates mass function sums to 1
  * - Computes belief and plausibility from mass
  * - Applies Dempster's rule for evidence combination
@@ -174,75 +173,6 @@ export class EvidentialHandler implements ModeHandler {
       return validationFailure(errors, warnings);
     }
     return validationSuccess(warnings);
-  }
-
-  /**
-   * Get mode-specific enhancements
-   */
-  getEnhancements(thought: EvidentialThought): ModeEnhancements {
-    const enhancements: ModeEnhancements = {
-      suggestions: [],
-      relatedModes: [ThinkingMode.BAYESIAN, ThinkingMode.ABDUCTIVE],
-      metrics: {},
-      guidingQuestions: [],
-      mentalModels: [
-        "Dempster-Shafer Theory",
-        "Belief vs. Plausibility",
-        "Mass Function Assignment",
-        "Evidence Combination",
-        "Uncertainty Intervals [Bel, Pls]",
-      ],
-    };
-
-    const frame = thought.frameOfDiscernment || [];
-    const evidence = thought.evidence || [];
-    const beliefFunctions = thought.beliefFunctions || [];
-    const hypotheses = thought.hypotheses || [];
-
-    // Calculate metrics
-    enhancements.metrics = {
-      frameSize: frame.length,
-      hypothesisCount: hypotheses.length,
-      evidenceCount: evidence.length,
-      beliefFunctionCount: beliefFunctions.length,
-      hasCombinedBelief: thought.combinedBelief ? 1 : 0,
-    };
-
-    // Suggestions
-    if (hypotheses.length === 0) {
-      enhancements.suggestions!.push(
-        "Define hypotheses in the frame of discernment",
-      );
-    }
-
-    if (evidence.length === 0) {
-      enhancements.suggestions!.push(
-        "Collect evidence supporting or contradicting hypotheses",
-      );
-    }
-
-    if (evidence.length > 0 && beliefFunctions.length === 0) {
-      enhancements.suggestions!.push(
-        "Assign belief functions based on evidence",
-      );
-    }
-
-    if (beliefFunctions.length > 1 && !thought.combinedBelief) {
-      enhancements.suggestions!.push(
-        "Combine belief functions using Dempster's rule",
-      );
-    }
-
-    // Guiding questions
-    enhancements.guidingQuestions = [
-      "What evidence supports each hypothesis?",
-      "How reliable is each piece of evidence?",
-      "Can evidence from different sources be combined using Dempster's rule?",
-      "What is the uncertainty interval [Bel(H), Pls(H)] for each hypothesis?",
-      "Is the conflict between evidence sources acceptable?",
-    ];
-
-    return enhancements;
   }
 
   supportsThoughtType(thoughtType: string): boolean {

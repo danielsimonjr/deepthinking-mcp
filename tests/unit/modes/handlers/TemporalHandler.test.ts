@@ -311,168 +311,6 @@ describe('TemporalHandler', () => {
     });
   });
 
-  describe('getEnhancements', () => {
-    it('should suggest defining relations when events exist but no relations', () => {
-      const thought = handler.createThought(
-        {
-          thought: 'Events defined',
-          thoughtNumber: 2,
-          totalThoughts: 4,
-          nextThoughtNeeded: true,
-          mode: 'temporal',
-          events: [
-            { id: 'E1', name: 'A', timestamp: 0, type: 'instant' },
-            { id: 'E2', name: 'B', timestamp: 10, type: 'instant' },
-          ],
-        } as any,
-        'session'
-      );
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.suggestions!.some((s) => s.toLowerCase().includes('relation'))).toBe(true);
-    });
-
-    it('should suggest more relations for under-constrained timeline', () => {
-      const thought = handler.createThought(
-        {
-          thought: 'Sparse timeline',
-          thoughtNumber: 3,
-          totalThoughts: 5,
-          nextThoughtNeeded: true,
-          mode: 'temporal',
-          events: [
-            { id: 'E1', name: 'A', timestamp: 0, type: 'instant' },
-            { id: 'E2', name: 'B', timestamp: 10, type: 'instant' },
-            { id: 'E3', name: 'C', timestamp: 20, type: 'instant' },
-            { id: 'E4', name: 'D', timestamp: 30, type: 'instant' },
-          ],
-          relations: [
-            { id: 'R1', from: 'E1', to: 'E2', relationType: 'precedes', strength: 1 },
-          ],
-        } as any,
-        'session'
-      );
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.suggestions!.some((s) => s.includes('under-constrained'))).toBe(true);
-    });
-
-    it('should include Allen interval algebra mental models', () => {
-      const thought = handler.createThought(
-        {
-          thought: 'Testing',
-          thoughtNumber: 1,
-          totalThoughts: 3,
-          nextThoughtNeeded: true,
-          mode: 'temporal',
-        },
-        'session'
-      );
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.mentalModels).toBeDefined();
-      expect(enhancements.mentalModels!.some((m) => m.includes('Allen'))).toBe(true);
-      expect(enhancements.mentalModels!.some((m) => m.includes('Event Calculus'))).toBe(true);
-    });
-
-    it('should include guiding questions about temporal ordering', () => {
-      const thought = handler.createThought(
-        {
-          thought: 'Testing',
-          thoughtNumber: 1,
-          totalThoughts: 3,
-          nextThoughtNeeded: true,
-          mode: 'temporal',
-        },
-        'session'
-      );
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('before'))).toBe(true);
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('overlap'))).toBe(true);
-    });
-
-    it('should suggest related modes', () => {
-      const thought = handler.createThought(
-        {
-          thought: 'Testing',
-          thoughtNumber: 1,
-          totalThoughts: 3,
-          nextThoughtNeeded: true,
-          mode: 'temporal',
-        },
-        'session'
-      );
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.relatedModes).toContain(ThinkingMode.CAUSAL);
-      expect(enhancements.relatedModes).toContain(ThinkingMode.SEQUENTIAL);
-    });
-
-    it('should calculate metrics correctly', () => {
-      const thought = handler.createThought(
-        {
-          thought: 'Full timeline',
-          thoughtNumber: 4,
-          totalThoughts: 4,
-          nextThoughtNeeded: false,
-          mode: 'temporal',
-          events: [
-            { id: 'E1', name: 'Instant 1', timestamp: 0, type: 'instant' },
-            { id: 'E2', name: 'Instant 2', timestamp: 10, type: 'instant' },
-            { id: 'E3', name: 'Interval 1', timestamp: 5, type: 'interval', duration: 10 },
-          ],
-          relations: [
-            { id: 'R1', from: 'E1', to: 'E2', relationType: 'precedes', strength: 1 },
-            { id: 'R2', from: 'E1', to: 'E3', relationType: 'starts', strength: 0.8 },
-          ],
-        } as any,
-        'session'
-      );
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.metrics!.eventCount).toBe(3);
-      expect(enhancements.metrics!.relationCount).toBe(2);
-      expect(enhancements.metrics!.instantEvents).toBe(2);
-      expect(enhancements.metrics!.intervalEvents).toBe(1);
-      expect(enhancements.metrics!.constraintDensity).toBeGreaterThan(0);
-    });
-
-    it('should calculate constraint density correctly', () => {
-      const thought = handler.createThought(
-        {
-          thought: 'Fully constrained',
-          thoughtNumber: 3,
-          totalThoughts: 3,
-          nextThoughtNeeded: false,
-          mode: 'temporal',
-          events: [
-            { id: 'E1', name: 'A', timestamp: 0, type: 'instant' },
-            { id: 'E2', name: 'B', timestamp: 10, type: 'instant' },
-            { id: 'E3', name: 'C', timestamp: 20, type: 'instant' },
-          ],
-          relations: [
-            { id: 'R1', from: 'E1', to: 'E2', relationType: 'precedes', strength: 1 },
-            { id: 'R2', from: 'E2', to: 'E3', relationType: 'precedes', strength: 1 },
-            { id: 'R3', from: 'E1', to: 'E3', relationType: 'precedes', strength: 1 },
-          ],
-        } as any,
-        'session'
-      );
-
-      const enhancements = handler.getEnhancements(thought);
-
-      // 3 events = 3 possible pairs, 3 relations = density of 1.0
-      expect(enhancements.metrics!.constraintDensity).toBe(1);
-    });
-  });
-
   describe('supportsThoughtType', () => {
     it('should support event_definition', () => {
       expect(handler.supportsThoughtType('event_definition')).toBe(true);
@@ -591,11 +429,6 @@ describe('TemporalHandler', () => {
 
       expect(step4.thoughtType).toBe('interval_analysis');
       expect(step4.intervals![0].contains).toContain('E2');
-
-      // Final enhancements should show well-constrained timeline
-      const finalEnhancements = handler.getEnhancements(step4);
-      expect(finalEnhancements.metrics!.eventCount).toBe(5);
-      expect(finalEnhancements.metrics!.relationCount).toBe(4);
     });
 
     it('should detect and warn about inconsistent timelines', () => {
@@ -652,9 +485,6 @@ describe('TemporalHandler', () => {
 
       expect(validation.valid).toBe(true);
       expect(thought.relations![0].relationType).toBe('overlaps');
-
-      const enhancements = handler.getEnhancements(thought);
-      expect(enhancements.mentalModels!.some((m) => m.includes('Allen'))).toBe(true);
     });
   });
 });

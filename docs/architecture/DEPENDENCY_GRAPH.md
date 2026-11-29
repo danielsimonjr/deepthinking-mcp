@@ -1284,7 +1284,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../../types/core.js` | `ThinkingMode, AbductiveThought, Observation, Hypothesis, Evidence, EvaluationCriteria` | Import |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, ValidationWarning, ModeEnhancements, createThoughtBase, validationSuccess, createValidationWarning` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, ValidationWarning, createThoughtBase, validationSuccess, createValidationWarning` | Import |
 
 **Exports:**
 - Classes: `AbductiveHandler`
@@ -1305,7 +1305,7 @@ The codebase is organized into the following modules:
 | `../../types/modes/algorithmic.js` | `AlgorithmDescription, AlgorithmicThought, AlgorithmicThoughtType, AlgorithmComparison, AmortizedAnalysis, CorrectnessProof, DataStructureSpec, DesignPattern, DPFormulation, GraphAlgorithmContext, GreedyProof, LoopInvariant, Recurrence, SpaceComplexity, TimeComplexity` | Import (type-only) |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
 | `../../tools/schemas/modes/engineering.js` | `EngineeringInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, ModeEnhancements, checkThoughtBasics, checkUncertaintyRange, createThoughtBase, createThoughtTail, validationSuccess, validationFailure, createValidationWarning, resolveThoughtType` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, checkThoughtBasics, checkUncertaintyRange, createThoughtBase, createThoughtTail, validationSuccess, validationFailure, createValidationWarning, resolveThoughtType` | Import |
 | `./input-warnings.js` | `droppedValueWarning, inputWarningsField, unrecognisedValueWarning` | Import |
 
 **Exports:**
@@ -1321,7 +1321,7 @@ The codebase is organized into the following modules:
 | `../../types/core.js` | `ThinkingMode` | Import |
 | `../../types/modes/analogical.js` | `AnalogicalThought, Domain, Entity, Relation, Property, Mapping, Insight, Inference` | Import |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, ValidationWarning, ModeEnhancements, createThoughtBase, validationSuccess, createValidationWarning` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, ValidationWarning, createThoughtBase, validationSuccess, createValidationWarning` | Import |
 
 **Exports:**
 - Classes: `AnalogicalHandler`
@@ -1341,7 +1341,7 @@ The codebase is organized into the following modules:
 | `../../types/core.js` | `ThinkingMode, AnalysisThought` | Import |
 | `../../types/modes/analysis.js` | `AnalysisThoughtType, AnalysisMethodology, Codebook, QualitativeTheme, QualitativeRigor` | Import (type-only) |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, HandlerValidationError, ValidationWarning, ModeEnhancements, createThoughtBase, validationSuccess, validationFailure, createValidationWarning, resolveThoughtType` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, HandlerValidationError, ValidationWarning, createThoughtBase, validationSuccess, validationFailure, createValidationWarning, resolveThoughtType` | Import |
 
 **Exports:**
 - Classes: `AnalysisHandler`
@@ -1361,7 +1361,7 @@ The codebase is organized into the following modules:
 | `../../types/core.js` | `ThinkingMode, ArgumentationThought` | Import |
 | `../../types/modes/argumentation.js` | `ArgumentationThoughtType, ToulminArgument, Warrant, LogicalFallacy, DialecticAnalysis` | Import (type-only) |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, HandlerValidationError, ValidationWarning, ModeEnhancements, createThoughtBase, validationSuccess, validationFailure, createValidationError, createValidationWarning, resolveThoughtType` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, HandlerValidationError, ValidationWarning, createThoughtBase, validationSuccess, validationFailure, createValidationError, createValidationWarning, resolveThoughtType` | Import |
 
 **Exports:**
 - Classes: `ArgumentationHandler`
@@ -1381,7 +1381,7 @@ The codebase is organized into the following modules:
 | `../../types/core.js` | `ThinkingMode, BayesianThought` | Import |
 | `../../types/modes/bayesian.js` | `BayesianHypothesis, PriorProbability, Likelihood, BayesianEvidence, PosteriorProbability` | Import (type-only) |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, ModeEnhancements, checkThoughtBasics, createThoughtBase, validationSuccess, validationFailure, createValidationError, createValidationWarning` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, checkThoughtBasics, createThoughtBase, validationSuccess, validationFailure, createValidationError, createValidationWarning` | Import |
 
 **Exports:**
 - Classes: `BayesianHandler`
@@ -1412,12 +1412,8 @@ The codebase is organized into the following modules:
 | `../../types/core.js` | `ThinkingMode, CausalThought` | Import |
 | `../../types/modes/causal.js` | `CausalGraph, Intervention` | Import (type-only) |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, ModeEnhancements, checkThoughtBasics, createThoughtBase, validationSuccess, validationFailure, createValidationError, createValidationWarning` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, checkThoughtBasics, createThoughtBase, validationSuccess, validationFailure, createValidationError, createValidationWarning` | Import |
 | `./causal-fields.js` | `createCausalFields, readCausalGraph` | Import |
-| `../causal/graph/algorithms/centrality.js` | `computeDegreeCentrality, getMostCentralNode` | Import |
-| `../causal/graph/algorithms/d-separation.js` | `findVStructures` | Import |
-| `../causal/graph/algorithms/intervention.js` | `isIdentifiable, findAllBackdoorSets` | Import |
-| `../causal/graph/types.js` | `CausalGraph` | Import (type-only) |
 
 **Exports:**
 - Classes: `CausalHandler`
@@ -1437,7 +1433,7 @@ The codebase is organized into the following modules:
 | `../../types/core.js` | `ThinkingMode` | Import |
 | `../../types/modes/computability.js` | `ComputabilityThought, ComputabilityThoughtType, TuringMachine, DecidabilityProof, Reduction, DiagonalizationArgument` | Import (type-only) |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, ModeEnhancements, checkThoughtBasics, checkThoughtType, checkUncertaintyRange, createThoughtBase, createThoughtTail, validationSuccess, validationFailure, createValidationWarning, resolveThoughtType` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, checkThoughtBasics, checkThoughtType, checkUncertaintyRange, createThoughtBase, createThoughtTail, validationSuccess, validationFailure, createValidationWarning, resolveThoughtType` | Import |
 
 **Exports:**
 - Classes: `ComputabilityHandler`
@@ -1454,10 +1450,10 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../../types/core.js` | `ThinkingMode, Thought` | Import |
+| `../../types/core.js` | `ThinkingMode` | Import |
 | `../../types/modes/constraint.js` | `ConstraintThought, CSPVariable, CSPConstraint, Arc` | Import (type-only) |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, ValidationWarning, ModeEnhancements, checkThoughtBasics, checkThoughtType, createThoughtBase, validationSuccess, validationFailure, createValidationWarning, resolveThoughtType` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, ValidationWarning, checkThoughtBasics, checkThoughtType, createThoughtBase, validationSuccess, validationFailure, createValidationWarning, resolveThoughtType` | Import |
 
 **Exports:**
 - Classes: `ConstraintHandler`
@@ -1477,7 +1473,7 @@ The codebase is organized into the following modules:
 | `../../types/core.js` | `ThinkingMode` | Import |
 | `../../types/modes/counterfactual.js` | `CounterfactualThought, Scenario, Condition, CounterfactualComparison, InterventionPoint, CausalChain, ScenarioDifference` | Import |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, HandlerValidationError, ValidationWarning, ModeEnhancements, checkThoughtBasics, createThoughtBase, validationSuccess, validationFailure, createValidationWarning` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, HandlerValidationError, ValidationWarning, checkThoughtBasics, createThoughtBase, validationSuccess, validationFailure, createValidationWarning` | Import |
 
 **Exports:**
 - Classes: `CounterfactualHandler`
@@ -1497,7 +1493,7 @@ The codebase is organized into the following modules:
 | `../../types/core.js` | `ThinkingMode, CritiqueThought` | Import |
 | `../../types/modes/critique.js` | `CritiqueThoughtType, CritiquedWork, CritiquePoint, MethodologyEvaluation, ArgumentCritique, CritiqueVerdict` | Import (type-only) |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, HandlerValidationError, ValidationWarning, ModeEnhancements, checkThoughtBasics, createThoughtBase, validationSuccess, validationFailure, createValidationWarning, resolveThoughtType` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, HandlerValidationError, ValidationWarning, checkThoughtBasics, createThoughtBase, validationSuccess, validationFailure, createValidationWarning, resolveThoughtType` | Import |
 
 **Exports:**
 - Classes: `CritiqueHandler`
@@ -1518,7 +1514,7 @@ The codebase is organized into the following modules:
 | `../../types/modes/cryptanalytic.js` | `CryptanalyticThought, CryptanalyticThoughtType, DecibanEvidence, EvidenceChain, CryptographicHypothesis, CipherType` | Import (type-only) |
 | `../../types/modes/cryptanalytic.js` | `toDecibans, fromDecibans, decibansToProbability` | Import |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, ModeEnhancements, checkThoughtBasics, checkThoughtType, checkUncertaintyRange, createThoughtBase, createThoughtTail, validationSuccess, validationFailure, createValidationWarning, resolveThoughtType` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, checkThoughtBasics, checkThoughtType, checkUncertaintyRange, createThoughtBase, createThoughtTail, validationSuccess, validationFailure, createValidationWarning, resolveThoughtType` | Import |
 
 **Exports:**
 - Classes: `CryptanalyticHandler`
@@ -1537,7 +1533,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../../types/core.js` | `ThinkingMode` | Import |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, ModeEnhancements, checkThoughtBasics, createThoughtBase, validationSuccess, validationFailure, createValidationWarning` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, checkThoughtBasics, createThoughtBase, validationSuccess, validationFailure, createValidationWarning` | Import |
 | `./input-warnings.js` | `inputWarningsField` | Import |
 | `./resolve-mode.js` | `resolveMode, unknownModeWarnings` | Import |
 | `../../types/modes/custom.js` | `CustomField, CustomStage, CustomThought, CustomValidationRule` | Import (type-only) |
@@ -1554,7 +1550,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../../types/core.js` | `ThinkingMode, DeductiveThought` | Import |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, ModeEnhancements, checkThoughtBasics, createThoughtBase, validationSuccess, validationFailure, createValidationWarning` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, checkThoughtBasics, createThoughtBase, validationSuccess, validationFailure, createValidationWarning` | Import |
 
 **Exports:**
 - Classes: `DeductiveHandler`
@@ -1574,7 +1570,7 @@ The codebase is organized into the following modules:
 | `../../types/core.js` | `ThinkingMode` | Import |
 | `../../types/modes/engineering.js` | `EngineeringThought, EngineeringAnalysisType, TradeAlternative, TradeCriterion, TradeScore, FailureMode, DecisionAlternative` | Import (type-only) |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, ModeEnhancements, checkThoughtBasics, createThoughtBase, validationSuccess, validationFailure, createValidationWarning` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, checkThoughtBasics, createThoughtBase, validationSuccess, validationFailure, createValidationWarning` | Import |
 | `./input-warnings.js` | `inputWarningsField, unrecognisedValueWarning` | Import |
 
 **Exports:**
@@ -1589,7 +1585,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../../types/core.js` | `ThinkingMode, EvidentialThought` | Import |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, HandlerValidationError, ValidationWarning, ModeEnhancements, createThoughtBase, validationSuccess, validationFailure, createValidationError, createValidationWarning, resolveThoughtType` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, HandlerValidationError, ValidationWarning, createThoughtBase, validationSuccess, validationFailure, createValidationError, createValidationWarning, resolveThoughtType` | Import |
 
 **Exports:**
 - Classes: `EvidentialHandler`
@@ -1603,7 +1599,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../../types/core.js` | `ThinkingMode, FirstPrinciplesThought` | Import |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, ValidationWarning, ModeEnhancements, createThoughtBase, validationSuccess, createValidationWarning` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, ValidationWarning, createThoughtBase, validationSuccess, createValidationWarning` | Import |
 
 **Exports:**
 - Classes: `FirstPrinciplesHandler`
@@ -1617,7 +1613,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../../types/core.js` | `ThinkingMode, FormalLogicThought` | Import |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, ValidationWarning, ModeEnhancements, createThoughtBase, validationSuccess, createValidationWarning, resolveThoughtType` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, ValidationWarning, createThoughtBase, validationSuccess, createValidationWarning, resolveThoughtType` | Import |
 
 **Exports:**
 - Classes: `FormalLogicHandler`
@@ -1637,7 +1633,7 @@ The codebase is organized into the following modules:
 | `../../types/core.js` | `ThinkingMode, GameTheoryThought` | Import |
 | `../../types/modes/gametheory.js` | `Game, Player, Strategy, PayoffMatrix, PayoffEntry, NashEquilibrium, DominantStrategy` | Import (type-only) |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, ModeEnhancements, checkThoughtBasics, createThoughtBase, validationSuccess, validationFailure, createValidationError, createValidationWarning, resolveThoughtType` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, checkThoughtBasics, createThoughtBase, validationSuccess, validationFailure, createValidationError, createValidationWarning, resolveThoughtType` | Import |
 
 **Exports:**
 - Classes: `GameTheoryHandler`
@@ -1651,7 +1647,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../../types/core.js` | `ThinkingMode, Thought, ShannonStage, SequentialThought, ShannonThought, MathematicsThought, PhysicsThought, HybridThought, InductiveThought, DeductiveThought, AbductiveThought, CausalThought, isFullyImplemented` | Import |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, ModeEnhancements, ModeStatus, checkThoughtBasics, createThoughtBase, validationSuccess, createValidationWarning` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, ModeStatus, checkThoughtBasics, createThoughtBase, validationSuccess, createValidationWarning` | Import |
 | `../../utils/type-guards.js` | `toExtendedThoughtType` | Import |
 | `./causal-fields.js` | `createCausalFields` | Import |
 
@@ -1673,7 +1669,7 @@ The codebase is organized into the following modules:
 | `../../types/core.js` | `ThinkingMode` | Import |
 | `../../types/modes/historical.js` | `HistoricalThought, HistoricalThoughtType, HistoricalEvent, HistoricalSource, HistoricalPattern` | Import (type-only) |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, HandlerValidationError, ValidationWarning, ModeEnhancements, createThoughtBase, validationSuccess, validationFailure, createValidationError, createValidationWarning, resolveThoughtType` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, HandlerValidationError, ValidationWarning, createThoughtBase, validationSuccess, validationFailure, createValidationError, createValidationWarning, resolveThoughtType` | Import |
 
 **Exports:**
 - Classes: `HistoricalHandler`
@@ -1689,7 +1685,7 @@ The codebase is organized into the following modules:
 | `../../types/modes/hybrid.js` | `HybridThought` | Import (type-only) |
 | `../../types/modes/recommendations.js` | `ModeRecommender, ProblemCharacteristics, ModeRecommendation` | Import |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, ModeEnhancements, checkThoughtBasics, checkThoughtType, createThoughtBase, validationSuccess, validationFailure, createValidationWarning` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, checkThoughtBasics, checkThoughtType, createThoughtBase, validationSuccess, validationFailure, createValidationWarning` | Import |
 | `./input-warnings.js` | `inputWarningsField` | Import |
 | `./resolve-mode.js` | `resolveMode, unknownModeWarnings` | Import |
 
@@ -1706,7 +1702,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../../types/core.js` | `ThinkingMode, InductiveThought` | Import |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, ModeEnhancements, checkThoughtBasics, createThoughtBase, validationSuccess, validationFailure, createValidationError, createValidationWarning` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, checkThoughtBasics, createThoughtBase, validationSuccess, validationFailure, createValidationError, createValidationWarning` | Import |
 
 **Exports:**
 - Classes: `InductiveHandler`
@@ -1728,7 +1724,7 @@ The codebase is organized into the following modules:
 | `../../types/core.js` | `ThinkingMode, MathematicsThought` | Import |
 | `../../types/modes/mathematics.js` | `MathematicsThoughtType, MathematicalModel, ProofStrategy` | Import (type-only) |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, ModeEnhancements, checkThoughtBasics, checkThoughtType, checkUncertaintyRange, createThoughtBase, validationSuccess, validationFailure, createValidationError, createValidationWarning, resolveThoughtType` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, checkThoughtBasics, checkThoughtType, checkUncertaintyRange, createThoughtBase, validationSuccess, validationFailure, createValidationError, createValidationWarning, resolveThoughtType` | Import |
 
 **Exports:**
 - Classes: `MathematicsHandler`
@@ -1743,7 +1739,7 @@ The codebase is organized into the following modules:
 | `../../types/core.js` | `ThinkingMode` | Import |
 | `../../types/modes/metareasoning.js` | `MetaReasoningThought, CurrentStrategy, StrategyEvaluation, AlternativeStrategy, StrategyRecommendation, ResourceAllocation, QualityMetrics, SessionContext, MetaAction` | Import (type-only) |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, ModeEnhancements, checkThoughtBasics, createThoughtBase, validationSuccess, validationFailure, createValidationWarning` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, checkThoughtBasics, createThoughtBase, validationSuccess, validationFailure, createValidationWarning` | Import |
 
 **Exports:**
 - Classes: `MetaReasoningHandler`
@@ -1760,10 +1756,10 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../../types/core.js` | `ThinkingMode, Thought` | Import |
+| `../../types/core.js` | `ThinkingMode` | Import |
 | `../../types/modes/modal.js` | `ModalThought, PossibleWorld, ModalProposition, AccessibilityRelation, ModalInference` | Import (type-only) |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, ValidationWarning, ModeEnhancements, checkThoughtBasics, checkThoughtType, createThoughtBase, validationSuccess, validationFailure, createValidationWarning, resolveThoughtType` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, ValidationWarning, checkThoughtBasics, checkThoughtType, createThoughtBase, validationSuccess, validationFailure, createValidationWarning, resolveThoughtType` | Import |
 
 **Exports:**
 - Classes: `ModalHandler`
@@ -1784,7 +1780,7 @@ The codebase is organized into the following modules:
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
 
 **Exports:**
-- Interfaces: `ValidationResult`, `HandlerValidationError`, `ValidationWarning`, `DetectedArchetype`, `ModeEnhancements`, `ModeHandler`, `ModeStatus`
+- Interfaces: `ValidationResult`, `HandlerValidationError`, `ValidationWarning`, `ModeHandler`, `ModeStatus`
 - Functions: `validationSuccess`, `validationFailure`, `createValidationError`, `checkThoughtBasics`, `checkThoughtType`, `resolveThoughtType`, `checkUncertaintyRange`, `createThoughtBase`, `createThoughtTail`, `createValidationWarning`
 
 ---
@@ -1802,7 +1798,7 @@ The codebase is organized into the following modules:
 | `../../types/core.js` | `ThinkingMode` | Import |
 | `../../types/modes/optimization.js` | `OptimizationThought, OptimizationProblem, DecisionVariable, Constraint, Objective, Solution, SensitivityAnalysis` | Import (type-only) |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, ModeEnhancements, checkThoughtBasics, checkThoughtType, createThoughtBase, validationSuccess, validationFailure, createValidationWarning, resolveThoughtType` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, checkThoughtBasics, checkThoughtType, createThoughtBase, validationSuccess, validationFailure, createValidationWarning, resolveThoughtType` | Import |
 
 **Exports:**
 - Classes: `OptimizationHandler`
@@ -1817,7 +1813,7 @@ The codebase is organized into the following modules:
 | `../../types/core.js` | `ThinkingMode, PhysicsThought` | Import |
 | `../../types/modes/physics.js` | `PhysicsThoughtType, TensorProperties, PhysicalInterpretation, FieldTheoryContext` | Import (type-only) |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, ModeEnhancements, checkThoughtBasics, checkThoughtType, checkUncertaintyRange, createThoughtBase, validationSuccess, validationFailure, createValidationError, createValidationWarning, resolveThoughtType` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, checkThoughtBasics, checkThoughtType, checkUncertaintyRange, createThoughtBase, validationSuccess, validationFailure, createValidationError, createValidationWarning, resolveThoughtType` | Import |
 
 **Exports:**
 - Classes: `PhysicsHandler`
@@ -1834,11 +1830,11 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../../types/core.js` | `ThinkingMode, Thought` | Import |
+| `../../types/core.js` | `ThinkingMode` | Import |
 | `../../types/modes/recursive.js` | `RecursiveThought, Subproblem, BaseCase, RecurrenceRelation` | Import (type-only) |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
 | `../../tools/schemas/modes/engineering.js` | `EngineeringInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, ValidationWarning, ModeEnhancements, checkThoughtBasics, createThoughtBase, validationSuccess, validationFailure, createValidationWarning` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, ValidationWarning, checkThoughtBasics, createThoughtBase, validationSuccess, validationFailure, createValidationWarning` | Import |
 | `./input-warnings.js` | `ignoredMembersWarning, inputWarningsField, unrecognisedValueWarning` | Import |
 
 **Exports:**
@@ -1866,7 +1862,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../../types/core.js` | `ThinkingMode, ScientificMethodThought` | Import |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, ValidationWarning, ModeEnhancements, createThoughtBase, validationSuccess, createValidationWarning, resolveThoughtType` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, ValidationWarning, createThoughtBase, validationSuccess, createValidationWarning, resolveThoughtType` | Import |
 
 **Exports:**
 - Classes: `ScientificMethodHandler`
@@ -1880,7 +1876,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../../types/core.js` | `ThinkingMode, SequentialThought` | Import |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, ModeEnhancements, checkThoughtBasics, createThoughtBase, validationSuccess, createValidationWarning` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, checkThoughtBasics, createThoughtBase, validationSuccess, createValidationWarning` | Import |
 
 **Exports:**
 - Classes: `SequentialHandler`
@@ -1894,7 +1890,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../../types/core.js` | `ThinkingMode, ShannonStage, ShannonThought` | Import |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, ModeEnhancements, checkThoughtBasics, checkUncertaintyRange, createThoughtBase, validationSuccess, validationFailure, createValidationError, createValidationWarning` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, checkThoughtBasics, checkUncertaintyRange, createThoughtBase, validationSuccess, validationFailure, createValidationError, createValidationWarning` | Import |
 
 **Exports:**
 - Classes: `ShannonHandler`
@@ -1911,10 +1907,10 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../../types/core.js` | `ThinkingMode, Thought` | Import |
+| `../../types/core.js` | `ThinkingMode` | Import |
 | `../../types/modes/stochastic.js` | `StochasticThought` | Import (type-only) |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, ValidationWarning, ModeEnhancements, checkThoughtBasics, checkThoughtType, createThoughtBase, validationSuccess, validationFailure, createValidationWarning, resolveThoughtType` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, ValidationWarning, checkThoughtBasics, checkThoughtType, createThoughtBase, validationSuccess, validationFailure, createValidationWarning, resolveThoughtType` | Import |
 | `../stochastic/models/moments.js` | `analyticMoments` | Import |
 | `../stochastic/analysis/statistics.js` | `equalTailedInterval, mean, variance` | Import |
 
@@ -1936,7 +1932,7 @@ The codebase is organized into the following modules:
 | `../../types/core.js` | `ThinkingMode, SynthesisThought` | Import |
 | `../../types/modes/synthesis.js` | `Source, Theme, Contradiction, LiteratureGap, SynthesisThoughtType` | Import (type-only) |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, ModeEnhancements, checkThoughtBasics, createThoughtBase, validationSuccess, validationFailure, createValidationError, createValidationWarning, resolveThoughtType` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, checkThoughtBasics, createThoughtBase, validationSuccess, validationFailure, createValidationError, createValidationWarning, resolveThoughtType` | Import |
 
 **Exports:**
 - Classes: `SynthesisHandler`
@@ -1951,7 +1947,7 @@ The codebase is organized into the following modules:
 | `../../types/core.js` | `ThinkingMode, SystemsThinkingThought` | Import |
 | `../../types/modes/systemsthinking.js` | `SystemDefinition, SystemComponent, FeedbackLoop, LeveragePoint` | Import (type-only) |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, HandlerValidationError, ValidationWarning, ModeEnhancements, DetectedArchetype, checkThoughtBasics, createThoughtBase, validationSuccess, validationFailure, createValidationWarning, resolveThoughtType` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, HandlerValidationError, ValidationWarning, checkThoughtBasics, createThoughtBase, validationSuccess, validationFailure, createValidationWarning, resolveThoughtType` | Import |
 
 **Exports:**
 - Classes: `SystemsThinkingHandler`
@@ -1965,7 +1961,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../../types/core.js` | `ThinkingMode, TemporalThought` | Import |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `./ModeHandler.js` | `ModeHandler, ValidationResult, HandlerValidationError, ValidationWarning, ModeEnhancements, createThoughtBase, validationSuccess, validationFailure, createValidationError, createValidationWarning, resolveThoughtType` | Import |
+| `./ModeHandler.js` | `ModeHandler, ValidationResult, HandlerValidationError, ValidationWarning, createThoughtBase, validationSuccess, validationFailure, createValidationError, createValidationWarning, resolveThoughtType` | Import |
 
 **Exports:**
 - Classes: `TemporalHandler`
@@ -2013,7 +2009,7 @@ The codebase is organized into the following modules:
 | `./handlers/OptimizationHandler.js` | `OptimizationHandler` | Import |
 | `./handlers/CustomHandler.js` | `CustomHandler` | Import |
 | `./registry.js` | `getRegistry` | Import |
-| `./handlers/ModeHandler.js` | `ModeHandler, ValidationResult, HandlerValidationError, ValidationWarning, ModeEnhancements, ModeStatus, DetectedArchetype, validationSuccess, validationFailure, createValidationError, createValidationWarning` | Re-export |
+| `./handlers/ModeHandler.js` | `ModeHandler, ValidationResult, HandlerValidationError, ValidationWarning, ModeStatus, validationSuccess, validationFailure, createValidationError, createValidationWarning` | Re-export |
 | `./handlers/GenericModeHandler.js` | `GenericModeHandler` | Re-export |
 | `./handlers/SequentialHandler.js` | `SequentialHandler` | Re-export |
 | `./handlers/ShannonHandler.js` | `ShannonHandler` | Re-export |
@@ -2054,7 +2050,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Functions: `registerAllHandlers`
-- Re-exports: `ModeHandler`, `ValidationResult`, `HandlerValidationError`, `ValidationWarning`, `ModeEnhancements`, `ModeStatus`, `DetectedArchetype`, `validationSuccess`, `validationFailure`, `createValidationError`, `createValidationWarning`, `GenericModeHandler`, `SequentialHandler`, `ShannonHandler`, `MathematicsHandler`, `PhysicsHandler`, `HybridHandler`, `InductiveHandler`, `DeductiveHandler`, `AbductiveHandler`, `CausalHandler`, `BayesianHandler`, `CounterfactualHandler`, `TemporalHandler`, `HistoricalHandler`, `GameTheoryHandler`, `EvidentialHandler`, `AnalogicalHandler`, `FirstPrinciplesHandler`, `SystemsThinkingHandler`, `ScientificMethodHandler`, `FormalLogicHandler`, `SynthesisHandler`, `ArgumentationHandler`, `CritiqueHandler`, `AnalysisHandler`, `EngineeringHandler`, `ComputabilityHandler`, `CryptanalyticHandler`, `AlgorithmicHandler`, `MetaReasoningHandler`, `RecursiveHandler`, `ModalHandler`, `StochasticHandler`, `ConstraintHandler`, `OptimizationHandler`, `CustomHandler`, `ModeHandlerRegistry`, `RegistryStats`, `getRegistry`, `registerHandler`, `createThought`
+- Re-exports: `ModeHandler`, `ValidationResult`, `HandlerValidationError`, `ValidationWarning`, `ModeStatus`, `validationSuccess`, `validationFailure`, `createValidationError`, `createValidationWarning`, `GenericModeHandler`, `SequentialHandler`, `ShannonHandler`, `MathematicsHandler`, `PhysicsHandler`, `HybridHandler`, `InductiveHandler`, `DeductiveHandler`, `AbductiveHandler`, `CausalHandler`, `BayesianHandler`, `CounterfactualHandler`, `TemporalHandler`, `HistoricalHandler`, `GameTheoryHandler`, `EvidentialHandler`, `AnalogicalHandler`, `FirstPrinciplesHandler`, `SystemsThinkingHandler`, `ScientificMethodHandler`, `FormalLogicHandler`, `SynthesisHandler`, `ArgumentationHandler`, `CritiqueHandler`, `AnalysisHandler`, `EngineeringHandler`, `ComputabilityHandler`, `CryptanalyticHandler`, `AlgorithmicHandler`, `MetaReasoningHandler`, `RecursiveHandler`, `ModalHandler`, `StochasticHandler`, `ConstraintHandler`, `OptimizationHandler`, `CustomHandler`, `ModeHandlerRegistry`, `RegistryStats`, `getRegistry`, `registerHandler`, `createThought`
 
 ---
 
@@ -3044,7 +3040,7 @@ The codebase is organized into the following modules:
 | `./core.js` | `*` | Re-export |
 | `./session.js` | `*` | Re-export |
 | `./modes/recommendations.js` | `*` | Re-export |
-| `../modes/handlers/ModeHandler.js` | `type ModeHandler, type ValidationResult, type HandlerValidationError, type ValidationWarning, type ModeEnhancements, type ModeStatus, validationSuccess, validationFailure, createValidationError, createValidationWarning` | Re-export |
+| `../modes/handlers/ModeHandler.js` | `type ModeHandler, type ValidationResult, type HandlerValidationError, type ValidationWarning, type ModeStatus, validationSuccess, validationFailure, createValidationError, createValidationWarning` | Re-export |
 | `./modes/engineering.js` | `type Requirement, type RequirementPriority, type RequirementSource, type RequirementStatus, type RequirementsTraceability, type TradeAlternative, type TradeCriterion, type TradeScore, type TradeStudy, type FailureMode, type FailureModeAnalysis, type SeverityRating, type OccurrenceRating, type DetectionRating, type DesignDecision, type DecisionStatus, type DecisionAlternative, type DesignDecisionLog, type EngineeringAnalysisType, isEngineeringThought` | Re-export |
 | `./modes/computability.js` | `type ComputabilityThoughtType, type TuringTransition, type TuringMachine, type ComputationStep, type ComputationTrace, type DecisionProblem, type Reduction, type DiagonalizationArgument, type DecidabilityProof, type ComplexityAnalysis, type OracleAnalysis, type ClassicUndecidableProblem, isComputabilityThought, createSimpleMachine, reductionPreservesDecidability, isPolynomialReduction` | Re-export |
 | `./modes/gametheory.js` | `type MinimaxAnalysis, type CooperativeGame, type CoalitionValue, type CoreAllocation, type CoalitionAnalysis, type ShapleyValueDetails, createCharacteristicFunction, checkSuperadditivity, calculateShapleyValue` | Re-export |
@@ -3061,7 +3057,7 @@ The codebase is organized into the following modules:
 | `./handlers.js` | `type MCPTextContent, type MCPResponse, type AddThoughtInput, type SummarizeInput, type ExportInput, type ExportAllInput, type SwitchModeInput, type GetSessionInput, type RecommendModeInput, type DeleteSessionInput, type ModeStatus, type AddThoughtResponse, type AnalyzeResponse, isAddThoughtInput, isSessionActionInput, isAnalyzeInput` | Re-export |
 
 **Exports:**
-- Re-exports: `* from ./core.js`, `* from ./session.js`, `* from ./modes/recommendations.js`, `type ModeHandler`, `type ValidationResult`, `type HandlerValidationError`, `type ValidationWarning`, `type ModeEnhancements`, `type ModeStatus`, `validationSuccess`, `validationFailure`, `createValidationError`, `createValidationWarning`, `type Requirement`, `type RequirementPriority`, `type RequirementSource`, `type RequirementStatus`, `type RequirementsTraceability`, `type TradeAlternative`, `type TradeCriterion`, `type TradeScore`, `type TradeStudy`, `type FailureMode`, `type FailureModeAnalysis`, `type SeverityRating`, `type OccurrenceRating`, `type DetectionRating`, `type DesignDecision`, `type DecisionStatus`, `type DecisionAlternative`, `type DesignDecisionLog`, `type EngineeringAnalysisType`, `isEngineeringThought`, `type ComputabilityThoughtType`, `type TuringTransition`, `type TuringMachine`, `type ComputationStep`, `type ComputationTrace`, `type DecisionProblem`, `type Reduction`, `type DiagonalizationArgument`, `type DecidabilityProof`, `type ComplexityAnalysis`, `type OracleAnalysis`, `type ClassicUndecidableProblem`, `isComputabilityThought`, `createSimpleMachine`, `reductionPreservesDecidability`, `isPolynomialReduction`, `type MinimaxAnalysis`, `type CooperativeGame`, `type CoalitionValue`, `type CoreAllocation`, `type CoalitionAnalysis`, `type ShapleyValueDetails`, `createCharacteristicFunction`, `checkSuperadditivity`, `calculateShapleyValue`, `type CryptanalyticThoughtType`, `type DecibanEvidence`, `type EvidenceChain`, `type KeySpaceAnalysis`, `type FrequencyAnalysis`, `type BanburismusAnalysis`, `type CribAnalysis`, `type CipherType`, `type CryptographicHypothesis`, `type IsomorphismPattern`, `isCryptanalyticThought`, `toDecibans`, `fromDecibans`, `decibansToOdds`, `decibansToProbability`, `accumulateEvidence`, `calculateIndexOfCoincidence`, `LANGUAGE_IC`, `ENGLISH_FREQUENCIES`, `type SynthesisThoughtType`, `type SourceType`, `type SourceQuality`, `type Source`, `type Concept`, `type Theme`, `type Finding`, `type Pattern`, `type ConceptRelation`, `type LiteratureGap`, `type Contradiction`, `type ConceptualFramework`, `type SynthesisConclusion`, `type ReviewMetadata`, `isSynthesisThought`, `type ArgumentationThoughtType`, `type Claim`, `type Grounds`, `type Warrant`, `type Backing`, `type Qualifier`, `type Rebuttal`, `type RebuttalResponse`, `type ToulminArgument`, `type ArgumentChain`, `type DialecticPosition`, `type DialecticAnalysis`, `type RhetoricalAppeal`, `type RhetoricalStrategy`, `type AudienceConsideration`, `type LogicalFallacy`, `isArgumentationThought`, `type CritiqueThoughtType`, `type WorkType`, `type CritiquedWork`, `type DesignAssessment`, `type SampleAssessment`, `type AnalysisAssessment`, `type MethodologyEvaluation`, `type ValidityAssessment`, `type LogicalStructure`, `type ArgumentCritique`, `type EvidenceQuality`, `type EvidenceUseCritique`, `type NoveltyAssessment`, `type ImpactAssessment`, `type ContributionEvaluation`, `type CritiquePoint`, `type ImprovementSuggestion`, `type CritiqueVerdict`, `isCritiqueThought`, `type AnalysisThoughtType`, `type AnalysisMethodology`, `type DataSource`, `type DataSegment`, `type CodeType`, `type Code`, `type CodeCooccurrence`, `type Codebook`, `type ThemeLevel`, `type QualitativeTheme`, `type ThematicMap`, `type MemoType`, `type AnalyticalMemo`, `type GTCategory`, `type TheoreticalSampling`, `type DiscoursePattern`, `type QualitativeRigor`, `isAnalysisThought`, `type RecursiveStrategy`, `type Subproblem`, `type BaseCase`, `type RecurrenceRelation`, `type RecursiveCall`, `type MemoizationState`, `isRecursiveThought`, `type ModalLogicSystem`, `type ModalDomain`, `type PossibleWorld`, `type AccessibilityRelation`, `type ModalProposition`, `type ModalOperator`, `type KripkeFrame`, `type KripkeProperty`, `isModalThought`, `type StochasticProcessType`, `type StochasticState`, `type StateTransition`, `type MarkovChain`, `type RandomVariable`, `type DistributionType`, `type SimulationResult`, `type SimulationStatistics`, `isStochasticThought`, `type CSPVariable`, `type CSPConstraint`, `type ConstraintType`, `type Arc`, `type PropagationMethod`, `type SearchStrategy`, `type ConsistencyLevel`, `type Assignment`, `isConstraintThought`, `type CustomField`, `type CustomFieldType`, `type CustomStage`, `type CustomValidationRule`, `isCustomThought`, `type MCPTextContent`, `type MCPResponse`, `type AddThoughtInput`, `type SummarizeInput`, `type ExportInput`, `type ExportAllInput`, `type SwitchModeInput`, `type GetSessionInput`, `type RecommendModeInput`, `type DeleteSessionInput`, `type AddThoughtResponse`, `type AnalyzeResponse`, `isAddThoughtInput`, `isSessionActionInput`, `isAnalyzeInput`
+- Re-exports: `* from ./core.js`, `* from ./session.js`, `* from ./modes/recommendations.js`, `type ModeHandler`, `type ValidationResult`, `type HandlerValidationError`, `type ValidationWarning`, `type ModeStatus`, `validationSuccess`, `validationFailure`, `createValidationError`, `createValidationWarning`, `type Requirement`, `type RequirementPriority`, `type RequirementSource`, `type RequirementStatus`, `type RequirementsTraceability`, `type TradeAlternative`, `type TradeCriterion`, `type TradeScore`, `type TradeStudy`, `type FailureMode`, `type FailureModeAnalysis`, `type SeverityRating`, `type OccurrenceRating`, `type DetectionRating`, `type DesignDecision`, `type DecisionStatus`, `type DecisionAlternative`, `type DesignDecisionLog`, `type EngineeringAnalysisType`, `isEngineeringThought`, `type ComputabilityThoughtType`, `type TuringTransition`, `type TuringMachine`, `type ComputationStep`, `type ComputationTrace`, `type DecisionProblem`, `type Reduction`, `type DiagonalizationArgument`, `type DecidabilityProof`, `type ComplexityAnalysis`, `type OracleAnalysis`, `type ClassicUndecidableProblem`, `isComputabilityThought`, `createSimpleMachine`, `reductionPreservesDecidability`, `isPolynomialReduction`, `type MinimaxAnalysis`, `type CooperativeGame`, `type CoalitionValue`, `type CoreAllocation`, `type CoalitionAnalysis`, `type ShapleyValueDetails`, `createCharacteristicFunction`, `checkSuperadditivity`, `calculateShapleyValue`, `type CryptanalyticThoughtType`, `type DecibanEvidence`, `type EvidenceChain`, `type KeySpaceAnalysis`, `type FrequencyAnalysis`, `type BanburismusAnalysis`, `type CribAnalysis`, `type CipherType`, `type CryptographicHypothesis`, `type IsomorphismPattern`, `isCryptanalyticThought`, `toDecibans`, `fromDecibans`, `decibansToOdds`, `decibansToProbability`, `accumulateEvidence`, `calculateIndexOfCoincidence`, `LANGUAGE_IC`, `ENGLISH_FREQUENCIES`, `type SynthesisThoughtType`, `type SourceType`, `type SourceQuality`, `type Source`, `type Concept`, `type Theme`, `type Finding`, `type Pattern`, `type ConceptRelation`, `type LiteratureGap`, `type Contradiction`, `type ConceptualFramework`, `type SynthesisConclusion`, `type ReviewMetadata`, `isSynthesisThought`, `type ArgumentationThoughtType`, `type Claim`, `type Grounds`, `type Warrant`, `type Backing`, `type Qualifier`, `type Rebuttal`, `type RebuttalResponse`, `type ToulminArgument`, `type ArgumentChain`, `type DialecticPosition`, `type DialecticAnalysis`, `type RhetoricalAppeal`, `type RhetoricalStrategy`, `type AudienceConsideration`, `type LogicalFallacy`, `isArgumentationThought`, `type CritiqueThoughtType`, `type WorkType`, `type CritiquedWork`, `type DesignAssessment`, `type SampleAssessment`, `type AnalysisAssessment`, `type MethodologyEvaluation`, `type ValidityAssessment`, `type LogicalStructure`, `type ArgumentCritique`, `type EvidenceQuality`, `type EvidenceUseCritique`, `type NoveltyAssessment`, `type ImpactAssessment`, `type ContributionEvaluation`, `type CritiquePoint`, `type ImprovementSuggestion`, `type CritiqueVerdict`, `isCritiqueThought`, `type AnalysisThoughtType`, `type AnalysisMethodology`, `type DataSource`, `type DataSegment`, `type CodeType`, `type Code`, `type CodeCooccurrence`, `type Codebook`, `type ThemeLevel`, `type QualitativeTheme`, `type ThematicMap`, `type MemoType`, `type AnalyticalMemo`, `type GTCategory`, `type TheoreticalSampling`, `type DiscoursePattern`, `type QualitativeRigor`, `isAnalysisThought`, `type RecursiveStrategy`, `type Subproblem`, `type BaseCase`, `type RecurrenceRelation`, `type RecursiveCall`, `type MemoizationState`, `isRecursiveThought`, `type ModalLogicSystem`, `type ModalDomain`, `type PossibleWorld`, `type AccessibilityRelation`, `type ModalProposition`, `type ModalOperator`, `type KripkeFrame`, `type KripkeProperty`, `isModalThought`, `type StochasticProcessType`, `type StochasticState`, `type StateTransition`, `type MarkovChain`, `type RandomVariable`, `type DistributionType`, `type SimulationResult`, `type SimulationStatistics`, `isStochasticThought`, `type CSPVariable`, `type CSPConstraint`, `type ConstraintType`, `type Arc`, `type PropagationMethod`, `type SearchStrategy`, `type ConsistencyLevel`, `type Assignment`, `isConstraintThought`, `type CustomField`, `type CustomFieldType`, `type CustomStage`, `type CustomValidationRule`, `isCustomThought`, `type MCPTextContent`, `type MCPResponse`, `type AddThoughtInput`, `type SummarizeInput`, `type ExportInput`, `type ExportAllInput`, `type SwitchModeInput`, `type GetSessionInput`, `type RecommendModeInput`, `type DeleteSessionInput`, `type AddThoughtResponse`, `type AnalyzeResponse`, `isAddThoughtInput`, `isSessionActionInput`, `isAnalyzeInput`
 
 ---
 
@@ -4538,15 +4534,15 @@ graph TD
 |----------|-------|
 | Total TypeScript Files | 249 |
 | Total Modules | 14 |
-| Total Lines of Code | 119454 |
-| Total Exports | 1205 |
-| Total Re-exports | 519 |
+| Total Lines of Code | 114095 |
+| Total Exports | 1202 |
+| Total Re-exports | 516 |
 | Total Classes | 143 |
-| Total Interfaces | 560 |
+| Total Interfaces | 558 |
 | Total Functions | 419 |
 | Total Type Guards | 55 |
 | Total Enums | 3 |
-| Type-only Imports | 343 |
+| Type-only Imports | 342 |
 | Runtime Circular Deps | 0 |
 | Type-only Circular Deps | 58 |
 

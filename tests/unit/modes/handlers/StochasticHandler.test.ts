@@ -253,97 +253,6 @@ describe('StochasticHandler', () => {
     });
   });
 
-  describe('getEnhancements', () => {
-    const createThought = (overrides: any = {}) => {
-      const baseInput: ThinkingToolInput = {
-        thought: 'Stochastic reasoning',
-        thoughtNumber: 1,
-        totalThoughts: 5,
-        nextThoughtNeeded: true,
-        mode: 'stochastic',
-        ...overrides,
-      };
-      return handler.createThought(baseInput, 'session-123');
-    };
-
-    it('should include related modes', () => {
-      const thought = createThought();
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.relatedModes).toContain(ThinkingMode.BAYESIAN);
-      expect(enhancements.relatedModes).toContain(ThinkingMode.OPTIMIZATION);
-      expect(enhancements.relatedModes).toContain(ThinkingMode.TEMPORAL);
-    });
-
-    it('should include mental models', () => {
-      const thought = createThought();
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.mentalModels).toContain('Markov Property');
-      expect(enhancements.mentalModels).toContain('Law of Large Numbers');
-      expect(enhancements.mentalModels).toContain('Central Limit Theorem');
-    });
-
-    it('should provide process definition guidance', () => {
-      const thought = createThought({ thoughtType: 'process_definition' });
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('states of the process'))).toBe(true);
-    });
-
-    it('should provide steady state analysis guidance', () => {
-      const thought = createThought({
-        thoughtType: 'steady_state_analysis',
-        markovChain: {
-          states: [{ id: 's1' }],
-          transitions: [],
-          isErgodic: true,
-        },
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('stationary distribution'))).toBe(true);
-      expect(enhancements.suggestions!.some((s) => s.includes('ergodic'))).toBe(true);
-    });
-
-    it('should warn about periodic chains', () => {
-      const thought = createThought({
-        thoughtType: 'steady_state_analysis',
-        markovChain: {
-          states: [{ id: 's1' }, { id: 's2' }],
-          transitions: [],
-          period: 2,
-        },
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.warnings!.some((w) => w.includes('periodic'))).toBe(true);
-    });
-
-    it('should provide Monte Carlo guidance', () => {
-      const thought = createThought({
-        thoughtType: 'monte_carlo_simulation',
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      // Monte Carlo mode provides guiding questions about iterations and confidence intervals
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('iterations'))).toBe(true);
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('confidence interval'))).toBe(true);
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('converged'))).toBe(true);
-    });
-
-    it('should provide queueing-specific guidance', () => {
-      const thought = createThought({ processType: 'queueing' });
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.mentalModels).toContain("Little's Law");
-      expect(enhancements.suggestions!.some((s) => s.includes('arrival rate'))).toBe(true);
-    });
-  });
-
   describe('supportsThoughtType', () => {
     it('should support process_definition', () => {
       expect(handler.supportsThoughtType('process_definition')).toBe(true);
@@ -410,12 +319,9 @@ describe('StochasticHandler', () => {
 
       const thought = handler.createThought(input, sessionId);
       const validation = handler.validate(input);
-      const enhancements = handler.getEnhancements(thought);
 
       expect(thought.markovChain.states).toHaveLength(2);
       expect(validation.valid).toBe(true);
-      expect(enhancements.metrics!.stateCount).toBe(2);
-      expect(enhancements.metrics!.transitionCount).toBe(4);
     });
 
     it('should handle Monte Carlo estimation', () => {
@@ -444,12 +350,9 @@ describe('StochasticHandler', () => {
       } as any;
 
       const thought = handler.createThought(input, sessionId);
-      const enhancements = handler.getEnhancements(thought);
 
       expect(thought.randomVariables).toHaveLength(2);
       expect(thought.simulations).toHaveLength(1);
-      // Monte Carlo thought type provides guiding questions about simulation methodology
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('iterations'))).toBe(true);
     });
   });
 });

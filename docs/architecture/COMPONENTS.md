@@ -338,7 +338,7 @@ fields and the two revision fields. `CausalHandler.validate` calls `readCausalGr
 
 ### ModeHandler (`src/modes/handlers/ModeHandler.ts`)
 
-**Purpose**: The interface every specialized handler implements, plus the shared result/enhancement
+**Purpose**: The interface every specialized handler implements, plus the shared result
 types and four factory helpers for building `ValidationResult`s.
 
 ```typescript
@@ -351,7 +351,6 @@ export interface ModeHandler {
   validate(input: ThinkingToolInput): ValidationResult;
 
   // Optional
-  getEnhancements?(thought: Thought): ModeEnhancements;
   supportsThoughtType?(thoughtType: string): boolean;
 }
 
@@ -362,18 +361,6 @@ export interface ValidationResult {
 }
 export interface HandlerValidationError { field: string; message: string; code: string }
 export interface ValidationWarning { field: string; message: string; suggestion?: string }
-
-export interface ModeEnhancements {
-  suggestions?: string[];
-  relatedModes?: ThinkingMode[];
-  metrics?: Record<string, number | string>;
-  guidingQuestions?: string[];
-  warnings?: string[];
-  mentalModels?: string[];
-  socraticQuestions?: Record<string, string[]>;      // Critique mode
-  detectedArchetypes?: DetectedArchetype[];           // SystemsThinking mode
-}
-export interface DetectedArchetype { name: string; confidence: number; matchedPatterns: string[] }
 
 export interface ModeStatus {
   mode: ThinkingMode;
@@ -437,8 +424,7 @@ case matters. 20 handlers call it in `createThought`: `AlgorithmicHandler`, `Ana
 `RecursiveHandler` keeps its own private method, because that method tests the value with a type
 guard.
 
-`getEnhancements` and `supportsThoughtType` are optional on the interface. All 36 handler classes
-implement `getEnhancements`. All handlers except `AbductiveHandler`, `AnalogicalHandler` and
+`supportsThoughtType` is optional on the interface. All handlers except `AbductiveHandler`, `AnalogicalHandler` and
 `GenericModeHandler` implement `supportsThoughtType`.
 
 `HandlerValidationError` is plain data inside a `ValidationResult`. It is never thrown. The
@@ -521,12 +507,12 @@ field, with two exceptions: the `GenericModeHandler` row is a summary (the handl
 | EvidentialHandler | `EvidentialHandler.ts` | `evidential` | Dempster-Shafer belief functions with uncertainty quantification |
 | AnalogicalHandler | `AnalogicalHandler.ts` | `analogical` | Cross-domain reasoning through structural mapping and analogy transfer |
 | FirstPrinciplesHandler | `FirstPrinciplesHandler.ts` | `firstprinciples` | Bottom-up reasoning from fundamental truths with derivation chains |
-| SystemsThinkingHandler | `SystemsThinkingHandler.ts` | `systemsthinking` | Systems analysis: feedback loops and leverage points; archetype detection runs only in `getEnhancements()` |
+| SystemsThinkingHandler | `SystemsThinkingHandler.ts` | `systemsthinking` | Systems analysis: feedback loops and leverage points |
 | ScientificMethodHandler | `ScientificMethodHandler.ts` | `scientificmethod` | Hypothesis testing with experimental design and falsifiability analysis |
 | FormalLogicHandler | `FormalLogicHandler.ts` | `formallogic` | Propositional and predicate logic with inference validation |
 | SynthesisHandler | `SynthesisHandler.ts` | `synthesis` | Multi-source synthesis with theme extraction, contradiction detection, and gap analysis |
 | ArgumentationHandler | `ArgumentationHandler.ts` | `argumentation` | Toulmin model argumentation with dialectic analysis and fallacy detection |
-| CritiqueHandler | `CritiqueHandler.ts` | `critique` | Scholarly critique with Socratic questioning, balanced evaluation, and methodology assessment |
+| CritiqueHandler | `CritiqueHandler.ts` | `critique` | Scholarly critique with balanced evaluation and methodology assessment |
 | AnalysisHandler | `AnalysisHandler.ts` | `analysis` | Rigorous qualitative analysis with codebook validation and saturation assessment |
 | EngineeringHandler | `EngineeringHandler.ts` | `engineering` | Structured engineering analysis with requirements, trade studies, FMEA, and ADRs |
 | ComputabilityHandler | `ComputabilityHandler.ts` | `computability` | Turing machine analysis, decidability proofs, and reductions |
@@ -546,7 +532,7 @@ generic-handler-plus-validator coverage.
 
 ### The eight handlers with real specialized logic
 
-Every handler above implements `createThought`, `validate` and `getEnhancements`. Eight handlers
+Every handler above implements `createThought` and `validate`. Eight handlers
 are described below in more detail. Other handlers, such as `CausalHandler`, `ConstraintHandler`
 and `StochasticHandler`, also contain algorithms.
 
@@ -557,7 +543,6 @@ export class BayesianHandler implements ModeHandler {
   readonly mode = ThinkingMode.BAYESIAN;
   createThought(input: ThinkingToolInput, sessionId: string): BayesianThought
   validate(input: ThinkingToolInput): ValidationResult
-  getEnhancements(thought: BayesianThought): ModeEnhancements
   supportsThoughtType(thoughtType: string): boolean
 
   private calculatePosterior(
@@ -586,7 +571,6 @@ export class GameTheoryHandler implements ModeHandler {
   readonly mode = ThinkingMode.GAMETHEORY;
   createThought(input: ThinkingToolInput, sessionId: string): GameTheoryThought
   validate(input: ThinkingToolInput): ValidationResult
-  getEnhancements(thought: GameTheoryThought): ModeEnhancements
   supportsThoughtType(thoughtType: string): boolean
 
   private findPureStrategyNashEquilibria(
@@ -599,8 +583,6 @@ export class GameTheoryHandler implements ModeHandler {
   private calculateEquilibriumStability(entry: PayoffEntry, matrix: PayoffMatrix, players: Player[], strategies: Strategy[]): number
   private findDominantStrategies(matrix: PayoffMatrix, players: Player[], strategies: Strategy[]): DominantStrategy[]
   private checkDominance(strategy: Strategy, playerIdx: number, matrix: PayoffMatrix, playerStrategies: Strategy[]): string[]
-  private isZeroSumGame(matrix: PayoffMatrix): boolean
-  private checkParetoOptimality(equilibria: NashEquilibrium[], matrix: PayoffMatrix | undefined): boolean
 }
 ```
 
@@ -609,36 +591,21 @@ entry and keeps those where no single player can improve by unilaterally deviati
 (`isNashEquilibrium`), currently limited to two-player games (`matrix.players.length !== 2` short
 circuits to an empty result). `findDominantStrategies` classifies each strategy as
 `strictly_dominant` (dominates every alternative) or `weakly_dominant` (dominates some) by pairwise
-payoff comparison via `checkDominance`. `checkParetoOptimality` verifies no other outcome in the
-matrix Pareto-dominates a found equilibrium (weakly better for every player, strictly better for at
-least one). If one does, the equilibrium is not Pareto optimal and the function returns `false`.
-The function returns `true` when there is no matrix or no equilibrium.
+payoff comparison via `checkDominance`.
 
-#### SystemsThinkingHandler — archetype detection
+#### SystemsThinkingHandler — feedback-loop validation
 
 ```typescript
 export class SystemsThinkingHandler implements ModeHandler {
   readonly mode = ThinkingMode.SYSTEMSTHINKING;
   createThought(input: ThinkingToolInput, sessionId: string): SystemsThinkingThought
   validate(input: ThinkingToolInput): ValidationResult
-  getEnhancements(thought: SystemsThinkingThought): ModeEnhancements
   supportsThoughtType(thoughtType: string): boolean
-
-  private detectArchetypes(
-    thought: SystemsThinkingThought,
-  ): { name: string; confidence: number; archetype: SystemArchetype }[]
 }
 ```
 
-`SYSTEMS_ARCHETYPES` is a fixed table of eight archetypes from Peter Senge's *The Fifth
-Discipline* — Fixes that Fail, Shifting the Burden, Limits to Growth, Success to the Successful,
-Tragedy of the Commons, Escalation, Growth and Underinvestment, Eroding Goals — each carrying a
-`loopSignature` (expected counts of reinforcing/balancing feedback loops, and whether a delay is
-present). `detectArchetypes` counts the thought's own `feedbackLoops` by type, fuzzy-matches
-against every archetype's signature (for each of the reinforcing and balancing loop counts: exact
-match +0.4 confidence, off by one +0.2; matching the delay flag +0.2), keeps matches scoring ≥0.4, and returns the top three by confidence. Only
-`getEnhancements()` calls `detectArchetypes`, and no code under `src/` calls `getEnhancements()`,
-so no tool response carries `detectedArchetypes`.
+`createThought` copies the supplied fields onto the thought. `validate` checks the components, the
+feedback loops and the leverage points.
 
 #### HistoricalHandler — source reliability scoring
 
@@ -647,7 +614,6 @@ export class HistoricalHandler implements ModeHandler {
   readonly mode = ThinkingMode.HISTORICAL;
   createThought(input: ThinkingToolInput, sessionId: string): HistoricalThought
   validate(input: ThinkingToolInput): ValidationResult
-  getEnhancements(thought: HistoricalThought): ModeEnhancements
   supportsThoughtType(thoughtType: string): boolean
 
   private calculateAggregateReliability(sources: HistoricalSource[]): number
@@ -669,7 +635,6 @@ export class AlgorithmicHandler implements ModeHandler {
   readonly mode = ThinkingMode.ALGORITHMIC;
   createThought(input: ThinkingToolInput, sessionId: string): AlgorithmicThought
   validate(input: ThinkingToolInput): ValidationResult
-  getEnhancements(thought: AlgorithmicThought): ModeEnhancements
   supportsThoughtType(thoughtType: string): boolean
 
   private resolveDesignPattern(value: unknown, notes: (string | undefined)[]): DesignPattern | undefined
@@ -707,7 +672,6 @@ export class MetaReasoningHandler implements ModeHandler {
   readonly mode = ThinkingMode.METAREASONING;
   createThought(input: ThinkingToolInput, sessionId: string): MetaReasoningThought
   validate(input: ThinkingToolInput): ValidationResult
-  getEnhancements(thought: MetaReasoningThought): ModeEnhancements
   supportsThoughtType(thoughtType: string): boolean
 
   private generateRecommendation(
@@ -738,14 +702,12 @@ export class GenericModeHandler implements ModeHandler {
 
   createThought(input: ThinkingToolInput, sessionId: string): Thought
   validate(input: ThinkingToolInput): ValidationResult
-  getEnhancements(thought: Thought): ModeEnhancements
   getModeStatus(): ModeStatus
 
   protected createBaseThought(input: ThinkingToolInput, sessionId: string): { id: string; sessionId: string; thoughtNumber: number; totalThoughts: number; content: string; timestamp: Date; nextThoughtNeeded: boolean; isRevision?: boolean; revisesThought?: number }
   protected createModeSpecificThought(input: ThinkingToolInput, baseThought: ReturnType<typeof this.createBaseThought>): Thought
   protected createCausalThought(...): CausalThought
   protected createHybridThought(...): HybridThought
-  protected getRelatedModes(mode: ThinkingMode): ThinkingMode[]
 }
 ```
 
@@ -763,7 +725,6 @@ export class CustomHandler implements ModeHandler {
   readonly mode = ThinkingMode.CUSTOM;
   createThought(input: ThinkingToolInput, sessionId: string): CustomThought
   validate(input: ThinkingToolInput): ValidationResult
-  getEnhancements(thought: CustomThought): ModeEnhancements
   supportsThoughtType(_thoughtType: string): boolean   // always true — custom mode accepts any thought type
 
   private normalizeField(field: any): CustomField
@@ -2783,11 +2744,11 @@ counts differ for that reason.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalTypeScriptFiles | 546 | repo-tools map (whole repository) |
-| totalLinesOfCode | 235710 | repo-tools map (whole repository) |
-| totalExports | 2185 | repo-tools map (whole repository) |
+| totalTypeScriptFiles | 547 | repo-tools map (whole repository) |
+| totalLinesOfCode | 223858 | repo-tools map (whole repository) |
+| totalExports | 2180 | repo-tools map (whole repository) |
 | totalModules | 5 | repo-tools map (whole repository) |
-| reachableFiles | 241 | repo-tools map (whole repository) |
+| reachableFiles | 236 | repo-tools map (whole repository) |
 | orphanedFiles | 12 | repo-tools map (whole repository) |
 | noImporterFileCount | 12 | repo-tools map (whole repository) |
 

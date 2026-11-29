@@ -1,6 +1,6 @@
 # Critique Mode
 
-**Version**: 7.4.0 | **Handler**: v8.4.0 (Specialized - 6 Socratic Categories)
+**Version**: 7.4.0 | **Handler**: v8.4.0 (Specialized)
 **Tool**: `deepthinking_academic`
 **Status**: Stable (Fully Implemented)
 **Source**: `src/types/modes/critique.ts`

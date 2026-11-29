@@ -190,13 +190,6 @@ returned to `ThoughtFactory`. There is no separate enrichment pass afterward. Co
 - `HistoricalHandler.createThought()` performs source-reliability scoring and pattern detection
   over supplied historical evidence.
 
-A handler may also implement `getEnhancements(thought)`, which returns `ModeEnhancements` fields
-(`suggestions`, `warnings`, `guidingQuestions`, `relatedModes`, mode-specific `metrics`; see
-`ModeHandler.ts` for the shape). The method is optional on the `ModeHandler` interface. No code
-under `src/` calls it, so no tool response carries these fields; only the handler tests call it.
-`SystemsThinkingHandler.createThought()` only copies fields onto the thought. Its archetype
-detection (8 known systems archetypes) runs inside `getEnhancements()`, so it never runs on a
-live request.
 The enrichment that `createThought()` performs is not a second network round trip or a deferred
 computation; it all happens synchronously inside `createThought()`.
 
@@ -830,13 +823,7 @@ does not declare these four fields, and Zod strips undeclared keys at the tool b
 client cannot supply them through any of the 13 tools. The handler copies them for programmatic
 callers only. The schema does declare `proofSteps`, `theorem`, `hypotheses`, `analysisDepth`,
 `includeConsistencyCheck` and `traceAssumptions`, and `MathematicsHandler` copies none of those six
-fields onto the thought, so nothing downstream reads them. The handler only reads what is present,
-in `getEnhancements()`. If `thought.decomposition` is set, it copies
-`atomCount`/`completeness`/`rigorLevel` into `ModeEnhancements.metrics`. If
-`thought.consistencyReport` is present and `isConsistent` is false, it adds a warning that counts
-the inconsistencies. If `thought.gapAnalysis.gaps` is not empty, it adds a warning that counts the
-gaps. No code under `src/` calls `getEnhancements()` (§2), so these warnings and metrics reach
-no response. The `proofAnalysis` field is the proof feedback that a client receives.
+fields onto the thought, so nothing downstream reads them. No other handler code reads them. The `proofAnalysis` field is the proof feedback that a client receives.
 
 ### Verdict assembly
 
@@ -922,9 +909,9 @@ counts differ for that reason.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalTypeScriptFiles | 546 | repo-tools map (whole repository) |
+| totalTypeScriptFiles | 547 | repo-tools map (whole repository) |
 | entryRoots | 1 | repo-tools map (whole repository) |
-| reachableFiles | 241 | repo-tools map (whole repository) |
+| reachableFiles | 236 | repo-tools map (whole repository) |
 | runtimeCircularDeps | 0 | repo-tools map (whole repository) |
 | typeOnlyCircularDeps | 97 | repo-tools map (whole repository) |
 

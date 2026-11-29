@@ -9,7 +9,7 @@
  */
 
 import { randomUUID } from "crypto";
-import { ThinkingMode, Thought } from "../../types/core.js";
+import { ThinkingMode } from "../../types/core.js";
 import type {
   RecursiveThought,
   Subproblem,
@@ -22,7 +22,6 @@ import {
   ModeHandler,
   ValidationResult,
   ValidationWarning,
-  ModeEnhancements,
   checkThoughtBasics,
   createThoughtBase,
   validationSuccess,
@@ -53,13 +52,6 @@ const VALID_THOUGHT_TYPES = [
 ] as const;
 
 type RecursiveThoughtType = (typeof VALID_THOUGHT_TYPES)[number];
-
-/** The thought types that work on the recurrence; each one prints it in the suggestions */
-const RECURRENCE_THOUGHT_TYPES: readonly RecursiveThoughtType[] = [
-  "recursive_case_definition",
-  "recurrence_formulation",
-  "recursive_step",
-];
 
 /**
  * Valid decomposition strategies
@@ -316,186 +308,6 @@ export class RecursiveHandler implements ModeHandler {
     }
 
     return validationSuccess(warnings);
-  }
-
-  /**
-   * Get recursive-specific enhancements
-   */
-  getEnhancements(thought: Thought): ModeEnhancements {
-    const recThought = thought as RecursiveThought;
-    const enhancements: ModeEnhancements = {
-      suggestions: [],
-      relatedModes: [
-        ThinkingMode.ALGORITHMIC,
-        ThinkingMode.MATHEMATICS,
-        ThinkingMode.OPTIMIZATION,
-      ],
-      guidingQuestions: [],
-      warnings: [],
-      metrics: {
-        currentDepth: recThought.currentDepth,
-        subproblemCount: recThought.subproblems?.length || 0,
-        baseCaseCount: recThought.baseCases?.length || 0,
-        baseCaseReached: recThought.baseCaseReached ? 1 : 0,
-      },
-      mentalModels: [
-        "Divide and Conquer",
-        "Mathematical Induction",
-        "Tree Traversal",
-        "Master Theorem",
-        "Recursive Problem Structure",
-      ],
-    };
-
-    // The depth limit is a metric only when the client sent one
-    if (recThought.maxDepth !== undefined) {
-      enhancements.metrics!.maxDepth = recThought.maxDepth;
-    }
-
-    // Strategy-specific guidance
-    enhancements.suggestions!.push(
-      `Strategy: ${recThought.strategy.replace(/_/g, " ")}`,
-    );
-
-    // Thought type-specific guidance
-    switch (recThought.thoughtType) {
-      case "problem_decomposition":
-        enhancements.guidingQuestions!.push(
-          "Can this problem be divided into smaller similar problems?",
-          "What is the relationship between subproblems?",
-          "Is there overlap between subproblems (memoization opportunity)?",
-        );
-        if (recThought.subproblems) {
-          const pendingCount = recThought.subproblems.filter(
-            (s) => s.status === "pending",
-          ).length;
-          const solvedCount = recThought.subproblems.filter(
-            (s) => s.status === "solved",
-          ).length;
-          enhancements.suggestions!.push(
-            `Subproblems: ${solvedCount} solved, ${pendingCount} pending`,
-          );
-        }
-        break;
-
-      case "base_case_identification":
-        enhancements.guidingQuestions!.push(
-          "What are the smallest/simplest instances of the problem?",
-          "Can all base cases be solved directly?",
-          "Do base cases cover all termination conditions?",
-        );
-        if (recThought.baseCases) {
-          const verifiedCount = recThought.baseCases.filter(
-            (b) => b.verified,
-          ).length;
-          enhancements.suggestions!.push(
-            `Base cases: ${verifiedCount}/${recThought.baseCases.length} verified`,
-          );
-        }
-        break;
-
-      case "recursive_case_definition":
-        enhancements.guidingQuestions!.push(
-          "How does the recursive case reduce the problem to smaller instances?",
-          "Does every recursive call move toward a base case?",
-          "How are the results of the recursive calls combined?",
-        );
-        break;
-
-      case "recurrence_formulation":
-        enhancements.guidingQuestions!.push(
-          "What is the recurrence relation?",
-          "Which base case ends the recurrence?",
-          "Does the formula give a closed form or a complexity?",
-        );
-        break;
-
-      case "recursive_step":
-        enhancements.guidingQuestions!.push(
-          "How do we reduce the problem to smaller instances?",
-          "Is progress guaranteed toward base case?",
-          "What is the recurrence relation?",
-        );
-        break;
-
-      case "subproblem_solution":
-        enhancements.guidingQuestions!.push(
-          "Does the subproblem solution satisfy requirements?",
-          "Can this solution be reused (memoization)?",
-          "What is the time/space cost of this solution?",
-        );
-        break;
-
-      case "solution_combination":
-        enhancements.guidingQuestions!.push(
-          "How are subproblem solutions combined?",
-          "Is the combination step efficient?",
-          "Does the combined solution maintain correctness?",
-        );
-        if (recThought.divisionFactor) {
-          enhancements.suggestions!.push(
-            `Division factor: ${recThought.divisionFactor}`,
-          );
-        }
-        break;
-
-      case "termination_analysis":
-        enhancements.guidingQuestions!.push(
-          "Is termination guaranteed for all inputs?",
-          "What is the maximum recursion depth?",
-          "Are there potential stack overflow risks?",
-        );
-        if (recThought.recurrence?.complexity) {
-          enhancements.suggestions!.push(
-            `Time complexity: ${recThought.recurrence.complexity}`,
-          );
-        }
-        break;
-    }
-
-    // The thought types that work on the recurrence print it
-    if (
-      recThought.recurrence &&
-      RECURRENCE_THOUGHT_TYPES.includes(recThought.thoughtType)
-    ) {
-      enhancements.suggestions!.push(
-        `Recurrence: ${recThought.recurrence.formula}`,
-      );
-      if (recThought.recurrence.closedForm) {
-        enhancements.suggestions!.push(
-          `Closed form: ${recThought.recurrence.closedForm}`,
-        );
-      }
-    }
-
-    // Depth warning: only against a limit that the client sent
-    if (
-      recThought.maxDepth !== undefined &&
-      recThought.currentDepth > recThought.maxDepth * 0.8
-    ) {
-      enhancements.warnings!.push(
-        `High recursion depth (${recThought.currentDepth}/${recThought.maxDepth}) - nearing limit`,
-      );
-    }
-
-    // Base case warning
-    if (!recThought.baseCaseReached && recThought.currentDepth > 0) {
-      if (!recThought.baseCases || recThought.baseCases.length === 0) {
-        enhancements.warnings!.push(
-          "No base cases defined - ensure termination condition exists",
-        );
-      }
-    }
-
-    // Strategy-specific suggestions
-    if (recThought.strategy === "dynamic_programming") {
-      enhancements.suggestions!.push(
-        "Consider memoization to avoid redundant computation",
-      );
-      enhancements.relatedModes!.push(ThinkingMode.OPTIMIZATION);
-    }
-
-    return enhancements;
   }
 
   /**

@@ -23,7 +23,6 @@ import {
   ValidationResult,
   HandlerValidationError,
   ValidationWarning,
-  ModeEnhancements,
   createThoughtBase,
   validationSuccess,
   validationFailure,
@@ -127,7 +126,7 @@ const METHODOLOGY_GUIDANCE: Record<
 /**
  * AnalysisHandler - Specialized handler for qualitative analysis
  *
- * Provides semantic validation and enhancement:
+ * Provides semantic validation:
  * - Validates codebook structure and consistency
  * - Assesses theoretical saturation
  * - Checks qualitative rigor criteria
@@ -289,124 +288,6 @@ export class AnalysisHandler implements ModeHandler {
       return validationFailure(errors, warnings);
     }
     return validationSuccess(warnings);
-  }
-
-  /**
-   * Get mode-specific enhancements
-   */
-  getEnhancements(thought: AnalysisThought): ModeEnhancements {
-    const enhancements: ModeEnhancements = {
-      suggestions: [],
-      relatedModes: [
-        ThinkingMode.SYNTHESIS,
-        ThinkingMode.CRITIQUE,
-        ThinkingMode.INDUCTIVE,
-      ],
-      metrics: {},
-      guidingQuestions: [],
-      mentalModels: [
-        "Qualitative Rigor (Guba & Lincoln)",
-        "Theoretical Saturation",
-        "Constant Comparative Method",
-        "Thick Description",
-        "Reflexivity",
-      ],
-    };
-
-    const codebook = thought.codebook;
-    const themes = thought.themes || [];
-    const methodology = thought.methodology;
-
-    // Calculate metrics
-    const codeCount = codebook?.codes?.length || 0;
-    const themeCount = themes.length;
-    const dataSourceCount = thought.dataSources?.length || 0;
-    const segmentsCoded = thought.codingProgress?.segmentsCoded || 0;
-    const totalSegments = thought.codingProgress?.totalSegments || 0;
-
-    enhancements.metrics = {
-      codeCount,
-      themeCount,
-      dataSourceCount,
-      segmentsCoded,
-      codingProgress: totalSegments > 0 ? segmentsCoded / totalSegments : 0,
-      intercoderReliability: codebook?.intercoderReliability || 0,
-      avgThemePrevalence:
-        themes.length > 0
-          ? themes.reduce((sum, t) => sum + t.prevalence, 0) / themes.length
-          : 0,
-    };
-
-    // Methodology-specific guidance
-    if (methodology && METHODOLOGY_GUIDANCE[methodology]) {
-      const guide = METHODOLOGY_GUIDANCE[methodology];
-      enhancements.suggestions!.push(`Using ${guide.description}`);
-      enhancements.guidingQuestions!.push(
-        `Have you completed: ${guide.keySteps.join(" → ")}?`,
-      );
-    }
-
-    // Stage-specific suggestions
-    const thoughtType = thought.thoughtType;
-    if (thoughtType === "initial_coding" && codeCount < 10) {
-      enhancements.suggestions!.push(
-        "Continue generating initial codes - aim for breadth",
-      );
-    }
-
-    if (thoughtType === "focused_coding" && codeCount > 50) {
-      enhancements.suggestions!.push(
-        "Consider consolidating codes into higher-level categories",
-      );
-    }
-
-    if (thoughtType === "theme_development" && themeCount === 0) {
-      enhancements.suggestions!.push(
-        "Group related codes into candidate themes",
-      );
-    }
-
-    if (thoughtType === "saturation_assessment") {
-      const rigor = thought.rigorAssessment;
-      if (
-        rigor?.saturation?.newCodesLastN !== undefined &&
-        rigor.saturation.newCodesLastN > 3
-      ) {
-        enhancements.suggestions!.push(
-          "New codes still emerging - saturation not yet achieved",
-        );
-      } else if (rigor?.saturation?.achieved) {
-        enhancements.suggestions!.push(
-          "Theoretical saturation achieved - ready for final analysis",
-        );
-      }
-    }
-
-    // Rigor assessment warnings
-    if (thought.rigorAssessment) {
-      const rigor = thought.rigorAssessment;
-      if (rigor.credibility.rating < 0.5) {
-        enhancements.warnings = enhancements.warnings || [];
-        enhancements.warnings.push(
-          "Low credibility rating - consider member checking or triangulation",
-        );
-      }
-      if (!rigor.confirmability.reflexivity) {
-        enhancements.suggestions!.push(
-          "Document researcher reflexivity for confirmability",
-        );
-      }
-    }
-
-    // Guiding questions
-    enhancements.guidingQuestions!.push(
-      "Are the codes consistently applied across all data?",
-      "Do the themes capture the full meaning of the data?",
-      "What alternative interpretations have been considered?",
-      "How does researcher positionality affect the analysis?",
-    );
-
-    return enhancements;
   }
 
   supportsThoughtType(thoughtType: string): boolean {

@@ -34,25 +34,6 @@ describe('CritiqueHandler Integration Tests', () => {
   // T-HDL-036: Socratic Clarification generation
   // ===========================================================================
   describe('T-HDL-036: Socratic Clarification', () => {
-    it('should generate clarification questions', () => {
-      const input = createInput({
-        work: {
-          id: 'work-1',
-          title: 'Research Paper',
-          authors: ['Author A'],
-          type: 'empirical_study',
-          year: 2023,
-          field: 'Computer Science',
-          claimedContribution: 'A new approach',
-        },
-      });
-
-      const thought = handler.createThought(input, 'session-1');
-      const enhancements = handler.getEnhancements(thought);
-
-      // Should include clarifying questions
-      expect(enhancements.guidingQuestions?.length).toBeGreaterThan(0);
-    });
 
     it('should focus on defining terms and concepts', () => {
       const input = createInput({
@@ -95,27 +76,6 @@ describe('CritiqueHandler Integration Tests', () => {
       const thought = handler.createThought(input, 'session-1');
       expect(thought.critiquePoints?.some(p => p.description.includes('Unstated assumptions'))).toBe(true);
     });
-
-    it('should suggest assumption-related questions', () => {
-      const input = createInput({
-        work: {
-          id: 'work-1',
-          title: 'Paper',
-          type: 'empirical_study',
-          authors: [],
-          year: 2023,
-          field: 'Science',
-          claimedContribution: 'Results',
-        },
-        thoughtType: 'methodology_evaluation', // triggers Assumptions category
-      });
-
-      const thought = handler.createThought(input, 'session-1');
-      const enhancements = handler.getEnhancements(thought);
-
-      // Socratic questions include assumption-related ones
-      expect(enhancements.socraticQuestions?.['Assumptions']).toBeDefined();
-    });
   });
 
   // ===========================================================================
@@ -142,27 +102,6 @@ describe('CritiqueHandler Integration Tests', () => {
       const thought = handler.createThought(input, 'session-1');
       expect(thought.weaknessesIdentified).toBe(2);
     });
-
-    it('should provide evidence-focused guiding questions', () => {
-      const input = createInput({
-        work: {
-          id: 'work-1',
-          title: 'Study',
-          type: 'empirical_study',
-          authors: [],
-          year: 2023,
-          field: 'Science',
-          claimedContribution: 'Results',
-        },
-        thoughtType: 'evidence_assessment', // triggers Evidence category
-      });
-
-      const thought = handler.createThought(input, 'session-1');
-      const enhancements = handler.getEnhancements(thought);
-
-      // Socratic questions include evidence-related ones
-      expect(enhancements.socraticQuestions?.['Evidence']).toBeDefined();
-    });
   });
 
   // ===========================================================================
@@ -186,27 +125,6 @@ describe('CritiqueHandler Integration Tests', () => {
       const thought = handler.createThought(input, 'session-1');
       expect(thought.improvements?.some(i => i.description.includes('alternative perspectives'))).toBe(true);
     });
-
-    it('should suggest viewpoint-related questions', () => {
-      const input = createInput({
-        work: {
-          id: 'work-1',
-          title: 'Paper',
-          type: 'empirical_study',
-          authors: [],
-          year: 2023,
-          field: 'Science',
-          claimedContribution: 'Results',
-        },
-        thoughtType: 'evidence_assessment', // triggers Perspectives category
-      });
-
-      const thought = handler.createThought(input, 'session-1');
-      const enhancements = handler.getEnhancements(thought);
-
-      // Socratic questions include perspectives-related ones
-      expect(enhancements.socraticQuestions?.['Perspectives']).toBeDefined();
-    });
   });
 
   // ===========================================================================
@@ -229,71 +147,6 @@ describe('CritiqueHandler Integration Tests', () => {
 
       const thought = handler.createThought(input, 'session-1');
       expect(thought.mode).toBe(ThinkingMode.CRITIQUE);
-    });
-
-    it('should provide implication-focused questions', () => {
-      const input = createInput({
-        work: {
-          id: 'work-1',
-          title: 'Paper',
-          type: 'empirical_study',
-          authors: [],
-          year: 2023,
-          field: 'Science',
-          claimedContribution: 'Results',
-        },
-        thoughtType: 'argument_analysis', // triggers Implications category
-      });
-
-      const thought = handler.createThought(input, 'session-1');
-      const enhancements = handler.getEnhancements(thought);
-
-      // Socratic questions include implications-related ones
-      expect(enhancements.socraticQuestions?.['Implications']).toBeDefined();
-    });
-  });
-
-  // ===========================================================================
-  // T-HDL-041: Socratic Meta-questions generation
-  // ===========================================================================
-  describe('T-HDL-041: Socratic Meta-Questions', () => {
-    it('should generate meta-level questions', () => {
-      const input = createInput({
-        work: {
-          id: 'work-1',
-          title: 'Meta-Analysis',
-          type: 'empirical_study',
-          authors: [],
-          year: 2023,
-          field: 'Science',
-          claimedContribution: 'Meta-analysis results',
-        },
-      });
-
-      const thought = handler.createThought(input, 'session-1');
-      const enhancements = handler.getEnhancements(thought);
-
-      // Should have some form of reflective questions
-      expect(enhancements.guidingQuestions?.length).toBeGreaterThan(0);
-    });
-
-    it('should include questions about the question', () => {
-      const input = createInput({
-        work: {
-          id: 'work-1',
-          title: 'Paper',
-          type: 'empirical_study',
-          authors: [],
-          year: 2023,
-          field: 'Science',
-          claimedContribution: 'Results',
-        },
-      });
-
-      const thought = handler.createThought(input, 'session-1');
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.mentalModels).toContain('Socratic Questioning');
     });
   });
 
@@ -341,31 +194,6 @@ describe('CritiqueHandler Integration Tests', () => {
 
       const result = handler.validate(input);
       expect(result.valid).toBe(true);
-    });
-
-    it('should provide weakness metrics', () => {
-      const input = createInput({
-        work: {
-          id: 'work-1',
-          title: 'Paper',
-          type: 'empirical_study',
-          authors: [],
-          year: 2023,
-          field: 'Science',
-          claimedContribution: 'Results',
-        },
-        critiquePoints: [
-          { id: 'cp1', type: 'weakness', description: 'W1', severity: 'minor' },
-          { id: 'cp2', type: 'weakness', description: 'W2', severity: 'minor' },
-          { id: 'cp3', type: 'strength', description: 'S1', severity: 'minor' },
-        ],
-      });
-
-      const thought = handler.createThought(input, 'session-1');
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.metrics?.weaknessesIdentified).toBe(2);
-      expect(enhancements.metrics?.strengthsIdentified).toBe(1);
     });
   });
 
@@ -420,56 +248,6 @@ describe('CritiqueHandler Integration Tests', () => {
       const thought = handler.createThought(input, 'session-1');
       expect(thought.weaknessesIdentified).toBe(1);
       expect(thought.improvements?.length).toBe(1);
-    });
-
-    it('should suggest related modes for deeper analysis', () => {
-      const input = createInput({
-        work: {
-          id: 'work-1',
-          title: 'Paper',
-          type: 'empirical_study',
-          authors: [],
-          year: 2023,
-          field: 'Science',
-          claimedContribution: 'Results',
-        },
-      });
-
-      const thought = handler.createThought(input, 'session-1');
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.relatedModes).toContain(ThinkingMode.ANALYSIS);
-    });
-
-    it('should provide balanced critique metrics', () => {
-      const input = createInput({
-        work: {
-          id: 'work-1',
-          title: 'Balanced Review',
-          type: 'empirical_study',
-          authors: [],
-          year: 2023,
-          field: 'Science',
-          claimedContribution: 'Review',
-        },
-        critiquePoints: [
-          { id: 'cp1', type: 'strength', description: 'S1', severity: 'minor' },
-          { id: 'cp2', type: 'strength', description: 'S2', severity: 'minor' },
-          { id: 'cp3', type: 'strength', description: 'S3', severity: 'minor' },
-          { id: 'cp4', type: 'weakness', description: 'W1', severity: 'minor' },
-          { id: 'cp5', type: 'weakness', description: 'W2', severity: 'minor' },
-        ],
-        improvements: [
-          { id: 'imp1', description: 'Sug1', priority: 'medium' },
-        ],
-      });
-
-      const thought = handler.createThought(input, 'session-1');
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.metrics?.strengthsIdentified).toBe(3);
-      expect(enhancements.metrics?.weaknessesIdentified).toBe(2);
-      expect(enhancements.metrics?.improvementCount).toBe(1);
     });
   });
 });

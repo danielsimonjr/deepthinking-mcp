@@ -15,7 +15,6 @@ import {
   ValidationResult,
   HandlerValidationError,
   ValidationWarning,
-  ModeEnhancements,
   createThoughtBase,
   validationSuccess,
   validationFailure,
@@ -34,7 +33,7 @@ type TemporalThoughtType =
 /**
  * TemporalHandler - Specialized handler for temporal reasoning
  *
- * Provides semantic validation and enhancement:
+ * Provides semantic validation:
  * - Validates timeline consistency (no contradictory orderings)
  * - Detects temporal constraint violations
  * - Infers implicit temporal relations
@@ -143,70 +142,6 @@ export class TemporalHandler implements ModeHandler {
       return validationFailure(errors, warnings);
     }
     return validationSuccess(warnings);
-  }
-
-  /**
-   * Get mode-specific enhancements
-   */
-  getEnhancements(thought: TemporalThought): ModeEnhancements {
-    const enhancements: ModeEnhancements = {
-      suggestions: [],
-      relatedModes: [
-        ThinkingMode.CAUSAL,
-        ThinkingMode.SEQUENTIAL,
-        ThinkingMode.COUNTERFACTUAL,
-      ],
-      metrics: {},
-      guidingQuestions: [],
-      mentalModels: [
-        "Allen's Interval Algebra",
-        "Timeline Visualization",
-        "Temporal Constraint Propagation",
-        "Event Calculus",
-        "Point vs. Interval Semantics",
-      ],
-    };
-
-    const events = thought.events || [];
-    const relations = thought.relations || [];
-
-    // Calculate metrics
-    enhancements.metrics = {
-      eventCount: events.length,
-      relationCount: relations.length,
-      constraintDensity:
-        events.length > 1
-          ? relations.length / ((events.length * (events.length - 1)) / 2)
-          : 0,
-      instantEvents: events.filter((e) => e.type === "instant").length,
-      intervalEvents: events.filter((e) => e.type === "interval").length,
-    };
-
-    // Suggest missing relations
-    if (events.length > 1 && relations.length === 0) {
-      enhancements.suggestions!.push(
-        "Define temporal relations between events",
-      );
-    }
-
-    // Check for under-constrained timeline
-    const expectedRelations = (events.length * (events.length - 1)) / 2;
-    if (relations.length < expectedRelations * 0.3 && events.length > 2) {
-      enhancements.suggestions!.push(
-        "Timeline may be under-constrained - consider adding more relations",
-      );
-    }
-
-    // Guiding questions
-    enhancements.guidingQuestions = [
-      "Which events must occur before others?",
-      "Are there events that can overlap or must be disjoint?",
-      "What are the duration constraints on intervals?",
-      "Are there causal dependencies implied by the temporal order?",
-      "What happens if the timeline constraints are violated?",
-    ];
-
-    return enhancements;
   }
 
   supportsThoughtType(thoughtType: string): boolean {

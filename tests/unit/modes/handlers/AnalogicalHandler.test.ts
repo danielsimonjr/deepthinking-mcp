@@ -348,126 +348,6 @@ describe('AnalogicalHandler', () => {
     });
   });
 
-  describe('getEnhancements', () => {
-    it('should provide base enhancements', () => {
-      const input: ThinkingToolInput = {
-        thought: 'Analogical reasoning',
-        thoughtNumber: 1,
-        totalThoughts: 3,
-        nextThoughtNeeded: true,
-        mode: 'analogical',
-      };
-
-      const thought = handler.createThought(input, 'session-123');
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.relatedModes).toContain(ThinkingMode.ABDUCTIVE);
-      expect(enhancements.mentalModels).toContain('Structure Mapping Theory (Gentner)');
-    });
-
-    it('should calculate metrics', () => {
-      const input: any = {
-        thought: 'Analogy with mappings',
-        thoughtNumber: 1,
-        totalThoughts: 3,
-        nextThoughtNeeded: true,
-        mode: 'analogical',
-        sourceDomain: {
-          name: 'Source',
-          entities: [{ id: 'e1', name: 'E1' }],
-        },
-        targetDomain: {
-          name: 'Target',
-          entities: [{ id: 't1', name: 'T1' }],
-        },
-        mapping: [
-          { sourceEntityId: 'e1', targetEntityId: 't1', confidence: 0.8 },
-        ],
-        insights: [{ description: 'Insight 1' }],
-        inferences: [{ sourcePattern: 'P1', targetPrediction: 'T1' }],
-      };
-
-      const thought = handler.createThought(input, 'session-123');
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.metrics?.mappingCount).toBe(1);
-      expect(enhancements.metrics?.avgConfidence).toBe(0.8);
-      expect(enhancements.metrics?.sourceEntityCount).toBe(1);
-      expect(enhancements.metrics?.insightCount).toBe(1);
-      expect(enhancements.metrics?.inferenceCount).toBe(1);
-    });
-
-    it('should suggest unmapped entities', () => {
-      const input: any = {
-        thought: 'Partial mapping',
-        thoughtNumber: 1,
-        totalThoughts: 3,
-        nextThoughtNeeded: true,
-        mode: 'analogical',
-        sourceDomain: {
-          name: 'Source',
-          entities: [
-            { id: 'e1', name: 'Entity1' },
-            { id: 'e2', name: 'Entity2' },
-          ],
-        },
-        targetDomain: {
-          name: 'Target',
-          entities: [
-            { id: 't1', name: 'Target1' },
-            { id: 't2', name: 'Target2' },
-          ],
-        },
-        mapping: [
-          { sourceEntityId: 'e1', targetEntityId: 't1', confidence: 0.9 },
-        ],
-      };
-
-      const thought = handler.createThought(input, 'session-123');
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.suggestions?.some((s) => s.includes('mapping source entities'))).toBe(
-        true
-      );
-    });
-
-    it('should warn about negative transfer for weak analogies', () => {
-      const input: any = {
-        thought: 'Weak analogy',
-        thoughtNumber: 1,
-        totalThoughts: 3,
-        nextThoughtNeeded: true,
-        mode: 'analogical',
-        analogyStrength: 0.3,
-      };
-
-      const thought = handler.createThought(input, 'session-123');
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.warnings).toContainEqual(
-        expect.stringContaining('negative transfer')
-      );
-    });
-
-    it('should include guiding questions', () => {
-      const input: ThinkingToolInput = {
-        thought: 'Analogical reasoning',
-        thoughtNumber: 1,
-        totalThoughts: 3,
-        nextThoughtNeeded: true,
-        mode: 'analogical',
-      };
-
-      const thought = handler.createThought(input, 'session-123');
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.guidingQuestions?.length).toBeGreaterThan(0);
-      expect(enhancements.guidingQuestions).toContainEqual(
-        expect.stringContaining('structural relations')
-      );
-    });
-  });
-
   describe('end-to-end flow', () => {
     it('should handle complete analogy reasoning session', () => {
       // Step 1: Identify source domain
@@ -574,10 +454,6 @@ describe('AnalogicalHandler', () => {
       for (const v of validations) {
         expect(v.valid).toBe(true);
       }
-
-      // Check final enhancements
-      const enhancements = handler.getEnhancements(thought3);
-      expect(enhancements.metrics?.analogyStrength).toBeGreaterThan(0);
     });
   });
 });

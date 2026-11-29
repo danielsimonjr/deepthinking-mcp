@@ -471,44 +471,6 @@ describe('Core Mode Integration - Inductive Reasoning', () => {
   });
 
   /**
-   * T-COR-019: Handler enhancements
-   */
-  describe('T-COR-019: Handler Enhancements', () => {
-    it('should provide related modes in enhancements', () => {
-      const input = createInductiveThought();
-      const thought = factory.createThought(input, 'session-019');
-
-      const handler = ModeHandlerRegistry.getInstance().getHandler(ThinkingMode.INDUCTIVE);
-      const enhancements = handler!.getEnhancements(thought);
-
-      expect(enhancements.relatedModes).toContain(ThinkingMode.DEDUCTIVE);
-      expect(enhancements.relatedModes).toContain(ThinkingMode.ABDUCTIVE);
-    });
-
-    it('should provide mental models in enhancements', () => {
-      const input = createInductiveThought();
-      const thought = factory.createThought(input, 'session-019');
-
-      const handler = ModeHandlerRegistry.getInstance().getHandler(ThinkingMode.INDUCTIVE);
-      const enhancements = handler!.getEnhancements(thought);
-
-      expect(enhancements.mentalModels).toContain('Pattern Recognition');
-      expect(enhancements.mentalModels).toContain('Statistical Generalization');
-    });
-
-    it('should provide suggestions for improvement', () => {
-      const input = createInductiveThought();
-      const thought = factory.createThought(input, 'session-019');
-
-      const handler = ModeHandlerRegistry.getInstance().getHandler(ThinkingMode.INDUCTIVE);
-      const enhancements = handler!.getEnhancements(thought);
-
-      expect(enhancements.suggestions).toBeDefined();
-      expect(Array.isArray(enhancements.suggestions)).toBe(true);
-    });
-  });
-
-  /**
    * T-COR-020: End-to-end inductive reasoning flow
    */
   describe('T-COR-020: End-to-End Inductive Flow', () => {

@@ -14,7 +14,6 @@ import {
   ModeHandler,
   ValidationResult,
   ValidationWarning,
-  ModeEnhancements,
   createThoughtBase,
   validationSuccess,
   createValidationWarning,
@@ -32,7 +31,7 @@ type ScientificMethodThoughtType =
 /**
  * ScientificMethodHandler - Specialized handler for scientific method reasoning
  *
- * Provides semantic validation and enhancement:
+ * Provides semantic validation:
  * - Validates hypothesis falsifiability
  * - Checks experiment design quality
  * - Analyzes prediction specificity
@@ -166,85 +165,6 @@ export class ScientificMethodHandler implements ModeHandler {
     }
 
     return validationSuccess(warnings);
-  }
-
-  /**
-   * Get mode-specific enhancements
-   */
-  getEnhancements(thought: ScientificMethodThought): ModeEnhancements {
-    const enhancements: ModeEnhancements = {
-      suggestions: [],
-      relatedModes: [
-        ThinkingMode.ABDUCTIVE,
-        ThinkingMode.INDUCTIVE,
-        ThinkingMode.BAYESIAN,
-      ],
-      metrics: {},
-      guidingQuestions: [],
-      mentalModels: [
-        "Popperian Falsificationism",
-        "Hypothetico-Deductive Method",
-        "Control Variables",
-        "Reproducibility",
-        "Statistical Significance",
-        "Null Hypothesis Testing",
-      ],
-    };
-
-    const hypotheses = thought.scientificHypotheses || [];
-    const hasExperiment = !!thought.experiment;
-    const hasData = !!thought.data;
-    const hasAnalysis = !!thought.analysis;
-    const hasConclusion = !!thought.conclusion;
-
-    // Calculate metrics
-    enhancements.metrics = {
-      hypothesisCount: hypotheses.length,
-      hasResearchQuestion: thought.researchQuestion ? 1 : 0,
-      hasExperiment: hasExperiment ? 1 : 0,
-      hasData: hasData ? 1 : 0,
-      hasAnalysis: hasAnalysis ? 1 : 0,
-      hasConclusion: hasConclusion ? 1 : 0,
-    };
-
-    // Stage-specific suggestions
-    if (!thought.researchQuestion) {
-      enhancements.suggestions!.push(
-        "Start by formulating a clear research question",
-      );
-    } else if (hypotheses.length === 0) {
-      enhancements.suggestions!.push(
-        "Derive specific, testable hypotheses from your research question",
-      );
-    } else if (!hasExperiment) {
-      enhancements.suggestions!.push(
-        "Design an experiment to test your hypotheses",
-      );
-    } else if (!hasData) {
-      enhancements.suggestions!.push(
-        "Collect data according to your experimental design",
-      );
-    } else if (!hasAnalysis) {
-      enhancements.suggestions!.push(
-        "Analyze data using appropriate statistical methods",
-      );
-    } else if (!hasConclusion) {
-      enhancements.suggestions!.push(
-        "Draw conclusions based on your analysis results",
-      );
-    }
-
-    // Guiding questions
-    enhancements.guidingQuestions = [
-      "What would falsify this hypothesis?",
-      "Are there confounding variables to control for?",
-      "Is the experiment reproducible by others?",
-      "What is the null hypothesis?",
-      "How large a sample size is needed for significance?",
-      "Are there alternative hypotheses that explain the same observations?",
-    ];
-
-    return enhancements;
   }
 
   supportsThoughtType(thoughtType: string): boolean {

@@ -21,7 +21,6 @@ import type { ThinkingToolInput } from "../../tools/thinking.js";
 import {
   ModeHandler,
   ValidationResult,
-  ModeEnhancements,
   checkThoughtBasics,
   createThoughtBase,
   validationSuccess,
@@ -223,98 +222,6 @@ export class BayesianHandler implements ModeHandler {
     }
 
     return validationSuccess(warnings);
-  }
-
-  /**
-   * Get Bayesian-specific enhancements
-   */
-  getEnhancements(thought: BayesianThought): ModeEnhancements {
-    const enhancements: ModeEnhancements = {
-      suggestions: [],
-      relatedModes: [ThinkingMode.CAUSAL, ThinkingMode.EVIDENTIAL],
-      guidingQuestions: [],
-      warnings: [],
-      metrics: {},
-      mentalModels: [
-        "Bayes Theorem",
-        "Prior Updating",
-        "Likelihood Ratio",
-        "Base Rate Fallacy",
-      ],
-    };
-
-    // Add probability metrics
-    enhancements.metrics = {
-      priorProbability: thought.prior.probability,
-      likelihoodProbability: thought.likelihood.probability,
-      posteriorProbability: thought.posterior.probability,
-      evidenceCount: thought.evidence.length,
-    };
-
-    if (thought.bayesFactor !== undefined) {
-      enhancements.metrics!.bayesFactor = thought.bayesFactor;
-
-      // Interpret Bayes factor strength (Kass & Raftery, 1995)
-      const bf = thought.bayesFactor;
-      let strength: string;
-      if (bf < 1) {
-        strength =
-          bf < 0.1
-            ? "Strong evidence against"
-            : bf < 0.33
-              ? "Moderate evidence against"
-              : "Weak evidence against";
-      } else {
-        strength =
-          bf > 10
-            ? "Strong evidence for"
-            : bf > 3
-              ? "Moderate evidence for"
-              : "Weak evidence for";
-      }
-
-      enhancements.suggestions!.push(
-        `Bayes factor (${bf.toFixed(2)}) indicates: ${strength} the hypothesis`,
-      );
-    }
-
-    // Analyze prior-posterior shift
-    const shift = Math.abs(
-      thought.posterior.probability - thought.prior.probability,
-    );
-    if (shift < 0.05) {
-      enhancements.suggestions!.push(
-        "Small prior-to-posterior shift. Consider seeking more diagnostic evidence.",
-      );
-    } else if (shift > 0.4) {
-      enhancements.warnings!.push(
-        "Large belief update. Verify evidence quality and likelihood estimates.",
-      );
-    }
-
-    // Guide questions based on posterior
-    if (thought.posterior.probability > 0.9) {
-      enhancements.guidingQuestions!.push(
-        "What evidence could potentially disconfirm this high-confidence belief?",
-      );
-    } else if (thought.posterior.probability < 0.1) {
-      enhancements.guidingQuestions!.push(
-        "What new evidence would be needed to revive this hypothesis?",
-      );
-    } else {
-      enhancements.guidingQuestions!.push(
-        "What additional evidence could help resolve the remaining uncertainty?",
-      );
-    }
-
-    // Suggest sensitivity analysis if not provided
-    if (!thought.sensitivity) {
-      enhancements.guidingQuestions!.push(
-        "How sensitive is the posterior to changes in the prior probability?",
-      );
-    }
-
-    return enhancements;
   }
 
   /**

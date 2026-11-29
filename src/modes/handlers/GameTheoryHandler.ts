@@ -23,7 +23,6 @@ import type { ThinkingToolInput } from "../../tools/thinking.js";
 import {
   ModeHandler,
   ValidationResult,
-  ModeEnhancements,
   checkThoughtBasics,
   createThoughtBase,
   validationSuccess,
@@ -218,118 +217,6 @@ export class GameTheoryHandler implements ModeHandler {
     }
 
     return validationSuccess(warnings);
-  }
-
-  /**
-   * Get game theory-specific enhancements
-   */
-  getEnhancements(thought: GameTheoryThought): ModeEnhancements {
-    const enhancements: ModeEnhancements = {
-      suggestions: [],
-      relatedModes: [ThinkingMode.OPTIMIZATION, ThinkingMode.COUNTERFACTUAL],
-      guidingQuestions: [],
-      warnings: [],
-      metrics: {},
-      mentalModels: [
-        "Nash Equilibrium",
-        "Dominant Strategy",
-        "Pareto Efficiency",
-        "Minimax Theorem",
-        "Prisoner's Dilemma",
-      ],
-    };
-
-    // Add game metrics
-    if (thought.players) {
-      enhancements.metrics!.playerCount = thought.players.length;
-    }
-
-    if (thought.strategies) {
-      enhancements.metrics!.strategyCount = thought.strategies.length;
-    }
-
-    if (thought.payoffMatrix) {
-      enhancements.metrics!.payoffEntries = thought.payoffMatrix.payoffs.length;
-
-      // Check if zero-sum
-      const isZeroSum = this.isZeroSumGame(thought.payoffMatrix);
-      enhancements.metrics!.isZeroSum = isZeroSum ? 1 : 0;
-
-      if (isZeroSum) {
-        enhancements.suggestions!.push(
-          "This is a zero-sum game. Consider minimax strategies.",
-        );
-        enhancements.relatedModes!.unshift(ThinkingMode.OPTIMIZATION);
-      }
-    }
-
-    // Nash equilibria analysis
-    if (thought.nashEquilibria && thought.nashEquilibria.length > 0) {
-      enhancements.metrics!.nashEquilibriaCount = thought.nashEquilibria.length;
-
-      if (thought.nashEquilibria.length > 1) {
-        enhancements.suggestions!.push(
-          `Multiple Nash equilibria found (${thought.nashEquilibria.length}). Consider coordination mechanisms or focal points.`,
-        );
-        enhancements.guidingQuestions!.push(
-          "Which equilibrium is most likely to emerge? Are there Schelling focal points?",
-        );
-      }
-
-      // Check for Pareto efficiency of equilibria
-      const paretoOptimal = this.checkParetoOptimality(
-        thought.nashEquilibria,
-        thought.payoffMatrix,
-      );
-      if (!paretoOptimal) {
-        enhancements.warnings!.push(
-          "Nash equilibrium may not be Pareto optimal (like in Prisoner's Dilemma)",
-        );
-        enhancements.guidingQuestions!.push(
-          "Is there a mechanism to achieve a Pareto-superior outcome through cooperation?",
-        );
-      }
-    } else if (thought.payoffMatrix) {
-      enhancements.suggestions!.push(
-        "No pure strategy Nash equilibria found. Consider mixed strategies.",
-      );
-      enhancements.guidingQuestions!.push(
-        "What are the optimal mixed strategy probabilities for each player?",
-      );
-    }
-
-    // Dominant strategy analysis
-    if (thought.dominantStrategies && thought.dominantStrategies.length > 0) {
-      enhancements.metrics!.dominantStrategyCount =
-        thought.dominantStrategies.length;
-      enhancements.suggestions!.push(
-        `${thought.dominantStrategies.length} dominant strategy(ies) identified. These simplify equilibrium analysis.`,
-      );
-    }
-
-    // Guide questions based on game type
-    if (thought.game) {
-      if (thought.game.type === "cooperative") {
-        enhancements.guidingQuestions!.push(
-          "What coalitions might form? How should payoffs be divided fairly?",
-        );
-        enhancements.mentalModels!.push(
-          "Shapley Value",
-          "Core",
-          "Coalition Formation",
-        );
-      } else if (thought.game.type === "extensive_form") {
-        enhancements.guidingQuestions!.push(
-          "What is the subgame perfect equilibrium? Use backward induction.",
-        );
-        enhancements.mentalModels!.push(
-          "Backward Induction",
-          "Subgame Perfect Equilibrium",
-        );
-      }
-    }
-
-    return enhancements;
   }
 
   /**
@@ -803,59 +690,5 @@ export class GameTheoryHandler implements ModeHandler {
     }
 
     return dominates;
-  }
-
-  /**
-   * Check if game is zero-sum
-   */
-  private isZeroSumGame(matrix: PayoffMatrix): boolean {
-    if (matrix.players.length !== 2) {
-      return false; // Only check 2-player games
-    }
-
-    for (const entry of matrix.payoffs) {
-      const sum = entry.payoffs.reduce((a, b) => a + b, 0);
-      if (Math.abs(sum) > 0.001) {
-        return false;
-      }
-    }
-
-    return true;
-  }
-
-  /**
-   * Check if Nash equilibria are Pareto optimal
-   */
-  private checkParetoOptimality(
-    equilibria: NashEquilibrium[],
-    matrix: PayoffMatrix | undefined,
-  ): boolean {
-    if (!matrix || equilibria.length === 0) {
-      return true; // Assume optimal if no data
-    }
-
-    for (const eq of equilibria) {
-      // Check if any other outcome Pareto dominates this equilibrium
-      for (const entry of matrix.payoffs) {
-        let paretoDominates = true;
-        let strictlyBetter = false;
-
-        for (let i = 0; i < entry.payoffs.length; i++) {
-          if (entry.payoffs[i] < eq.payoffs[i]) {
-            paretoDominates = false;
-            break;
-          }
-          if (entry.payoffs[i] > eq.payoffs[i]) {
-            strictlyBetter = true;
-          }
-        }
-
-        if (paretoDominates && strictlyBetter) {
-          return false; // Found a Pareto dominating outcome
-        }
-      }
-    }
-
-    return true;
   }
 }

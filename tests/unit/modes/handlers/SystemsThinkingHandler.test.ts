@@ -32,7 +32,7 @@ describe('SystemsThinkingHandler', () => {
 
     it('should have a description', () => {
       expect(handler.description).toBeTruthy();
-      expect(handler.description.toLowerCase()).toContain('archetype');
+      expect(handler.description.toLowerCase()).toContain('feedback loops');
     });
   });
 
@@ -310,137 +310,6 @@ describe('SystemsThinkingHandler', () => {
 
       expect(result.valid).toBe(true);
       expect(result.warnings.some(w => w.message.includes('boundary'))).toBe(true);
-    });
-  });
-
-  describe('getEnhancements', () => {
-    it('should provide related modes', () => {
-      const thought = handler.createThought({
-        thought: 'Test thought',
-        thoughtNumber: 1,
-        totalThoughts: 5,
-        nextThoughtNeeded: true,
-        mode: 'systemsthinking',
-      }, 'session-1');
-
-      const enhancements = handler.getEnhancements(thought as any);
-
-      expect(enhancements.relatedModes).toContain(ThinkingMode.CAUSAL);
-      expect(enhancements.relatedModes).toContain(ThinkingMode.OPTIMIZATION);
-    });
-
-    it('should provide mental models', () => {
-      const thought = handler.createThought({
-        thought: 'Test thought',
-        thoughtNumber: 1,
-        totalThoughts: 5,
-        nextThoughtNeeded: true,
-        mode: 'systemsthinking',
-      }, 'session-1');
-
-      const enhancements = handler.getEnhancements(thought as any);
-
-      expect(enhancements.mentalModels).toContain('Feedback Loops');
-      expect(enhancements.mentalModels).toContain('Systems Archetypes');
-    });
-
-    it('should detect Limits to Growth archetype', () => {
-      const thought = handler.createThought({
-        thought: 'Test thought',
-        thoughtNumber: 1,
-        totalThoughts: 5,
-        nextThoughtNeeded: true,
-        mode: 'systemsthinking',
-        feedbackLoops: [
-          { id: 'loop-1', name: 'Growth', type: 'reinforcing', description: 'Test', components: ['a', 'b'], polarity: '+', strength: 0.8 },
-          { id: 'loop-2', name: 'Limit', type: 'balancing', description: 'Test', components: ['b', 'c'], polarity: '-', strength: 0.6 },
-        ],
-      } as any, 'session-1');
-
-      const enhancements = handler.getEnhancements(thought as any);
-
-      expect(enhancements.detectedArchetypes).toBeDefined();
-      expect(enhancements.detectedArchetypes!.some(a => a.name === 'Limits to Growth')).toBe(true);
-    });
-
-    it('should detect Success to the Successful archetype', () => {
-      const thought = handler.createThought({
-        thought: 'Test thought',
-        thoughtNumber: 1,
-        totalThoughts: 5,
-        nextThoughtNeeded: true,
-        mode: 'systemsthinking',
-        feedbackLoops: [
-          { id: 'loop-1', name: 'Winner', type: 'reinforcing', description: 'Test', components: ['a', 'b'], polarity: '+', strength: 0.8 },
-          { id: 'loop-2', name: 'Loser', type: 'reinforcing', description: 'Test', components: ['c', 'd'], polarity: '+', strength: 0.6 },
-        ],
-      } as any, 'session-1');
-
-      const enhancements = handler.getEnhancements(thought as any);
-
-      expect(enhancements.detectedArchetypes).toBeDefined();
-      expect(enhancements.detectedArchetypes!.some(a => a.name === 'Success to the Successful')).toBe(true);
-    });
-
-    it('should warn when only reinforcing loops detected', () => {
-      const thought = handler.createThought({
-        thought: 'Test thought',
-        thoughtNumber: 1,
-        totalThoughts: 5,
-        nextThoughtNeeded: true,
-        mode: 'systemsthinking',
-        feedbackLoops: [
-          { id: 'loop-1', name: 'Growth', type: 'reinforcing', description: 'Test', components: ['a', 'b'], polarity: '+', strength: 0.8 },
-        ],
-      } as any, 'session-1');
-
-      const enhancements = handler.getEnhancements(thought as any);
-
-      expect(enhancements.warnings!.some(w => w.includes('reinforcing'))).toBe(true);
-    });
-
-    it('should calculate feedback loop metrics', () => {
-      const thought = handler.createThought({
-        thought: 'Test thought',
-        thoughtNumber: 1,
-        totalThoughts: 5,
-        nextThoughtNeeded: true,
-        mode: 'systemsthinking',
-        components: [
-          { id: 'comp-1', name: 'A', type: 'stock', description: 'Test' },
-          { id: 'comp-2', name: 'B', type: 'flow', description: 'Test' },
-        ],
-        feedbackLoops: [
-          { id: 'loop-1', name: 'L1', type: 'reinforcing', description: 'Test', components: ['comp-1', 'comp-2'], polarity: '+', strength: 0.8 },
-          { id: 'loop-2', name: 'L2', type: 'balancing', description: 'Test', components: ['comp-1', 'comp-2'], polarity: '-', strength: 0.6 },
-        ],
-      } as any, 'session-1');
-
-      const enhancements = handler.getEnhancements(thought as any);
-
-      expect(enhancements.metrics).toBeDefined();
-      expect(enhancements.metrics!.componentCount).toBe(2);
-      expect(enhancements.metrics!.feedbackLoopCount).toBe(2);
-      expect(enhancements.metrics!.reinforcingLoops).toBe(1);
-      expect(enhancements.metrics!.balancingLoops).toBe(1);
-    });
-
-    it('should suggest identifying feedback loops when components but no loops', () => {
-      const thought = handler.createThought({
-        thought: 'Test thought',
-        thoughtNumber: 1,
-        totalThoughts: 5,
-        nextThoughtNeeded: true,
-        mode: 'systemsthinking',
-        components: [
-          { id: 'comp-1', name: 'A', type: 'stock', description: 'Test' },
-          { id: 'comp-2', name: 'B', type: 'flow', description: 'Test' },
-        ],
-      } as any, 'session-1');
-
-      const enhancements = handler.getEnhancements(thought as any);
-
-      expect(enhancements.suggestions!.some(s => s.includes('feedback loop'))).toBe(true);
     });
   });
 
