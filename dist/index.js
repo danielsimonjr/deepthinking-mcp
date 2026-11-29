@@ -6950,7 +6950,8 @@ var init_SynthesisHandler = __esm({
           assumptions: inputAny.assumptions || [],
           uncertainty: inputAny.uncertainty ?? 0.5,
           keyInsight: inputAny.keyInsight,
-          // The calculated coverage stays on the thought; no code under src reads it
+          // The coverage goes into the thought, so the JSON export and a stored session carry it.
+          // No code under src reads it.
           _sourceCoverage: sourceCoverage
         };
       }

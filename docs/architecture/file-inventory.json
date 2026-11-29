@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 543,
+    "totalFiles": 544,
     "byArea": {
       "docs": {
         "files": 2,
@@ -8,15 +8,15 @@
       },
       "src": {
         "files": 249,
-        "loc": 114095
+        "loc": 114096
       },
       "templates": {
         "files": 5,
         "loc": 692
       },
       "tests": {
-        "files": 271,
-        "loc": 102596
+        "files": 272,
+        "loc": 102659
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 235,
       "orphan": 14,
       "template": 5,
-      "test": 271,
+      "test": 272,
       "tool": 14,
       "config": 2
     }
@@ -653,7 +653,7 @@
     {
       "path": "src/modes/handlers/SynthesisHandler.ts",
       "area": "src",
-      "loc": 490,
+      "loc": 491,
       "disposition": "reachable"
     },
     {
@@ -2627,7 +2627,7 @@
     {
       "path": "tests/unit/modes/handlers/SynthesisHandler.test.ts",
       "area": "tests",
-      "loc": 322,
+      "loc": 321,
       "disposition": "test"
     },
     {
@@ -2688,6 +2688,12 @@
       "path": "tests/unit/modes/handlers/stochastic-engine-wiring.test.ts",
       "area": "tests",
       "loc": 205,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/modes/handlers/synthesis-source-coverage.test.ts",
+      "area": "tests",
+      "loc": 64,
       "disposition": "test"
     },
     {
