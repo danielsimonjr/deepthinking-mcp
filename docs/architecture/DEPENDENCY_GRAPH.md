@@ -2721,7 +2721,8 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../base.js` | `BaseThoughtSchema` | Import |
-| `../shared.js` | `ShannonStageEnum, IdSchema, TextSchema, IdArraySchema, TextArraySchema` | Import |
+| `../shared.js` | `ShannonStageEnum, IdSchema, TextSchema, IdArraySchema, TextArraySchema, LevelEnum` | Import |
+| `./mathematics.js` | `MathematicalModelSchema, TensorPropertiesSchema, PhysicalInterpretationSchema` | Import |
 | `../../../utils/sanitization.js` | `MAX_LENGTHS` | Import |
 
 **Exports:**
@@ -2784,7 +2785,7 @@ The codebase is organized into the following modules:
 | `../../../utils/sanitization.js` | `MAX_LENGTHS` | Import |
 
 **Exports:**
-- Constants: `MathSchema`
+- Constants: `MathematicalModelSchema`, `TensorPropertiesSchema`, `PhysicalInterpretationSchema`, `MathSchema`
 
 ---
 
@@ -4467,8 +4468,8 @@ graph TD
 |----------|-------|
 | Total TypeScript Files | 243 |
 | Total Modules | 14 |
-| Total Lines of Code | 111503 |
-| Total Exports | 1166 |
+| Total Lines of Code | 111696 |
+| Total Exports | 1169 |
 | Total Re-exports | 515 |
 | Total Classes | 142 |
 | Total Interfaces | 535 |

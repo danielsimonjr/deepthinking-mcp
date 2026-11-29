@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 539,
+    "totalFiles": 540,
     "byArea": {
       "docs": {
         "files": 2,
@@ -8,15 +8,15 @@
       },
       "src": {
         "files": 243,
-        "loc": 111503
+        "loc": 111696
       },
       "templates": {
         "files": 5,
         "loc": 692
       },
       "tests": {
-        "files": 273,
-        "loc": 100885
+        "files": 274,
+        "loc": 101099
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 231,
       "orphan": 12,
       "template": 5,
-      "test": 273,
+      "test": 274,
       "tool": 14,
       "config": 2
     }
@@ -881,7 +881,7 @@
     {
       "path": "src/tools/json-schemas.ts",
       "area": "src",
-      "loc": 2951,
+      "loc": 3076,
       "disposition": "reachable"
     },
     {
@@ -929,7 +929,7 @@
     {
       "path": "src/tools/schemas/modes/core.ts",
       "area": "src",
-      "loc": 105,
+      "loc": 173,
       "disposition": "reachable"
     },
     {
@@ -1812,6 +1812,12 @@
       "path": "tests/integration/session-workflow.test.ts",
       "area": "tests",
       "loc": 371,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/integration/standard-contract.test.ts",
+      "area": "tests",
+      "loc": 214,
       "disposition": "test"
     },
     {
