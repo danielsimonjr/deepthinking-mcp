@@ -444,6 +444,23 @@ export const deepthinking_standard_schema = {
 } as const;
 
 /**
+ * A cited source (mathematics `references` and `theorems[].references`).
+ */
+const referenceJson = {
+  type: "object",
+  properties: {
+    type: {
+      type: "string",
+      enum: ["paper", "book", "arxiv", "url", "theorem"],
+    },
+    citation: { type: "string" },
+    relevance: { type: "string" },
+    url: { type: "string" },
+  },
+  additionalProperties: false,
+} as const;
+
+/**
  * deepthinking_mathematics - Mathematics, Physics, and Computability modes
  * Phase 8: Added proof decomposition fields
  * Phase 14: Added computability mode
@@ -548,6 +565,50 @@ export const deepthinking_mathematics_schema = {
       traceAssumptions: {
         type: "boolean",
         description: "Whether to include assumption chain analysis",
+      },
+      theorems: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            name: { type: "string" },
+            statement: { type: "string" },
+            hypotheses: { type: "array", items: { type: "string" } },
+            conclusion: { type: "string" },
+            proof: { type: "string" },
+            references: { type: "array", items: referenceJson },
+          },
+          additionalProperties: false,
+        },
+        description:
+          "Theorems; a proof here feeds the proof advisory (mathematics)",
+      },
+      logicalForm: {
+        type: "object",
+        properties: {
+          premises: { type: "array", items: { type: "string" } },
+          conclusion: { type: "string" },
+          inferenceRule: { type: "string" },
+          rules: { type: "array", items: { type: "string" } },
+        },
+        additionalProperties: false,
+        description: "Premises, conclusion and inference rule (mathematics)",
+      },
+      references: {
+        type: "array",
+        items: referenceJson,
+        description: "Sources (mathematics)",
+      },
+      fieldTheoryContext: {
+        type: "object",
+        properties: {
+          fields: { type: "array", items: { type: "string" } },
+          interactions: { type: "array", items: { type: "string" } },
+          symmetryGroup: { type: "string" },
+          gaugeSymmetries: { type: "array", items: { type: "string" } },
+        },
+        additionalProperties: false,
+        description: "Fields, interactions and symmetry group (physics)",
       },
     },
     required: [...baseThoughtRequired],

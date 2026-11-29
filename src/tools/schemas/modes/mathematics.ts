@@ -13,6 +13,8 @@ import {
   IdSchema,
   TextSchema,
   IdArraySchema,
+  NameSchema,
+  TextArraySchema,
 } from "../shared.js";
 import { MAX_LENGTHS } from "../../../utils/sanitization.js";
 
@@ -40,6 +42,16 @@ export const PhysicalInterpretationSchema = z.object({
   quantity: IdSchema,
   units: IdSchema,
   conservationLaws: IdArraySchema,
+});
+
+/**
+ * A cited source of a theorem or a proof.
+ */
+const ReferenceSchema = z.object({
+  type: z.enum(["paper", "book", "arxiv", "url", "theorem"]).optional(),
+  citation: TextSchema.optional(),
+  relevance: TextSchema.optional(),
+  url: IdSchema.optional(),
 });
 
 /**
@@ -71,6 +83,44 @@ export const MathSchema = BaseThoughtSchema.extend({
   analysisDepth: z.enum(["shallow", "standard", "deep"]).optional(),
   includeConsistencyCheck: z.boolean().optional(),
   traceAssumptions: z.boolean().optional(),
+
+  // Fields the mathematics and physics handlers store as sent
+  theorems: z
+    .array(
+      z.object({
+        name: NameSchema.optional(),
+        statement: TextSchema.optional(),
+        hypotheses: TextArraySchema.optional(),
+        conclusion: TextSchema.optional(),
+        proof: TextSchema.optional(),
+        references: z
+          .array(ReferenceSchema)
+          .max(MAX_LENGTHS.NESTED_ARRAY_ITEMS)
+          .optional(),
+      }),
+    )
+    .max(MAX_LENGTHS.NESTED_ARRAY_ITEMS)
+    .optional(),
+  logicalForm: z
+    .object({
+      premises: TextArraySchema.optional(),
+      conclusion: TextSchema.optional(),
+      inferenceRule: IdSchema.optional(),
+      rules: IdArraySchema.optional(),
+    })
+    .optional(),
+  references: z
+    .array(ReferenceSchema)
+    .max(MAX_LENGTHS.NESTED_ARRAY_ITEMS)
+    .optional(),
+  fieldTheoryContext: z
+    .object({
+      fields: IdArraySchema.optional(),
+      interactions: IdArraySchema.optional(),
+      symmetryGroup: IdSchema.optional(),
+      gaugeSymmetries: IdArraySchema.optional(),
+    })
+    .optional(),
 });
 
 /**
