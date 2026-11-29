@@ -215,9 +215,36 @@ export function parseFile(filePath: string): ParsedFile {
 }
 
 /**
- * Extract file description from comments
+ * Return the head of a source file: the lines before its first statement.
+ * A leading shebang is dropped. Blank lines, line comments and block
+ * comments belong to the head.
  */
-export function extractDescription(content: string): string | null {
+function fileHeader(content: string): string {
+  const lines = content.split('\n');
+  let i = lines[0]?.startsWith('#!') ? 1 : 0;
+  const head: string[] = [];
+  let inBlock = false;
+  for (; i < lines.length; i++) {
+    const line = lines[i];
+    const t = line.trimStart();
+    if (inBlock || t.startsWith('/*')) {
+      inBlock = !line.includes('*/');
+    } else if (t !== '' && !t.startsWith('//')) {
+      break;
+    }
+    head.push(line);
+  }
+  return head.join('\n');
+}
+
+/**
+ * Extract the file description from the file comment.
+ *
+ * Only the comments before the first statement count. A doc comment on a
+ * later declaration describes that declaration, not the file.
+ */
+export function extractDescription(source: string): string | null {
+  const content = fileHeader(source);
   // Try to find JSDoc comment at the top
   const jsdocMatch = content.match(/\/\*\*\s*\n([^*]*(?:\*(?!\/)[^*]*)*)\*\//);
   if (jsdocMatch) {

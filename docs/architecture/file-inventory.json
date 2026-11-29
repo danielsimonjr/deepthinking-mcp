@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 541,
+    "totalFiles": 542,
     "byArea": {
       "docs": {
         "files": 2,
@@ -8,19 +8,19 @@
       },
       "src": {
         "files": 249,
-        "loc": 119453
+        "loc": 119457
       },
       "templates": {
         "files": 5,
         "loc": 758
       },
       "tests": {
-        "files": 269,
-        "loc": 110019
+        "files": 270,
+        "loc": 110050
       },
       "tools": {
         "files": 14,
-        "loc": 4599
+        "loc": 4626
       },
       "config": {
         "files": 2,
@@ -32,7 +32,7 @@
       "reachable": 237,
       "orphan": 12,
       "template": 5,
-      "test": 269,
+      "test": 270,
       "tool": 14,
       "config": 2
     }
@@ -365,7 +365,7 @@
     {
       "path": "src/index.ts",
       "area": "src",
-      "loc": 1057,
+      "loc": 1061,
       "disposition": "reachable"
     },
     {
@@ -2187,6 +2187,12 @@
       "disposition": "test"
     },
     {
+      "path": "tests/unit/dependency-graph/extract-description.test.ts",
+      "area": "tests",
+      "loc": 31,
+      "disposition": "test"
+    },
+    {
       "path": "tests/unit/errors.test.ts",
       "area": "tests",
       "loc": 137,
@@ -3263,7 +3269,7 @@
     {
       "path": "tools/create-dependency-graph/src/scanner.ts",
       "area": "tools",
-      "loc": 240,
+      "loc": 267,
       "disposition": "tool"
     },
     {

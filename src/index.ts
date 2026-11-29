@@ -1,5 +1,9 @@
 #!/usr/bin/env node
 
+/**
+ * DeepThinking MCP server entry point: tool registration and the stdio server.
+ */
+
 import {
   LATEST_PROTOCOL_VERSION,
   SUPPORTED_PROTOCOL_VERSIONS,
