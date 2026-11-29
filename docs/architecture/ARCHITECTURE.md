@@ -117,22 +117,18 @@ so those 12 guards' public behavior comes from the mode file while the other 20 
 behavior invisibly, and which copy actually wins depends on export order, not on which file a
 reader expects.
 
-**2. `escapeLatex` was implemented three times, and two copies were wrong.** *(Fixed.)* The
-copies in `tikz.ts` and `latex.ts` chained `.replace()` calls, so the braces each inserted for
-`\textbackslash{}` were re-escaped by its own later brace passes. Any backslash in a node label,
-edge label, title or metric typeset as `\{}` instead of `\` — Windows paths, LaTeX commands and
-escape sequences were all corrupted, in TikZ output and in every LaTeX export. `sanitization.ts`
-held the correct single-pass implementation. Both export paths now import it.
+**2. `escapeLatex` has one implementation.** `src/utils/sanitization.ts` holds a single-pass
+escape, and the TikZ (`tikz.ts`) and LaTeX (`latex.ts`) export paths both import it. The escape
+must be single-pass: chained `.replace()` calls re-escape the braces that `\textbackslash{}`
+inserts, so a backslash in a node label, edge label, title or metric typesets as `\{}`. Keep one
+implementation. A second copy can be wrong with no test that compares the two outputs.
 
-The lesson is worth keeping: duplication did not cause this bug, it **hid** it. Three
-implementations, two wrong, and no test comparing their output.
-
-**3. `ValidationError` named two unrelated things.** *(Fixed.)* A plain data interface in
-`ModeHandler.ts` and a throwable class in `utils/errors.ts`. TypeScript's type/value namespace
-split kept them from colliding at compile time, so `import { ValidationError }` silently resolved
-to whichever the source module meant. The interface is now `HandlerValidationError`; the class
-keeps the conventional name. (`ValidationIssue` was not available as a rename target —
-`src/types/session.ts:530` already defines it for a third shape.)
+**3. `HandlerValidationError` and `ValidationError` name different things.** The plain data
+interface in `ModeHandler.ts` is `HandlerValidationError`. The throwable class in
+`utils/errors.ts` keeps the conventional name `ValidationError`. TypeScript keeps types and values
+in separate namespaces, so one shared name would compile and `import { ValidationError }` would
+not show which of the two a module meant. (`ValidationIssue` is not available as a name:
+`src/types/session.ts:530` defines it for a third shape.)
 
 **4. Six files have no importer anywhere.** The barrels `src/cache/index.ts`,
 `src/export/index.ts`, `src/proof/index.ts`, `src/validation/index.ts`,

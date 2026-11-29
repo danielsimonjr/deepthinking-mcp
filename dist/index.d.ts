@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+/**
+ * DeepThinking MCP server entry point: tool registration and the stdio server.
+ */
 import { Server } from "@modelcontextprotocol/server";
 /**
  * The protocol revision this server actually implements.
