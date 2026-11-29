@@ -319,14 +319,8 @@ export interface CryptanalyticThought extends BaseThought {
   keyInsight?: string;
 }
 
-/**
- * Type guard for Cryptanalytic thoughts
- */
-export function isCryptanalyticThought(
-  thought: BaseThought,
-): thought is CryptanalyticThought {
-  return thought.mode === ThinkingMode.CRYPTANALYTIC;
-}
+/** Re-exported from core.ts, which holds the one definition. */
+export { isCryptanalyticThought } from "../core.js";
 
 /**
  * Convert likelihood ratio to decibans

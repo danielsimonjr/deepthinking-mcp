@@ -101,11 +101,5 @@ export interface TemporalRelation {
   formula?: string; // LaTeX formula for relationship dynamics
 }
 
-/**
- * Type guard for temporal thoughts
- */
-export function isTemporalThought(
-  thought: BaseThought,
-): thought is TemporalThought {
-  return thought.mode === "temporal";
-}
+/** Re-exported from core.ts, which holds the one definition. */
+export { isTemporalThought } from "../core.js";

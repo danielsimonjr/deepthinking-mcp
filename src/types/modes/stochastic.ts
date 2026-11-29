@@ -150,11 +150,5 @@ export interface SimulationStatistics {
   convergenceRate?: number;
 }
 
-/**
- * Type guard for Stochastic thoughts
- */
-export function isStochasticThought(
-  thought: BaseThought,
-): thought is StochasticThought {
-  return thought.mode === ThinkingMode.STOCHASTIC;
-}
+/** Re-exported from core.ts, which holds the one definition. */
+export { isStochasticThought } from "../core.js";

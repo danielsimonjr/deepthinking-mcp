@@ -54,11 +54,11 @@ format-specific exporters. See `DATAFLOW.md` for the full sequence.
 
 ## Circular Dependencies — the honest story
 
-`src/` has **95 circular dependencies, all type-only, and 0 runtime cycles**. That is safe —
+`src/` has **97 circular dependencies, all type-only, and 0 runtime cycles**. That is safe —
 type-only edges erase at compile time — but the claim rests on how the edges were classified,
 so it is worth knowing the shape before relying on it.
 
-**The shape.** `repo-tools query cycles` lists 95 simple cycles. They fall into three groups:
+**The shape.** `repo-tools query cycles` lists 97 simple cycles. They fall into three groups:
 
 - **32 two-file cycles.** `src/types/core.ts` imports from a `src/types/modes/<mode>.ts` file,
   and that file imports back from `core.ts`. For example, `core.ts <-> types/modes/sequential.ts`
@@ -164,10 +164,10 @@ counts differ for that reason.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalTypeScriptFiles | 538 | repo-tools map (whole repository) |
+| totalTypeScriptFiles | 539 | repo-tools map (whole repository) |
 | totalModules | 5 | repo-tools map (whole repository) |
 | runtimeCircularDeps | 0 | repo-tools map (whole repository) |
-| typeOnlyCircularDeps | 95 | repo-tools map (whole repository) |
+| typeOnlyCircularDeps | 97 | repo-tools map (whole repository) |
 | orphanedFiles | 12 | repo-tools map (whole repository) |
 | noImporterFileCount | 12 | repo-tools map (whole repository) |
 

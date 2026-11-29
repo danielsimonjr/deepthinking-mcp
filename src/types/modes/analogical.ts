@@ -92,12 +92,5 @@ export interface AnalogicalThought extends BaseThought {
   analogyStrength: number; // 0-1
 }
 
-/**
- * Check whether a thought is in analogical mode.
- * Returns true when the mode field is analogical.
- */
-export function isAnalogicalThought(
-  thought: BaseThought,
-): thought is AnalogicalThought {
-  return thought.mode === "analogical";
-}
+/** Re-exported from core.ts, which holds the one definition. */
+export { isAnalogicalThought } from "../core.js";

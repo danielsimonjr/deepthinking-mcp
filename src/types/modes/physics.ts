@@ -69,12 +69,5 @@ export interface PhysicsThought extends BaseThought {
   fieldTheoryContext?: FieldTheoryContext;
 }
 
-/**
- * Check whether a thought is in physics mode.
- * Returns true when the mode field is physics.
- */
-export function isPhysicsThought(
-  thought: BaseThought,
-): thought is PhysicsThought {
-  return thought.mode === "physics";
-}
+/** Re-exported from core.ts, which holds the one definition. */
+export { isPhysicsThought } from "../core.js";

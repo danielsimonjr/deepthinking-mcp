@@ -2,7 +2,7 @@
   "metadata": {
     "name": "deepthinking-mcp",
     "version": "10.0.2",
-    "lastUpdated": "2026-11-28",
+    "lastUpdated": "2026-11-29",
     "totalFiles": 249,
     "totalModules": 14,
     "totalExports": 1205
@@ -6378,8 +6378,7 @@
           {
             "file": "../../types/core.js",
             "imports": [
-              "ThinkingMode",
-              "BaseThought"
+              "ThinkingMode"
             ]
           },
           {
@@ -6414,6 +6413,16 @@
               "resolveMode",
               "unknownModeWarnings"
             ]
+          },
+          {
+            "file": "../../types/modes/custom.js",
+            "imports": [
+              "CustomField",
+              "CustomStage",
+              "CustomThought",
+              "CustomValidationRule"
+            ],
+            "typeOnly": true
           }
         ],
         "exports": [
@@ -6421,9 +6430,6 @@
         ],
         "classes": [
           "CustomHandler"
-        ],
-        "interfaces": [
-          "CustomThought"
         ]
       },
       "src/modes/handlers/DeductiveHandler.ts": {
@@ -12344,13 +12350,23 @@
               "BaseThought",
               "ThinkingMode"
             ]
+          },
+          {
+            "file": "../core.js",
+            "imports": [
+              "isAlgorithmicThought"
+            ],
+            "reExport": true
           }
         ],
         "exports": [
-          "COMMON_RECURRENCES",
           "isAlgorithmicThought",
+          "COMMON_RECURRENCES",
           "suggestDesignPattern",
           "applyMasterTheorem"
+        ],
+        "reExported": [
+          "isAlgorithmicThought"
         ],
         "interfaces": [
           "TimeComplexity",
@@ -12368,7 +12384,6 @@
           "AlgorithmicThought"
         ],
         "functions": [
-          "isAlgorithmicThought",
           "suggestDesignPattern",
           "applyMasterTheorem"
         ],
@@ -12387,9 +12402,19 @@
               "BaseThought",
               "ThinkingMode"
             ]
+          },
+          {
+            "file": "../core.js",
+            "imports": [
+              "isAnalogicalThought"
+            ],
+            "reExport": true
           }
         ],
         "exports": [
+          "isAnalogicalThought"
+        ],
+        "reExported": [
           "isAnalogicalThought"
         ],
         "interfaces": [
@@ -12401,9 +12426,6 @@
           "Insight",
           "Inference",
           "AnalogicalThought"
-        ],
-        "functions": [
-          "isAnalogicalThought"
         ]
       },
       "src/types/modes/analysis.ts": {
@@ -12417,9 +12439,19 @@
               "BaseThought",
               "ThinkingMode"
             ]
+          },
+          {
+            "file": "../core.js",
+            "imports": [
+              "isAnalysisThought"
+            ],
+            "reExport": true
           }
         ],
         "exports": [
+          "isAnalysisThought"
+        ],
+        "reExported": [
           "isAnalysisThought"
         ],
         "interfaces": [
@@ -12436,9 +12468,6 @@
           "DiscoursePattern",
           "QualitativeRigor",
           "AnalysisThought"
-        ],
-        "functions": [
-          "isAnalysisThought"
         ]
       },
       "src/types/modes/argumentation.ts": {
@@ -12452,9 +12481,19 @@
               "BaseThought",
               "ThinkingMode"
             ]
+          },
+          {
+            "file": "../core.js",
+            "imports": [
+              "isArgumentationThought"
+            ],
+            "reExport": true
           }
         ],
         "exports": [
+          "isArgumentationThought"
+        ],
+        "reExported": [
           "isArgumentationThought"
         ],
         "interfaces": [
@@ -12473,9 +12512,6 @@
           "AudienceConsideration",
           "LogicalFallacy",
           "ArgumentationThought"
-        ],
-        "functions": [
-          "isArgumentationThought"
         ]
       },
       "src/types/modes/bayesian.ts": {
@@ -12489,9 +12525,19 @@
               "BaseThought",
               "ThinkingMode"
             ]
+          },
+          {
+            "file": "../core.js",
+            "imports": [
+              "isBayesianThought"
+            ],
+            "reExport": true
           }
         ],
         "exports": [
+          "isBayesianThought"
+        ],
+        "reExported": [
           "isBayesianThought"
         ],
         "interfaces": [
@@ -12502,9 +12548,6 @@
           "PosteriorProbability",
           "SensitivityAnalysis",
           "BayesianThought"
-        ],
-        "functions": [
-          "isBayesianThought"
         ]
       },
       "src/types/modes/causal.ts": {
@@ -12518,9 +12561,19 @@
               "BaseThought",
               "ThinkingMode"
             ]
+          },
+          {
+            "file": "../core.js",
+            "imports": [
+              "isCausalThought"
+            ],
+            "reExport": true
           }
         ],
         "exports": [
+          "isCausalThought"
+        ],
+        "reExported": [
           "isCausalThought"
         ],
         "interfaces": [
@@ -12532,9 +12585,6 @@
           "Confounder",
           "CounterfactualScenario",
           "CausalThought"
-        ],
-        "functions": [
-          "isCausalThought"
         ]
       },
       "src/types/modes/computability.ts": {
@@ -12548,6 +12598,13 @@
               "BaseThought",
               "ThinkingMode"
             ]
+          },
+          {
+            "file": "../core.js",
+            "imports": [
+              "isComputabilityThought"
+            ],
+            "reExport": true
           }
         ],
         "exports": [
@@ -12555,6 +12612,9 @@
           "createSimpleMachine",
           "reductionPreservesDecidability",
           "isPolynomialReduction"
+        ],
+        "reExported": [
+          "isComputabilityThought"
         ],
         "interfaces": [
           "TuringTransition",
@@ -12570,7 +12630,6 @@
           "ComputabilityThought"
         ],
         "functions": [
-          "isComputabilityThought",
           "createSimpleMachine",
           "reductionPreservesDecidability",
           "isPolynomialReduction"
@@ -12587,9 +12646,19 @@
               "BaseThought",
               "ThinkingMode"
             ]
+          },
+          {
+            "file": "../core.js",
+            "imports": [
+              "isConstraintThought"
+            ],
+            "reExport": true
           }
         ],
         "exports": [
+          "isConstraintThought"
+        ],
+        "reExported": [
           "isConstraintThought"
         ],
         "interfaces": [
@@ -12599,9 +12668,6 @@
           "Arc",
           "AssignmentHistoryEntry",
           "Assignment"
-        ],
-        "functions": [
-          "isConstraintThought"
         ]
       },
       "src/types/modes/counterfactual.ts": {
@@ -12615,9 +12681,19 @@
               "BaseThought",
               "ThinkingMode"
             ]
+          },
+          {
+            "file": "../core.js",
+            "imports": [
+              "isCounterfactualThought"
+            ],
+            "reExport": true
           }
         ],
         "exports": [
+          "isCounterfactualThought"
+        ],
+        "reExported": [
           "isCounterfactualThought"
         ],
         "interfaces": [
@@ -12629,9 +12705,6 @@
           "InterventionPoint",
           "CausalChain",
           "CounterfactualThought"
-        ],
-        "functions": [
-          "isCounterfactualThought"
         ]
       },
       "src/types/modes/critique.ts": {
@@ -12645,9 +12718,19 @@
               "BaseThought",
               "ThinkingMode"
             ]
+          },
+          {
+            "file": "../core.js",
+            "imports": [
+              "isCritiqueThought"
+            ],
+            "reExport": true
           }
         ],
         "exports": [
+          "isCritiqueThought"
+        ],
+        "reExported": [
           "isCritiqueThought"
         ],
         "interfaces": [
@@ -12668,9 +12751,6 @@
           "ImprovementSuggestion",
           "CritiqueVerdict",
           "CritiqueThought"
-        ],
-        "functions": [
-          "isCritiqueThought"
         ]
       },
       "src/types/modes/cryptanalytic.ts": {
@@ -12684,18 +12764,28 @@
               "BaseThought",
               "ThinkingMode"
             ]
+          },
+          {
+            "file": "../core.js",
+            "imports": [
+              "isCryptanalyticThought"
+            ],
+            "reExport": true
           }
         ],
         "exports": [
+          "isCryptanalyticThought",
           "LANGUAGE_IC",
           "ENGLISH_FREQUENCIES",
-          "isCryptanalyticThought",
           "toDecibans",
           "fromDecibans",
           "decibansToOdds",
           "decibansToProbability",
           "accumulateEvidence",
           "calculateIndexOfCoincidence"
+        ],
+        "reExported": [
+          "isCryptanalyticThought"
         ],
         "interfaces": [
           "DecibanEvidence",
@@ -12709,7 +12799,6 @@
           "CryptanalyticThought"
         ],
         "functions": [
-          "isCryptanalyticThought",
           "toDecibans",
           "fromDecibans",
           "decibansToOdds",
@@ -12733,9 +12822,19 @@
               "BaseThought",
               "ThinkingMode"
             ]
+          },
+          {
+            "file": "../core.js",
+            "imports": [
+              "isCustomThought"
+            ],
+            "reExport": true
           }
         ],
         "exports": [
+          "isCustomThought"
+        ],
+        "reExported": [
           "isCustomThought"
         ],
         "interfaces": [
@@ -12743,9 +12842,6 @@
           "CustomField",
           "CustomStage",
           "CustomValidationRule"
-        ],
-        "functions": [
-          "isCustomThought"
         ]
       },
       "src/types/modes/engineering.ts": {
@@ -12759,9 +12855,19 @@
               "ThinkingMode",
               "BaseThought"
             ]
+          },
+          {
+            "file": "../core.js",
+            "imports": [
+              "isEngineeringThought"
+            ],
+            "reExport": true
           }
         ],
         "exports": [
+          "isEngineeringThought"
+        ],
+        "reExported": [
           "isEngineeringThought"
         ],
         "interfaces": [
@@ -12777,9 +12883,6 @@
           "DesignDecision",
           "DesignDecisionLog",
           "EngineeringThought"
-        ],
-        "functions": [
-          "isEngineeringThought"
         ]
       },
       "src/types/modes/evidential.ts": {
@@ -12793,9 +12896,19 @@
               "BaseThought",
               "ThinkingMode"
             ]
+          },
+          {
+            "file": "../core.js",
+            "imports": [
+              "isEvidentialThought"
+            ],
+            "reExport": true
           }
         ],
         "exports": [
+          "isEvidentialThought"
+        ],
+        "reExported": [
           "isEvidentialThought"
         ],
         "interfaces": [
@@ -12808,9 +12921,6 @@
           "PlausibilityAssignment",
           "Decision",
           "Alternative"
-        ],
-        "functions": [
-          "isEvidentialThought"
         ]
       },
       "src/types/modes/firstprinciples.ts": {
@@ -12824,9 +12934,19 @@
               "BaseThought",
               "ThinkingMode"
             ]
+          },
+          {
+            "file": "../core.js",
+            "imports": [
+              "isFirstPrinciplesThought"
+            ],
+            "reExport": true
           }
         ],
         "exports": [
+          "isFirstPrinciplesThought"
+        ],
+        "reExported": [
           "isFirstPrinciplesThought"
         ],
         "interfaces": [
@@ -12834,9 +12954,6 @@
           "FoundationalPrinciple",
           "DerivationStep",
           "Conclusion"
-        ],
-        "functions": [
-          "isFirstPrinciplesThought"
         ]
       },
       "src/types/modes/formallogic.ts": {
@@ -12850,9 +12967,19 @@
               "BaseThought",
               "ThinkingMode"
             ]
+          },
+          {
+            "file": "../core.js",
+            "imports": [
+              "isFormalLogicThought"
+            ],
+            "reExport": true
           }
         ],
         "exports": [
+          "isFormalLogicThought"
+        ],
+        "reExported": [
           "isFormalLogicThought"
         ],
         "interfaces": [
@@ -12870,9 +12997,6 @@
           "Contradiction",
           "LogicalEquivalence",
           "NormalForm"
-        ],
-        "functions": [
-          "isFormalLogicThought"
         ]
       },
       "src/types/modes/gametheory.ts": {
@@ -12886,6 +13010,13 @@
               "BaseThought",
               "ThinkingMode"
             ]
+          },
+          {
+            "file": "../core.js",
+            "imports": [
+              "isGameTheoryThought"
+            ],
+            "reExport": true
           }
         ],
         "exports": [
@@ -12893,6 +13024,9 @@
           "createCharacteristicFunction",
           "checkSuperadditivity",
           "calculateShapleyValue"
+        ],
+        "reExported": [
+          "isGameTheoryThought"
         ],
         "interfaces": [
           "GameTheoryThought",
@@ -12915,7 +13049,6 @@
           "ShapleyValueDetails"
         ],
         "functions": [
-          "isGameTheoryThought",
           "createCharacteristicFunction",
           "checkSuperadditivity",
           "calculateShapleyValue"
@@ -12932,9 +13065,19 @@
               "BaseThought",
               "ThinkingMode"
             ]
+          },
+          {
+            "file": "../core.js",
+            "imports": [
+              "isHistoricalThought"
+            ],
+            "reExport": true
           }
         ],
         "exports": [
+          "isHistoricalThought"
+        ],
+        "reExported": [
           "isHistoricalThought"
         ],
         "interfaces": [
@@ -12952,9 +13095,6 @@
           "HistoricalInterpretation",
           "HistoricalMethodology",
           "HistoricalThought"
-        ],
-        "functions": [
-          "isHistoricalThought"
         ]
       },
       "src/types/modes/hybrid.ts": {
@@ -12970,19 +13110,38 @@
               "ShannonStage",
               "ExtendedThoughtType"
             ]
+          },
+          {
+            "file": "./mathematics.js",
+            "imports": [
+              "MathematicalModel"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "./physics.js",
+            "imports": [
+              "PhysicalInterpretation",
+              "TensorProperties"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../core.js",
+            "imports": [
+              "isHybridThought"
+            ],
+            "reExport": true
           }
         ],
         "exports": [
           "isHybridThought"
         ],
-        "interfaces": [
-          "MathematicalModel",
-          "TensorProperties",
-          "PhysicalInterpretation",
-          "HybridThought"
-        ],
-        "functions": [
+        "reExported": [
           "isHybridThought"
+        ],
+        "interfaces": [
+          "HybridThought"
         ]
       },
       "src/types/modes/mathematics.ts": {
@@ -12996,9 +13155,19 @@
               "BaseThought",
               "ThinkingMode"
             ]
+          },
+          {
+            "file": "../core.js",
+            "imports": [
+              "isMathematicsThought"
+            ],
+            "reExport": true
           }
         ],
         "exports": [
+          "isMathematicsThought"
+        ],
+        "reExported": [
           "isMathematicsThought"
         ],
         "interfaces": [
@@ -13020,9 +13189,6 @@
           "Reference",
           "LogicalForm",
           "MathematicsThought"
-        ],
-        "functions": [
-          "isMathematicsThought"
         ]
       },
       "src/types/modes/metareasoning.ts": {
@@ -13036,9 +13202,19 @@
               "BaseThought",
               "ThinkingMode"
             ]
+          },
+          {
+            "file": "../core.js",
+            "imports": [
+              "isMetaReasoningThought"
+            ],
+            "reExport": true
           }
         ],
         "exports": [
+          "isMetaReasoningThought"
+        ],
+        "reExported": [
           "isMetaReasoningThought"
         ],
         "interfaces": [
@@ -13050,9 +13226,6 @@
           "QualityMetrics",
           "SessionContext",
           "MetaReasoningThought"
-        ],
-        "functions": [
-          "isMetaReasoningThought"
         ]
       },
       "src/types/modes/modal.ts": {
@@ -13066,9 +13239,19 @@
               "BaseThought",
               "ThinkingMode"
             ]
+          },
+          {
+            "file": "../core.js",
+            "imports": [
+              "isModalThought"
+            ],
+            "reExport": true
           }
         ],
         "exports": [
+          "isModalThought"
+        ],
+        "reExported": [
           "isModalThought"
         ],
         "interfaces": [
@@ -13078,9 +13261,6 @@
           "AccessibilityRelation",
           "ModalProposition",
           "KripkeFrame"
-        ],
-        "functions": [
-          "isModalThought"
         ]
       },
       "src/types/modes/optimization.ts": {
@@ -13094,9 +13274,19 @@
               "BaseThought",
               "ThinkingMode"
             ]
+          },
+          {
+            "file": "../core.js",
+            "imports": [
+              "isOptimizationThought"
+            ],
+            "reExport": true
           }
         ],
         "exports": [
+          "isOptimizationThought"
+        ],
+        "reExported": [
           "isOptimizationThought"
         ],
         "interfaces": [
@@ -13112,9 +13302,6 @@
           "ParameterSensitivity",
           "ConstraintRelaxation",
           "TradeoffAnalysis"
-        ],
-        "functions": [
-          "isOptimizationThought"
         ]
       },
       "src/types/modes/physics.ts": {
@@ -13128,9 +13315,19 @@
               "BaseThought",
               "ThinkingMode"
             ]
+          },
+          {
+            "file": "../core.js",
+            "imports": [
+              "isPhysicsThought"
+            ],
+            "reExport": true
           }
         ],
         "exports": [
+          "isPhysicsThought"
+        ],
+        "reExported": [
           "isPhysicsThought"
         ],
         "interfaces": [
@@ -13138,9 +13335,6 @@
           "PhysicalInterpretation",
           "FieldTheoryContext",
           "PhysicsThought"
-        ],
-        "functions": [
-          "isPhysicsThought"
         ]
       },
       "src/types/modes/recommendations.ts": {
@@ -13178,9 +13372,19 @@
               "BaseThought",
               "ThinkingMode"
             ]
+          },
+          {
+            "file": "../core.js",
+            "imports": [
+              "isRecursiveThought"
+            ],
+            "reExport": true
           }
         ],
         "exports": [
+          "isRecursiveThought"
+        ],
+        "reExported": [
           "isRecursiveThought"
         ],
         "interfaces": [
@@ -13190,9 +13394,6 @@
           "RecurrenceRelation",
           "RecursiveCall",
           "MemoizationState"
-        ],
-        "functions": [
-          "isRecursiveThought"
         ]
       },
       "src/types/modes/scientificmethod.ts": {
@@ -13206,9 +13407,19 @@
               "BaseThought",
               "ThinkingMode"
             ]
+          },
+          {
+            "file": "../core.js",
+            "imports": [
+              "isScientificMethodThought"
+            ],
+            "reExport": true
           }
         ],
         "exports": [
+          "isScientificMethodThought"
+        ],
+        "reExported": [
           "isScientificMethodThought"
         ],
         "interfaces": [
@@ -13223,9 +13434,6 @@
           "StatisticalAnalysis",
           "StatisticalTest",
           "ScientificConclusion"
-        ],
-        "functions": [
-          "isScientificMethodThought"
         ]
       },
       "src/types/modes/sequential.ts": {
@@ -13239,16 +13447,23 @@
               "BaseThought",
               "ThinkingMode"
             ]
+          },
+          {
+            "file": "../core.js",
+            "imports": [
+              "isSequentialThought"
+            ],
+            "reExport": true
           }
         ],
         "exports": [
           "isSequentialThought"
         ],
+        "reExported": [
+          "isSequentialThought"
+        ],
         "interfaces": [
           "SequentialThought"
-        ],
-        "functions": [
-          "isSequentialThought"
         ]
       },
       "src/types/modes/shannon.ts": {
@@ -13263,17 +13478,24 @@
               "ThinkingMode",
               "ShannonStage"
             ]
+          },
+          {
+            "file": "../core.js",
+            "imports": [
+              "isShannonThought"
+            ],
+            "reExport": true
           }
         ],
         "exports": [
           "ShannonStage",
           "isShannonThought"
         ],
+        "reExported": [
+          "isShannonThought"
+        ],
         "interfaces": [
           "ShannonThought"
-        ],
-        "functions": [
-          "isShannonThought"
         ]
       },
       "src/types/modes/stochastic.ts": {
@@ -13287,9 +13509,19 @@
               "BaseThought",
               "ThinkingMode"
             ]
+          },
+          {
+            "file": "../core.js",
+            "imports": [
+              "isStochasticThought"
+            ],
+            "reExport": true
           }
         ],
         "exports": [
+          "isStochasticThought"
+        ],
+        "reExported": [
           "isStochasticThought"
         ],
         "interfaces": [
@@ -13300,9 +13532,6 @@
           "RandomVariable",
           "SimulationResult",
           "SimulationStatistics"
-        ],
-        "functions": [
-          "isStochasticThought"
         ]
       },
       "src/types/modes/synthesis.ts": {
@@ -13316,9 +13545,19 @@
               "BaseThought",
               "ThinkingMode"
             ]
+          },
+          {
+            "file": "../core.js",
+            "imports": [
+              "isSynthesisThought"
+            ],
+            "reExport": true
           }
         ],
         "exports": [
+          "isSynthesisThought"
+        ],
+        "reExported": [
           "isSynthesisThought"
         ],
         "interfaces": [
@@ -13335,9 +13574,6 @@
           "SynthesisConclusion",
           "ReviewMetadata",
           "SynthesisThought"
-        ],
-        "functions": [
-          "isSynthesisThought"
         ]
       },
       "src/types/modes/systemsthinking.ts": {
@@ -13351,9 +13587,19 @@
               "BaseThought",
               "ThinkingMode"
             ]
+          },
+          {
+            "file": "../core.js",
+            "imports": [
+              "isSystemsThinkingThought"
+            ],
+            "reExport": true
           }
         ],
         "exports": [
+          "isSystemsThinkingThought"
+        ],
+        "reExported": [
           "isSystemsThinkingThought"
         ],
         "interfaces": [
@@ -13366,9 +13612,6 @@
           "EmergentBehavior",
           "StockFlow",
           "SystemDelay"
-        ],
-        "functions": [
-          "isSystemsThinkingThought"
         ]
       },
       "src/types/modes/temporal.ts": {
@@ -13382,9 +13625,19 @@
               "BaseThought",
               "ThinkingMode"
             ]
+          },
+          {
+            "file": "../core.js",
+            "imports": [
+              "isTemporalThought"
+            ],
+            "reExport": true
           }
         ],
         "exports": [
+          "isTemporalThought"
+        ],
+        "reExported": [
           "isTemporalThought"
         ],
         "interfaces": [
@@ -13394,9 +13647,6 @@
           "TimeInterval",
           "TemporalConstraint",
           "TemporalRelation"
-        ],
-        "functions": [
-          "isTemporalThought"
         ]
       },
       "src/types/session.ts": {
@@ -16602,19 +16852,19 @@
   "statistics": {
     "totalTypeScriptFiles": 249,
     "totalModules": 14,
-    "totalLinesOfCode": 119789,
+    "totalLinesOfCode": 119491,
     "totalExports": 1205,
     "totalClasses": 143,
-    "totalInterfaces": 564,
-    "totalFunctions": 451,
-    "totalTypeGuards": 87,
+    "totalInterfaces": 560,
+    "totalFunctions": 419,
+    "totalTypeGuards": 55,
     "totalEnums": 3,
     "totalConstants": 135,
-    "totalReExports": 487,
-    "totalTypeOnlyImports": 340,
+    "totalReExports": 519,
+    "totalTypeOnlyImports": 343,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 58,
     "unusedFilesCount": 12,
-    "unusedExportsCount": 479
+    "unusedExportsCount": 452
   }
 }

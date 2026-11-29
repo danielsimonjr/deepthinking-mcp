@@ -29,12 +29,5 @@ export interface SequentialThought extends BaseThought {
   needsMoreThoughts?: boolean; // Whether more iteration is needed
 }
 
-/**
- * Check whether a thought is in sequential mode.
- * Returns true when the mode field is sequential.
- */
-export function isSequentialThought(
-  thought: BaseThought,
-): thought is SequentialThought {
-  return thought.mode === "sequential";
-}
+/** Re-exported from core.ts, which holds the one definition. */
+export { isSequentialThought } from "../core.js";

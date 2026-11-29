@@ -86,12 +86,5 @@ export interface CounterfactualThought extends BaseThought {
   causalChains?: CausalChain[];
 }
 
-/**
- * Check whether a thought is in counterfactual mode.
- * Returns true when the mode field is counterfactual.
- */
-export function isCounterfactualThought(
-  thought: BaseThought,
-): thought is CounterfactualThought {
-  return thought.mode === "counterfactual";
-}
+/** Re-exported from core.ts, which holds the one definition. */
+export { isCounterfactualThought } from "../core.js";

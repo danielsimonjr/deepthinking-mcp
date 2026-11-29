@@ -33,6 +33,9 @@ var init_esm_shims = __esm({
 function isFullyImplemented(mode) {
   return FULLY_IMPLEMENTED_MODES.includes(mode);
 }
+function isComputabilityThought(thought) {
+  return thought.mode === "computability" /* COMPUTABILITY */;
+}
 function isAlgorithmicThought(thought) {
   return thought.mode === "algorithmic" /* ALGORITHMIC */;
 }
@@ -65,6 +68,15 @@ function isSystemsThinkingThought(thought) {
 }
 function isScientificMethodThought(thought) {
   return thought.mode === "scientificmethod" /* SCIENTIFICMETHOD */;
+}
+function isSynthesisThought(thought) {
+  return thought.mode === "synthesis" /* SYNTHESIS */;
+}
+function isArgumentationThought(thought) {
+  return thought.mode === "argumentation" /* ARGUMENTATION */;
+}
+function isAnalysisThought(thought) {
+  return thought.mode === "analysis" /* ANALYSIS */;
 }
 var ThinkingMode, FULLY_IMPLEMENTED_MODES;
 var init_core = __esm({
@@ -1922,12 +1934,10 @@ var init_recommendations = __esm({
 });
 
 // src/types/modes/computability.ts
-function isComputabilityThought(thought) {
-  return thought.mode === "computability" /* COMPUTABILITY */;
-}
 var init_computability = __esm({
   "src/types/modes/computability.ts"() {
     init_esm_shims();
+    init_core();
   }
 });
 
@@ -1950,32 +1960,26 @@ var init_cryptanalytic = __esm({
 });
 
 // src/types/modes/synthesis.ts
-function isSynthesisThought(thought) {
-  return thought.mode === "synthesis";
-}
 var init_synthesis = __esm({
   "src/types/modes/synthesis.ts"() {
     init_esm_shims();
+    init_core();
   }
 });
 
 // src/types/modes/argumentation.ts
-function isArgumentationThought(thought) {
-  return thought.mode === "argumentation";
-}
 var init_argumentation = __esm({
   "src/types/modes/argumentation.ts"() {
     init_esm_shims();
+    init_core();
   }
 });
 
 // src/types/modes/analysis.ts
-function isAnalysisThought(thought) {
-  return thought.mode === "analysis";
-}
 var init_analysis = __esm({
   "src/types/modes/analysis.ts"() {
     init_esm_shims();
+    init_core();
   }
 });
 

@@ -88,12 +88,5 @@ export interface CausalThought extends BaseThought {
   confounders?: Confounder[];
 }
 
-/**
- * Check whether a thought is in causal mode.
- * Returns true when the mode field is causal.
- */
-export function isCausalThought(
-  thought: BaseThought,
-): thought is CausalThought {
-  return thought.mode === "causal";
-}
+/** Re-exported from core.ts, which holds the one definition. */
+export { isCausalThought } from "../core.js";

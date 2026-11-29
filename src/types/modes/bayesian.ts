@@ -73,12 +73,5 @@ export interface BayesianThought extends BaseThought {
   sensitivity?: SensitivityAnalysis;
 }
 
-/**
- * Check whether a thought is in Bayesian mode.
- * Returns true when the mode field is bayesian.
- */
-export function isBayesianThought(
-  thought: BaseThought,
-): thought is BayesianThought {
-  return thought.mode === "bayesian";
-}
+/** Re-exported from core.ts, which holds the one definition. */
+export { isBayesianThought } from "../core.js";

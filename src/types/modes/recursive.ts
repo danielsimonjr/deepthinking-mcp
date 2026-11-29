@@ -121,11 +121,5 @@ export interface MemoizationState {
   cacheSize: number;
 }
 
-/**
- * Type guard for Recursive thoughts
- */
-export function isRecursiveThought(
-  thought: BaseThought,
-): thought is RecursiveThought {
-  return thought.mode === ThinkingMode.RECURSIVE;
-}
+/** Re-exported from core.ts, which holds the one definition. */
+export { isRecursiveThought } from "../core.js";

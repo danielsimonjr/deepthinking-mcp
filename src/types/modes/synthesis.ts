@@ -274,11 +274,5 @@ export interface SynthesisThought extends BaseThought {
 
 // ===== TYPE GUARD =====
 
-/**
- * Type guard for SynthesisThought
- */
-export function isSynthesisThought(
-  thought: BaseThought,
-): thought is SynthesisThought {
-  return thought.mode === "synthesis";
-}
+/** Re-exported from core.ts, which holds the one definition. */
+export { isSynthesisThought } from "../core.js";

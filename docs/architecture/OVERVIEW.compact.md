@@ -12,7 +12,7 @@ export. ESM, Node >=20, stdio transport. Entry point: `src/index.ts`. Publishes 
 | LOC, whole repo / `src/` only | 235,725 / 119,090 |
 | Exports, whole repo / `src/` only | 2,185 / 1,205 (487 re-exports) |
 | Runtime circular deps | 0 |
-| Type-only circular deps | 95 |
+| Type-only circular deps | 97 |
 | Files with no static importer | 12 (6 barrels, 5 templates, 1 launcher script) |
 | Duplicate symbol names | 64 (32 guard pairs, 4 identical type declarations) |
 | Reasoning modes | 34, plus `custom` |
@@ -73,6 +73,6 @@ counts differ for that reason.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalTypeScriptFiles | 538 | repo-tools map (whole repository) |
-| typeOnlyCircularDeps | 95 | repo-tools map (whole repository) |
+| totalTypeScriptFiles | 539 | repo-tools map (whole repository) |
+| typeOnlyCircularDeps | 97 | repo-tools map (whole repository) |
 | runtimeCircularDeps | 0 | repo-tools map (whole repository) |

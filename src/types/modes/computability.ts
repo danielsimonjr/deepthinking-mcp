@@ -333,14 +333,8 @@ export interface ComputabilityThought extends BaseThought {
   keyInsight?: string;
 }
 
-/**
- * Type guard for Computability thoughts
- */
-export function isComputabilityThought(
-  thought: BaseThought,
-): thought is ComputabilityThought {
-  return thought.mode === ThinkingMode.COMPUTABILITY;
-}
+/** Re-exported from core.ts, which holds the one definition. */
+export { isComputabilityThought } from "../core.js";
 
 /**
  * Helper: Create a simple Turing machine

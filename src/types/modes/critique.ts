@@ -328,11 +328,5 @@ export interface CritiqueThought extends BaseThought {
 
 // ===== TYPE GUARD =====
 
-/**
- * Type guard for CritiqueThought
- */
-export function isCritiqueThought(
-  thought: BaseThought,
-): thought is CritiqueThought {
-  return thought.mode === "critique";
-}
+/** Re-exported from core.ts, which holds the one definition. */
+export { isCritiqueThought } from "../core.js";

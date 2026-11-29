@@ -276,11 +276,5 @@ export interface ArgumentationThought extends BaseThought {
 
 // ===== TYPE GUARD =====
 
-/**
- * Type guard for ArgumentationThought
- */
-export function isArgumentationThought(
-  thought: BaseThought,
-): thought is ArgumentationThought {
-  return thought.mode === "argumentation";
-}
+/** Re-exported from core.ts, which holds the one definition. */
+export { isArgumentationThought } from "../core.js";

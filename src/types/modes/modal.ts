@@ -158,9 +158,5 @@ export type KripkeProperty =
   | "serial"
   | "convergent";
 
-/**
- * Type guard for Modal thoughts
- */
-export function isModalThought(thought: BaseThought): thought is ModalThought {
-  return thought.mode === ThinkingMode.MODAL;
-}
+/** Re-exported from core.ts, which holds the one definition. */
+export { isModalThought } from "../core.js";

@@ -63,11 +63,5 @@ export interface Conclusion {
   latex?: string; // LaTeX representation for mathematical conclusions
 }
 
-/**
- * Type guard for First-Principles thoughts
- */
-export function isFirstPrinciplesThought(
-  thought: BaseThought,
-): thought is FirstPrinciplesThought {
-  return thought.mode === "firstprinciples";
-}
+/** Re-exported from core.ts, which holds the one definition. */
+export { isFirstPrinciplesThought } from "../core.js";

@@ -712,14 +712,8 @@ export interface AlgorithmicThought extends BaseThought {
   };
 }
 
-/**
- * Type guard for Algorithmic thoughts
- */
-export function isAlgorithmicThought(
-  thought: BaseThought,
-): thought is AlgorithmicThought {
-  return thought.mode === ThinkingMode.ALGORITHMIC;
-}
+/** Re-exported from core.ts, which holds the one definition. */
+export { isAlgorithmicThought } from "../core.js";
 
 /**
  * Helper: Determine design pattern from problem characteristics

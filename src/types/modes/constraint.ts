@@ -162,11 +162,5 @@ export interface Assignment {
   violatedConstraints: string[];
 }
 
-/**
- * Type guard for Constraint thoughts
- */
-export function isConstraintThought(
-  thought: BaseThought,
-): thought is ConstraintThought {
-  return thought.mode === ThinkingMode.CONSTRAINT;
-}
+/** Re-exported from core.ts, which holds the one definition. */
+export { isConstraintThought } from "../core.js";

@@ -1,7 +1,7 @@
 metadata:
   name: deepthinking-mcp
   version: 10.0.2
-  lastUpdated: '2026-11-28'
+  lastUpdated: '2026-11-29'
   totalFiles: 249
   totalModules: 14
   totalExports: 1205
@@ -4403,7 +4403,6 @@ modules:
         - file: ../../types/core.js
           imports:
             - ThinkingMode
-            - BaseThought
         - file: ../../tools/thinking.js
           imports:
             - ThinkingToolInput
@@ -4425,12 +4424,17 @@ modules:
           imports:
             - resolveMode
             - unknownModeWarnings
+        - file: ../../types/modes/custom.js
+          imports:
+            - CustomField
+            - CustomStage
+            - CustomThought
+            - CustomValidationRule
+          typeOnly: true
       exports:
         - CustomHandler
       classes:
         - CustomHandler
-      interfaces:
-        - CustomThought
     src/modes/handlers/DeductiveHandler.ts:
       description: DeductiveHandler - Phase 10 Sprint 3 (v8.4.0)
       externalDependencies: []
@@ -8618,11 +8622,17 @@ modules:
           imports:
             - BaseThought
             - ThinkingMode
+        - file: ../core.js
+          imports:
+            - isAlgorithmicThought
+          reExport: true
       exports:
-        - COMMON_RECURRENCES
         - isAlgorithmicThought
+        - COMMON_RECURRENCES
         - suggestDesignPattern
         - applyMasterTheorem
+      reExported:
+        - isAlgorithmicThought
       interfaces:
         - TimeComplexity
         - SpaceComplexity
@@ -8638,7 +8648,6 @@ modules:
         - AlgorithmComparison
         - AlgorithmicThought
       functions:
-        - isAlgorithmicThought
         - suggestDesignPattern
         - applyMasterTheorem
       constants:
@@ -8652,7 +8661,13 @@ modules:
           imports:
             - BaseThought
             - ThinkingMode
+        - file: ../core.js
+          imports:
+            - isAnalogicalThought
+          reExport: true
       exports:
+        - isAnalogicalThought
+      reExported:
         - isAnalogicalThought
       interfaces:
         - Entity
@@ -8663,8 +8678,6 @@ modules:
         - Insight
         - Inference
         - AnalogicalThought
-      functions:
-        - isAnalogicalThought
     src/types/modes/analysis.ts:
       description: Analysis Mode - Type Definitions (Phase 13 v7.4.0)
       externalDependencies: []
@@ -8674,7 +8687,13 @@ modules:
           imports:
             - BaseThought
             - ThinkingMode
+        - file: ../core.js
+          imports:
+            - isAnalysisThought
+          reExport: true
       exports:
+        - isAnalysisThought
+      reExported:
         - isAnalysisThought
       interfaces:
         - DataSource
@@ -8690,8 +8709,6 @@ modules:
         - DiscoursePattern
         - QualitativeRigor
         - AnalysisThought
-      functions:
-        - isAnalysisThought
     src/types/modes/argumentation.ts:
       description: Argumentation Mode - Type Definitions (Phase 13 v7.4.0)
       externalDependencies: []
@@ -8701,7 +8718,13 @@ modules:
           imports:
             - BaseThought
             - ThinkingMode
+        - file: ../core.js
+          imports:
+            - isArgumentationThought
+          reExport: true
       exports:
+        - isArgumentationThought
+      reExported:
         - isArgumentationThought
       interfaces:
         - Claim
@@ -8719,8 +8742,6 @@ modules:
         - AudienceConsideration
         - LogicalFallacy
         - ArgumentationThought
-      functions:
-        - isArgumentationThought
     src/types/modes/bayesian.ts:
       description: Bayesian Reasoning Mode - Type Definitions
       externalDependencies: []
@@ -8730,7 +8751,13 @@ modules:
           imports:
             - BaseThought
             - ThinkingMode
+        - file: ../core.js
+          imports:
+            - isBayesianThought
+          reExport: true
       exports:
+        - isBayesianThought
+      reExported:
         - isBayesianThought
       interfaces:
         - BayesianHypothesis
@@ -8740,8 +8767,6 @@ modules:
         - PosteriorProbability
         - SensitivityAnalysis
         - BayesianThought
-      functions:
-        - isBayesianThought
     src/types/modes/causal.ts:
       description: Causal Reasoning Mode - Type Definitions
       externalDependencies: []
@@ -8751,7 +8776,13 @@ modules:
           imports:
             - BaseThought
             - ThinkingMode
+        - file: ../core.js
+          imports:
+            - isCausalThought
+          reExport: true
       exports:
+        - isCausalThought
+      reExported:
         - isCausalThought
       interfaces:
         - CausalNode
@@ -8762,8 +8793,6 @@ modules:
         - Confounder
         - CounterfactualScenario
         - CausalThought
-      functions:
-        - isCausalThought
     src/types/modes/computability.ts:
       description: Computability Theory Mode - Type Definitions
       externalDependencies: []
@@ -8773,11 +8802,17 @@ modules:
           imports:
             - BaseThought
             - ThinkingMode
+        - file: ../core.js
+          imports:
+            - isComputabilityThought
+          reExport: true
       exports:
         - isComputabilityThought
         - createSimpleMachine
         - reductionPreservesDecidability
         - isPolynomialReduction
+      reExported:
+        - isComputabilityThought
       interfaces:
         - TuringTransition
         - TuringMachine
@@ -8791,7 +8826,6 @@ modules:
         - OracleAnalysis
         - ComputabilityThought
       functions:
-        - isComputabilityThought
         - createSimpleMachine
         - reductionPreservesDecidability
         - isPolynomialReduction
@@ -8804,7 +8838,13 @@ modules:
           imports:
             - BaseThought
             - ThinkingMode
+        - file: ../core.js
+          imports:
+            - isConstraintThought
+          reExport: true
       exports:
+        - isConstraintThought
+      reExported:
         - isConstraintThought
       interfaces:
         - ConstraintThought
@@ -8813,8 +8853,6 @@ modules:
         - Arc
         - AssignmentHistoryEntry
         - Assignment
-      functions:
-        - isConstraintThought
     src/types/modes/counterfactual.ts:
       description: Counterfactual Reasoning Mode - Type Definitions
       externalDependencies: []
@@ -8824,7 +8862,13 @@ modules:
           imports:
             - BaseThought
             - ThinkingMode
+        - file: ../core.js
+          imports:
+            - isCounterfactualThought
+          reExport: true
       exports:
+        - isCounterfactualThought
+      reExported:
         - isCounterfactualThought
       interfaces:
         - Condition
@@ -8835,8 +8879,6 @@ modules:
         - InterventionPoint
         - CausalChain
         - CounterfactualThought
-      functions:
-        - isCounterfactualThought
     src/types/modes/critique.ts:
       description: Critique Mode - Type Definitions (Phase 13 v7.4.0)
       externalDependencies: []
@@ -8846,7 +8888,13 @@ modules:
           imports:
             - BaseThought
             - ThinkingMode
+        - file: ../core.js
+          imports:
+            - isCritiqueThought
+          reExport: true
       exports:
+        - isCritiqueThought
+      reExported:
         - isCritiqueThought
       interfaces:
         - CritiquedWork
@@ -8866,8 +8914,6 @@ modules:
         - ImprovementSuggestion
         - CritiqueVerdict
         - CritiqueThought
-      functions:
-        - isCritiqueThought
     src/types/modes/cryptanalytic.ts:
       description: Cryptanalytic Reasoning Mode - Type Definitions
       externalDependencies: []
@@ -8877,16 +8923,22 @@ modules:
           imports:
             - BaseThought
             - ThinkingMode
+        - file: ../core.js
+          imports:
+            - isCryptanalyticThought
+          reExport: true
       exports:
+        - isCryptanalyticThought
         - LANGUAGE_IC
         - ENGLISH_FREQUENCIES
-        - isCryptanalyticThought
         - toDecibans
         - fromDecibans
         - decibansToOdds
         - decibansToProbability
         - accumulateEvidence
         - calculateIndexOfCoincidence
+      reExported:
+        - isCryptanalyticThought
       interfaces:
         - DecibanEvidence
         - EvidenceChain
@@ -8898,7 +8950,6 @@ modules:
         - IsomorphismPattern
         - CryptanalyticThought
       functions:
-        - isCryptanalyticThought
         - toDecibans
         - fromDecibans
         - decibansToOdds
@@ -8917,15 +8968,19 @@ modules:
           imports:
             - BaseThought
             - ThinkingMode
+        - file: ../core.js
+          imports:
+            - isCustomThought
+          reExport: true
       exports:
+        - isCustomThought
+      reExported:
         - isCustomThought
       interfaces:
         - CustomThought
         - CustomField
         - CustomStage
         - CustomValidationRule
-      functions:
-        - isCustomThought
     src/types/modes/engineering.ts:
       description: Engineering Thought Type (v7.1.0)
       externalDependencies: []
@@ -8935,7 +8990,13 @@ modules:
           imports:
             - ThinkingMode
             - BaseThought
+        - file: ../core.js
+          imports:
+            - isEngineeringThought
+          reExport: true
       exports:
+        - isEngineeringThought
+      reExported:
         - isEngineeringThought
       interfaces:
         - Requirement
@@ -8950,8 +9011,6 @@ modules:
         - DesignDecision
         - DesignDecisionLog
         - EngineeringThought
-      functions:
-        - isEngineeringThought
     src/types/modes/evidential.ts:
       description: Evidential Reasoning Mode - Type Definitions
       externalDependencies: []
@@ -8961,7 +9020,13 @@ modules:
           imports:
             - BaseThought
             - ThinkingMode
+        - file: ../core.js
+          imports:
+            - isEvidentialThought
+          reExport: true
       exports:
+        - isEvidentialThought
+      reExported:
         - isEvidentialThought
       interfaces:
         - EvidentialThought
@@ -8973,8 +9038,6 @@ modules:
         - PlausibilityAssignment
         - Decision
         - Alternative
-      functions:
-        - isEvidentialThought
     src/types/modes/firstprinciples.ts:
       description: First-Principles Reasoning Mode - Type Definitions
       externalDependencies: []
@@ -8984,15 +9047,19 @@ modules:
           imports:
             - BaseThought
             - ThinkingMode
+        - file: ../core.js
+          imports:
+            - isFirstPrinciplesThought
+          reExport: true
       exports:
+        - isFirstPrinciplesThought
+      reExported:
         - isFirstPrinciplesThought
       interfaces:
         - FirstPrinciplesThought
         - FoundationalPrinciple
         - DerivationStep
         - Conclusion
-      functions:
-        - isFirstPrinciplesThought
     src/types/modes/formallogic.ts:
       description: Formal Logic Mode - Type Definitions
       externalDependencies: []
@@ -9002,7 +9069,13 @@ modules:
           imports:
             - BaseThought
             - ThinkingMode
+        - file: ../core.js
+          imports:
+            - isFormalLogicThought
+          reExport: true
       exports:
+        - isFormalLogicThought
+      reExported:
         - isFormalLogicThought
       interfaces:
         - FormalLogicThought
@@ -9019,8 +9092,6 @@ modules:
         - Contradiction
         - LogicalEquivalence
         - NormalForm
-      functions:
-        - isFormalLogicThought
     src/types/modes/gametheory.ts:
       description: Game-Theoretic Reasoning Mode - Type Definitions
       externalDependencies: []
@@ -9030,11 +9101,17 @@ modules:
           imports:
             - BaseThought
             - ThinkingMode
+        - file: ../core.js
+          imports:
+            - isGameTheoryThought
+          reExport: true
       exports:
         - isGameTheoryThought
         - createCharacteristicFunction
         - checkSuperadditivity
         - calculateShapleyValue
+      reExported:
+        - isGameTheoryThought
       interfaces:
         - GameTheoryThought
         - Game
@@ -9055,7 +9132,6 @@ modules:
         - CoalitionAnalysis
         - ShapleyValueDetails
       functions:
-        - isGameTheoryThought
         - createCharacteristicFunction
         - checkSuperadditivity
         - calculateShapleyValue
@@ -9068,7 +9144,13 @@ modules:
           imports:
             - BaseThought
             - ThinkingMode
+        - file: ../core.js
+          imports:
+            - isHistoricalThought
+          reExport: true
       exports:
+        - isHistoricalThought
+      reExported:
         - isHistoricalThought
       interfaces:
         - DateRange
@@ -9085,8 +9167,6 @@ modules:
         - HistoricalInterpretation
         - HistoricalMethodology
         - HistoricalThought
-      functions:
-        - isHistoricalThought
     src/types/modes/hybrid.ts:
       description: Hybrid Reasoning Mode - Type Definitions
       externalDependencies: []
@@ -9098,15 +9178,25 @@ modules:
             - ThinkingMode
             - ShannonStage
             - ExtendedThoughtType
+        - file: ./mathematics.js
+          imports:
+            - MathematicalModel
+          typeOnly: true
+        - file: ./physics.js
+          imports:
+            - PhysicalInterpretation
+            - TensorProperties
+          typeOnly: true
+        - file: ../core.js
+          imports:
+            - isHybridThought
+          reExport: true
       exports:
         - isHybridThought
-      interfaces:
-        - MathematicalModel
-        - TensorProperties
-        - PhysicalInterpretation
-        - HybridThought
-      functions:
+      reExported:
         - isHybridThought
+      interfaces:
+        - HybridThought
     src/types/modes/mathematics.ts:
       description: Mathematics Reasoning Mode - Type Definitions
       externalDependencies: []
@@ -9116,7 +9206,13 @@ modules:
           imports:
             - BaseThought
             - ThinkingMode
+        - file: ../core.js
+          imports:
+            - isMathematicsThought
+          reExport: true
       exports:
+        - isMathematicsThought
+      reExported:
         - isMathematicsThought
       interfaces:
         - AtomicStatement
@@ -9137,8 +9233,6 @@ modules:
         - Reference
         - LogicalForm
         - MathematicsThought
-      functions:
-        - isMathematicsThought
     src/types/modes/metareasoning.ts:
       description: Meta-Reasoning Mode - Type Definitions
       externalDependencies: []
@@ -9148,7 +9242,13 @@ modules:
           imports:
             - BaseThought
             - ThinkingMode
+        - file: ../core.js
+          imports:
+            - isMetaReasoningThought
+          reExport: true
       exports:
+        - isMetaReasoningThought
+      reExported:
         - isMetaReasoningThought
       interfaces:
         - CurrentStrategy
@@ -9159,8 +9259,6 @@ modules:
         - QualityMetrics
         - SessionContext
         - MetaReasoningThought
-      functions:
-        - isMetaReasoningThought
     src/types/modes/modal.ts:
       description: Modal Logic Mode - Type Definitions
       externalDependencies: []
@@ -9170,7 +9268,13 @@ modules:
           imports:
             - BaseThought
             - ThinkingMode
+        - file: ../core.js
+          imports:
+            - isModalThought
+          reExport: true
       exports:
+        - isModalThought
+      reExported:
         - isModalThought
       interfaces:
         - ModalThought
@@ -9179,8 +9283,6 @@ modules:
         - AccessibilityRelation
         - ModalProposition
         - KripkeFrame
-      functions:
-        - isModalThought
     src/types/modes/optimization.ts:
       description: Constraint Optimization Mode - Type Definitions
       externalDependencies: []
@@ -9190,7 +9292,13 @@ modules:
           imports:
             - BaseThought
             - ThinkingMode
+        - file: ../core.js
+          imports:
+            - isOptimizationThought
+          reExport: true
       exports:
+        - isOptimizationThought
+      reExported:
         - isOptimizationThought
       interfaces:
         - OptimizationThought
@@ -9205,8 +9313,6 @@ modules:
         - ParameterSensitivity
         - ConstraintRelaxation
         - TradeoffAnalysis
-      functions:
-        - isOptimizationThought
     src/types/modes/physics.ts:
       description: Physics Reasoning Mode - Type Definitions
       externalDependencies: []
@@ -9216,15 +9322,19 @@ modules:
           imports:
             - BaseThought
             - ThinkingMode
+        - file: ../core.js
+          imports:
+            - isPhysicsThought
+          reExport: true
       exports:
+        - isPhysicsThought
+      reExported:
         - isPhysicsThought
       interfaces:
         - TensorProperties
         - PhysicalInterpretation
         - FieldTheoryContext
         - PhysicsThought
-      functions:
-        - isPhysicsThought
     src/types/modes/recommendations.ts:
       description: Mode Recommendation System (v2.4)
       externalDependencies: []
@@ -9250,7 +9360,13 @@ modules:
           imports:
             - BaseThought
             - ThinkingMode
+        - file: ../core.js
+          imports:
+            - isRecursiveThought
+          reExport: true
       exports:
+        - isRecursiveThought
+      reExported:
         - isRecursiveThought
       interfaces:
         - RecursiveThought
@@ -9259,8 +9375,6 @@ modules:
         - RecurrenceRelation
         - RecursiveCall
         - MemoizationState
-      functions:
-        - isRecursiveThought
     src/types/modes/scientificmethod.ts:
       description: Scientific Method Mode - Type Definitions
       externalDependencies: []
@@ -9270,7 +9384,13 @@ modules:
           imports:
             - BaseThought
             - ThinkingMode
+        - file: ../core.js
+          imports:
+            - isScientificMethodThought
+          reExport: true
       exports:
+        - isScientificMethodThought
+      reExported:
         - isScientificMethodThought
       interfaces:
         - ScientificMethodThought
@@ -9284,8 +9404,6 @@ modules:
         - StatisticalAnalysis
         - StatisticalTest
         - ScientificConclusion
-      functions:
-        - isScientificMethodThought
     src/types/modes/sequential.ts:
       description: Sequential Reasoning Mode - Type Definitions
       externalDependencies: []
@@ -9295,12 +9413,16 @@ modules:
           imports:
             - BaseThought
             - ThinkingMode
+        - file: ../core.js
+          imports:
+            - isSequentialThought
+          reExport: true
       exports:
+        - isSequentialThought
+      reExported:
         - isSequentialThought
       interfaces:
         - SequentialThought
-      functions:
-        - isSequentialThought
     src/types/modes/shannon.ts:
       description: Shannon Methodology Mode - Type Definitions
       externalDependencies: []
@@ -9311,13 +9433,17 @@ modules:
             - BaseThought
             - ThinkingMode
             - ShannonStage
+        - file: ../core.js
+          imports:
+            - isShannonThought
+          reExport: true
       exports:
         - ShannonStage
         - isShannonThought
+      reExported:
+        - isShannonThought
       interfaces:
         - ShannonThought
-      functions:
-        - isShannonThought
     src/types/modes/stochastic.ts:
       description: Stochastic Reasoning Mode - Type Definitions
       externalDependencies: []
@@ -9327,7 +9453,13 @@ modules:
           imports:
             - BaseThought
             - ThinkingMode
+        - file: ../core.js
+          imports:
+            - isStochasticThought
+          reExport: true
       exports:
+        - isStochasticThought
+      reExported:
         - isStochasticThought
       interfaces:
         - StochasticThought
@@ -9337,8 +9469,6 @@ modules:
         - RandomVariable
         - SimulationResult
         - SimulationStatistics
-      functions:
-        - isStochasticThought
     src/types/modes/synthesis.ts:
       description: Synthesis Mode - Type Definitions (Phase 13 v7.4.0)
       externalDependencies: []
@@ -9348,7 +9478,13 @@ modules:
           imports:
             - BaseThought
             - ThinkingMode
+        - file: ../core.js
+          imports:
+            - isSynthesisThought
+          reExport: true
       exports:
+        - isSynthesisThought
+      reExported:
         - isSynthesisThought
       interfaces:
         - SourceQuality
@@ -9364,8 +9500,6 @@ modules:
         - SynthesisConclusion
         - ReviewMetadata
         - SynthesisThought
-      functions:
-        - isSynthesisThought
     src/types/modes/systemsthinking.ts:
       description: Systems Thinking Mode - Type Definitions
       externalDependencies: []
@@ -9375,7 +9509,13 @@ modules:
           imports:
             - BaseThought
             - ThinkingMode
+        - file: ../core.js
+          imports:
+            - isSystemsThinkingThought
+          reExport: true
       exports:
+        - isSystemsThinkingThought
+      reExported:
         - isSystemsThinkingThought
       interfaces:
         - SystemsThinkingThought
@@ -9387,8 +9527,6 @@ modules:
         - EmergentBehavior
         - StockFlow
         - SystemDelay
-      functions:
-        - isSystemsThinkingThought
     src/types/modes/temporal.ts:
       description: Temporal Reasoning Mode - Type Definitions
       externalDependencies: []
@@ -9398,7 +9536,13 @@ modules:
           imports:
             - BaseThought
             - ThinkingMode
+        - file: ../core.js
+          imports:
+            - isTemporalThought
+          reExport: true
       exports:
+        - isTemporalThought
+      reExported:
         - isTemporalThought
       interfaces:
         - TemporalThought
@@ -9407,8 +9551,6 @@ modules:
         - TimeInterval
         - TemporalConstraint
         - TemporalRelation
-      functions:
-        - isTemporalThought
     src/types/session.ts:
       description: Session types for managing thinking sessions
       externalDependencies: []
@@ -11568,17 +11710,17 @@ dependencyGraph:
 statistics:
   totalTypeScriptFiles: 249
   totalModules: 14
-  totalLinesOfCode: 119789
+  totalLinesOfCode: 119491
   totalExports: 1205
   totalClasses: 143
-  totalInterfaces: 564
-  totalFunctions: 451
-  totalTypeGuards: 87
+  totalInterfaces: 560
+  totalFunctions: 419
+  totalTypeGuards: 55
   totalEnums: 3
   totalConstants: 135
-  totalReExports: 487
-  totalTypeOnlyImports: 340
+  totalReExports: 519
+  totalTypeOnlyImports: 343
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 58
   unusedFilesCount: 12
-  unusedExportsCount: 479
+  unusedExportsCount: 452
