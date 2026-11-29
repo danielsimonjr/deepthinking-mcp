@@ -2260,8 +2260,8 @@ var init_GenericModeHandler = __esm({
       description;
       constructor(mode, modeName, description) {
         this.mode = mode;
-        this.modeName = modeName || this.getDefaultModeName(mode);
-        this.description = description || this.getDefaultDescription(mode);
+        this.modeName = modeName || mode;
+        this.description = description || `Generic handler for the ${mode} mode`;
       }
       /**
        * Create a thought object from input
@@ -2434,92 +2434,6 @@ var init_GenericModeHandler = __esm({
           // GenericHandler is not specialized
           note: isFullyImplemented(this.mode) ? void 0 : "This mode is experimental with limited runtime implementation"
         };
-      }
-      /**
-       * Get default mode name
-       */
-      getDefaultModeName(mode) {
-        const names = {
-          ["sequential" /* SEQUENTIAL */]: "Sequential Thinking",
-          ["shannon" /* SHANNON */]: "Shannon Problem-Solving",
-          ["mathematics" /* MATHEMATICS */]: "Mathematical Reasoning",
-          ["physics" /* PHYSICS */]: "Physics Modeling",
-          ["hybrid" /* HYBRID */]: "Hybrid Mode",
-          ["inductive" /* INDUCTIVE */]: "Inductive Reasoning",
-          ["deductive" /* DEDUCTIVE */]: "Deductive Reasoning",
-          ["abductive" /* ABDUCTIVE */]: "Abductive Reasoning",
-          ["causal" /* CAUSAL */]: "Causal Analysis",
-          ["bayesian" /* BAYESIAN */]: "Bayesian Inference",
-          ["counterfactual" /* COUNTERFACTUAL */]: "Counterfactual Reasoning",
-          ["analogical" /* ANALOGICAL */]: "Analogical Reasoning",
-          ["temporal" /* TEMPORAL */]: "Temporal Reasoning",
-          ["historical" /* HISTORICAL */]: "Historical Reasoning",
-          ["gametheory" /* GAMETHEORY */]: "Game Theory",
-          ["evidential" /* EVIDENTIAL */]: "Evidential Reasoning",
-          ["firstprinciples" /* FIRSTPRINCIPLES */]: "First Principles",
-          ["systemsthinking" /* SYSTEMSTHINKING */]: "Systems Thinking",
-          ["scientificmethod" /* SCIENTIFICMETHOD */]: "Scientific Method",
-          ["formallogic" /* FORMALLOGIC */]: "Formal Logic",
-          ["metareasoning" /* METAREASONING */]: "Meta-Reasoning",
-          ["recursive" /* RECURSIVE */]: "Recursive Reasoning",
-          ["modal" /* MODAL */]: "Modal Logic",
-          ["stochastic" /* STOCHASTIC */]: "Stochastic Reasoning",
-          ["constraint" /* CONSTRAINT */]: "Constraint Satisfaction",
-          ["optimization" /* OPTIMIZATION */]: "Optimization",
-          ["engineering" /* ENGINEERING */]: "Engineering Analysis",
-          ["computability" /* COMPUTABILITY */]: "Computability Theory",
-          ["cryptanalytic" /* CRYPTANALYTIC */]: "Cryptanalysis",
-          ["algorithmic" /* ALGORITHMIC */]: "Algorithm Design",
-          ["synthesis" /* SYNTHESIS */]: "Literature Synthesis",
-          ["argumentation" /* ARGUMENTATION */]: "Academic Argumentation",
-          ["critique" /* CRITIQUE */]: "Critical Analysis",
-          ["analysis" /* ANALYSIS */]: "Qualitative Analysis",
-          ["custom" /* CUSTOM */]: "Custom Mode"
-        };
-        return names[mode] || "Unknown Mode";
-      }
-      /**
-       * Get default mode description
-       */
-      getDefaultDescription(mode) {
-        const descriptions = {
-          ["sequential" /* SEQUENTIAL */]: "Step-by-step logical reasoning",
-          ["shannon" /* SHANNON */]: "Claude Shannon's 5-stage problem-solving methodology",
-          ["mathematics" /* MATHEMATICS */]: "Mathematical proofs and formal reasoning",
-          ["physics" /* PHYSICS */]: "Physical modeling with tensors and conservation laws",
-          ["hybrid" /* HYBRID */]: "Flexible combination of multiple reasoning modes",
-          ["inductive" /* INDUCTIVE */]: "Reasoning from specific cases to general principles",
-          ["deductive" /* DEDUCTIVE */]: "Reasoning from general principles to specific conclusions",
-          ["abductive" /* ABDUCTIVE */]: "Inference to the best explanation",
-          ["causal" /* CAUSAL */]: "Causal graph analysis and intervention reasoning",
-          ["bayesian" /* BAYESIAN */]: "Probabilistic reasoning with prior updates",
-          ["counterfactual" /* COUNTERFACTUAL */]: "What-if scenario analysis",
-          ["analogical" /* ANALOGICAL */]: "Reasoning by structural similarity",
-          ["temporal" /* TEMPORAL */]: "Temporal logic and event sequencing",
-          ["historical" /* HISTORICAL */]: "Historical event analysis with source evaluation",
-          ["gametheory" /* GAMETHEORY */]: "Strategic interaction and Nash equilibria",
-          ["evidential" /* EVIDENTIAL */]: "Dempster-Shafer evidence theory",
-          ["firstprinciples" /* FIRSTPRINCIPLES */]: "Reasoning from fundamental truths",
-          ["systemsthinking" /* SYSTEMSTHINKING */]: "Feedback loops and system dynamics",
-          ["scientificmethod" /* SCIENTIFICMETHOD */]: "Hypothesis testing and experimentation",
-          ["formallogic" /* FORMALLOGIC */]: "Propositional and predicate logic",
-          ["metareasoning" /* METAREASONING */]: "Reasoning about reasoning strategies",
-          ["recursive" /* RECURSIVE */]: "Self-similar problem decomposition",
-          ["modal" /* MODAL */]: "Possibility and necessity reasoning",
-          ["stochastic" /* STOCHASTIC */]: "Probabilistic state transitions",
-          ["constraint" /* CONSTRAINT */]: "Constraint satisfaction problems",
-          ["optimization" /* OPTIMIZATION */]: "Objective function optimization",
-          ["engineering" /* ENGINEERING */]: "Requirements, trade studies, and FMEA",
-          ["computability" /* COMPUTABILITY */]: "Turing machines and decidability",
-          ["cryptanalytic" /* CRYPTANALYTIC */]: "Cryptanalysis with deciban evidence",
-          ["algorithmic" /* ALGORITHMIC */]: "CLRS algorithm design and analysis",
-          ["synthesis" /* SYNTHESIS */]: "Literature review and integration",
-          ["argumentation" /* ARGUMENTATION */]: "Toulmin model academic arguments",
-          ["critique" /* CRITIQUE */]: "Critical evaluation of scholarly work",
-          ["analysis" /* ANALYSIS */]: "Qualitative data analysis methods",
-          ["custom" /* CUSTOM */]: "User-defined reasoning mode"
-        };
-        return descriptions[mode] || "Unknown reasoning mode";
       }
     };
   }

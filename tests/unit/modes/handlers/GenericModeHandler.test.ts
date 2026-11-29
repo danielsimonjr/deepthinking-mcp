@@ -15,8 +15,8 @@ describe('GenericModeHandler', () => {
       const handler = new GenericModeHandler(ThinkingMode.CAUSAL);
 
       expect(handler.mode).toBe(ThinkingMode.CAUSAL);
-      expect(handler.modeName).toBe('Causal Analysis');
-      expect(handler.description).toContain('Causal');
+      expect(handler.modeName).toBe(ThinkingMode.CAUSAL);
+      expect(handler.description).toContain(ThinkingMode.CAUSAL);
     });
 
     it('should accept custom name and description', () => {

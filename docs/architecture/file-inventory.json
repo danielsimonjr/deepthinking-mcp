@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 552,
+    "totalFiles": 553,
     "byArea": {
       "docs": {
         "files": 2,
@@ -8,15 +8,15 @@
       },
       "src": {
         "files": 243,
-        "loc": 114183
+        "loc": 114088
       },
       "templates": {
         "files": 5,
         "loc": 692
       },
       "tests": {
-        "files": 286,
-        "loc": 102824
+        "files": 287,
+        "loc": 102855
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 231,
       "orphan": 12,
       "template": 5,
-      "test": 286,
+      "test": 287,
       "tool": 14,
       "config": 2
     }
@@ -527,7 +527,7 @@
     {
       "path": "src/modes/handlers/GenericModeHandler.ts",
       "area": "src",
-      "loc": 379,
+      "loc": 284,
       "disposition": "reachable"
     },
     {
@@ -2676,6 +2676,12 @@
       "path": "tests/unit/modes/handlers/causal-fields.test.ts",
       "area": "tests",
       "loc": 310,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/modes/handlers/generic-handler-names.test.ts",
+      "area": "tests",
+      "loc": 31,
       "disposition": "test"
     },
     {

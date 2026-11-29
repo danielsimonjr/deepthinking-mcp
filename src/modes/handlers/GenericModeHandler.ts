@@ -73,8 +73,8 @@ export class GenericModeHandler implements ModeHandler {
 
   constructor(mode: ThinkingMode, modeName?: string, description?: string) {
     this.mode = mode;
-    this.modeName = modeName || this.getDefaultModeName(mode);
-    this.description = description || this.getDefaultDescription(mode);
+    this.modeName = modeName || mode;
+    this.description = description || `Generic handler for the ${mode} mode`;
   }
 
   /**
@@ -279,100 +279,5 @@ export class GenericModeHandler implements ModeHandler {
         ? undefined
         : "This mode is experimental with limited runtime implementation",
     };
-  }
-
-  /**
-   * Get default mode name
-   */
-  private getDefaultModeName(mode: ThinkingMode): string {
-    const names: Record<ThinkingMode, string> = {
-      [ThinkingMode.SEQUENTIAL]: "Sequential Thinking",
-      [ThinkingMode.SHANNON]: "Shannon Problem-Solving",
-      [ThinkingMode.MATHEMATICS]: "Mathematical Reasoning",
-      [ThinkingMode.PHYSICS]: "Physics Modeling",
-      [ThinkingMode.HYBRID]: "Hybrid Mode",
-      [ThinkingMode.INDUCTIVE]: "Inductive Reasoning",
-      [ThinkingMode.DEDUCTIVE]: "Deductive Reasoning",
-      [ThinkingMode.ABDUCTIVE]: "Abductive Reasoning",
-      [ThinkingMode.CAUSAL]: "Causal Analysis",
-      [ThinkingMode.BAYESIAN]: "Bayesian Inference",
-      [ThinkingMode.COUNTERFACTUAL]: "Counterfactual Reasoning",
-      [ThinkingMode.ANALOGICAL]: "Analogical Reasoning",
-      [ThinkingMode.TEMPORAL]: "Temporal Reasoning",
-      [ThinkingMode.HISTORICAL]: "Historical Reasoning",
-      [ThinkingMode.GAMETHEORY]: "Game Theory",
-      [ThinkingMode.EVIDENTIAL]: "Evidential Reasoning",
-      [ThinkingMode.FIRSTPRINCIPLES]: "First Principles",
-      [ThinkingMode.SYSTEMSTHINKING]: "Systems Thinking",
-      [ThinkingMode.SCIENTIFICMETHOD]: "Scientific Method",
-      [ThinkingMode.FORMALLOGIC]: "Formal Logic",
-      [ThinkingMode.METAREASONING]: "Meta-Reasoning",
-      [ThinkingMode.RECURSIVE]: "Recursive Reasoning",
-      [ThinkingMode.MODAL]: "Modal Logic",
-      [ThinkingMode.STOCHASTIC]: "Stochastic Reasoning",
-      [ThinkingMode.CONSTRAINT]: "Constraint Satisfaction",
-      [ThinkingMode.OPTIMIZATION]: "Optimization",
-      [ThinkingMode.ENGINEERING]: "Engineering Analysis",
-      [ThinkingMode.COMPUTABILITY]: "Computability Theory",
-      [ThinkingMode.CRYPTANALYTIC]: "Cryptanalysis",
-      [ThinkingMode.ALGORITHMIC]: "Algorithm Design",
-      [ThinkingMode.SYNTHESIS]: "Literature Synthesis",
-      [ThinkingMode.ARGUMENTATION]: "Academic Argumentation",
-      [ThinkingMode.CRITIQUE]: "Critical Analysis",
-      [ThinkingMode.ANALYSIS]: "Qualitative Analysis",
-      [ThinkingMode.CUSTOM]: "Custom Mode",
-    };
-
-    return names[mode] || "Unknown Mode";
-  }
-
-  /**
-   * Get default mode description
-   */
-  private getDefaultDescription(mode: ThinkingMode): string {
-    const descriptions: Record<ThinkingMode, string> = {
-      [ThinkingMode.SEQUENTIAL]: "Step-by-step logical reasoning",
-      [ThinkingMode.SHANNON]:
-        "Claude Shannon's 5-stage problem-solving methodology",
-      [ThinkingMode.MATHEMATICS]: "Mathematical proofs and formal reasoning",
-      [ThinkingMode.PHYSICS]:
-        "Physical modeling with tensors and conservation laws",
-      [ThinkingMode.HYBRID]: "Flexible combination of multiple reasoning modes",
-      [ThinkingMode.INDUCTIVE]:
-        "Reasoning from specific cases to general principles",
-      [ThinkingMode.DEDUCTIVE]:
-        "Reasoning from general principles to specific conclusions",
-      [ThinkingMode.ABDUCTIVE]: "Inference to the best explanation",
-      [ThinkingMode.CAUSAL]: "Causal graph analysis and intervention reasoning",
-      [ThinkingMode.BAYESIAN]: "Probabilistic reasoning with prior updates",
-      [ThinkingMode.COUNTERFACTUAL]: "What-if scenario analysis",
-      [ThinkingMode.ANALOGICAL]: "Reasoning by structural similarity",
-      [ThinkingMode.TEMPORAL]: "Temporal logic and event sequencing",
-      [ThinkingMode.HISTORICAL]:
-        "Historical event analysis with source evaluation",
-      [ThinkingMode.GAMETHEORY]: "Strategic interaction and Nash equilibria",
-      [ThinkingMode.EVIDENTIAL]: "Dempster-Shafer evidence theory",
-      [ThinkingMode.FIRSTPRINCIPLES]: "Reasoning from fundamental truths",
-      [ThinkingMode.SYSTEMSTHINKING]: "Feedback loops and system dynamics",
-      [ThinkingMode.SCIENTIFICMETHOD]: "Hypothesis testing and experimentation",
-      [ThinkingMode.FORMALLOGIC]: "Propositional and predicate logic",
-      [ThinkingMode.METAREASONING]: "Reasoning about reasoning strategies",
-      [ThinkingMode.RECURSIVE]: "Self-similar problem decomposition",
-      [ThinkingMode.MODAL]: "Possibility and necessity reasoning",
-      [ThinkingMode.STOCHASTIC]: "Probabilistic state transitions",
-      [ThinkingMode.CONSTRAINT]: "Constraint satisfaction problems",
-      [ThinkingMode.OPTIMIZATION]: "Objective function optimization",
-      [ThinkingMode.ENGINEERING]: "Requirements, trade studies, and FMEA",
-      [ThinkingMode.COMPUTABILITY]: "Turing machines and decidability",
-      [ThinkingMode.CRYPTANALYTIC]: "Cryptanalysis with deciban evidence",
-      [ThinkingMode.ALGORITHMIC]: "CLRS algorithm design and analysis",
-      [ThinkingMode.SYNTHESIS]: "Literature review and integration",
-      [ThinkingMode.ARGUMENTATION]: "Toulmin model academic arguments",
-      [ThinkingMode.CRITIQUE]: "Critical evaluation of scholarly work",
-      [ThinkingMode.ANALYSIS]: "Qualitative data analysis methods",
-      [ThinkingMode.CUSTOM]: "User-defined reasoning mode",
-    };
-
-    return descriptions[mode] || "Unknown reasoning mode";
   }
 }
