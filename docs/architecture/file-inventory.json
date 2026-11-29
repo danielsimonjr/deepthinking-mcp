@@ -16,7 +16,7 @@
       },
       "tests": {
         "files": 270,
-        "loc": 108990
+        "loc": 109022
       },
       "tools": {
         "files": 14,
@@ -2189,7 +2189,7 @@
     {
       "path": "tests/unit/docs/claude-md-metrics.test.ts",
       "area": "tests",
-      "loc": 30,
+      "loc": 62,
       "disposition": "test"
     },
     {

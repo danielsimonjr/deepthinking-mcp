@@ -29,7 +29,7 @@ Every tracked TypeScript file in the repository — **542 files** — not just t
 | docs | 2 | 1,828 |
 | src | 249 | 119,454 |
 | templates | 5 | 758 |
-| tests | 270 | 108,990 |
+| tests | 270 | 109,022 |
 | tools | 14 | 4,626 |
 
 ## All files
@@ -394,7 +394,7 @@ Every tracked TypeScript file in the repository — **542 files** — not just t
 | `tests/unit/config-index.test.ts` | tests | 49 | test |
 | `tests/unit/counterfactual.test.ts` | tests | 390 | test |
 | `tests/unit/dependency-graph/extract-description.test.ts` | tests | 31 | test |
-| `tests/unit/docs/claude-md-metrics.test.ts` | tests | 30 | test |
+| `tests/unit/docs/claude-md-metrics.test.ts` | tests | 62 | test |
 | `tests/unit/errors.test.ts` | tests | 137 | test |
 | `tests/unit/evidential.test.ts` | tests | 646 | test |
 | `tests/unit/export/duplicate-implementations.test.ts` | tests | 137 | test |

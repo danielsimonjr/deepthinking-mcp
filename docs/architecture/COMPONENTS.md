@@ -2784,7 +2784,7 @@ counts differ for that reason.
 | Claim | Value | Source |
 |---|---|---|
 | totalTypeScriptFiles | 546 | repo-tools map (whole repository) |
-| totalLinesOfCode | 235678 | repo-tools map (whole repository) |
+| totalLinesOfCode | 235710 | repo-tools map (whole repository) |
 | totalExports | 2185 | repo-tools map (whole repository) |
 | totalModules | 5 | repo-tools map (whole repository) |
 | reachableFiles | 241 | repo-tools map (whole repository) |
