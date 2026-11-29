@@ -144,11 +144,11 @@ counts differ for that reason.
 | Claim | Value | Source |
 |---|---|---|
 | totalTypeScriptFiles | 542 | repo-tools map (whole repository) |
-| totalLinesOfCode | 219798 | repo-tools map (whole repository) |
-| totalExports | 2122 | repo-tools map (whole repository) |
+| totalLinesOfCode | 219299 | repo-tools map (whole repository) |
+| totalExports | 2120 | repo-tools map (whole repository) |
 | totalModules | 5 | repo-tools map (whole repository) |
 | entryRoots | 1 | repo-tools map (whole repository) |
-| reachableFiles | 236 | repo-tools map (whole repository) |
+| reachableFiles | 235 | repo-tools map (whole repository) |
 | dormantFiles | 14 | repo-tools map (whole repository) |
 | orphanedFiles | 12 | repo-tools map (whole repository) |
 | testOnlyFiles | 2 | repo-tools map (whole repository) |

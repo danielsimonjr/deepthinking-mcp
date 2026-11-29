@@ -41,7 +41,7 @@ The codebase is organized into the following modules:
 
 - **cache**: 3 files
 - **config**: 1 file
-- **export**: 48 files
+- **export**: 47 files
 - **entry**: 1 file
 - **interfaces**: 1 file
 - **modes**: 54 files
@@ -900,10 +900,9 @@ The codebase is organized into the following modules:
 | `./json.js` | `*` | Re-export |
 | `./markdown.js` | `*` | Re-export |
 | `./latex.js` | `*` | Re-export |
-| `./latex-mermaid-integration.js` | `*` | Re-export |
 
 **Exports:**
-- Re-exports: `* from ./mermaid.js`, `* from ./dot.js`, `* from ./ascii.js`, `* from ./svg.js`, `* from ./graphml.js`, `* from ./tikz.js`, `* from ./html.js`, `* from ./modelica.js`, `* from ./uml.js`, `* from ./json.js`, `* from ./markdown.js`, `* from ./latex.js`, `* from ./latex-mermaid-integration.js`
+- Re-exports: `* from ./mermaid.js`, `* from ./dot.js`, `* from ./ascii.js`, `* from ./svg.js`, `* from ./graphml.js`, `* from ./tikz.js`, `* from ./html.js`, `* from ./modelica.js`, `* from ./uml.js`, `* from ./json.js`, `* from ./markdown.js`, `* from ./latex.js`
 
 ---
 
@@ -913,21 +912,6 @@ The codebase is organized into the following modules:
 - Classes: `JSONExportBuilder`
 - Interfaces: `JsonVisualNode`, `JsonVisualEdge`, `JsonVisualGraph`, `JsonVisualOptions`, `JSONSectionDef`, `JSONExportBuilderOptions`
 - Functions: `createJsonGraph`, `addNode`, `addEdge`, `addMetric`, `addLegendItem`, `serializeGraph`, `generateLinearFlowJson`, `generateHierarchyJson`, `generateNetworkJson`, `generateBayesianJson`, `generateCausalJson`
-
----
-
-### `src/export/visual/utils/latex-mermaid-integration.ts` - LaTeX-Mermaid Integration (v3.4.0)
-
-**Internal Dependencies:**
-| File | Imports | Type |
-|------|---------|------|
-| `../../../types/index.js` | `ThinkingSession, Thought` | Import (type-only) |
-| `../types.js` | `VisualExportOptions` | Import (type-only) |
-| `../visual-exporter.js` | `VisualExporter` | Import |
-
-**Exports:**
-- Classes: `LatexMermaidIntegrator`
-- Interfaces: `MermaidLatexOptions`
 
 ---
 
@@ -4356,7 +4340,7 @@ graph TD
         N6[profiles]
         N7[graph-render]
         N8[index]
-        N9[...43 more]
+        N9[...42 more]
     end
 
     subgraph Entry
@@ -4481,17 +4465,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total TypeScript Files | 244 |
+| Total TypeScript Files | 243 |
 | Total Modules | 14 |
-| Total Lines of Code | 111774 |
-| Total Exports | 1167 |
-| Total Re-exports | 516 |
-| Total Classes | 143 |
-| Total Interfaces | 536 |
+| Total Lines of Code | 111371 |
+| Total Exports | 1166 |
+| Total Re-exports | 515 |
+| Total Classes | 142 |
+| Total Interfaces | 535 |
 | Total Functions | 385 |
 | Total Type Guards | 52 |
 | Total Enums | 3 |
-| Type-only Imports | 338 |
+| Type-only Imports | 336 |
 | Runtime Circular Deps | 0 |
 | Type-only Circular Deps | 58 |
 

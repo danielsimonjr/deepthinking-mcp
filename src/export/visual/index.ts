@@ -16,5 +16,5 @@ export { VisualExporter } from "./visual-exporter.js";
 export * from "./modes/index.js";
 
 // Re-export all utilities from utils/ (AFTER modes to avoid circular deps)
-// Note: latex.ts and latex-mermaid-integration.ts import VisualExporter from visual-exporter.ts directly
+// Note: latex.ts imports VisualExporter from visual-exporter.ts directly
 export * from "./utils/index.js";
