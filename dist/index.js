@@ -7672,7 +7672,7 @@ var init_CritiqueHandler = __esm({
           this.supportedThoughtTypes,
           "work_characterization"
         );
-        const work = inputAny.work || {
+        const work = inputAny.work || inputAny.critiquedWork || {
           id: randomUUID().slice(0, 8),
           title: "Untitled Work",
           authors: [],

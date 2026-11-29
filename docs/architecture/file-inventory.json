@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 546,
+    "totalFiles": 547,
     "byArea": {
       "docs": {
         "files": 2,
@@ -8,15 +8,15 @@
       },
       "src": {
         "files": 243,
-        "loc": 114108
+        "loc": 114110
       },
       "templates": {
         "files": 5,
         "loc": 692
       },
       "tests": {
-        "files": 280,
-        "loc": 102329
+        "files": 281,
+        "loc": 102410
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 231,
       "orphan": 12,
       "template": 5,
-      "test": 280,
+      "test": 281,
       "tool": 14,
       "config": 2
     }
@@ -473,7 +473,7 @@
     {
       "path": "src/modes/handlers/CritiqueHandler.ts",
       "area": "src",
-      "loc": 427,
+      "loc": 429,
       "disposition": "reachable"
     },
     {
@@ -1596,6 +1596,12 @@
       "path": "tests/integration/core-contract.test.ts",
       "area": "tests",
       "loc": 144,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/integration/critique-critiqued-work.test.ts",
+      "area": "tests",
+      "loc": 87,
       "disposition": "test"
     },
     {
@@ -3011,7 +3017,7 @@
     {
       "path": "tests/unit/tools/schemas/field-reach.test.ts",
       "area": "tests",
-      "loc": 505,
+      "loc": 499,
       "disposition": "test"
     },
     {
