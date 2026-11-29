@@ -2202,7 +2202,13 @@ var init_type_guards = __esm({
       "dependency_analysis",
       "consistency_check",
       "gap_identification",
-      "assumption_trace"
+      "assumption_trace",
+      // Causal mode types
+      "causal_graph_construction",
+      "intervention_analysis",
+      "counterfactual_analysis",
+      "confounder_identification",
+      "mechanism_discovery"
     ];
   }
 });

@@ -253,6 +253,12 @@ export type ExtendedThoughtType =
   | "consistency_check"
   | "gap_identification"
   | "assumption_trace"
+  // Causal mode types
+  | "causal_graph_construction"
+  | "intervention_analysis"
+  | "counterfactual_analysis"
+  | "confounder_identification"
+  | "mechanism_discovery"
   // Phase 10: Hybrid Mode Types
   | "mode_selection"
   | "parallel_analysis"
