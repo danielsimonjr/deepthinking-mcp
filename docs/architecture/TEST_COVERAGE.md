@@ -246,7 +246,7 @@ and `validation-performance.test.ts` are micro-benchmarks. They are the two file
 reach.
 
 **Root files (13) — the server entry point, the protocol and the mode contracts.** Six of these
-files import `src/index.ts`, and one more re-implements it:
+files import `src/index.ts`:
 - `index-importable.test.ts` checks the entry-point guard: importing `src/index.ts` starts no
   stdio server.
 - `index-server.test.ts` drives the exported server over an in-memory transport: `tools/list`
@@ -263,8 +263,6 @@ files import `src/index.ts`, and one more re-implements it:
   blocks, and the export of sparse blocks in eight formats.
 - `dist-bundle-validators.test.ts` starts the built `dist/index.js` over stdio and checks that
   every mode has a validator.
-- `index-handlers.test.ts` does **not** import `src/index.ts`. It re-implements the handler
-  logic against `SessionManager`, so it cannot catch a change in the real handlers.
 - `mcp-compliance.test.ts` and `mcp-protocol.test.ts` check the tool definitions, their JSON
   Schemas, and the Zod input rules without a server.
 - `mode-handler-delegation.test.ts` checks that `ModeHandlerRegistry` routes every mode to the
@@ -427,16 +425,11 @@ act on. The statements that a file has no direct test importer come from the imp
 `repo-tools map`. The tool counts come from the test bodies, and the exporter count comes from a
 directory listing.
 
-- **Real dispatch of `src/index.ts` covers 8 of the 13 tools.** Eight test files import
-  `src/index.ts`. Between them they call `deepthinking_core`, `_standard`, `_probabilistic`, `_strategic`,
-  `_scientific`, `_engineering`, `_session`, `_analyze`, and the hidden legacy `deepthinking`
-  tool. `deepthinking_mathematics`, `_temporal`, `_causal`, `_analytical`, and `_academic` never
-  go through the `tools/call` handler in any test. Their handlers have tests through
-  `ThoughtFactory`, and their Zod schemas have tests in `tests/unit/tools/schemas/`. A fault in
-  the dispatch code that is specific to one of those five tools has no test.
-- **`tests/integration/index-handlers.test.ts` tests a copy.** It does not import
-  `src/index.ts`, so it cannot fail when a real handler changes. The tests of the real handlers
-  are the eight files that import the module.
+- **Real dispatch of `src/index.ts` covers every listed tool.** `index-tool-dispatch.test.ts` reads
+  the tool list and each tool's mode list from `tools/list` and sends one call for every mode of
+  every thought tool. A listed tool that the file cannot call fails its coverage test. The dispatch
+  code that is specific to one tool is therefore tested for all 13 tools and the hidden legacy
+  `deepthinking` tool.
 - **Mode validators: 14 covered deeply, all 35 covered by contract.** The 14 have dedicated unit
   tests. The remaining 21 are covered by `validator-contract.test.ts`, which asserts the shared
   contract: issues carry valid severities, a minimal valid thought of the mode never throws, and
@@ -505,7 +498,7 @@ counts differ for that reason.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalTypeScriptFiles | 547 | repo-tools map (whole repository) |
+| totalTypeScriptFiles | 546 | repo-tools map (whole repository) |
 | testOnlyFiles | 2 | repo-tools map (whole repository) |
 | orphanedFiles | 12 | repo-tools map (whole repository) |
 
