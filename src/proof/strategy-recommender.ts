@@ -20,8 +20,6 @@ export interface StrategyRecommenderConfig {
   maxRecommendations?: number;
   /** Minimum confidence threshold for recommendations */
   minConfidence?: number;
-  /** Include proof templates in recommendations */
-  includeTemplates?: boolean;
 }
 
 /**
@@ -46,7 +44,6 @@ export class StrategyRecommender {
     this.config = {
       maxRecommendations: config.maxRecommendations ?? 3,
       minConfidence: config.minConfidence ?? 0.3,
-      includeTemplates: config.includeTemplates ?? true,
     };
 
     this.strategyWeights = this.initializeStrategyWeights();

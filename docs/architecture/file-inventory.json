@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 538,
+    "totalFiles": 539,
     "byArea": {
       "docs": {
         "files": 2,
@@ -8,15 +8,15 @@
       },
       "src": {
         "files": 249,
-        "loc": 119491
+        "loc": 119485
       },
       "templates": {
         "files": 5,
         "loc": 758
       },
       "tests": {
-        "files": 266,
-        "loc": 109823
+        "files": 267,
+        "loc": 109873
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 237,
       "orphan": 12,
       "template": 5,
-      "test": 266,
+      "test": 267,
       "tool": 14,
       "config": 2
     }
@@ -809,7 +809,7 @@
     {
       "path": "src/proof/strategy-recommender.ts",
       "area": "src",
-      "loc": 970,
+      "loc": 967,
       "disposition": "reachable"
     },
     {
@@ -887,7 +887,7 @@
     {
       "path": "src/taxonomy/multi-modal-analyzer.ts",
       "area": "src",
-      "loc": 721,
+      "loc": 722,
       "disposition": "reachable"
     },
     {
@@ -905,7 +905,7 @@
     {
       "path": "src/taxonomy/suggestion-engine.ts",
       "area": "src",
-      "loc": 1181,
+      "loc": 1177,
       "disposition": "reachable"
     },
     {
@@ -2777,7 +2777,7 @@
     {
       "path": "tests/unit/proof/strategy-recommender.test.ts",
       "area": "tests",
-      "loc": 362,
+      "loc": 361,
       "disposition": "test"
     },
     {
@@ -2892,6 +2892,12 @@
       "path": "tests/unit/taxonomy/classifier.test.ts",
       "area": "tests",
       "loc": 97,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/taxonomy/multi-modal-adaptability.test.ts",
+      "area": "tests",
+      "loc": 51,
       "disposition": "test"
     },
     {

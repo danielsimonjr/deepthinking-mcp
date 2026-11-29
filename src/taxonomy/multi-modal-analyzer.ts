@@ -518,7 +518,8 @@ export class MultiModalAnalyzer {
 
     // More diverse modes = higher adaptability
     const uniqueModes = new Set(session.thoughts.map((t) => t.mode)).size;
-    const modeDiversity = uniqueModes / 14; // 14 total modes available
+    // Divide by the ThinkingMode count so that diversity stays in [0, 1].
+    const modeDiversity = uniqueModes / Object.values(ThinkingMode).length;
 
     // Effective transitions = good adaptability
     const effectiveTransitions = transitions.filter(

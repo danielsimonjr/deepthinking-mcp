@@ -58075,8 +58075,7 @@ var StrategyRecommender = class {
   constructor(config = {}) {
     this.config = {
       maxRecommendations: config.maxRecommendations ?? 3,
-      minConfidence: config.minConfidence ?? 0.3,
-      includeTemplates: config.includeTemplates ?? true
+      minConfidence: config.minConfidence ?? 0.3
     };
     this.strategyWeights = this.initializeStrategyWeights();
     this.templates = this.initializeTemplates();
@@ -59467,6 +59466,7 @@ init_esm_shims();
 
 // src/taxonomy/multi-modal-analyzer.ts
 init_esm_shims();
+init_core();
 var MULTI_MODAL_PATTERNS = [
   {
     id: "hypothesis_testing",
@@ -59815,7 +59815,7 @@ var MultiModalAnalyzer = class {
   calculateAdaptability(transitions, session) {
     if (transitions.length === 0) return 0.5;
     const uniqueModes = new Set(session.thoughts.map((t) => t.mode)).size;
-    const modeDiversity = uniqueModes / 14;
+    const modeDiversity = uniqueModes / Object.values(ThinkingMode).length;
     const effectiveTransitions = transitions.filter(
       (t) => t.effectiveness > 0.7
     ).length;
@@ -64189,8 +64189,6 @@ var SuggestionEngine = class {
       cognitiveLoadProfile,
       dualProcessDistribution,
       averageQualityMetrics,
-      modeEffectiveness: /* @__PURE__ */ new Map(),
-      suggestions: [],
       bottlenecks: this.identifyBottlenecks(session, cognitiveLoadProfile),
       improvements: this.suggestImprovements(session, averageQualityMetrics)
     };

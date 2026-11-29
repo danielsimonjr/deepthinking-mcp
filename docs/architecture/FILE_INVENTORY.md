@@ -5,7 +5,7 @@
 
 # Complete File Inventory
 
-Every tracked TypeScript file in the repository — **538 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
+Every tracked TypeScript file in the repository — **539 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
 
 > **Disposition is not a deletion list.** `orphan` means no static import path was found from an entry root. A file reached only through a dynamic `import()` is invisible to a static parser and will read as `orphan` while being entirely live. Verify before deleting anything. This package also publishes to npm, so an export nothing uses in-repo may still be public API for an external caller.
 
@@ -18,7 +18,7 @@ Every tracked TypeScript file in the repository — **538 files** — not just t
 | other | 2 |
 | reachable | 237 |
 | template | 5 |
-| test | 266 |
+| test | 267 |
 | tool | 14 |
 
 ## Per-area counts
@@ -27,9 +27,9 @@ Every tracked TypeScript file in the repository — **538 files** — not just t
 |---|---|---|
 | config | 2 | 52 |
 | docs | 2 | 1,828 |
-| src | 249 | 119,491 |
+| src | 249 | 119,485 |
 | templates | 5 | 758 |
-| tests | 266 | 109,823 |
+| tests | 267 | 109,873 |
 | tools | 14 | 4,599 |
 
 ## All files
@@ -164,7 +164,7 @@ Every tracked TypeScript file in the repository — **538 files** — not just t
 | `src/proof/inconsistency-detector.ts` | src | 684 | reachable |
 | `src/proof/index.ts` | src | 118 | reachable |
 | `src/proof/patterns/warnings.ts` | src | 406 | reachable |
-| `src/proof/strategy-recommender.ts` | src | 970 | reachable |
+| `src/proof/strategy-recommender.ts` | src | 967 | reachable |
 | `src/proof/verifier.ts` | src | 684 | reachable |
 | `src/proof/word-overlap.ts` | src | 49 | reachable |
 | `src/services/ExportService.ts` | src | 1619 | reachable |
@@ -177,10 +177,10 @@ Every tracked TypeScript file in the repository — **538 files** — not just t
 | `src/taxonomy/advisory.ts` | src | 339 | reachable |
 | `src/taxonomy/classifier.ts` | src | 379 | reachable |
 | `src/taxonomy/flow-advisory.ts` | src | 92 | reachable |
-| `src/taxonomy/multi-modal-analyzer.ts` | src | 721 | reachable |
+| `src/taxonomy/multi-modal-analyzer.ts` | src | 722 | reachable |
 | `src/taxonomy/navigator.ts` | src | 710 | reachable |
 | `src/taxonomy/reasoning-types.ts` | src | 1457 | reachable |
-| `src/taxonomy/suggestion-engine.ts` | src | 1181 | reachable |
+| `src/taxonomy/suggestion-engine.ts` | src | 1177 | reachable |
 | `src/tools/definitions.ts` | src | 190 | reachable |
 | `src/tools/json-schemas.ts` | src | 2845 | reachable |
 | `src/tools/schema-bounds.ts` | src | 118 | reachable |
@@ -492,7 +492,7 @@ Every tracked TypeScript file in the repository — **538 files** — not just t
 | `tests/unit/proof/dependency-graph.test.ts` | tests | 497 | test |
 | `tests/unit/proof/hierarchical-proof.test.ts` | tests | 596 | test |
 | `tests/unit/proof/inconsistency-detector.test.ts` | tests | 199 | test |
-| `tests/unit/proof/strategy-recommender.test.ts` | tests | 362 | test |
+| `tests/unit/proof/strategy-recommender.test.ts` | tests | 361 | test |
 | `tests/unit/proof/types.test.ts` | tests | 521 | test |
 | `tests/unit/proof/verifier.test.ts` | tests | 487 | test |
 | `tests/unit/proof/warning-patterns.test.ts` | tests | 290 | test |
@@ -512,6 +512,7 @@ Every tracked TypeScript file in the repository — **538 files** — not just t
 | `tests/unit/session/proof-extended-wiring.test.ts` | tests | 295 | test |
 | `tests/unit/session/reasoning-flow-wiring.test.ts` | tests | 154 | test |
 | `tests/unit/taxonomy/classifier.test.ts` | tests | 97 | test |
+| `tests/unit/taxonomy/multi-modal-adaptability.test.ts` | tests | 51 | test |
 | `tests/unit/taxonomy/taxonomy-advisory.test.ts` | tests | 275 | test |
 | `tests/unit/taxonomy/taxonomy-system.test.ts` | tests | 310 | test |
 | `tests/unit/taxonomy/taxonomy-wiring.test.ts` | tests | 108 | test |
