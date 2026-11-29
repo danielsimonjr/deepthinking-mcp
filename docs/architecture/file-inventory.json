@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 537,
+    "totalFiles": 538,
     "byArea": {
       "docs": {
         "files": 2,
@@ -8,15 +8,15 @@
       },
       "src": {
         "files": 244,
-        "loc": 111726
+        "loc": 111774
       },
       "templates": {
         "files": 5,
         "loc": 692
       },
       "tests": {
-        "files": 270,
-        "loc": 100708
+        "files": 271,
+        "loc": 100852
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 232,
       "orphan": 12,
       "template": 5,
-      "test": 270,
+      "test": 271,
       "tool": 14,
       "config": 2
     }
@@ -887,7 +887,7 @@
     {
       "path": "src/tools/json-schemas.ts",
       "area": "src",
-      "loc": 2845,
+      "loc": 2874,
       "disposition": "reachable"
     },
     {
@@ -935,7 +935,7 @@
     {
       "path": "src/tools/schemas/modes/core.ts",
       "area": "src",
-      "loc": 86,
+      "loc": 105,
       "disposition": "reachable"
     },
     {
@@ -1584,6 +1584,12 @@
       "path": "tests/integration/algorithmic-contract.test.ts",
       "area": "tests",
       "loc": 783,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/integration/core-contract.test.ts",
+      "area": "tests",
+      "loc": 144,
       "disposition": "test"
     },
     {
