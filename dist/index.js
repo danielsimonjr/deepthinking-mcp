@@ -11832,6 +11832,9 @@ var init_OptimizationHandler = __esm({
        * Normalize constraint
        */
       normalizeConstraint(constraint) {
+        if (typeof constraint === "string") {
+          constraint = { description: constraint };
+        }
         return {
           id: constraint.id || randomUUID(),
           name: constraint.name || "",

@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 549,
+    "totalFiles": 550,
     "byArea": {
       "docs": {
         "files": 2,
@@ -8,15 +8,15 @@
       },
       "src": {
         "files": 243,
-        "loc": 114125
+        "loc": 114129
       },
       "templates": {
         "files": 5,
         "loc": 692
       },
       "tests": {
-        "files": 283,
-        "loc": 102591
+        "files": 284,
+        "loc": 102661
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 231,
       "orphan": 12,
       "template": 5,
-      "test": 283,
+      "test": 284,
       "tool": 14,
       "config": 2
     }
@@ -575,7 +575,7 @@
     {
       "path": "src/modes/handlers/OptimizationHandler.ts",
       "area": "src",
-      "loc": 412,
+      "loc": 416,
       "disposition": "reachable"
     },
     {
@@ -1806,6 +1806,12 @@
       "path": "tests/integration/multi-session.test.ts",
       "area": "tests",
       "loc": 572,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/integration/optimization-constraints.test.ts",
+      "area": "tests",
+      "loc": 70,
       "disposition": "test"
     },
     {
