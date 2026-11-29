@@ -1,12 +1,14 @@
 /**
- * Integration Tests for Index.ts Handlers
- * Tests for createThought() factory and all handler functions
+ * SessionManager tests that use a local copy of the old handler logic.
  *
- * Coverage targets:
- * - createThought() for all 13 modes
- * - All 6 handler functions
- * - Full request/response cycles
- * - Error handling paths
+ * This file does NOT import src/index.ts. The createThought function and the
+ * handler functions below are copies inside this file, so a change to a real
+ * handler cannot make these tests fail. What they test is SessionManager and
+ * ModeRecommender, called the way the old handlers called them.
+ *
+ * The real tools/call dispatch is tested in index-server.test.ts and in
+ * index-tool-dispatch.test.ts, which sends one call for every mode of every
+ * listed tool.
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
