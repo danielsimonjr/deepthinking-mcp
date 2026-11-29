@@ -5,7 +5,7 @@
 
 # Complete File Inventory
 
-Every tracked TypeScript file in the repository — **550 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
+Every tracked TypeScript file in the repository — **551 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
 
 > **Disposition is not a deletion list.** `orphan` means no static import path was found from an entry root. A file reached only through a dynamic `import()` is invisible to a static parser and will read as `orphan` while being entirely live. Verify before deleting anything. This package also publishes to npm, so an export nothing uses in-repo may still be public API for an external caller.
 
@@ -18,7 +18,7 @@ Every tracked TypeScript file in the repository — **550 files** — not just t
 | other | 2 |
 | reachable | 231 |
 | template | 5 |
-| test | 284 |
+| test | 285 |
 | tool | 14 |
 
 ## Per-area counts
@@ -27,9 +27,9 @@ Every tracked TypeScript file in the repository — **550 files** — not just t
 |---|---|---|
 | config | 2 | 52 |
 | docs | 2 | 1,828 |
-| src | 243 | 114,129 |
+| src | 243 | 114,136 |
 | templates | 5 | 692 |
-| tests | 284 | 102,661 |
+| tests | 285 | 102,719 |
 | tools | 14 | 4,626 |
 
 ## All files
@@ -236,7 +236,7 @@ Every tracked TypeScript file in the repository — **550 files** — not just t
 | `src/utils/logger-types.ts` | src | 37 | reachable |
 | `src/utils/logger.ts` | src | 180 | reachable |
 | `src/utils/sanitization.ts` | src | 210 | reachable |
-| `src/utils/type-guards.ts` | src | 155 | reachable |
+| `src/utils/type-guards.ts` | src | 162 | reachable |
 | `src/validation/advisory.ts` | src | 107 | reachable |
 | `src/validation/cache.ts` | src | 202 | reachable |
 | `src/validation/constants.ts` | src | 108 | reachable |
@@ -475,6 +475,7 @@ Every tracked TypeScript file in the repository — **550 files** — not just t
 | `tests/unit/modes/handlers/SystemsThinkingHandler.test.ts` | tests | 334 | test |
 | `tests/unit/modes/handlers/TemporalHandler.test.ts` | tests | 491 | test |
 | `tests/unit/modes/handlers/causal-fields.test.ts` | tests | 310 | test |
+| `tests/unit/modes/handlers/hybrid-thought-types.test.ts` | tests | 58 | test |
 | `tests/unit/modes/handlers/input-warnings.test.ts` | tests | 123 | test |
 | `tests/unit/modes/handlers/mode-name-resolution.test.ts` | tests | 85 | test |
 | `tests/unit/modes/handlers/mode-name-warning.test.ts` | tests | 151 | test |

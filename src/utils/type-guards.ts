@@ -50,6 +50,13 @@ const VALID_THOUGHT_TYPES: readonly ExtendedThoughtType[] = [
   "counterfactual_analysis",
   "confounder_identification",
   "mechanism_discovery",
+  // Phase 10: Hybrid Mode Types
+  "mode_selection",
+  "parallel_analysis",
+  "sequential_analysis",
+  "convergence_check",
+  "confidence_assessment",
+  "mode_switching",
 ] as const;
 
 /**
