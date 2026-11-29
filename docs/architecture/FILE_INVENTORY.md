@@ -5,7 +5,7 @@
 
 # Complete File Inventory
 
-Every tracked TypeScript file in the repository — **535 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
+Every tracked TypeScript file in the repository — **538 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
 
 > **Disposition is not a deletion list.** `orphan` means no static import path was found from an entry root. A file reached only through a dynamic `import()` is invisible to a static parser and will read as `orphan` while being entirely live. Verify before deleting anything. This package also publishes to npm, so an export nothing uses in-repo may still be public API for an external caller.
 
@@ -18,7 +18,7 @@ Every tracked TypeScript file in the repository — **535 files** — not just t
 | other | 2 |
 | reachable | 237 |
 | template | 5 |
-| test | 263 |
+| test | 266 |
 | tool | 14 |
 
 ## Per-area counts
@@ -29,7 +29,7 @@ Every tracked TypeScript file in the repository — **535 files** — not just t
 | docs | 2 | 1,828 |
 | src | 249 | 119,491 |
 | templates | 5 | 758 |
-| tests | 263 | 109,505 |
+| tests | 266 | 109,823 |
 | tools | 14 | 4,599 |
 
 ## All files
@@ -321,9 +321,10 @@ Every tracked TypeScript file in the repository — **535 files** — not just t
 | `tests/integration/handlers/gametheory.handler.test.ts` | tests | 256 | test |
 | `tests/integration/handlers/synthesis.handler.test.ts` | tests | 264 | test |
 | `tests/integration/handlers/systemsthinking.handler.test.ts` | tests | 297 | test |
-| `tests/integration/index-handlers.test.ts` | tests | 1088 | test |
+| `tests/integration/index-handlers.test.ts` | tests | 1090 | test |
 | `tests/integration/index-importable.test.ts` | tests | 94 | test |
 | `tests/integration/index-server.test.ts` | tests | 333 | test |
+| `tests/integration/index-tool-dispatch.test.ts` | tests | 105 | test |
 | `tests/integration/mcp-2-compliance.test.ts` | tests | 136 | test |
 | `tests/integration/mcp-compliance.test.ts` | tests | 295 | test |
 | `tests/integration/mcp-protocol.test.ts` | tests | 752 | test |
@@ -502,6 +503,7 @@ Every tracked TypeScript file in the repository — **535 files** — not just t
 | `tests/unit/services/ThoughtFactory.test.ts` | tests | 254 | test |
 | `tests/unit/session-manager-remediation.test.ts` | tests | 362 | test |
 | `tests/unit/session-manager.test.ts` | tests | 286 | test |
+| `tests/unit/session/SessionMetricsCalculator.test.ts` | tests | 114 | test |
 | `tests/unit/session/advisory-validation-wiring.test.ts` | tests | 158 | test |
 | `tests/unit/session/create-session-mode-sync.test.ts` | tests | 66 | test |
 | `tests/unit/session/default-config-leak.test.ts` | tests | 16 | test |
@@ -509,6 +511,7 @@ Every tracked TypeScript file in the repository — **535 files** — not just t
 | `tests/unit/session/proof-analysis-wiring.test.ts` | tests | 209 | test |
 | `tests/unit/session/proof-extended-wiring.test.ts` | tests | 295 | test |
 | `tests/unit/session/reasoning-flow-wiring.test.ts` | tests | 154 | test |
+| `tests/unit/taxonomy/classifier.test.ts` | tests | 97 | test |
 | `tests/unit/taxonomy/taxonomy-advisory.test.ts` | tests | 275 | test |
 | `tests/unit/taxonomy/taxonomy-system.test.ts` | tests | 310 | test |
 | `tests/unit/taxonomy/taxonomy-wiring.test.ts` | tests | 108 | test |

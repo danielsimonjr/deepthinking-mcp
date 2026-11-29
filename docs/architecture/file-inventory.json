@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 535,
+    "totalFiles": 538,
     "byArea": {
       "docs": {
         "files": 2,
@@ -15,8 +15,8 @@
         "loc": 758
       },
       "tests": {
-        "files": 263,
-        "loc": 109505
+        "files": 266,
+        "loc": 109823
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 237,
       "orphan": 12,
       "template": 5,
-      "test": 263,
+      "test": 266,
       "tool": 14,
       "config": 2
     }
@@ -1751,7 +1751,7 @@
     {
       "path": "tests/integration/index-handlers.test.ts",
       "area": "tests",
-      "loc": 1088,
+      "loc": 1090,
       "disposition": "test"
     },
     {
@@ -1764,6 +1764,12 @@
       "path": "tests/integration/index-server.test.ts",
       "area": "tests",
       "loc": 333,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/integration/index-tool-dispatch.test.ts",
+      "area": "tests",
+      "loc": 105,
       "disposition": "test"
     },
     {
@@ -2835,6 +2841,12 @@
       "disposition": "test"
     },
     {
+      "path": "tests/unit/session/SessionMetricsCalculator.test.ts",
+      "area": "tests",
+      "loc": 114,
+      "disposition": "test"
+    },
+    {
       "path": "tests/unit/session/advisory-validation-wiring.test.ts",
       "area": "tests",
       "loc": 158,
@@ -2874,6 +2886,12 @@
       "path": "tests/unit/session/reasoning-flow-wiring.test.ts",
       "area": "tests",
       "loc": 154,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/taxonomy/classifier.test.ts",
+      "area": "tests",
+      "loc": 97,
       "disposition": "test"
     },
     {
