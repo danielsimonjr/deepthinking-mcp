@@ -5,7 +5,7 @@
     "lastUpdated": "2026-11-29",
     "totalFiles": 244,
     "totalModules": 14,
-    "totalExports": 1169
+    "totalExports": 1167
   },
   "entryPoints": [
     {
@@ -4630,8 +4630,6 @@
           "renderUmlNode",
           "renderUmlEdge",
           "generateUmlDiagram",
-          "generateClassDiagram",
-          "generateComponentDiagram",
           "generateActivityDiagram",
           "generateStateDiagram",
           "generateUseCaseDiagram",
@@ -4658,8 +4656,6 @@
           "renderUmlNode",
           "renderUmlEdge",
           "generateUmlDiagram",
-          "generateClassDiagram",
-          "generateComponentDiagram",
           "generateActivityDiagram",
           "generateStateDiagram",
           "generateUseCaseDiagram"
@@ -16593,11 +16589,11 @@
   "statistics": {
     "totalTypeScriptFiles": 244,
     "totalModules": 14,
-    "totalLinesOfCode": 111791,
-    "totalExports": 1169,
+    "totalLinesOfCode": 111726,
+    "totalExports": 1167,
     "totalClasses": 143,
     "totalInterfaces": 536,
-    "totalFunctions": 387,
+    "totalFunctions": 385,
     "totalTypeGuards": 52,
     "totalEnums": 3,
     "totalConstants": 135,

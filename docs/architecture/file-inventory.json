@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 536,
+    "totalFiles": 537,
     "byArea": {
       "docs": {
         "files": 2,
@@ -8,15 +8,15 @@
       },
       "src": {
         "files": 244,
-        "loc": 111791
+        "loc": 111726
       },
       "templates": {
         "files": 5,
         "loc": 692
       },
       "tests": {
-        "files": 269,
-        "loc": 100684
+        "files": 270,
+        "loc": 100708
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 232,
       "orphan": 12,
       "template": 5,
-      "test": 269,
+      "test": 270,
       "tool": 14,
       "config": 2
     }
@@ -353,7 +353,7 @@
     {
       "path": "src/export/visual/utils/uml.ts",
       "area": "src",
-      "loc": 991,
+      "loc": 926,
       "disposition": "reachable"
     },
     {
@@ -2202,6 +2202,12 @@
       "path": "tests/unit/export/mode-exporter-format-matrix.test.ts",
       "area": "tests",
       "loc": 196,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/export/no-dead-uml-builders.test.ts",
+      "area": "tests",
+      "loc": 24,
       "disposition": "test"
     },
     {

@@ -322,13 +322,8 @@ registered modes, not a separate case. The helper modules are `input-warnings.ts
 `droppedValueWarning(field, value, recognised)` and `inputWarningsField(sentences)`.
 A handler uses them to record a request value that it replaced or ignored in the `inputWarnings`
 field of the thought. `unrecognisedValueWarning` is for a value that the handler keeps or replaces.
-`droppedValueWarning` is for a value that the handler does not store. `EngineeringHandler`,
-`AlgorithmicHandler`, `RecursiveHandler`, `StochasticHandler` (`processType`), `ModalHandler`
-(`modalLogicType`, `modalDomain`) and `ConstraintHandler` (`solutionStatus`, and the `type` and
-`priority` of each constraint) use them. `ModeHandlerRegistry.createThought` adds one sentence when
-the stored `thoughtType` differs from the `thoughtType` of the request and the handler keeps a
-`supportedThoughtTypes` list. It adds none when the handler already recorded a `thoughtType`
-sentence, and none when the handler does not store a thought type.
+`droppedValueWarning` is for a value that the handler does not store. `EngineeringHandler` and
+`AlgorithmicHandler` use them.
 
 `resolve-mode.ts` exports `resolveMode(name)`. `CustomHandler` and `HybridHandler` use it to turn a mode
 name from `basedOnModes` or `activeModes` into a `ThinkingMode`. `resolveMode` ignores case and returns
@@ -2749,9 +2744,9 @@ counts differ for that reason.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalTypeScriptFiles | 540 | repo-tools map (whole repository) |
-| totalLinesOfCode | 219649 | repo-tools map (whole repository) |
-| totalExports | 2124 | repo-tools map (whole repository) |
+| totalTypeScriptFiles | 541 | repo-tools map (whole repository) |
+| totalLinesOfCode | 219607 | repo-tools map (whole repository) |
+| totalExports | 2122 | repo-tools map (whole repository) |
 | totalModules | 5 | repo-tools map (whole repository) |
 | reachableFiles | 236 | repo-tools map (whole repository) |
 | orphanedFiles | 12 | repo-tools map (whole repository) |
