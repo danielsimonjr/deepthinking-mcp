@@ -9,7 +9,7 @@
  */
 
 import { randomUUID } from "crypto";
-import { ThinkingMode, Thought } from "../../types/core.js";
+import { ThinkingMode } from "../../types/core.js";
 import type {
   ConstraintThought,
   CSPVariable,
@@ -31,7 +31,6 @@ import {
   ModeHandler,
   ValidationResult,
   ValidationWarning,
-  ModeEnhancements,
   checkThoughtBasics,
   checkThoughtType,
   createThoughtBase,
@@ -279,198 +278,6 @@ export class ConstraintHandler implements ModeHandler {
     }
 
     return validationSuccess(warnings);
-  }
-
-  /**
-   * Get constraint-specific enhancements
-   */
-  getEnhancements(thought: Thought): ModeEnhancements {
-    const cspThought = thought as ConstraintThought;
-    const enhancements: ModeEnhancements = {
-      suggestions: [],
-      relatedModes: [
-        ThinkingMode.OPTIMIZATION,
-        ThinkingMode.ALGORITHMIC,
-        ThinkingMode.FORMALLOGIC,
-      ],
-      guidingQuestions: [],
-      warnings: [],
-      metrics: {
-        variableCount: cspThought.variables.length,
-        constraintCount: cspThought.constraints.length,
-        assignedCount: Object.keys(cspThought.currentAssignments).length,
-        backtrackCount: cspThought.backtracks,
-        searchStep: cspThought.searchStep || 0,
-        solutionCount: cspThought.solutionCount || 0,
-      },
-      mentalModels: [
-        "Constraint Propagation",
-        "Arc Consistency",
-        "Backtracking Search",
-        "Domain Reduction",
-        "Conflict-Directed Backjumping",
-      ],
-    };
-
-    // Solution status
-    enhancements.suggestions!.push(
-      `Status: ${cspThought.solutionStatus || "unknown"}`,
-    );
-
-    // Arc consistency info
-    if (cspThought.isArcConsistent) {
-      enhancements.suggestions!.push("Problem is arc-consistent");
-    } else {
-      enhancements.warnings!.push(
-        "Problem is not arc-consistent - consider propagation",
-      );
-    }
-
-    // Thought type-specific guidance
-    switch (cspThought.thoughtType) {
-      case "problem_formulation":
-        enhancements.guidingQuestions!.push(
-          "What are the decision variables?",
-          "What constraints must be satisfied?",
-          "Are there any global constraints?",
-        );
-        break;
-
-      case "variable_definition": {
-        enhancements.guidingQuestions!.push(
-          "What is the domain of each variable?",
-          "Are domains finite and discrete?",
-          "Can domains be reduced initially?",
-        );
-        const avgDomainSize =
-          cspThought.variables.length > 0
-            ? cspThought.variables.reduce(
-                (sum, v) => sum + v.domain.length,
-                0,
-              ) / cspThought.variables.length
-            : 0;
-        enhancements.suggestions!.push(
-          `Average domain size: ${avgDomainSize.toFixed(1)}`,
-        );
-        break;
-      }
-
-      case "constraint_definition": {
-        enhancements.guidingQuestions!.push(
-          "Are all constraints necessary?",
-          "Are there redundant constraints?",
-          "Can constraints be tightened?",
-        );
-        const requiredCount = cspThought.constraints.filter(
-          (c) => c.priority === "required",
-        ).length;
-        const softCount = cspThought.constraints.length - requiredCount;
-        enhancements.suggestions!.push(
-          `Constraints: ${requiredCount} required, ${softCount} soft`,
-        );
-        break;
-      }
-
-      case "domain_reduction": {
-        enhancements.guidingQuestions!.push(
-          "Which values can be pruned?",
-          "Are there singleton domains?",
-          "Has propagation been exhausted?",
-        );
-        const reducedCount = cspThought.variables.filter(
-          (v) => v.domainReduced,
-        ).length;
-        enhancements.suggestions!.push(
-          `Variables with reduced domains: ${reducedCount}`,
-        );
-        break;
-      }
-
-      case "arc_consistency":
-        enhancements.guidingQuestions!.push(
-          "Are all arcs consistent?",
-          "Which arcs need revision?",
-          "Has a fixpoint been reached?",
-        );
-        if (cspThought.arcs) {
-          enhancements.suggestions!.push(`Arcs: ${cspThought.arcs.length}`);
-        }
-        break;
-
-      case "propagation":
-        enhancements.guidingQuestions!.push(
-          "What can be inferred from current assignments?",
-          "Are there forced assignments?",
-          "Can we detect early failure?",
-        );
-        break;
-
-      case "solution_search": {
-        enhancements.guidingQuestions!.push(
-          "Which variable should be assigned next?",
-          "What value should be tried first?",
-          "Is the current partial solution extensible?",
-        );
-        const progress =
-          cspThought.variables.length > 0
-            ? (Object.keys(cspThought.currentAssignments).length /
-                cspThought.variables.length) *
-              100
-            : 0;
-        enhancements.suggestions!.push(
-          `Search progress: ${progress.toFixed(1)}%`,
-        );
-        break;
-      }
-
-      case "backtracking":
-        enhancements.guidingQuestions!.push(
-          "Why did the current assignment fail?",
-          "What is the most recent decision point?",
-          "Can we learn from this failure (nogood)?",
-        );
-        enhancements.suggestions!.push(
-          `Backtracks so far: ${cspThought.backtracks}`,
-        );
-        break;
-
-      case "feasibility_check":
-        enhancements.guidingQuestions!.push(
-          "Is the problem satisfiable?",
-          "Are there inconsistent constraints?",
-          "What is the minimal unsatisfiable subset?",
-        );
-        break;
-    }
-
-    // Check for empty domains
-    const emptyDomainVars = cspThought.variables.filter(
-      (v) => v.domain.length === 0,
-    );
-    if (emptyDomainVars.length > 0) {
-      enhancements.warnings!.push(
-        `${emptyDomainVars.length} variable(s) have empty domains - problem is infeasible`,
-      );
-    }
-
-    // Check for high backtrack rate
-    const searchStep = cspThought.searchStep || 0;
-    if (searchStep > 0 && cspThought.backtracks / searchStep > 0.5) {
-      enhancements.warnings!.push(
-        "High backtrack rate - consider better variable/value ordering",
-      );
-    }
-
-    // Suggest heuristics
-    if (cspThought.thoughtType === "solution_search") {
-      enhancements.mentalModels!.push(
-        "MRV (Minimum Remaining Values)",
-        "Degree Heuristic",
-        "LCV (Least Constraining Value)",
-      );
-    }
-
-    return enhancements;
   }
 
   /**

@@ -240,137 +240,6 @@ describe('RecursiveHandler', () => {
     });
   });
 
-  describe('getEnhancements', () => {
-    const createThought = (overrides: any = {}) => {
-      const baseInput: ThinkingToolInput = {
-        thought: 'Recursive reasoning',
-        thoughtNumber: 1,
-        totalThoughts: 5,
-        nextThoughtNeeded: true,
-        mode: 'recursive',
-        ...overrides,
-      };
-      return handler.createThought(baseInput, 'session-123');
-    };
-
-    it('should include related modes', () => {
-      const thought = createThought();
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.relatedModes).toContain(ThinkingMode.ALGORITHMIC);
-      expect(enhancements.relatedModes).toContain(ThinkingMode.MATHEMATICS);
-      expect(enhancements.relatedModes).toContain(ThinkingMode.OPTIMIZATION);
-    });
-
-    it('should include mental models', () => {
-      const thought = createThought();
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.mentalModels).toContain('Divide and Conquer');
-      expect(enhancements.mentalModels).toContain('Mathematical Induction');
-      expect(enhancements.mentalModels).toContain('Master Theorem');
-    });
-
-    it('should calculate metrics', () => {
-      const thought = createThought({
-        subproblems: [{ name: 'Sub1' }, { name: 'Sub2' }],
-        baseCases: [{ condition: 'n=1', result: '1', verified: true }],
-        currentDepth: 3,
-        maxDepth: 10,
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.metrics!.subproblemCount).toBe(2);
-      expect(enhancements.metrics!.baseCaseCount).toBe(1);
-      expect(enhancements.metrics!.currentDepth).toBe(3);
-      expect(enhancements.metrics!.maxDepth).toBe(10);
-    });
-
-    it('should provide strategy info', () => {
-      const thought = createThought({ strategy: 'divide_and_conquer' });
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.suggestions!.some((s) => s.includes('divide and conquer'))).toBe(true);
-    });
-
-    it('should provide decomposition guidance', () => {
-      const thought = createThought({
-        thoughtType: 'problem_decomposition',
-        subproblems: [
-          { name: 'Sub1', status: 'solved' },
-          { name: 'Sub2', status: 'pending' },
-        ],
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('divided into smaller'))).toBe(true);
-      expect(enhancements.suggestions!.some((s) => s.includes('1 solved'))).toBe(true);
-      expect(enhancements.suggestions!.some((s) => s.includes('1 pending'))).toBe(true);
-    });
-
-    it('should provide base case identification guidance', () => {
-      const thought = createThought({
-        thoughtType: 'base_case_identification',
-        baseCases: [
-          { condition: 'n=0', result: '0', verified: true },
-          { condition: 'n=1', result: '1', verified: false },
-        ],
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('smallest/simplest'))).toBe(true);
-      expect(enhancements.suggestions!.some((s) => s.includes('1/2 verified'))).toBe(true);
-    });
-
-    it('should provide recursive step guidance with recurrence', () => {
-      const thought = createThought({
-        thoughtType: 'recursive_step',
-        recurrence: {
-          formula: 'T(n) = T(n-1) + O(1)',
-          closedForm: 'O(n)',
-        },
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('recurrence relation'))).toBe(true);
-      expect(enhancements.suggestions!.some((s) => s.includes('Recurrence:'))).toBe(true);
-      expect(enhancements.suggestions!.some((s) => s.includes('Closed form:'))).toBe(true);
-    });
-
-    it('should warn about high recursion depth', () => {
-      const thought = createThought({
-        currentDepth: 9,
-        maxDepth: 10,
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.warnings!.some((w) => w.includes('nearing limit'))).toBe(true);
-    });
-
-    it('should warn about missing base cases', () => {
-      const thought = createThought({
-        currentDepth: 3,
-        baseCases: [],
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.warnings!.some((w) => w.includes('No base cases'))).toBe(true);
-    });
-
-    it('should suggest memoization for dynamic programming', () => {
-      const thought = createThought({ strategy: 'dynamic_programming' });
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.suggestions!.some((s) => s.includes('memoization'))).toBe(true);
-    });
-  });
-
   describe('supportsThoughtType', () => {
     it('should support problem_decomposition', () => {
       expect(handler.supportsThoughtType('problem_decomposition')).toBe(true);
@@ -440,40 +309,6 @@ describe('RecursiveHandler', () => {
       }
     );
 
-    it('gives recursive_case_definition guidance on the recursive case and prints the recurrence', () => {
-      const thought = create({
-        thoughtType: 'recursive_case_definition',
-        recurrence: { formula: 'T(n) = T(n-1) + O(1)', closedForm: 'O(n)' },
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('recursive case'))).toBe(true);
-      expect(enhancements.suggestions).toContain('Recurrence: T(n) = T(n-1) + O(1)');
-      expect(enhancements.suggestions).toContain('Closed form: O(n)');
-    });
-
-    it('gives recurrence_formulation guidance on the recurrence and prints it', () => {
-      const thought = create({
-        thoughtType: 'recurrence_formulation',
-        recurrence: { formula: 'T(n) = 2T(n/2) + O(n)', closedForm: 'O(n log n)' },
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('recurrence'))).toBe(true);
-      expect(enhancements.suggestions).toContain('Recurrence: T(n) = 2T(n/2) + O(n)');
-      expect(enhancements.suggestions).toContain('Closed form: O(n log n)');
-    });
-
-    it('prints no recurrence line for these types when the client sent no recurrence', () => {
-      for (const thoughtType of ['recursive_case_definition', 'recurrence_formulation']) {
-        const enhancements = handler.getEnhancements(create({ thoughtType }));
-
-        expect(enhancements.suggestions!.some((s) => s.startsWith('Recurrence:'))).toBe(false);
-      }
-    });
-
     it('lists all eight recognised thought types, in order, in the sentence for an unknown one', () => {
       const thought = create({ thoughtType: 'bogus' });
 
@@ -482,56 +317,6 @@ describe('RecursiveHandler', () => {
           'recursive_case_definition, recurrence_formulation, recursive_step, ' +
           'subproblem_solution, solution_combination, termination_analysis.'
       );
-    });
-  });
-
-  describe('what getEnhancements prints about the recurrence and the base cases', () => {
-    const base = {
-      thought: 'Working on the recurrence',
-      thoughtNumber: 2,
-      totalThoughts: 5,
-      nextThoughtNeeded: true,
-      mode: 'recursive',
-    };
-    const create = (extra: Record<string, unknown>) =>
-      handler.createThought({ ...base, ...extra } as any, 'session-1');
-
-    it.each([
-      'problem_decomposition',
-      'base_case_identification',
-      'subproblem_solution',
-      'solution_combination',
-      'termination_analysis',
-    ])('prints no recurrence line for %s', (thoughtType) => {
-      const thought = create({
-        thoughtType,
-        recurrence: { formula: 'T(n) = 2T(n/2) + O(n)', closedForm: 'O(n log n)' },
-      });
-
-      const suggestions = handler.getEnhancements(thought).suggestions!;
-
-      expect(suggestions.some((s) => s.startsWith('Recurrence:'))).toBe(false);
-      expect(suggestions.some((s) => s.startsWith('Closed form:'))).toBe(false);
-    });
-
-    it('prints the formula and no closed form when the recurrence has none', () => {
-      const thought = create({
-        thoughtType: 'recurrence_formulation',
-        recurrence: { formula: 'T(n) = T(n-1) + O(1)' },
-      });
-
-      const suggestions = handler.getEnhancements(thought).suggestions!;
-
-      expect(suggestions).toContain('Recurrence: T(n) = T(n-1) + O(1)');
-      expect(suggestions.some((s) => s.startsWith('Closed form:'))).toBe(false);
-    });
-
-    it('warns of missing base cases below the top level only', () => {
-      const top = handler.getEnhancements(create({ currentDepth: 0 }));
-      const below = handler.getEnhancements(create({ currentDepth: 1 }));
-
-      expect(top.warnings!.some((w) => w.includes('No base cases'))).toBe(false);
-      expect(below.warnings!.some((w) => w.includes('No base cases'))).toBe(true);
     });
   });
 
@@ -560,32 +345,9 @@ describe('RecursiveHandler', () => {
       expect(thought.currentDepth).toBe(31);
     });
 
-    it('gives no depth warning and no maxDepth metric at depth 25 without a limit', () => {
-      const enhancements = handler.getEnhancements(create({ currentDepth: 25 }));
-
-      expect(enhancements.warnings!.some((w) => w.includes('nearing limit'))).toBe(false);
-      expect(enhancements.metrics!.currentDepth).toBe(25);
-      expect('maxDepth' in enhancements.metrics!).toBe(false);
-    });
-
     it('stores a sent maxDepth as sent, zero included', () => {
       expect(create({ maxDepth: 12 }).maxDepth).toBe(12);
       expect(create({ maxDepth: 0 }).maxDepth).toBe(0);
-    });
-
-    it('warns near a sent limit and reports it as a metric', () => {
-      const enhancements = handler.getEnhancements(create({ currentDepth: 9, maxDepth: 10 }));
-
-      expect(enhancements.warnings!.some((w) => w.includes('9/10'))).toBe(true);
-      expect(enhancements.metrics!.maxDepth).toBe(10);
-    });
-
-    it('does not warn at 80 percent of a sent limit and warns above it', () => {
-      const at = handler.getEnhancements(create({ currentDepth: 8, maxDepth: 10 }));
-      const above = handler.getEnhancements(create({ currentDepth: 9, maxDepth: 10 }));
-
-      expect(at.warnings!.some((w) => w.includes('nearing limit'))).toBe(false);
-      expect(above.warnings!.some((w) => w.includes('nearing limit'))).toBe(true);
     });
   });
 
@@ -779,10 +541,8 @@ describe('RecursiveHandler', () => {
       } as any;
 
       const thought4 = handler.createThought(step4Input, sessionId);
-      const enhancements = handler.getEnhancements(thought4);
 
       expect(thought4.thoughtType).toBe('termination_analysis');
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('termination guaranteed'))).toBe(true);
     });
 
     it('should handle Fibonacci with dynamic programming', () => {
@@ -810,11 +570,9 @@ describe('RecursiveHandler', () => {
 
       const thought = handler.createThought(input, sessionId);
       const validation = handler.validate(input);
-      const enhancements = handler.getEnhancements(thought);
 
       expect(thought.strategy).toBe('dynamic_programming');
       expect(validation.valid).toBe(true);
-      expect(enhancements.suggestions!.some((s) => s.includes('memoization'))).toBe(true);
     });
   });
 });

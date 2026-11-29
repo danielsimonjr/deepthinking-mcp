@@ -6,7 +6,7 @@
  * 2. Replace "ExampleMode" with your mode name (PascalCase)
  * 3. Replace "examplemode" with your mode name (lowercase)
  * 4. Replace "EXAMPLEMODE" with your mode name (UPPERCASE)
- * 5. Implement createThought, validate, and optionally getEnhancements
+ * 5. Implement createThought and validate
  * 6. Export from src/modes/handlers/index.ts
  * 7. Register with ModeHandlerRegistry (automatic via index.ts)
  * 8. Remove this instruction block
@@ -19,7 +19,6 @@ import type { ThinkingToolInput } from '../../tools/thinking.js';
 import {
   ModeHandler,
   ValidationResult,
-  ModeEnhancements,
   ValidationWarning,
   validationSuccess,
   createThoughtBase,
@@ -173,71 +172,6 @@ export class ExampleModeHandler implements ModeHandler {
     // REPLACE THIS COMMENT BLOCK WITH YOUR VALIDATION
 
     return validationSuccess(warnings);
-  }
-
-  /**
-   * Get mode-specific enhancements (optional)
-   *
-   * Provides suggestions, guiding questions, and metrics based on the thought.
-   * This helps guide the reasoning process.
-   */
-  getEnhancements(thought: ExampleModeThought): ModeEnhancements {
-    const enhancements: ModeEnhancements = {
-      suggestions: [],
-      relatedModes: [],
-      guidingQuestions: [],
-      warnings: [],
-      metrics: {
-        thoughtNumber: thought.thoughtNumber,
-        totalThoughts: thought.totalThoughts,
-        progress: `${Math.round((thought.thoughtNumber / thought.totalThoughts) * 100)}%`,
-      },
-      mentalModels: [],
-    };
-
-    // ============================================================
-    // MODE-SPECIFIC ENHANCEMENTS
-    // ============================================================
-    //
-    // Add contextual guidance based on the thought.
-    //
-    // Examples:
-    //
-    // Progress-based suggestions:
-    //   const progress = thought.thoughtNumber / thought.totalThoughts;
-    //   if (progress < 0.3) {
-    //     enhancements.guidingQuestions!.push('What are the key factors to consider?');
-    //     enhancements.suggestions!.push('Focus on gathering and analyzing data');
-    //   } else if (progress > 0.7) {
-    //     enhancements.guidingQuestions!.push('What conclusions can be drawn?');
-    //     enhancements.suggestions!.push('Start synthesizing findings');
-    //   }
-    //
-    // Related modes:
-    //   enhancements.relatedModes = [
-    //     ThinkingMode.SEQUENTIAL,
-    //     ThinkingMode.CAUSAL,
-    //   ];
-    //
-    // Mental models:
-    //   enhancements.mentalModels = [
-    //     'First Principles',
-    //     'Systems Thinking',
-    //   ];
-    //
-    // Mode-specific metrics:
-    //   if (thought.entities) {
-    //     enhancements.metrics!.entityCount = thought.entities.length;
-    //   }
-    //
-    // Warnings:
-    //   if (thought.confidence && thought.confidence < 0.5) {
-    //     enhancements.warnings!.push('Low confidence - consider gathering more evidence');
-    //   }
-    //
-    // REPLACE THIS COMMENT BLOCK WITH YOUR ENHANCEMENTS
-
-    return enhancements;
   }
 
   /**

@@ -5,7 +5,7 @@
     "lastUpdated": "2026-11-29",
     "totalFiles": 249,
     "totalModules": 14,
-    "totalExports": 1205
+    "totalExports": 1202
   },
   "entryPoints": [
     {
@@ -5587,7 +5587,6 @@
               "ModeHandler",
               "ValidationResult",
               "ValidationWarning",
-              "ModeEnhancements",
               "createThoughtBase",
               "validationSuccess",
               "createValidationWarning"
@@ -5659,7 +5658,6 @@
             "imports": [
               "ModeHandler",
               "ValidationResult",
-              "ModeEnhancements",
               "checkThoughtBasics",
               "checkUncertaintyRange",
               "createThoughtBase",
@@ -5723,7 +5721,6 @@
               "ModeHandler",
               "ValidationResult",
               "ValidationWarning",
-              "ModeEnhancements",
               "createThoughtBase",
               "validationSuccess",
               "createValidationWarning"
@@ -5781,7 +5778,6 @@
               "ValidationResult",
               "HandlerValidationError",
               "ValidationWarning",
-              "ModeEnhancements",
               "createThoughtBase",
               "validationSuccess",
               "validationFailure",
@@ -5841,7 +5837,6 @@
               "ValidationResult",
               "HandlerValidationError",
               "ValidationWarning",
-              "ModeEnhancements",
               "createThoughtBase",
               "validationSuccess",
               "validationFailure",
@@ -5900,7 +5895,6 @@
             "imports": [
               "ModeHandler",
               "ValidationResult",
-              "ModeEnhancements",
               "checkThoughtBasics",
               "createThoughtBase",
               "validationSuccess",
@@ -5998,7 +5992,6 @@
             "imports": [
               "ModeHandler",
               "ValidationResult",
-              "ModeEnhancements",
               "checkThoughtBasics",
               "createThoughtBase",
               "validationSuccess",
@@ -6013,33 +6006,6 @@
               "createCausalFields",
               "readCausalGraph"
             ]
-          },
-          {
-            "file": "../causal/graph/algorithms/centrality.js",
-            "imports": [
-              "computeDegreeCentrality",
-              "getMostCentralNode"
-            ]
-          },
-          {
-            "file": "../causal/graph/algorithms/d-separation.js",
-            "imports": [
-              "findVStructures"
-            ]
-          },
-          {
-            "file": "../causal/graph/algorithms/intervention.js",
-            "imports": [
-              "isIdentifiable",
-              "findAllBackdoorSets"
-            ]
-          },
-          {
-            "file": "../causal/graph/types.js",
-            "imports": [
-              "CausalGraph"
-            ],
-            "typeOnly": true
           }
         ],
         "exports": [
@@ -6091,7 +6057,6 @@
             "imports": [
               "ModeHandler",
               "ValidationResult",
-              "ModeEnhancements",
               "checkThoughtBasics",
               "checkThoughtType",
               "checkUncertaintyRange",
@@ -6126,8 +6091,7 @@
           {
             "file": "../../types/core.js",
             "imports": [
-              "ThinkingMode",
-              "Thought"
+              "ThinkingMode"
             ]
           },
           {
@@ -6153,7 +6117,6 @@
               "ModeHandler",
               "ValidationResult",
               "ValidationWarning",
-              "ModeEnhancements",
               "checkThoughtBasics",
               "checkThoughtType",
               "createThoughtBase",
@@ -6215,7 +6178,6 @@
               "ValidationResult",
               "HandlerValidationError",
               "ValidationWarning",
-              "ModeEnhancements",
               "checkThoughtBasics",
               "createThoughtBase",
               "validationSuccess",
@@ -6276,7 +6238,6 @@
               "ValidationResult",
               "HandlerValidationError",
               "ValidationWarning",
-              "ModeEnhancements",
               "checkThoughtBasics",
               "createThoughtBase",
               "validationSuccess",
@@ -6343,7 +6304,6 @@
             "imports": [
               "ModeHandler",
               "ValidationResult",
-              "ModeEnhancements",
               "checkThoughtBasics",
               "checkThoughtType",
               "checkUncertaintyRange",
@@ -6393,7 +6353,6 @@
             "imports": [
               "ModeHandler",
               "ValidationResult",
-              "ModeEnhancements",
               "checkThoughtBasics",
               "createThoughtBase",
               "validationSuccess",
@@ -6456,7 +6415,6 @@
             "imports": [
               "ModeHandler",
               "ValidationResult",
-              "ModeEnhancements",
               "checkThoughtBasics",
               "createThoughtBase",
               "validationSuccess",
@@ -6515,7 +6473,6 @@
             "imports": [
               "ModeHandler",
               "ValidationResult",
-              "ModeEnhancements",
               "checkThoughtBasics",
               "createThoughtBase",
               "validationSuccess",
@@ -6564,7 +6521,6 @@
               "ValidationResult",
               "HandlerValidationError",
               "ValidationWarning",
-              "ModeEnhancements",
               "createThoughtBase",
               "validationSuccess",
               "validationFailure",
@@ -6606,7 +6562,6 @@
               "ModeHandler",
               "ValidationResult",
               "ValidationWarning",
-              "ModeEnhancements",
               "createThoughtBase",
               "validationSuccess",
               "createValidationWarning"
@@ -6645,7 +6600,6 @@
               "ModeHandler",
               "ValidationResult",
               "ValidationWarning",
-              "ModeEnhancements",
               "createThoughtBase",
               "validationSuccess",
               "createValidationWarning",
@@ -6704,7 +6658,6 @@
             "imports": [
               "ModeHandler",
               "ValidationResult",
-              "ModeEnhancements",
               "checkThoughtBasics",
               "createThoughtBase",
               "validationSuccess",
@@ -6757,7 +6710,6 @@
             "imports": [
               "ModeHandler",
               "ValidationResult",
-              "ModeEnhancements",
               "ModeStatus",
               "checkThoughtBasics",
               "createThoughtBase",
@@ -6828,7 +6780,6 @@
               "ValidationResult",
               "HandlerValidationError",
               "ValidationWarning",
-              "ModeEnhancements",
               "createThoughtBase",
               "validationSuccess",
               "validationFailure",
@@ -6883,7 +6834,6 @@
             "imports": [
               "ModeHandler",
               "ValidationResult",
-              "ModeEnhancements",
               "checkThoughtBasics",
               "checkThoughtType",
               "createThoughtBase",
@@ -6940,7 +6890,6 @@
             "imports": [
               "ModeHandler",
               "ValidationResult",
-              "ModeEnhancements",
               "checkThoughtBasics",
               "createThoughtBase",
               "validationSuccess",
@@ -7008,7 +6957,6 @@
             "imports": [
               "ModeHandler",
               "ValidationResult",
-              "ModeEnhancements",
               "checkThoughtBasics",
               "checkThoughtType",
               "checkUncertaintyRange",
@@ -7066,7 +7014,6 @@
             "imports": [
               "ModeHandler",
               "ValidationResult",
-              "ModeEnhancements",
               "checkThoughtBasics",
               "createThoughtBase",
               "validationSuccess",
@@ -7097,8 +7044,7 @@
           {
             "file": "../../types/core.js",
             "imports": [
-              "ThinkingMode",
-              "Thought"
+              "ThinkingMode"
             ]
           },
           {
@@ -7125,7 +7071,6 @@
               "ModeHandler",
               "ValidationResult",
               "ValidationWarning",
-              "ModeEnhancements",
               "checkThoughtBasics",
               "checkThoughtType",
               "createThoughtBase",
@@ -7188,8 +7133,6 @@
           "ValidationResult",
           "HandlerValidationError",
           "ValidationWarning",
-          "DetectedArchetype",
-          "ModeEnhancements",
           "ModeHandler",
           "ModeStatus"
         ],
@@ -7249,7 +7192,6 @@
             "imports": [
               "ModeHandler",
               "ValidationResult",
-              "ModeEnhancements",
               "checkThoughtBasics",
               "checkThoughtType",
               "createThoughtBase",
@@ -7301,7 +7243,6 @@
             "imports": [
               "ModeHandler",
               "ValidationResult",
-              "ModeEnhancements",
               "checkThoughtBasics",
               "checkThoughtType",
               "checkUncertaintyRange",
@@ -7336,8 +7277,7 @@
           {
             "file": "../../types/core.js",
             "imports": [
-              "ThinkingMode",
-              "Thought"
+              "ThinkingMode"
             ]
           },
           {
@@ -7370,7 +7310,6 @@
               "ModeHandler",
               "ValidationResult",
               "ValidationWarning",
-              "ModeEnhancements",
               "checkThoughtBasics",
               "createThoughtBase",
               "validationSuccess",
@@ -7446,7 +7385,6 @@
               "ModeHandler",
               "ValidationResult",
               "ValidationWarning",
-              "ModeEnhancements",
               "createThoughtBase",
               "validationSuccess",
               "createValidationWarning",
@@ -7485,7 +7423,6 @@
             "imports": [
               "ModeHandler",
               "ValidationResult",
-              "ModeEnhancements",
               "checkThoughtBasics",
               "createThoughtBase",
               "validationSuccess",
@@ -7525,7 +7462,6 @@
             "imports": [
               "ModeHandler",
               "ValidationResult",
-              "ModeEnhancements",
               "checkThoughtBasics",
               "checkUncertaintyRange",
               "createThoughtBase",
@@ -7558,8 +7494,7 @@
           {
             "file": "../../types/core.js",
             "imports": [
-              "ThinkingMode",
-              "Thought"
+              "ThinkingMode"
             ]
           },
           {
@@ -7582,7 +7517,6 @@
               "ModeHandler",
               "ValidationResult",
               "ValidationWarning",
-              "ModeEnhancements",
               "checkThoughtBasics",
               "checkThoughtType",
               "createThoughtBase",
@@ -7656,7 +7590,6 @@
             "imports": [
               "ModeHandler",
               "ValidationResult",
-              "ModeEnhancements",
               "checkThoughtBasics",
               "createThoughtBase",
               "validationSuccess",
@@ -7710,8 +7643,6 @@
               "ValidationResult",
               "HandlerValidationError",
               "ValidationWarning",
-              "ModeEnhancements",
-              "DetectedArchetype",
               "checkThoughtBasics",
               "createThoughtBase",
               "validationSuccess",
@@ -7754,7 +7685,6 @@
               "ValidationResult",
               "HandlerValidationError",
               "ValidationWarning",
-              "ModeEnhancements",
               "createThoughtBase",
               "validationSuccess",
               "validationFailure",
@@ -7999,9 +7929,7 @@
               "ValidationResult",
               "HandlerValidationError",
               "ValidationWarning",
-              "ModeEnhancements",
               "ModeStatus",
-              "DetectedArchetype",
               "validationSuccess",
               "validationFailure",
               "createValidationError",
@@ -8278,9 +8206,7 @@
           "ValidationResult",
           "HandlerValidationError",
           "ValidationWarning",
-          "ModeEnhancements",
           "ModeStatus",
-          "DetectedArchetype",
           "validationSuccess",
           "validationFailure",
           "createValidationError",
@@ -8333,9 +8259,7 @@
           "ValidationResult",
           "HandlerValidationError",
           "ValidationWarning",
-          "ModeEnhancements",
           "ModeStatus",
-          "DetectedArchetype",
           "validationSuccess",
           "validationFailure",
           "createValidationError",
@@ -11655,7 +11579,6 @@
               "type ValidationResult",
               "type HandlerValidationError",
               "type ValidationWarning",
-              "type ModeEnhancements",
               "type ModeStatus",
               "validationSuccess",
               "validationFailure",
@@ -11942,7 +11865,6 @@
           "type ValidationResult",
           "type HandlerValidationError",
           "type ValidationWarning",
-          "type ModeEnhancements",
           "type ModeStatus",
           "validationSuccess",
           "validationFailure",
@@ -12144,7 +12066,6 @@
           "type ValidationResult",
           "type HandlerValidationError",
           "type ValidationWarning",
-          "type ModeEnhancements",
           "type ModeStatus",
           "validationSuccess",
           "validationFailure",
@@ -16858,19 +16779,19 @@
   "statistics": {
     "totalTypeScriptFiles": 249,
     "totalModules": 14,
-    "totalLinesOfCode": 119454,
-    "totalExports": 1205,
+    "totalLinesOfCode": 114095,
+    "totalExports": 1202,
     "totalClasses": 143,
-    "totalInterfaces": 560,
+    "totalInterfaces": 558,
     "totalFunctions": 419,
     "totalTypeGuards": 55,
     "totalEnums": 3,
     "totalConstants": 135,
-    "totalReExports": 519,
-    "totalTypeOnlyImports": 343,
+    "totalReExports": 516,
+    "totalTypeOnlyImports": 342,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 58,
-    "unusedFilesCount": 12,
-    "unusedExportsCount": 452
+    "unusedFilesCount": 14,
+    "unusedExportsCount": 436
   }
 }

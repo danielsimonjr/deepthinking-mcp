@@ -22,7 +22,6 @@ import {
   ModeHandler,
   ValidationResult,
   ValidationWarning,
-  ModeEnhancements,
   createThoughtBase,
   validationSuccess,
   createValidationWarning,
@@ -31,7 +30,7 @@ import {
 /**
  * AbductiveHandler - Specialized handler for abductive reasoning
  *
- * Provides semantic validation and enhancement:
+ * Provides semantic validation:
  * - Evaluates hypothesis plausibility based on evidence coverage
  * - Applies Occam's razor (simpler explanations preferred)
  * - Identifies gaps in evidence coverage
@@ -133,72 +132,6 @@ export class AbductiveHandler implements ModeHandler {
     }
 
     return validationSuccess(warnings);
-  }
-
-  /**
-   * Get mode-specific enhancements
-   */
-  getEnhancements(thought: AbductiveThought): ModeEnhancements {
-    const enhancements: ModeEnhancements = {
-      suggestions: [],
-      relatedModes: [
-        ThinkingMode.INDUCTIVE,
-        ThinkingMode.BAYESIAN,
-        ThinkingMode.CAUSAL,
-      ],
-      metrics: {},
-      guidingQuestions: [],
-      mentalModels: [
-        "Occam's Razor - prefer simpler explanations",
-        "Inference to Best Explanation (IBE)",
-        "Peirce's abductive logic",
-        "Consilience of inductions",
-      ],
-    };
-
-    // Calculate metrics
-    const hypotheses = thought.hypotheses || [];
-    const observations = thought.observations || [];
-    const evidence = thought.evidence || [];
-
-    enhancements.metrics = {
-      hypothesisCount: hypotheses.length,
-      observationCount: observations.length,
-      evidenceCount: evidence.length,
-      avgScore: this.calculateAverageScore(hypotheses),
-      parsimony: thought.evaluationCriteria?.parsimony || 0,
-      explanatoryPower: thought.evaluationCriteria?.explanatoryPower || 0,
-    };
-
-    // Generate suggestions
-    if (hypotheses.length < 2) {
-      enhancements.suggestions!.push(
-        "Generate alternative hypotheses to compare explanatory power",
-      );
-    }
-
-    if (observations.length < 3) {
-      enhancements.suggestions!.push(
-        "Gather more observations to differentiate between hypotheses",
-      );
-    }
-
-    if (evidence.length === 0) {
-      enhancements.suggestions!.push(
-        "Collect evidence to support or refute hypotheses",
-      );
-    }
-
-    // Guiding questions
-    enhancements.guidingQuestions = [
-      "Which hypothesis best explains ALL observations?",
-      "Are there observations that rule out any hypothesis?",
-      "What additional evidence would differentiate the hypotheses?",
-      "Is the simplest explanation sufficient, or is complexity warranted?",
-      "Could multiple hypotheses be combined into a unified explanation?",
-    ];
-
-    return enhancements;
   }
 
   /**
@@ -321,15 +254,6 @@ export class AbductiveHandler implements ModeHandler {
   ): Hypothesis | undefined {
     if (hypotheses.length === 0) return undefined;
     return hypotheses.reduce((a, b) => (a.score > b.score ? a : b));
-  }
-
-  /**
-   * Calculate average score across hypotheses
-   */
-  private calculateAverageScore(hypotheses: Hypothesis[]): number {
-    if (hypotheses.length === 0) return 0;
-    const sum = hypotheses.reduce((acc, h) => acc + h.score, 0);
-    return sum / hypotheses.length;
   }
 
   /**

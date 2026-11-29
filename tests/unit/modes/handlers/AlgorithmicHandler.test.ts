@@ -447,275 +447,6 @@ describe('AlgorithmicHandler', () => {
     });
   });
 
-  describe('getEnhancements', () => {
-    it('should provide algorithm_definition specific guidance', () => {
-      const thought = handler.createThought(
-        {
-          thought: 'Defining algorithm',
-          thoughtNumber: 1,
-          totalThoughts: 3,
-          nextThoughtNeeded: true,
-          mode: 'algorithmic',
-          thoughtType: 'algorithm_definition',
-        } as any,
-        'session'
-      );
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('input/output'))).toBe(true);
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('design pattern'))).toBe(true);
-    });
-
-    it('should provide complexity_analysis specific guidance', () => {
-      const thought = handler.createThought(
-        {
-          thought: 'Complexity analysis',
-          thoughtNumber: 1,
-          totalThoughts: 3,
-          nextThoughtNeeded: true,
-          mode: 'algorithmic',
-          thoughtType: 'complexity_analysis',
-          timeComplexity: {
-            worstCase: 'O(n log n)',
-          },
-          spaceComplexity: {
-            auxiliary: 'O(n)',
-          },
-        } as any,
-        'session'
-      );
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('Master Theorem'))).toBe(true);
-      expect(enhancements.metrics!.worstCase).toBe('O(n log n)');
-      expect(enhancements.metrics!.spaceComplexity).toBe('O(n)');
-    });
-
-    it('should provide dynamic_programming specific guidance', () => {
-      const thought = handler.createThought(
-        {
-          thought: 'DP analysis',
-          thoughtNumber: 1,
-          totalThoughts: 3,
-          nextThoughtNeeded: true,
-          mode: 'algorithmic',
-          thoughtType: 'dynamic_programming',
-          dpFormulation: {
-            recursiveDefinition: {
-              stateSpace: 'm × n',
-              recurrence: 'LCS[i,j] = ...',
-              baseCases: ['LCS[0,j] = 0'],
-            },
-            complexity: {
-              total: 'O(mn)',
-            },
-          },
-        } as any,
-        'session'
-      );
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('optimal substructure'))).toBe(true);
-      expect(enhancements.suggestions!.some((s) => s.includes('State space'))).toBe(true);
-    });
-
-    it('should provide greedy_choice specific guidance', () => {
-      const thought = handler.createThought(
-        {
-          thought: 'Greedy analysis',
-          thoughtNumber: 1,
-          totalThoughts: 3,
-          nextThoughtNeeded: true,
-          mode: 'algorithmic',
-          thoughtType: 'greedy_choice',
-          greedyProof: {
-            problem: 'Activity Selection',
-            greedyChoice: {
-              description: 'Select earliest finishing',
-            },
-          },
-        } as any,
-        'session'
-      );
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('greedy choice'))).toBe(true);
-      expect(enhancements.suggestions!.some((s) => s.includes('Greedy choice property'))).toBe(true);
-    });
-
-    it('should provide correctness_proof specific guidance', () => {
-      const thought = handler.createThought(
-        {
-          thought: 'Correctness proof',
-          thoughtNumber: 1,
-          totalThoughts: 3,
-          nextThoughtNeeded: true,
-          mode: 'algorithmic',
-          thoughtType: 'correctness_proof',
-          correctnessProof: {
-            algorithm: 'Binary Search',
-            method: 'loop_invariant',
-          },
-        } as any,
-        'session'
-      );
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('loop invariant'))).toBe(true);
-      expect(enhancements.suggestions!.some((s) => s.includes('Proof method'))).toBe(true);
-    });
-
-    it('should provide recurrence_solving specific guidance', () => {
-      const thought = handler.createThought(
-        {
-          thought: 'Solving recurrence',
-          thoughtNumber: 1,
-          totalThoughts: 3,
-          nextThoughtNeeded: true,
-          mode: 'algorithmic',
-          thoughtType: 'recurrence_solving',
-          recurrence: {
-            formula: 'T(n) = 2T(n/2) + n',
-            solution: 'Θ(n log n)',
-          },
-        } as any,
-        'session'
-      );
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('method'))).toBe(true);
-      expect(enhancements.suggestions!.some((s) => s.includes('Recurrence'))).toBe(true);
-    });
-
-    it('should provide amortized_analysis specific guidance', () => {
-      const thought = handler.createThought(
-        {
-          thought: 'Amortized analysis',
-          thoughtNumber: 1,
-          totalThoughts: 3,
-          nextThoughtNeeded: true,
-          mode: 'algorithmic',
-          thoughtType: 'amortized_analysis',
-          amortizedAnalysis: {
-            method: 'potential',
-            result: 'O(1) amortized',
-          },
-        } as any,
-        'session'
-      );
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('aggregate'))).toBe(true);
-      expect(enhancements.suggestions!.some((s) => s.includes('Method'))).toBe(true);
-    });
-
-    it('should provide graph algorithm specific guidance', () => {
-      const thought = handler.createThought(
-        {
-          thought: 'Shortest path analysis',
-          thoughtNumber: 1,
-          totalThoughts: 3,
-          nextThoughtNeeded: true,
-          mode: 'algorithmic',
-          thoughtType: 'shortest_path',
-          graphContext: {
-            graphType: 'weighted_directed',
-            weighted: true,
-          },
-        } as any,
-        'session'
-      );
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.metrics!.graphType).toBe('weighted_directed');
-      expect(enhancements.suggestions!.some((s) => s.includes('weighted'))).toBe(true);
-    });
-
-    it('should warn about high uncertainty', () => {
-      const thought = handler.createThought(
-        {
-          thought: 'Uncertain analysis',
-          thoughtNumber: 1,
-          totalThoughts: 3,
-          nextThoughtNeeded: true,
-          mode: 'algorithmic',
-          uncertainty: 0.85,
-        } as any,
-        'session'
-      );
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.warnings!.some((w) => w.includes('High uncertainty'))).toBe(true);
-    });
-
-    it('should include algorithmic mental models', () => {
-      const thought = handler.createThought(
-        {
-          thought: 'Testing',
-          thoughtNumber: 1,
-          totalThoughts: 3,
-          nextThoughtNeeded: true,
-          mode: 'algorithmic',
-        } as any,
-        'session'
-      );
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.mentalModels).toBeDefined();
-      expect(enhancements.mentalModels!.some((m) => m.includes('Divide and Conquer'))).toBe(true);
-      expect(enhancements.mentalModels!.some((m) => m.includes('Dynamic Programming'))).toBe(true);
-      expect(enhancements.mentalModels!.some((m) => m.includes('Master Theorem'))).toBe(true);
-    });
-
-    it('should suggest related modes', () => {
-      const thought = handler.createThought(
-        {
-          thought: 'Testing',
-          thoughtNumber: 1,
-          totalThoughts: 3,
-          nextThoughtNeeded: true,
-          mode: 'algorithmic',
-        } as any,
-        'session'
-      );
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.relatedModes).toContain(ThinkingMode.MATHEMATICS);
-      expect(enhancements.relatedModes).toContain(ThinkingMode.COMPUTABILITY);
-    });
-
-    it('should include CLRS references in suggestions', () => {
-      const thought = handler.createThought(
-        {
-          thought: 'CLRS algorithm',
-          thoughtNumber: 1,
-          totalThoughts: 3,
-          nextThoughtNeeded: true,
-          mode: 'algorithmic',
-          clrsAlgorithm: 'MERGE-SORT',
-          clrsCategory: 'sorting',
-        } as any,
-        'session'
-      );
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.suggestions!.some((s) => s.includes('CLRS'))).toBe(true);
-      expect(enhancements.metrics!.clrsCategory).toBe('sorting');
-    });
-  });
-
   describe('supportsThoughtType', () => {
     const supportedTypes = [
       'algorithm_definition',
@@ -886,10 +617,6 @@ describe('AlgorithmicHandler', () => {
       );
       expect(step5.correctnessProof!.method).toBe('induction');
       expect(step5.keyInsight).toBeDefined();
-
-      // Final enhancements
-      const finalEnhancements = handler.getEnhancements(step5);
-      expect(finalEnhancements.suggestions!.some((s) => s.includes('QuickSort'))).toBe(true);
     });
 
     it('should handle dynamic programming formulation workflow', () => {
@@ -945,9 +672,6 @@ describe('AlgorithmicHandler', () => {
       expect(validation.valid).toBe(true);
       expect(thought.dpFormulation!.recursiveDefinition.baseCases).toHaveLength(2);
       expect(thought.dpFormulation!.complexity.total).toBe('O(nW)');
-
-      const enhancements = handler.getEnhancements(thought);
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('overlapping'))).toBe(true);
     });
   });
 
@@ -987,7 +711,7 @@ describe('AlgorithmicHandler', () => {
     });
   });
 
-  describe('a sparse block does not break the enhancements', () => {
+  describe('a sparse block leaves no undefined or NaN in the thought', () => {
     const base = {
       thought: 'Sparse block',
       thoughtNumber: 1,
@@ -1010,8 +734,7 @@ describe('AlgorithmicHandler', () => {
 
     it.each(CASES)('%s', (_label, fields) => {
       const thought = handler.createThought({ ...base, ...fields } as any, 's');
-      const enhancements = handler.getEnhancements(thought);
-      const text = JSON.stringify([enhancements.suggestions, enhancements.metrics, thought]);
+      const text = JSON.stringify(thought);
       expect(text).not.toMatch(/undefined|NaN/);
     });
 
@@ -1126,26 +849,6 @@ describe('AlgorithmicHandler', () => {
       expect(thought.inputWarnings).toHaveLength(4);
     });
 
-    it('prints a method and a graph type in the suggestions only when the thought has them', () => {
-      const method = (extra: Record<string, unknown>) =>
-        handler.getEnhancements(
-          handler.createThought({ ...base, thoughtType: 'amortized_analysis', ...extra } as any, 's'),
-        ).suggestions!;
-      expect(method({ amortizedAnalysis: { method: 'accounting', result: 'O(1)' } })).toContain('Method: accounting');
-      expect(method({ amortizedAnalysis: { result: 'O(1)' } }).some((s) => s.startsWith('Method:'))).toBe(false);
-      expect(method({ amortizedAnalysis: { result: 'O(1)' } })).toContain('Amortized cost: O(1)');
-
-      const graph = (graphContext: Record<string, unknown>) =>
-        handler.getEnhancements(
-          handler.createThought({ ...base, thoughtType: 'shortest_path', graphContext } as any, 's'),
-        );
-      expect(graph({ graphType: 'directed', weighted: true }).suggestions).toContain('Graph: directed, weighted');
-      expect(graph({ graphType: 'directed', weighted: true }).metrics!.graphType).toBe('directed');
-      expect(graph({ weighted: true }).suggestions).toContain('Graph: weighted');
-      expect(graph({ weighted: true }).metrics).not.toHaveProperty('graphType');
-      expect(graph({}).suggestions).toContain('Graph: unweighted');
-    });
-
     it('gives an algorithm with no pseudocode the pseudocode of the thought', () => {
       const thought = handler.createThought(
         { ...base, algorithm: { name: 'Merge sort' }, pseudocode: 'MERGE-SORT(A)' } as any,
@@ -1168,22 +871,6 @@ describe('AlgorithmicHandler', () => {
         's',
       );
       expect(thought.executionTrace!.steps.map((s) => s.step)).toEqual([1, 2, 9]);
-    });
-
-    it('prints the solution of a recurrence only when there is one', () => {
-      const recurrence = { formula: 'T(n) = T(n/2) + 1' };
-      const without = handler.createThought(
-        { ...base, thoughtType: 'recurrence_solving', recurrence } as any,
-        's',
-      );
-      const withSolution = handler.createThought(
-        { ...base, thoughtType: 'recurrence_solving', recurrence: { ...recurrence, solution: 'O(log n)' } } as any,
-        's',
-      );
-      const lines = (t: typeof without) => handler.getEnhancements(t).suggestions!;
-      expect(lines(without)).toContain('Recurrence: T(n) = T(n/2) + 1');
-      expect(lines(without).some((s) => s.startsWith('Solution:'))).toBe(false);
-      expect(lines(withSolution)).toContain('Solution: O(log n)');
     });
   });
 });

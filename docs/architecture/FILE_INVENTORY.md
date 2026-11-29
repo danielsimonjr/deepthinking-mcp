@@ -5,7 +5,7 @@
 
 # Complete File Inventory
 
-Every tracked TypeScript file in the repository — **542 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
+Every tracked TypeScript file in the repository — **543 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
 
 > **Disposition is not a deletion list.** `orphan` means no static import path was found from an entry root. A file reached only through a dynamic `import()` is invisible to a static parser and will read as `orphan` while being entirely live. Verify before deleting anything. This package also publishes to npm, so an export nothing uses in-repo may still be public API for an external caller.
 
@@ -14,11 +14,11 @@ Every tracked TypeScript file in the repository — **542 files** — not just t
 | Disposition | Files |
 |---|---|
 | config | 2 |
-| orphan | 12 |
+| orphan | 14 |
 | other | 2 |
-| reachable | 237 |
+| reachable | 235 |
 | template | 5 |
-| test | 270 |
+| test | 271 |
 | tool | 14 |
 
 ## Per-area counts
@@ -27,9 +27,9 @@ Every tracked TypeScript file in the repository — **542 files** — not just t
 |---|---|---|
 | config | 2 | 52 |
 | docs | 2 | 1,828 |
-| src | 249 | 119,454 |
-| templates | 5 | 758 |
-| tests | 270 | 109,022 |
+| src | 249 | 114,095 |
+| templates | 5 | 692 |
+| tests | 271 | 102,596 |
 | tools | 14 | 4,626 |
 
 ## All files
@@ -92,10 +92,10 @@ Every tracked TypeScript file in the repository — **542 files** — not just t
 | `src/export/visual/visual-exporter.ts` | src | 230 | reachable |
 | `src/index.ts` | src | 1058 | reachable |
 | `src/interfaces/ILogger.ts` | src | 179 | reachable |
-| `src/modes/causal/graph/algorithms/centrality.ts` | src | 610 | reachable |
+| `src/modes/causal/graph/algorithms/centrality.ts` | src | 610 | orphan |
 | `src/modes/causal/graph/algorithms/d-separation.ts` | src | 592 | reachable |
 | `src/modes/causal/graph/algorithms/graph-utils.ts` | src | 65 | reachable |
-| `src/modes/causal/graph/algorithms/intervention.ts` | src | 682 | reachable |
+| `src/modes/causal/graph/algorithms/intervention.ts` | src | 682 | orphan |
 | `src/modes/causal/graph/types.ts` | src | 472 | reachable |
 | `src/modes/combinations/analyzer.ts` | src | 932 | reachable |
 | `src/modes/combinations/combination-types.ts` | src | 412 | reachable |
@@ -104,47 +104,47 @@ Every tracked TypeScript file in the repository — **542 files** — not just t
 | `src/modes/combinations/merger.ts` | src | 712 | reachable |
 | `src/modes/combinations/presets.ts` | src | 301 | reachable |
 | `src/modes/combinations/text-similarity.ts` | src | 18 | reachable |
-| `src/modes/handlers/AbductiveHandler.ts` | src | 347 | reachable |
-| `src/modes/handlers/AlgorithmicHandler.ts` | src | 1158 | reachable |
-| `src/modes/handlers/AnalogicalHandler.ts` | src | 440 | reachable |
-| `src/modes/handlers/AnalysisHandler.ts` | src | 588 | reachable |
-| `src/modes/handlers/ArgumentationHandler.ts` | src | 676 | reachable |
-| `src/modes/handlers/BayesianHandler.ts` | src | 566 | reachable |
-| `src/modes/handlers/CausalHandler.ts` | src | 655 | reachable |
-| `src/modes/handlers/ComputabilityHandler.ts` | src | 568 | reachable |
-| `src/modes/handlers/ConstraintHandler.ts` | src | 661 | reachable |
-| `src/modes/handlers/CounterfactualHandler.ts` | src | 537 | reachable |
-| `src/modes/handlers/CritiqueHandler.ts` | src | 671 | reachable |
-| `src/modes/handlers/CryptanalyticHandler.ts` | src | 560 | reachable |
-| `src/modes/handlers/CustomHandler.ts` | src | 457 | reachable |
-| `src/modes/handlers/DeductiveHandler.ts` | src | 361 | reachable |
-| `src/modes/handlers/EngineeringHandler.ts` | src | 666 | reachable |
-| `src/modes/handlers/EvidentialHandler.ts` | src | 254 | reachable |
-| `src/modes/handlers/FirstPrinciplesHandler.ts` | src | 206 | reachable |
-| `src/modes/handlers/FormalLogicHandler.ts` | src | 217 | reachable |
-| `src/modes/handlers/GameTheoryHandler.ts` | src | 862 | reachable |
-| `src/modes/handlers/GenericModeHandler.ts` | src | 526 | reachable |
-| `src/modes/handlers/HistoricalHandler.ts` | src | 528 | reachable |
-| `src/modes/handlers/HybridHandler.ts` | src | 702 | reachable |
-| `src/modes/handlers/InductiveHandler.ts` | src | 326 | reachable |
-| `src/modes/handlers/MathematicsHandler.ts` | src | 490 | reachable |
-| `src/modes/handlers/MetaReasoningHandler.ts` | src | 526 | reachable |
-| `src/modes/handlers/ModalHandler.ts` | src | 626 | reachable |
-| `src/modes/handlers/ModeHandler.ts` | src | 404 | reachable |
-| `src/modes/handlers/OptimizationHandler.ts` | src | 577 | reachable |
-| `src/modes/handlers/PhysicsHandler.ts` | src | 531 | reachable |
-| `src/modes/handlers/RecursiveHandler.ts` | src | 604 | reachable |
-| `src/modes/handlers/ScientificMethodHandler.ts` | src | 256 | reachable |
-| `src/modes/handlers/SequentialHandler.ts` | src | 222 | reachable |
-| `src/modes/handlers/ShannonHandler.ts` | src | 391 | reachable |
-| `src/modes/handlers/StochasticHandler.ts` | src | 822 | reachable |
-| `src/modes/handlers/SynthesisHandler.ts` | src | 598 | reachable |
-| `src/modes/handlers/SystemsThinkingHandler.ts` | src | 732 | reachable |
-| `src/modes/handlers/TemporalHandler.ts` | src | 246 | reachable |
+| `src/modes/handlers/AbductiveHandler.ts` | src | 271 | reachable |
+| `src/modes/handlers/AlgorithmicHandler.ts` | src | 951 | reachable |
+| `src/modes/handlers/AnalogicalHandler.ts` | src | 341 | reachable |
+| `src/modes/handlers/AnalysisHandler.ts` | src | 469 | reachable |
+| `src/modes/handlers/ArgumentationHandler.ts` | src | 538 | reachable |
+| `src/modes/handlers/BayesianHandler.ts` | src | 473 | reachable |
+| `src/modes/handlers/CausalHandler.ts` | src | 348 | reachable |
+| `src/modes/handlers/ComputabilityHandler.ts` | src | 415 | reachable |
+| `src/modes/handlers/ConstraintHandler.ts` | src | 468 | reachable |
+| `src/modes/handlers/CounterfactualHandler.ts` | src | 416 | reachable |
+| `src/modes/handlers/CritiqueHandler.ts` | src | 427 | reachable |
+| `src/modes/handlers/CryptanalyticHandler.ts` | src | 391 | reachable |
+| `src/modes/handlers/CustomHandler.ts` | src | 353 | reachable |
+| `src/modes/handlers/DeductiveHandler.ts` | src | 227 | reachable |
+| `src/modes/handlers/EngineeringHandler.ts` | src | 536 | reachable |
+| `src/modes/handlers/EvidentialHandler.ts` | src | 184 | reachable |
+| `src/modes/handlers/FirstPrinciplesHandler.ts` | src | 134 | reachable |
+| `src/modes/handlers/FormalLogicHandler.ts` | src | 150 | reachable |
+| `src/modes/handlers/GameTheoryHandler.ts` | src | 695 | reachable |
+| `src/modes/handlers/GenericModeHandler.ts` | src | 379 | reachable |
+| `src/modes/handlers/HistoricalHandler.ts` | src | 370 | reachable |
+| `src/modes/handlers/HybridHandler.ts` | src | 543 | reachable |
+| `src/modes/handlers/InductiveHandler.ts` | src | 200 | reachable |
+| `src/modes/handlers/MathematicsHandler.ts` | src | 328 | reachable |
+| `src/modes/handlers/MetaReasoningHandler.ts` | src | 402 | reachable |
+| `src/modes/handlers/ModalHandler.ts` | src | 388 | reachable |
+| `src/modes/handlers/ModeHandler.ts` | src | 361 | reachable |
+| `src/modes/handlers/OptimizationHandler.ts` | src | 412 | reachable |
+| `src/modes/handlers/PhysicsHandler.ts` | src | 368 | reachable |
+| `src/modes/handlers/RecursiveHandler.ts` | src | 416 | reachable |
+| `src/modes/handlers/ScientificMethodHandler.ts` | src | 176 | reachable |
+| `src/modes/handlers/SequentialHandler.ts` | src | 142 | reachable |
+| `src/modes/handlers/ShannonHandler.ts` | src | 250 | reachable |
+| `src/modes/handlers/StochasticHandler.ts` | src | 627 | reachable |
+| `src/modes/handlers/SynthesisHandler.ts` | src | 490 | reachable |
+| `src/modes/handlers/SystemsThinkingHandler.ts` | src | 381 | reachable |
+| `src/modes/handlers/TemporalHandler.ts` | src | 181 | reachable |
 | `src/modes/handlers/causal-fields.ts` | src | 61 | reachable |
 | `src/modes/handlers/input-warnings.ts` | src | 106 | reachable |
 | `src/modes/handlers/resolve-mode.ts` | src | 53 | reachable |
-| `src/modes/index.ts` | src | 219 | reachable |
+| `src/modes/index.ts` | src | 217 | reachable |
 | `src/modes/registry.ts` | src | 335 | reachable |
 | `src/modes/stochastic/analysis/statistics.ts` | src | 567 | reachable |
 | `src/modes/stochastic/models/distribution.ts` | src | 642 | orphan |
@@ -202,7 +202,7 @@ Every tracked TypeScript file in the repository — **542 files** — not just t
 | `src/tools/thinking.ts` | src | 1570 | reachable |
 | `src/types/core.ts` | src | 892 | reachable |
 | `src/types/handlers.ts` | src | 276 | reachable |
-| `src/types/index.ts` | src | 272 | reachable |
+| `src/types/index.ts` | src | 271 | reachable |
 | `src/types/modes/algorithmic.ts` | src | 804 | reachable |
 | `src/types/modes/analogical.ts` | src | 97 | reachable |
 | `src/types/modes/analysis.ts` | src | 361 | reachable |
@@ -287,7 +287,7 @@ Every tracked TypeScript file in the repository — **542 files** — not just t
 | `src/validation/validators/modes/temporal.ts` | src | 203 | reachable |
 | `src/validation/validators/registry.ts` | src | 359 | reachable |
 | `src/validation/validators/validation-utils.ts` | src | 251 | reachable |
-| `templates/mode-scaffolding/example-mode.handler.ts` | templates | 250 | template |
+| `templates/mode-scaffolding/example-mode.handler.ts` | templates | 184 | template |
 | `templates/mode-scaffolding/example-mode.json-schema.ts` | templates | 159 | template |
 | `templates/mode-scaffolding/example-mode.schema.ts` | templates | 98 | template |
 | `templates/mode-scaffolding/example-mode.type.ts` | templates | 107 | template |
@@ -314,13 +314,13 @@ Every tracked TypeScript file in the repository — **542 files** — not just t
 | `tests/integration/exports/markdown.test.ts` | tests | 238 | test |
 | `tests/integration/exports/mermaid.test.ts` | tests | 273 | test |
 | `tests/integration/exports/mode-specific.test.ts` | tests | 384 | test |
-| `tests/integration/handlers/bayesian.handler.test.ts` | tests | 316 | test |
-| `tests/integration/handlers/causal.handler.test.ts` | tests | 333 | test |
-| `tests/integration/handlers/counterfactual.handler.test.ts` | tests | 287 | test |
-| `tests/integration/handlers/critique.handler.test.ts` | tests | 476 | test |
-| `tests/integration/handlers/gametheory.handler.test.ts` | tests | 256 | test |
-| `tests/integration/handlers/synthesis.handler.test.ts` | tests | 264 | test |
-| `tests/integration/handlers/systemsthinking.handler.test.ts` | tests | 297 | test |
+| `tests/integration/handlers/bayesian.handler.test.ts` | tests | 303 | test |
+| `tests/integration/handlers/causal.handler.test.ts` | tests | 270 | test |
+| `tests/integration/handlers/counterfactual.handler.test.ts` | tests | 230 | test |
+| `tests/integration/handlers/critique.handler.test.ts` | tests | 254 | test |
+| `tests/integration/handlers/gametheory.handler.test.ts` | tests | 200 | test |
+| `tests/integration/handlers/synthesis.handler.test.ts` | tests | 162 | test |
+| `tests/integration/handlers/systemsthinking.handler.test.ts` | tests | 244 | test |
 | `tests/integration/index-importable.test.ts` | tests | 94 | test |
 | `tests/integration/index-server.test.ts` | tests | 333 | test |
 | `tests/integration/index-tool-dispatch.test.ts` | tests | 105 | test |
@@ -353,7 +353,7 @@ Every tracked TypeScript file in the repository — **542 files** — not just t
 | `tests/integration/tools/computability.test.ts` | tests | 559 | test |
 | `tests/integration/tools/core-abductive.test.ts` | tests | 498 | test |
 | `tests/integration/tools/core-deductive.test.ts` | tests | 491 | test |
-| `tests/integration/tools/core-inductive.test.ts` | tests | 585 | test |
+| `tests/integration/tools/core-inductive.test.ts` | tests | 547 | test |
 | `tests/integration/tools/counterfactual.test.ts` | tests | 482 | test |
 | `tests/integration/tools/engineering.test.ts` | tests | 604 | test |
 | `tests/integration/tools/mathematics-analysis.test.ts` | tests | 464 | test |
@@ -432,48 +432,49 @@ Every tracked TypeScript file in the repository — **542 files** — not just t
 | `tests/unit/modes/combinations/presets.test.ts` | tests | 483 | test |
 | `tests/unit/modes/combinations/text-similarity.test.ts` | tests | 39 | test |
 | `tests/unit/modes/handler-registration-coverage.test.ts` | tests | 123 | test |
-| `tests/unit/modes/handlers/AbductiveHandler.test.ts` | tests | 567 | test |
-| `tests/unit/modes/handlers/AlgorithmicHandler.test.ts` | tests | 1190 | test |
-| `tests/unit/modes/handlers/AnalogicalHandler.test.ts` | tests | 584 | test |
-| `tests/unit/modes/handlers/AnalysisHandler.test.ts` | tests | 990 | test |
-| `tests/unit/modes/handlers/ArgumentationHandler.test.ts` | tests | 855 | test |
-| `tests/unit/modes/handlers/BayesianHandler.test.ts` | tests | 479 | test |
-| `tests/unit/modes/handlers/CausalHandler.test.ts` | tests | 400 | test |
-| `tests/unit/modes/handlers/ComputabilityHandler.test.ts` | tests | 1034 | test |
-| `tests/unit/modes/handlers/ConstraintHandler.test.ts` | tests | 550 | test |
-| `tests/unit/modes/handlers/CounterfactualHandler.test.ts` | tests | 369 | test |
-| `tests/unit/modes/handlers/CritiqueHandler.test.ts` | tests | 491 | test |
-| `tests/unit/modes/handlers/CryptanalyticHandler.test.ts` | tests | 891 | test |
-| `tests/unit/modes/handlers/CustomHandler.test.ts` | tests | 753 | test |
-| `tests/unit/modes/handlers/DeductiveHandler.test.ts` | tests | 626 | test |
-| `tests/unit/modes/handlers/EngineeringHandler.test.ts` | tests | 973 | test |
-| `tests/unit/modes/handlers/EvidentialHandler.test.ts` | tests | 553 | test |
-| `tests/unit/modes/handlers/FirstPrinciplesHandler.test.ts` | tests | 558 | test |
-| `tests/unit/modes/handlers/FormalLogicHandler.test.ts` | tests | 635 | test |
+| `tests/unit/modes/handlers/AbductiveHandler.test.ts` | tests | 450 | test |
+| `tests/unit/modes/handlers/AlgorithmicHandler.test.ts` | tests | 877 | test |
+| `tests/unit/modes/handlers/AnalogicalHandler.test.ts` | tests | 460 | test |
+| `tests/unit/modes/handlers/AnalysisHandler.test.ts` | tests | 752 | test |
+| `tests/unit/modes/handlers/ArgumentationHandler.test.ts` | tests | 655 | test |
+| `tests/unit/modes/handlers/BayesianHandler.test.ts` | tests | 374 | test |
+| `tests/unit/modes/handlers/CausalHandler.test.ts` | tests | 322 | test |
+| `tests/unit/modes/handlers/ComputabilityHandler.test.ts` | tests | 749 | test |
+| `tests/unit/modes/handlers/ConstraintHandler.test.ts` | tests | 434 | test |
+| `tests/unit/modes/handlers/CounterfactualHandler.test.ts` | tests | 300 | test |
+| `tests/unit/modes/handlers/CritiqueHandler.test.ts` | tests | 332 | test |
+| `tests/unit/modes/handlers/CryptanalyticHandler.test.ts` | tests | 642 | test |
+| `tests/unit/modes/handlers/CustomHandler.test.ts` | tests | 567 | test |
+| `tests/unit/modes/handlers/DeductiveHandler.test.ts` | tests | 425 | test |
+| `tests/unit/modes/handlers/EngineeringHandler.test.ts` | tests | 792 | test |
+| `tests/unit/modes/handlers/EvidentialHandler.test.ts` | tests | 446 | test |
+| `tests/unit/modes/handlers/FirstPrinciplesHandler.test.ts` | tests | 418 | test |
+| `tests/unit/modes/handlers/FormalLogicHandler.test.ts` | tests | 463 | test |
 | `tests/unit/modes/handlers/GameTheoryEquilibria.test.ts` | tests | 134 | test |
-| `tests/unit/modes/handlers/GameTheoryHandler.test.ts` | tests | 494 | test |
-| `tests/unit/modes/handlers/GenericModeHandler.test.ts` | tests | 365 | test |
-| `tests/unit/modes/handlers/HistoricalHandler.test.ts` | tests | 861 | test |
-| `tests/unit/modes/handlers/HybridHandler.test.ts` | tests | 801 | test |
-| `tests/unit/modes/handlers/InductiveHandler.test.ts` | tests | 597 | test |
-| `tests/unit/modes/handlers/MathematicsHandler.test.ts` | tests | 574 | test |
-| `tests/unit/modes/handlers/MetaReasoningHandler.test.ts` | tests | 729 | test |
-| `tests/unit/modes/handlers/ModalHandler.test.ts` | tests | 519 | test |
+| `tests/unit/modes/handlers/GameTheoryHandler.test.ts` | tests | 382 | test |
+| `tests/unit/modes/handlers/GenericModeHandler.test.ts` | tests | 345 | test |
+| `tests/unit/modes/handlers/HistoricalHandler.test.ts` | tests | 624 | test |
+| `tests/unit/modes/handlers/HybridHandler.test.ts` | tests | 636 | test |
+| `tests/unit/modes/handlers/InductiveHandler.test.ts` | tests | 439 | test |
+| `tests/unit/modes/handlers/MathematicsHandler.test.ts` | tests | 436 | test |
+| `tests/unit/modes/handlers/MetaReasoningHandler.test.ts` | tests | 496 | test |
+| `tests/unit/modes/handlers/ModalHandler.test.ts` | tests | 409 | test |
 | `tests/unit/modes/handlers/ModeHandler.test.ts` | tests | 418 | test |
-| `tests/unit/modes/handlers/OptimizationHandler.test.ts` | tests | 519 | test |
-| `tests/unit/modes/handlers/PhysicsHandler.test.ts` | tests | 872 | test |
-| `tests/unit/modes/handlers/RecursiveHandler.test.ts` | tests | 821 | test |
-| `tests/unit/modes/handlers/ScientificMethodHandler.test.ts` | tests | 629 | test |
-| `tests/unit/modes/handlers/SequentialHandler.test.ts` | tests | 571 | test |
-| `tests/unit/modes/handlers/ShannonHandler.test.ts` | tests | 743 | test |
-| `tests/unit/modes/handlers/StochasticHandler.test.ts` | tests | 456 | test |
-| `tests/unit/modes/handlers/SynthesisHandler.test.ts` | tests | 434 | test |
-| `tests/unit/modes/handlers/SystemsThinkingHandler.test.ts` | tests | 465 | test |
-| `tests/unit/modes/handlers/TemporalHandler.test.ts` | tests | 661 | test |
+| `tests/unit/modes/handlers/OptimizationHandler.test.ts` | tests | 389 | test |
+| `tests/unit/modes/handlers/PhysicsHandler.test.ts` | tests | 597 | test |
+| `tests/unit/modes/handlers/RecursiveHandler.test.ts` | tests | 579 | test |
+| `tests/unit/modes/handlers/ScientificMethodHandler.test.ts` | tests | 485 | test |
+| `tests/unit/modes/handlers/SequentialHandler.test.ts` | tests | 412 | test |
+| `tests/unit/modes/handlers/ShannonHandler.test.ts` | tests | 547 | test |
+| `tests/unit/modes/handlers/StochasticHandler.test.ts` | tests | 359 | test |
+| `tests/unit/modes/handlers/SynthesisHandler.test.ts` | tests | 322 | test |
+| `tests/unit/modes/handlers/SystemsThinkingHandler.test.ts` | tests | 334 | test |
+| `tests/unit/modes/handlers/TemporalHandler.test.ts` | tests | 491 | test |
 | `tests/unit/modes/handlers/causal-fields.test.ts` | tests | 310 | test |
 | `tests/unit/modes/handlers/input-warnings.test.ts` | tests | 123 | test |
 | `tests/unit/modes/handlers/mode-name-resolution.test.ts` | tests | 85 | test |
 | `tests/unit/modes/handlers/mode-name-warning.test.ts` | tests | 151 | test |
+| `tests/unit/modes/handlers/no-dead-enhancements.test.ts` | tests | 47 | test |
 | `tests/unit/modes/handlers/registry.test.ts` | tests | 298 | test |
 | `tests/unit/modes/handlers/resolve-thought-type.test.ts` | tests | 211 | test |
 | `tests/unit/modes/handlers/stochastic-engine-wiring.test.ts` | tests | 205 | test |

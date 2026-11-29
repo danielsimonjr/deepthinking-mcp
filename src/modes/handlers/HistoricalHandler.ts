@@ -24,7 +24,6 @@ import {
   ValidationResult,
   HandlerValidationError,
   ValidationWarning,
-  ModeEnhancements,
   createThoughtBase,
   validationSuccess,
   validationFailure,
@@ -36,7 +35,7 @@ import {
 /**
  * HistoricalHandler - Specialized handler for historical reasoning
  *
- * Provides semantic validation and enhancement:
+ * Provides semantic validation:
  * - Validates source reliability and cross-references
  * - Detects causal chain discontinuities
  * - Calculates aggregate source reliability
@@ -256,107 +255,6 @@ export class HistoricalHandler implements ModeHandler {
     return validationSuccess(warnings);
   }
 
-  /**
-   * Get mode-specific enhancements
-   */
-  getEnhancements(thought: HistoricalThought): ModeEnhancements {
-    const enhancements: ModeEnhancements = {
-      suggestions: [],
-      relatedModes: [
-        ThinkingMode.TEMPORAL,
-        ThinkingMode.CAUSAL,
-        ThinkingMode.SYNTHESIS,
-      ],
-      metrics: {},
-      guidingQuestions: [],
-      mentalModels: [
-        "Source Criticism",
-        "Historiographical Schools",
-        "Causal Analysis",
-        "Periodization",
-        "Counterfactual History",
-        "Longue Durée",
-        "Microhistory",
-      ],
-    };
-
-    const events = thought.events || [];
-    const sources = thought.sources || [];
-    const periods = thought.periods || [];
-    const causalChains = thought.causalChains || [];
-    const actors = thought.actors || [];
-
-    // Calculate metrics
-    enhancements.metrics = {
-      eventCount: events.length,
-      sourceCount: sources.length,
-      periodCount: periods.length,
-      causalChainCount: causalChains.length,
-      actorCount: actors.length,
-      primarySourceRatio:
-        sources.length > 0
-          ? sources.filter((s) => s.type === "primary").length / sources.length
-          : 0,
-      averageSourceReliability: thought.aggregateReliability || 0,
-      transformativeEventCount: events.filter(
-        (e) => e.significance === "transformative",
-      ).length,
-    };
-
-    // Generate suggestions
-    if (sources.length === 0) {
-      enhancements.suggestions!.push(
-        "Add historical sources to support your analysis",
-      );
-    }
-
-    if (
-      sources.length > 0 &&
-      sources.filter((s) => s.type === "primary").length === 0
-    ) {
-      enhancements.suggestions!.push(
-        "Consider adding primary sources for more direct evidence",
-      );
-    }
-
-    if (events.length > 3 && causalChains.length === 0) {
-      enhancements.suggestions!.push(
-        "Consider tracing causal chains between major events",
-      );
-    }
-
-    if (events.length > 5 && periods.length === 0) {
-      enhancements.suggestions!.push(
-        "Consider organizing events into historical periods",
-      );
-    }
-
-    if (actors.length === 0 && events.length > 0) {
-      enhancements.suggestions!.push(
-        "Identify key historical actors involved in these events",
-      );
-    }
-
-    // Source corroboration check
-    const uncorroboratedSources = sources.filter(
-      (s) =>
-        (!s.corroboratedBy || s.corroboratedBy.length === 0) &&
-        s.type === "primary",
-    );
-    if (uncorroboratedSources.length > 0) {
-      enhancements.suggestions!.push(
-        `${uncorroboratedSources.length} primary source(s) lack corroboration`,
-      );
-    }
-
-    // Guiding questions based on thought type
-    enhancements.guidingQuestions = this.getGuidingQuestions(
-      thought.thoughtType,
-    );
-
-    return enhancements;
-  }
-
   supportsThoughtType(thoughtType: string): boolean {
     return this.supportedThoughtTypes.includes(
       thoughtType as HistoricalThoughtType,
@@ -467,61 +365,5 @@ export class HistoricalHandler implements ModeHandler {
     }
 
     return patterns;
-  }
-
-  /**
-   * Get guiding questions based on thought type
-   */
-  private getGuidingQuestions(thoughtType?: HistoricalThoughtType): string[] {
-    switch (thoughtType) {
-      case "event_analysis":
-        return [
-          "What were the immediate causes of this event?",
-          "What were the long-term consequences?",
-          "Who were the key actors involved?",
-          "How does this event fit into broader historical trends?",
-          "What sources document this event?",
-        ];
-      case "source_evaluation":
-        return [
-          "Is this a primary or secondary source?",
-          "What biases might the author have?",
-          "Can this source be corroborated by others?",
-          "What is the provenance of this source?",
-          "What limitations does this source have?",
-        ];
-      case "pattern_identification":
-        return [
-          "What recurring patterns emerge across events?",
-          "Are these patterns cyclical, linear, or dialectical?",
-          "What exceptions exist to the identified patterns?",
-          "How do structural factors influence these patterns?",
-          "What contingent factors disrupted expected patterns?",
-        ];
-      case "causal_chain":
-        return [
-          "What evidence supports this causal link?",
-          "Are there alternative explanations?",
-          "What mechanisms connect cause to effect?",
-          "What counterfactuals help test this causal claim?",
-          "How confident are we in this causal chain?",
-        ];
-      case "periodization":
-        return [
-          "What characteristics define this period?",
-          "What events mark the beginning and end?",
-          "How does this periodization compare to others?",
-          "What continuities span period boundaries?",
-          "Is this periodization Eurocentric or universal?",
-        ];
-      default:
-        return [
-          "What sources support this historical claim?",
-          "What alternative interpretations exist?",
-          "How does context shape our understanding?",
-          "What biases might affect this analysis?",
-          "What further evidence is needed?",
-        ];
-    }
   }
 }

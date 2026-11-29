@@ -14,7 +14,6 @@ import type { ThinkingToolInput } from "../../tools/thinking.js";
 import {
   ModeHandler,
   ValidationResult,
-  ModeEnhancements,
   checkThoughtBasics,
   createThoughtBase,
   validationSuccess,
@@ -228,109 +227,6 @@ export class CustomHandler implements ModeHandler {
     }
 
     return validationSuccess(warnings);
-  }
-
-  /**
-   * Get custom-specific enhancements
-   */
-  getEnhancements(thought: CustomThought): ModeEnhancements {
-    const enhancements: ModeEnhancements = {
-      suggestions: [],
-      relatedModes: thought.basedOnModes || [ThinkingMode.SEQUENTIAL],
-      guidingQuestions: [],
-      warnings: [],
-      metrics: {
-        fieldCount: thought.customFields.length,
-        stageCount: thought.stages?.length || 0,
-        completedStages: thought.stages?.filter((s) => s.completed).length || 0,
-        metadataKeys: Object.keys(thought.metadata).length,
-      },
-      mentalModels: [
-        "Domain-Specific Reasoning",
-        "Custom Frameworks",
-        "Flexible Analysis",
-        "User-Defined Logic",
-      ],
-    };
-
-    // Mode info
-    enhancements.suggestions!.push(`Custom mode: ${thought.customModeName}`);
-    if (thought.customModeDescription) {
-      enhancements.suggestions!.push(
-        `Description: ${thought.customModeDescription}`,
-      );
-    }
-
-    // Stage progress
-    if (thought.stages && thought.stages.length > 0) {
-      const completed = thought.stages.filter((s) => s.completed).length;
-      const total = thought.stages.length;
-      const progress = ((completed / total) * 100).toFixed(0);
-      enhancements.suggestions!.push(
-        `Stage progress: ${completed}/${total} (${progress}%)`,
-      );
-
-      // Current stage info
-      if (thought.currentStage) {
-        const current = thought.stages.find(
-          (s) => s.id === thought.currentStage,
-        );
-        if (current) {
-          enhancements.suggestions!.push(`Current stage: ${current.name}`);
-          enhancements.guidingQuestions!.push(
-            `What is needed to complete "${current.name}"?`,
-          );
-        }
-      }
-
-      // Next incomplete stage
-      const nextStage = thought.stages.find((s) => !s.completed);
-      if (nextStage && nextStage.id !== thought.currentStage) {
-        enhancements.suggestions!.push(`Next stage: ${nextStage.name}`);
-      }
-    }
-
-    // Custom field summary
-    if (thought.customFields.length > 0) {
-      const filledFields = thought.customFields.filter(
-        (f) => f.value !== undefined && f.value !== null,
-      ).length;
-      enhancements.suggestions!.push(
-        `Fields: ${filledFields}/${thought.customFields.length} populated`,
-      );
-
-      // Warn about required fields without values
-      const missingRequired = thought.customFields.filter(
-        (f) => f.required && (f.value === undefined || f.value === null),
-      );
-      if (missingRequired.length > 0) {
-        enhancements.warnings!.push(
-          `Missing required fields: ${missingRequired.map((f) => f.name).join(", ")}`,
-        );
-      }
-    }
-
-    // Guiding questions for custom mode
-    enhancements.guidingQuestions!.push(
-      "Are all necessary fields defined?",
-      "Does the custom structure fit the problem?",
-      "Would predefined modes work better?",
-    );
-
-    // Based-on modes suggestions
-    if (thought.basedOnModes && thought.basedOnModes.length > 0) {
-      enhancements.suggestions!.push(
-        `Based on: ${thought.basedOnModes.join(", ")}`,
-      );
-      enhancements.mentalModels!.push("Mode Composition");
-    }
-
-    // Metadata info
-    if (Object.keys(thought.metadata).length > 0) {
-      enhancements.metrics!.metadataKeys = Object.keys(thought.metadata).length;
-    }
-
-    return enhancements;
   }
 
   /**

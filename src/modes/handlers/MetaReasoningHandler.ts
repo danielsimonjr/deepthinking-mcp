@@ -24,7 +24,6 @@ import type { ThinkingToolInput } from "../../tools/thinking.js";
 import {
   ModeHandler,
   ValidationResult,
-  ModeEnhancements,
   checkThoughtBasics,
   createThoughtBase,
   validationSuccess,
@@ -214,129 +213,6 @@ export class MetaReasoningHandler implements ModeHandler {
     }
 
     return validationSuccess(warnings);
-  }
-
-  /**
-   * Get meta-reasoning-specific enhancements
-   */
-  getEnhancements(thought: MetaReasoningThought): ModeEnhancements {
-    const enhancements: ModeEnhancements = {
-      suggestions: [],
-      relatedModes: [ThinkingMode.HYBRID, ThinkingMode.SEQUENTIAL],
-      guidingQuestions: [],
-      warnings: [],
-      metrics: {
-        effectiveness: thought.strategyEvaluation.effectiveness,
-        efficiency: thought.strategyEvaluation.efficiency,
-        confidence: thought.strategyEvaluation.confidence,
-        qualityScore: thought.strategyEvaluation.qualityScore,
-        alternativeCount: thought.alternativeStrategies.length,
-      },
-      mentalModels: [
-        "Metacognition",
-        "Strategy Selection",
-        "Resource Allocation",
-        "Progress Monitoring",
-        "Cognitive Load Management",
-      ],
-    };
-
-    // Current strategy analysis
-    enhancements.suggestions!.push(
-      `Current strategy: ${thought.currentStrategy.mode} (${thought.currentStrategy.approach})`,
-    );
-    enhancements.metrics!.thoughtsSpent = thought.currentStrategy.thoughtsSpent;
-
-    // Strategy evaluation feedback
-    if (thought.strategyEvaluation.effectiveness < 0.4) {
-      enhancements.warnings!.push(
-        "Low effectiveness - consider switching strategies",
-      );
-    } else if (thought.strategyEvaluation.effectiveness > 0.8) {
-      enhancements.suggestions!.push("✓ Current strategy is highly effective");
-    }
-
-    if (thought.strategyEvaluation.efficiency < 0.4) {
-      enhancements.warnings!.push(
-        "Low efficiency - consider more direct approaches",
-      );
-    }
-
-    if (thought.strategyEvaluation.issues.length > 0) {
-      enhancements.warnings!.push(
-        `Issues identified: ${thought.strategyEvaluation.issues.slice(0, 2).join(", ")}`,
-      );
-    }
-
-    if (thought.strategyEvaluation.strengths.length > 0) {
-      enhancements.suggestions!.push(
-        `Strengths: ${thought.strategyEvaluation.strengths.slice(0, 2).join(", ")}`,
-      );
-    }
-
-    // Recommendation analysis
-    enhancements.suggestions!.push(
-      `Recommendation: ${thought.recommendation.action} (confidence: ${(thought.recommendation.confidence * 100).toFixed(0)}%)`,
-    );
-
-    if (
-      thought.recommendation.action === "SWITCH" &&
-      thought.recommendation.targetMode
-    ) {
-      enhancements.suggestions!.push(
-        `Switch to: ${thought.recommendation.targetMode}`,
-      );
-    }
-
-    // Alternative strategies
-    if (thought.alternativeStrategies.length > 0) {
-      const bestAlt = thought.alternativeStrategies.reduce((a, b) =>
-        a.recommendationScore > b.recommendationScore ? a : b,
-      );
-      enhancements.suggestions!.push(
-        `Best alternative: ${bestAlt.mode} (score: ${(bestAlt.recommendationScore * 100).toFixed(0)}%)`,
-      );
-    }
-
-    // Resource allocation
-    enhancements.metrics!.complexityLevel =
-      thought.resourceAllocation.complexityLevel;
-    enhancements.metrics!.urgency = thought.resourceAllocation.urgency;
-    enhancements.metrics!.thoughtsRemaining =
-      thought.resourceAllocation.thoughtsRemaining;
-
-    if (thought.resourceAllocation.thoughtsRemaining < 3) {
-      enhancements.warnings!.push(
-        "Few thoughts remaining - focus on conclusions",
-      );
-    }
-
-    // Quality metrics
-    enhancements.metrics!.overallQuality =
-      thought.qualityMetrics.overallQuality;
-
-    if (thought.qualityMetrics.logicalConsistency < 0.6) {
-      enhancements.warnings!.push(
-        "Low logical consistency - review reasoning chain",
-      );
-    }
-
-    if (thought.qualityMetrics.completeness < 0.5) {
-      enhancements.warnings!.push(
-        "Low completeness - ensure all aspects are addressed",
-      );
-    }
-
-    // Guiding questions
-    enhancements.guidingQuestions = [
-      "Is the current strategy making progress toward the goal?",
-      "Would a different reasoning mode be more effective here?",
-      "Are we allocating cognitive effort optimally?",
-      "What are the key insights so far?",
-      "What remains to be addressed?",
-    ];
-
-    return enhancements;
   }
 
   /**

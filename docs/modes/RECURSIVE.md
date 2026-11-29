@@ -118,15 +118,6 @@ A member is stored only when the client sent it, with the exceptions in this tab
 
 The sentences are in `validation.issues` of the answer, beside the issues of the general validator for recursive thoughts. That validator reads the text and the number of the thought, and it reports no value of a request field. The thought stores the sentences in `inputWarnings`.
 
-## Handler Output
-
-`RecursiveHandler.getEnhancements` builds guiding questions, suggestions, warnings and metrics for each thought. The add-thought answer does not carry them. A test of the handler reads them.
-
-- **Metrics**: `currentDepth`, `subproblemCount`, `baseCaseCount`, `baseCaseReached`, and `maxDepth` only when the thought stores one.
-- **Depth warning**: the handler warns when `currentDepth` is more than 80 percent of a `maxDepth` that the client sent. A thought without `maxDepth` has no depth warning.
-- **Base case warning**: the handler warns when no base case is reached and no base case is defined, at a depth above 0.
-- **Recurrence suggestions**: `recursive_case_definition`, `recurrence_formulation` and `recursive_step` print `Recurrence:` and, when the request sent one, `Closed form:`.
-
 ## Example Usage
 
 ```json

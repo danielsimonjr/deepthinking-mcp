@@ -9,13 +9,15 @@
 
 ## Summary
 
-- **Potentially unused files**: 12
-- **Potentially unused exports**: 452
+- **Potentially unused files**: 14
+- **Potentially unused exports**: 436
 
 ## Potentially Unused Files
 
 These files are not imported by any other file in the codebase:
 
+- `src/modes/causal/graph/algorithms/centrality.ts`
+- `src/modes/causal/graph/algorithms/intervention.ts`
 - `src/modes/stochastic/models/distribution.ts`
 - `src/modes/stochastic/sampling/rng.ts`
 - `src/validation/validators/modes/algorithmic.ts`
@@ -76,36 +78,14 @@ These exports are not imported by any other file in the codebase:
 
 - `ModeConverters` (interface)
 
-### `src/modes/causal/graph/algorithms/centrality.ts`
-
-- `computeBetweennessCentrality` (function)
-- `computeClosenessCentrality` (function)
-- `computePageRank` (function)
-- `computeEigenvectorCentrality` (function)
-- `computeKatzCentrality` (function)
-- `computeAllCentrality` (function)
-
 ### `src/modes/causal/graph/algorithms/d-separation.ts`
 
+- `findVStructures` (function)
 - `findAllPaths` (function)
 - `isPathBlocked` (function)
 - `findMinimalSeparator` (function)
 - `computeMarkovBlanket` (function)
 - `getImpliedIndependencies` (function)
-
-### `src/modes/causal/graph/algorithms/intervention.ts`
-
-- `createMutilatedGraph` (function)
-- `createMarginalizedGraph` (function)
-- `generateBackdoorFormula` (function)
-- `checkFrontdoorCriterion` (function)
-- `generateFrontdoorFormula` (function)
-- `findInstrumentalVariable` (function)
-- `generateIVFormula` (function)
-- `applyRule1` (function)
-- `applyRule2` (function)
-- `applyRule3` (function)
-- `analyzeIntervention` (function)
 
 ### `src/modes/causal/graph/types.ts`
 

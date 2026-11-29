@@ -463,225 +463,6 @@ describe('AnalysisHandler', () => {
     });
   });
 
-  describe('getEnhancements', () => {
-    const createThought = (overrides: any = {}) => {
-      const baseInput: ThinkingToolInput = {
-        thought: 'Analyzing data',
-        thoughtNumber: 1,
-        totalThoughts: 5,
-        nextThoughtNeeded: true,
-        mode: 'analysis',
-        ...overrides,
-      };
-      return handler.createThought(baseInput, 'session-123');
-    };
-
-    it('should include related modes', () => {
-      const thought = createThought();
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.relatedModes).toContain(ThinkingMode.SYNTHESIS);
-      expect(enhancements.relatedModes).toContain(ThinkingMode.CRITIQUE);
-      expect(enhancements.relatedModes).toContain(ThinkingMode.INDUCTIVE);
-    });
-
-    it('should include qualitative mental models', () => {
-      const thought = createThought();
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.mentalModels).toContain('Qualitative Rigor (Guba & Lincoln)');
-      expect(enhancements.mentalModels).toContain('Theoretical Saturation');
-      expect(enhancements.mentalModels).toContain('Constant Comparative Method');
-      expect(enhancements.mentalModels).toContain('Thick Description');
-      expect(enhancements.mentalModels).toContain('Reflexivity');
-    });
-
-    it('should calculate correct metrics', () => {
-      const thought = createThought({
-        dataSources: ['Interview 1', 'Interview 2', 'Interview 3'],
-        codebook: {
-          codes: Array.from({ length: 15 }, (_, i) => ({
-            label: `code${i}`,
-            definition: `def${i}`,
-          })),
-          intercoderReliability: 0.82,
-        },
-        themes: [
-          { name: 'Theme 1', prevalence: 0.6 },
-          { name: 'Theme 2', prevalence: 0.8 },
-          { name: 'Theme 3', prevalence: 0.5 },
-        ],
-        dataSegments: [
-          { id: 'seg1', codes: ['code1'] },
-          { id: 'seg2', codes: ['code2'] },
-          { id: 'seg3', codes: [] },
-          { id: 'seg4', codes: ['code1', 'code3'] },
-        ],
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.metrics!.codeCount).toBe(15);
-      expect(enhancements.metrics!.themeCount).toBe(3);
-      expect(enhancements.metrics!.dataSourceCount).toBe(3);
-      expect(enhancements.metrics!.segmentsCoded).toBe(3);
-      expect(enhancements.metrics!.codingProgress).toBeCloseTo(0.75);
-      expect(enhancements.metrics!.intercoderReliability).toBe(0.82);
-      expect(enhancements.metrics!.avgThemePrevalence).toBeCloseTo(0.633, 2);
-    });
-
-    it('should provide methodology-specific guidance for thematic analysis', () => {
-      const thought = createThought({ methodology: 'thematic_analysis' });
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.suggestions!.some((s) => s.includes('Braun & Clarke'))).toBe(true);
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('Theme refinement'))).toBe(true);
-    });
-
-    it('should provide methodology-specific guidance for grounded theory', () => {
-      const thought = createThought({ methodology: 'grounded_theory' });
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.suggestions!.some((s) => s.includes('Glaser & Strauss'))).toBe(true);
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('Saturation'))).toBe(true);
-    });
-
-    it('should provide methodology-specific guidance for phenomenological', () => {
-      const thought = createThought({ methodology: 'phenomenological' });
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.suggestions!.some((s) => s.includes('phenomenological'))).toBe(true);
-    });
-
-    it('should suggest generating more codes during initial coding', () => {
-      const thought = createThought({
-        thoughtType: 'initial_coding',
-        codebook: {
-          codes: Array.from({ length: 5 }, (_, i) => ({
-            label: `code${i}`,
-            definition: `def${i}`,
-          })),
-        },
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.suggestions!.some((s) => s.includes('Continue generating'))).toBe(true);
-    });
-
-    it('should suggest consolidating codes during focused coding with many codes', () => {
-      const thought = createThought({
-        thoughtType: 'focused_coding',
-        codebook: {
-          codes: Array.from({ length: 55 }, (_, i) => ({
-            label: `code${i}`,
-            definition: `def${i}`,
-          })),
-        },
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.suggestions!.some((s) => s.includes('consolidating codes'))).toBe(true);
-    });
-
-    it('should suggest grouping codes during theme development with no themes', () => {
-      const thought = createThought({
-        thoughtType: 'theme_development',
-        themes: [],
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.suggestions!.some((s) => s.includes('Group related codes'))).toBe(true);
-    });
-
-    it('should indicate saturation not achieved when new codes emerging', () => {
-      const thought = createThought({
-        thoughtType: 'saturation_assessment',
-        rigorAssessment: {
-          credibility: { rating: 0.7, strategies: [] },
-          transferability: { rating: 0.7, thickDescription: true, contextProvided: true },
-          dependability: { rating: 0.6, auditTrail: true, codebookStability: 0.7 },
-          confirmability: { rating: 0.7, reflexivity: true, peerDebriefing: false },
-          saturation: {
-            achieved: false,
-            evidence: 'Still finding new patterns',
-            newCodesLastN: 5,
-          },
-        },
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.suggestions!.some((s) => s.includes('New codes still emerging'))).toBe(true);
-    });
-
-    it('should indicate saturation achieved when appropriate', () => {
-      const thought = createThought({
-        thoughtType: 'saturation_assessment',
-        rigorAssessment: {
-          credibility: { rating: 0.8, strategies: ['Member checking'] },
-          transferability: { rating: 0.7, thickDescription: true, contextProvided: true },
-          dependability: { rating: 0.7, auditTrail: true, codebookStability: 0.8 },
-          confirmability: { rating: 0.7, reflexivity: true, peerDebriefing: true },
-          saturation: {
-            achieved: true,
-            evidence: 'No new codes in last 3 interviews',
-            newCodesLastN: 0,
-          },
-        },
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.suggestions!.some((s) => s.includes('saturation achieved'))).toBe(true);
-    });
-
-    it('should warn about low credibility rating', () => {
-      const thought = createThought({
-        rigorAssessment: {
-          credibility: { rating: 0.4, strategies: [] },
-          transferability: { rating: 0.5, thickDescription: false, contextProvided: true },
-          dependability: { rating: 0.5, auditTrail: false, codebookStability: 0.5 },
-          confirmability: { rating: 0.5, reflexivity: false, peerDebriefing: false },
-          saturation: { achieved: false, evidence: '', newCodesLastN: 0 },
-        },
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.warnings).toBeDefined();
-      expect(enhancements.warnings!.some((w) => w.includes('Low credibility'))).toBe(true);
-    });
-
-    it('should suggest documenting reflexivity when missing', () => {
-      const thought = createThought({
-        rigorAssessment: {
-          credibility: { rating: 0.6, strategies: [] },
-          transferability: { rating: 0.5, thickDescription: false, contextProvided: true },
-          dependability: { rating: 0.5, auditTrail: false, codebookStability: 0.5 },
-          confirmability: { rating: 0.4, reflexivity: false, peerDebriefing: false },
-          saturation: { achieved: false, evidence: '', newCodesLastN: 0 },
-        },
-      });
-
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.suggestions!.some((s) => s.includes('reflexivity'))).toBe(true);
-    });
-
-    it('should include standard guiding questions', () => {
-      const thought = createThought();
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('consistently applied'))).toBe(true);
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('full meaning'))).toBe(true);
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('alternative interpretations'))).toBe(true);
-      expect(enhancements.guidingQuestions!.some((q) => q.includes('researcher positionality'))).toBe(true);
-    });
-  });
-
   describe('supportsThoughtType', () => {
     it('should support data_familiarization', () => {
       expect(handler.supportsThoughtType('data_familiarization')).toBe(true);
@@ -806,11 +587,6 @@ describe('AnalysisHandler', () => {
       // Validate the workflow
       const validation = handler.validate(step3Input);
       expect(validation.valid).toBe(true);
-
-      // Get enhancements
-      const enhancements = handler.getEnhancements(thought3);
-      expect(enhancements.metrics!.themeCount).toBe(2);
-      expect(enhancements.suggestions!.some((s) => s.includes('Braun & Clarke'))).toBe(true);
     });
 
     it('should handle grounded theory workflow', () => {
@@ -852,13 +628,10 @@ describe('AnalysisHandler', () => {
 
       const thought = handler.createThought(input, sessionId);
       const validation = handler.validate(input);
-      const enhancements = handler.getEnhancements(thought);
 
       expect(thought.methodology).toBe('grounded_theory');
       expect(thought.gtCategories!.core).toBe('Adaptive Navigation');
       expect(validation.valid).toBe(true);
-      expect(enhancements.suggestions!.some((s) => s.includes('Glaser & Strauss'))).toBe(true);
-      expect(enhancements.metrics!.intercoderReliability).toBe(0.88);
     });
 
     it('should assess saturation correctly', () => {
@@ -887,9 +660,6 @@ describe('AnalysisHandler', () => {
       } as any;
 
       const unsaturatedThought = handler.createThought(unsaturatedInput, sessionId);
-      const unsaturatedEnhancements = handler.getEnhancements(unsaturatedThought);
-
-      expect(unsaturatedEnhancements.suggestions!.some((s) => s.includes('New codes still emerging'))).toBe(true);
 
       // Saturated
       const saturatedInput = {
@@ -909,9 +679,6 @@ describe('AnalysisHandler', () => {
       };
 
       const saturatedThought = handler.createThought(saturatedInput, sessionId);
-      const saturatedEnhancements = handler.getEnhancements(saturatedThought);
-
-      expect(saturatedEnhancements.suggestions!.some((s) => s.includes('saturation achieved'))).toBe(true);
     });
 
     it('should handle phenomenological analysis', () => {
@@ -933,11 +700,9 @@ describe('AnalysisHandler', () => {
 
       const thought = handler.createThought(input, sessionId);
       const validation = handler.validate(input);
-      const enhancements = handler.getEnhancements(thought);
 
       expect(thought.methodology).toBe('phenomenological');
       expect(validation.valid).toBe(true);
-      expect(enhancements.suggestions!.some((s) => s.includes('phenomenological'))).toBe(true);
     });
 
     it('should handle content analysis with codebook hierarchy', () => {
@@ -977,13 +742,10 @@ describe('AnalysisHandler', () => {
 
       const thought = handler.createThought(input, sessionId);
       const validation = handler.validate(input);
-      const enhancements = handler.getEnhancements(thought);
 
       expect(thought.methodology).toBe('content_analysis');
       expect(thought.codebook!.codeHierarchy).toBeDefined();
       expect(validation.valid).toBe(true);
-      expect(enhancements.metrics!.codeCount).toBe(4);
-      expect(enhancements.metrics!.intercoderReliability).toBe(0.91);
     });
   });
 });

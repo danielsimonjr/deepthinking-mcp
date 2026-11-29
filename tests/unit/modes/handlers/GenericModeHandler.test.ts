@@ -285,26 +285,6 @@ describe('GenericModeHandler', () => {
     });
   });
 
-  describe('Enhancements', () => {
-    it('should return related modes', () => {
-      const handler = new GenericModeHandler(ThinkingMode.CAUSAL);
-      const input: ThinkingToolInput = {
-        mode: 'causal',
-        thought: 'Test',
-        thoughtNumber: 1,
-        totalThoughts: 1,
-        nextThoughtNeeded: false,
-      };
-
-      const thought = handler.createThought(input, 'session-1');
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.relatedModes).toBeDefined();
-      expect(enhancements.relatedModes).toContain(ThinkingMode.BAYESIAN);
-      expect(enhancements.relatedModes).toContain(ThinkingMode.COUNTERFACTUAL);
-    });
-  });
-
   describe('Mode Status', () => {
     it('should return mode status for fully implemented mode', () => {
       const handler = new GenericModeHandler(ThinkingMode.SEQUENTIAL);

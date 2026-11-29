@@ -4,7 +4,7 @@ metadata:
   lastUpdated: '2026-11-29'
   totalFiles: 249
   totalModules: 14
-  totalExports: 1205
+  totalExports: 1202
 entryPoints:
   - file: src/index.ts
     type: main
@@ -3877,7 +3877,6 @@ modules:
             - ModeHandler
             - ValidationResult
             - ValidationWarning
-            - ModeEnhancements
             - createThoughtBase
             - validationSuccess
             - createValidationWarning
@@ -3926,7 +3925,6 @@ modules:
           imports:
             - ModeHandler
             - ValidationResult
-            - ModeEnhancements
             - checkThoughtBasics
             - checkUncertaintyRange
             - createThoughtBase
@@ -3971,7 +3969,6 @@ modules:
             - ModeHandler
             - ValidationResult
             - ValidationWarning
-            - ModeEnhancements
             - createThoughtBase
             - validationSuccess
             - createValidationWarning
@@ -4009,7 +4006,6 @@ modules:
             - ValidationResult
             - HandlerValidationError
             - ValidationWarning
-            - ModeEnhancements
             - createThoughtBase
             - validationSuccess
             - validationFailure
@@ -4049,7 +4045,6 @@ modules:
             - ValidationResult
             - HandlerValidationError
             - ValidationWarning
-            - ModeEnhancements
             - createThoughtBase
             - validationSuccess
             - validationFailure
@@ -4088,7 +4083,6 @@ modules:
           imports:
             - ModeHandler
             - ValidationResult
-            - ModeEnhancements
             - checkThoughtBasics
             - createThoughtBase
             - validationSuccess
@@ -4151,7 +4145,6 @@ modules:
           imports:
             - ModeHandler
             - ValidationResult
-            - ModeEnhancements
             - checkThoughtBasics
             - createThoughtBase
             - validationSuccess
@@ -4162,21 +4155,6 @@ modules:
           imports:
             - createCausalFields
             - readCausalGraph
-        - file: ../causal/graph/algorithms/centrality.js
-          imports:
-            - computeDegreeCentrality
-            - getMostCentralNode
-        - file: ../causal/graph/algorithms/d-separation.js
-          imports:
-            - findVStructures
-        - file: ../causal/graph/algorithms/intervention.js
-          imports:
-            - isIdentifiable
-            - findAllBackdoorSets
-        - file: ../causal/graph/types.js
-          imports:
-            - CausalGraph
-          typeOnly: true
       exports:
         - CausalHandler
       classes:
@@ -4209,7 +4187,6 @@ modules:
           imports:
             - ModeHandler
             - ValidationResult
-            - ModeEnhancements
             - checkThoughtBasics
             - checkThoughtType
             - checkUncertaintyRange
@@ -4234,7 +4211,6 @@ modules:
         - file: ../../types/core.js
           imports:
             - ThinkingMode
-            - Thought
         - file: ../../types/modes/constraint.js
           imports:
             - ConstraintThought
@@ -4251,7 +4227,6 @@ modules:
             - ModeHandler
             - ValidationResult
             - ValidationWarning
-            - ModeEnhancements
             - checkThoughtBasics
             - checkThoughtType
             - createThoughtBase
@@ -4293,7 +4268,6 @@ modules:
             - ValidationResult
             - HandlerValidationError
             - ValidationWarning
-            - ModeEnhancements
             - checkThoughtBasics
             - createThoughtBase
             - validationSuccess
@@ -4334,7 +4308,6 @@ modules:
             - ValidationResult
             - HandlerValidationError
             - ValidationWarning
-            - ModeEnhancements
             - checkThoughtBasics
             - createThoughtBase
             - validationSuccess
@@ -4378,7 +4351,6 @@ modules:
           imports:
             - ModeHandler
             - ValidationResult
-            - ModeEnhancements
             - checkThoughtBasics
             - checkThoughtType
             - checkUncertaintyRange
@@ -4411,7 +4383,6 @@ modules:
           imports:
             - ModeHandler
             - ValidationResult
-            - ModeEnhancements
             - checkThoughtBasics
             - createThoughtBase
             - validationSuccess
@@ -4452,7 +4423,6 @@ modules:
           imports:
             - ModeHandler
             - ValidationResult
-            - ModeEnhancements
             - checkThoughtBasics
             - createThoughtBase
             - validationSuccess
@@ -4491,7 +4461,6 @@ modules:
           imports:
             - ModeHandler
             - ValidationResult
-            - ModeEnhancements
             - checkThoughtBasics
             - createThoughtBase
             - validationSuccess
@@ -4524,7 +4493,6 @@ modules:
             - ValidationResult
             - HandlerValidationError
             - ValidationWarning
-            - ModeEnhancements
             - createThoughtBase
             - validationSuccess
             - validationFailure
@@ -4553,7 +4521,6 @@ modules:
             - ModeHandler
             - ValidationResult
             - ValidationWarning
-            - ModeEnhancements
             - createThoughtBase
             - validationSuccess
             - createValidationWarning
@@ -4579,7 +4546,6 @@ modules:
             - ModeHandler
             - ValidationResult
             - ValidationWarning
-            - ModeEnhancements
             - createThoughtBase
             - validationSuccess
             - createValidationWarning
@@ -4618,7 +4584,6 @@ modules:
           imports:
             - ModeHandler
             - ValidationResult
-            - ModeEnhancements
             - checkThoughtBasics
             - createThoughtBase
             - validationSuccess
@@ -4658,7 +4623,6 @@ modules:
           imports:
             - ModeHandler
             - ValidationResult
-            - ModeEnhancements
             - ModeStatus
             - checkThoughtBasics
             - createThoughtBase
@@ -4703,7 +4667,6 @@ modules:
             - ValidationResult
             - HandlerValidationError
             - ValidationWarning
-            - ModeEnhancements
             - createThoughtBase
             - validationSuccess
             - validationFailure
@@ -4739,7 +4702,6 @@ modules:
           imports:
             - ModeHandler
             - ValidationResult
-            - ModeEnhancements
             - checkThoughtBasics
             - checkThoughtType
             - createThoughtBase
@@ -4776,7 +4738,6 @@ modules:
           imports:
             - ModeHandler
             - ValidationResult
-            - ModeEnhancements
             - checkThoughtBasics
             - createThoughtBase
             - validationSuccess
@@ -4825,7 +4786,6 @@ modules:
           imports:
             - ModeHandler
             - ValidationResult
-            - ModeEnhancements
             - checkThoughtBasics
             - checkThoughtType
             - checkUncertaintyRange
@@ -4867,7 +4827,6 @@ modules:
           imports:
             - ModeHandler
             - ValidationResult
-            - ModeEnhancements
             - checkThoughtBasics
             - createThoughtBase
             - validationSuccess
@@ -4888,7 +4847,6 @@ modules:
         - file: ../../types/core.js
           imports:
             - ThinkingMode
-            - Thought
         - file: ../../types/modes/modal.js
           imports:
             - ModalThought
@@ -4906,7 +4864,6 @@ modules:
             - ModeHandler
             - ValidationResult
             - ValidationWarning
-            - ModeEnhancements
             - checkThoughtBasics
             - checkThoughtType
             - createThoughtBase
@@ -4951,8 +4908,6 @@ modules:
         - ValidationResult
         - HandlerValidationError
         - ValidationWarning
-        - DetectedArchetype
-        - ModeEnhancements
         - ModeHandler
         - ModeStatus
       functions:
@@ -4995,7 +4950,6 @@ modules:
           imports:
             - ModeHandler
             - ValidationResult
-            - ModeEnhancements
             - checkThoughtBasics
             - checkThoughtType
             - createThoughtBase
@@ -5031,7 +4985,6 @@ modules:
           imports:
             - ModeHandler
             - ValidationResult
-            - ModeEnhancements
             - checkThoughtBasics
             - checkThoughtType
             - checkUncertaintyRange
@@ -5056,7 +5009,6 @@ modules:
         - file: ../../types/core.js
           imports:
             - ThinkingMode
-            - Thought
         - file: ../../types/modes/recursive.js
           imports:
             - RecursiveThought
@@ -5077,7 +5029,6 @@ modules:
             - ModeHandler
             - ValidationResult
             - ValidationWarning
-            - ModeEnhancements
             - checkThoughtBasics
             - createThoughtBase
             - validationSuccess
@@ -5127,7 +5078,6 @@ modules:
             - ModeHandler
             - ValidationResult
             - ValidationWarning
-            - ModeEnhancements
             - createThoughtBase
             - validationSuccess
             - createValidationWarning
@@ -5153,7 +5103,6 @@ modules:
           imports:
             - ModeHandler
             - ValidationResult
-            - ModeEnhancements
             - checkThoughtBasics
             - createThoughtBase
             - validationSuccess
@@ -5180,7 +5129,6 @@ modules:
           imports:
             - ModeHandler
             - ValidationResult
-            - ModeEnhancements
             - checkThoughtBasics
             - checkUncertaintyRange
             - createThoughtBase
@@ -5203,7 +5151,6 @@ modules:
         - file: ../../types/core.js
           imports:
             - ThinkingMode
-            - Thought
         - file: ../../types/modes/stochastic.js
           imports:
             - StochasticThought
@@ -5217,7 +5164,6 @@ modules:
             - ModeHandler
             - ValidationResult
             - ValidationWarning
-            - ModeEnhancements
             - checkThoughtBasics
             - checkThoughtType
             - createThoughtBase
@@ -5265,7 +5211,6 @@ modules:
           imports:
             - ModeHandler
             - ValidationResult
-            - ModeEnhancements
             - checkThoughtBasics
             - createThoughtBase
             - validationSuccess
@@ -5303,8 +5248,6 @@ modules:
             - ValidationResult
             - HandlerValidationError
             - ValidationWarning
-            - ModeEnhancements
-            - DetectedArchetype
             - checkThoughtBasics
             - createThoughtBase
             - validationSuccess
@@ -5334,7 +5277,6 @@ modules:
             - ValidationResult
             - HandlerValidationError
             - ValidationWarning
-            - ModeEnhancements
             - createThoughtBase
             - validationSuccess
             - validationFailure
@@ -5464,9 +5406,7 @@ modules:
             - ValidationResult
             - HandlerValidationError
             - ValidationWarning
-            - ModeEnhancements
             - ModeStatus
-            - DetectedArchetype
             - validationSuccess
             - validationFailure
             - createValidationError
@@ -5629,9 +5569,7 @@ modules:
         - ValidationResult
         - HandlerValidationError
         - ValidationWarning
-        - ModeEnhancements
         - ModeStatus
-        - DetectedArchetype
         - validationSuccess
         - validationFailure
         - createValidationError
@@ -5683,9 +5621,7 @@ modules:
         - ValidationResult
         - HandlerValidationError
         - ValidationWarning
-        - ModeEnhancements
         - ModeStatus
-        - DetectedArchetype
         - validationSuccess
         - validationFailure
         - createValidationError
@@ -7977,7 +7913,6 @@ modules:
             - type ValidationResult
             - type HandlerValidationError
             - type ValidationWarning
-            - type ModeEnhancements
             - type ModeStatus
             - validationSuccess
             - validationFailure
@@ -8219,7 +8154,6 @@ modules:
         - type ValidationResult
         - type HandlerValidationError
         - type ValidationWarning
-        - type ModeEnhancements
         - type ModeStatus
         - validationSuccess
         - validationFailure
@@ -8420,7 +8354,6 @@ modules:
         - type ValidationResult
         - type HandlerValidationError
         - type ValidationWarning
-        - type ModeEnhancements
         - type ModeStatus
         - validationSuccess
         - validationFailure
@@ -11713,17 +11646,17 @@ dependencyGraph:
 statistics:
   totalTypeScriptFiles: 249
   totalModules: 14
-  totalLinesOfCode: 119454
-  totalExports: 1205
+  totalLinesOfCode: 114095
+  totalExports: 1202
   totalClasses: 143
-  totalInterfaces: 560
+  totalInterfaces: 558
   totalFunctions: 419
   totalTypeGuards: 55
   totalEnums: 3
   totalConstants: 135
-  totalReExports: 519
-  totalTypeOnlyImports: 343
+  totalReExports: 516
+  totalTypeOnlyImports: 342
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 58
-  unusedFilesCount: 12
-  unusedExportsCount: 452
+  unusedFilesCount: 14
+  unusedExportsCount: 436

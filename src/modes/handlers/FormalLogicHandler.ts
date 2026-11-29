@@ -14,7 +14,6 @@ import {
   ModeHandler,
   ValidationResult,
   ValidationWarning,
-  ModeEnhancements,
   createThoughtBase,
   validationSuccess,
   createValidationWarning,
@@ -31,7 +30,7 @@ type FormalLogicThoughtType =
 /**
  * FormalLogicHandler - Specialized handler for formal logic reasoning
  *
- * Provides semantic validation and enhancement:
+ * Provides semantic validation:
  * - Validates inference rule applications
  * - Checks logical consistency
  * - Detects common fallacies
@@ -140,72 +139,6 @@ export class FormalLogicHandler implements ModeHandler {
     }
 
     return validationSuccess(warnings);
-  }
-
-  /**
-   * Get mode-specific enhancements
-   */
-  getEnhancements(thought: FormalLogicThought): ModeEnhancements {
-    const enhancements: ModeEnhancements = {
-      suggestions: [],
-      relatedModes: [
-        ThinkingMode.DEDUCTIVE,
-        ThinkingMode.MATHEMATICS,
-        ThinkingMode.FIRSTPRINCIPLES,
-      ],
-      metrics: {},
-      guidingQuestions: [],
-      mentalModels: [
-        "Propositional Logic",
-        "Predicate Logic",
-        "Natural Deduction",
-        "Truth Tables",
-        "Proof by Contradiction",
-        "Logical Equivalences",
-      ],
-    };
-
-    const propositions = thought.propositions || [];
-    const inferences = thought.logicalInferences || [];
-    const proof = thought.proof;
-
-    // Calculate metrics
-    enhancements.metrics = {
-      propositionCount: propositions.length,
-      inferenceCount: inferences.length,
-      validInferences: inferences.filter((i) => i.valid).length,
-      proofStepCount: proof?.steps?.length || 0,
-      proofCompleteness: proof?.completeness || 0,
-    };
-
-    // Stage-specific suggestions
-    if (propositions.length === 0) {
-      enhancements.suggestions!.push("Start by defining atomic propositions");
-    } else if (inferences.length === 0 && !proof) {
-      enhancements.suggestions!.push(
-        "Apply inference rules to derive new conclusions",
-      );
-    } else if (proof && proof.completeness < 1) {
-      enhancements.suggestions!.push(
-        "Continue building the proof with additional steps",
-      );
-    }
-
-    // Guiding questions
-    enhancements.guidingQuestions = [
-      "Are all propositions clearly stated?",
-      "Which inference rule justifies each step?",
-      "Can the argument be formalized in symbolic logic?",
-      "Is the proof complete and valid?",
-      "What are the truth conditions for the conclusion?",
-    ];
-
-    // Add available inference rules as suggestions
-    enhancements.suggestions!.push(
-      "Available inference rules: modus_ponens, modus_tollens, hypothetical_syllogism, disjunctive_syllogism, conjunction, simplification, addition, resolution",
-    );
-
-    return enhancements;
   }
 
   supportsThoughtType(thoughtType: string): boolean {

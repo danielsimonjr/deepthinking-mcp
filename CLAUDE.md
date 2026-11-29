@@ -104,8 +104,8 @@ The Strategy Pattern-based ModeHandler system in `src/modes/handlers/` provides 
 | **Fundamental (3)** | Inductive, Deductive, Abductive | Reasoning triad implementation |
 | **Causal/Probabilistic (7)** | Causal, Bayesian, Counterfactual, Temporal, Historical, GameTheory, Evidential | Auto computation (posteriors, equilibria), source reliability, validation |
 | **Analogical (2)** | Analogical, FirstPrinciples | Mapping and decomposition logic |
-| **Systems/Scientific (3)** | SystemsThinking, ScientificMethod, FormalLogic | 8 Archetypes detection, proof logic |
-| **Academic (4)** | Synthesis, Argumentation, Critique, Analysis | Coverage tracking, Socratic questions |
+| **Systems/Scientific (3)** | SystemsThinking, ScientificMethod, FormalLogic | Proof logic and scientific-method validation |
+| **Academic (4)** | Synthesis, Argumentation, Critique, Analysis | Coverage tracking, critique validation |
 | **Engineering (4)** | Engineering, Computability, Cryptanalytic, Algorithmic | CLRS coverage, Turing machines, Decibans |
 | **Advanced Runtime (4)** | MetaReasoning, Recursive, Modal, Stochastic | Strategic oversight, constraint solving |
 | **Strategic (2)** | Constraint, Optimization | Mode-specific validation and thought creation |
@@ -384,7 +384,7 @@ For parallel reasoning or handling multiple concurrent sessions:
 | `src/modes/handlers/ModeHandler.ts` | Handler interface definition |
 | `src/modes/registry.ts` | ModeHandlerRegistry singleton |
 | `src/modes/handlers/HistoricalHandler.ts` | Historical source evaluation, pattern detection |
-| `src/modes/handlers/SystemsThinkingHandler.ts` | 8 Systems Archetypes detection |
+| `src/modes/handlers/SystemsThinkingHandler.ts` | Systems-thinking validation (feedback loops, leverage points) |
 | `src/modes/handlers/BayesianHandler.ts` | Auto posterior calculation |
 | `src/modes/handlers/GameTheoryHandler.ts` | Nash equilibria detection |
 

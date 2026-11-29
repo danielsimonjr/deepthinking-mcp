@@ -282,19 +282,6 @@ describe('BayesianHandler Integration Tests', () => {
       expect(thought.posterior.probability).toBeLessThanOrEqual(1);
     });
 
-    it('should provide enhancements with probability metrics', () => {
-      const input = createInput({
-        priorProbability: 0.3,
-        likelihood: 0.8,
-      });
-
-      const thought = handler.createThought(input, 'session-1');
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.metrics?.priorProbability).toBe(0.3);
-      expect(enhancements.metrics?.posteriorProbability).toBeDefined();
-    });
-
     it('should warn about low diagnostic evidence', () => {
       const input = createInput({
         priorProbability: 0.5,

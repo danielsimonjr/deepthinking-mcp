@@ -112,48 +112,6 @@ describe('CounterfactualHandler Integration Tests', () => {
       const thought = handler.createThought(input, 'session-1');
       expect(thought.counterfactuals?.[0]?.outcomes?.[0]?.description).toBeDefined();
     });
-
-    it('should provide enhancements for counterfactual analysis', () => {
-      const input = createInput({
-        actual: {
-          id: 'actual-1',
-          name: 'Decision made',
-          description: 'Decision made',
-          conditions: [],
-          outcomes: [{ description: 'Current result' }],
-        },
-        counterfactuals: [{
-          id: 'cf-1',
-          name: 'Alternative decision',
-          description: 'Alternative decision',
-          conditions: [{ factor: 'decision', value: 'alt', isIntervention: true }],
-          outcomes: [{ description: 'Different outcome' }],
-        }],
-      });
-
-      const thought = handler.createThought(input, 'session-1');
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements).toBeDefined();
-      expect(enhancements.relatedModes).toContain(ThinkingMode.CAUSAL);
-    });
-
-    it('should include guiding questions about alternatives', () => {
-      const input = createInput({
-        actual: {
-          id: 'actual-1',
-          name: 'Current state',
-          description: 'Current state',
-          conditions: [],
-          outcomes: [{ description: 'Impact' }],
-        },
-      });
-
-      const thought = handler.createThought(input, 'session-1');
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.guidingQuestions?.length).toBeGreaterThan(0);
-    });
   });
 
   // ===========================================================================
@@ -237,21 +195,6 @@ describe('CounterfactualHandler Integration Tests', () => {
 
       const thought = handler.createThought(input, 'session-1');
       expect(thought.mode).toBe(ThinkingMode.COUNTERFACTUAL);
-    });
-
-    it('should suggest causal mode for complex analysis', () => {
-      const input = createInput({
-        counterfactual: {
-          actual: 'Complex scenario actual',
-          hypothetical: 'Complex scenario hypothetical',
-          consequence: 'Complex consequence',
-        },
-      });
-
-      const thought = handler.createThought(input, 'session-1');
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.relatedModes).toContain(ThinkingMode.CAUSAL);
     });
 
     it('should support causal chains for reasoning', () => {

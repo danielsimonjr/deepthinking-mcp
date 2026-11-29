@@ -23,7 +23,6 @@ import {
   ValidationResult,
   HandlerValidationError,
   ValidationWarning,
-  ModeEnhancements,
   createThoughtBase,
   validationSuccess,
   validationFailure,
@@ -95,7 +94,7 @@ const COMMON_FALLACIES: {
 /**
  * ArgumentationHandler - Specialized handler for academic argumentation
  *
- * Provides semantic validation and enhancement:
+ * Provides semantic validation:
  * - Validates Toulmin argument structure
  * - Calculates argument strength from components
  * - Detects common logical fallacies
@@ -293,143 +292,6 @@ export class ArgumentationHandler implements ModeHandler {
       return validationFailure(errors, warnings);
     }
     return validationSuccess(warnings);
-  }
-
-  /**
-   * Get mode-specific enhancements
-   */
-  getEnhancements(thought: ArgumentationThought): ModeEnhancements {
-    const enhancements: ModeEnhancements = {
-      suggestions: [],
-      relatedModes: [
-        ThinkingMode.FORMALLOGIC,
-        ThinkingMode.DEDUCTIVE,
-        ThinkingMode.CRITIQUE,
-      ],
-      metrics: {},
-      guidingQuestions: [],
-      mentalModels: [
-        "Toulmin Model",
-        "Dialectic Method",
-        "Rhetorical Triangle (Ethos, Pathos, Logos)",
-        "Logical Validity",
-        "Counter-argument Analysis",
-      ],
-    };
-
-    const claims = thought.claims || [];
-    const grounds = thought.grounds || [];
-    const warrants = thought.warrants || [];
-    const rebuttals = thought.rebuttals || [];
-    const arguments_ = thought.arguments || [];
-    const fallacies = thought.fallacies || [];
-
-    // Calculate metrics
-    const groundsToClaimRatio =
-      claims.length > 0 ? grounds.length / claims.length : 0;
-    const warrantsPerClaim =
-      claims.length > 0 ? warrants.length / claims.length : 0;
-    const rebuttalCoverage =
-      arguments_.length > 0 ? rebuttals.length / arguments_.length : 0;
-    const avgGroundsReliability =
-      grounds.length > 0
-        ? grounds.reduce((sum, g) => sum + (g.reliability || 0), 0) /
-          grounds.length
-        : 0;
-
-    enhancements.metrics = {
-      claimCount: claims.length,
-      groundsCount: grounds.length,
-      warrantsCount: warrants.length,
-      rebuttalCount: rebuttals.length,
-      argumentCount: arguments_.length,
-      fallacyCount: fallacies.length,
-      argumentStrength: thought.argumentStrength,
-      groundsToClaimRatio,
-      warrantsPerClaim,
-      rebuttalCoverage,
-      avgGroundsReliability,
-    };
-
-    // Stage-specific suggestions
-    const thoughtType = thought.thoughtType;
-
-    if (thoughtType === "claim_formulation") {
-      enhancements.suggestions!.push(
-        "Ensure claim is specific, debatable, and significant",
-      );
-      enhancements.guidingQuestions!.push(
-        "Is this claim falsifiable and not self-evident?",
-      );
-    }
-
-    if (thoughtType === "grounds_identification") {
-      enhancements.suggestions!.push(
-        "Gather diverse types of evidence: empirical, statistical, testimonial",
-      );
-      if (avgGroundsReliability < 0.6) {
-        enhancements.suggestions!.push(
-          "Consider strengthening evidence reliability",
-        );
-      }
-    }
-
-    if (thoughtType === "warrant_construction") {
-      const implicitWarrants = warrants.filter((w) => w.implicit);
-      if (implicitWarrants.length > warrants.length * 0.5) {
-        enhancements.suggestions!.push(
-          "Many warrants are implicit - consider making them explicit",
-        );
-      }
-    }
-
-    if (thoughtType === "rebuttal_anticipation") {
-      enhancements.suggestions!.push(
-        "Consider rebuttals targeting each Toulmin element",
-      );
-      enhancements.guidingQuestions!.push(
-        "What would a skeptic say about this argument?",
-      );
-    }
-
-    if (thoughtType === "dialectic_analysis" && thought.dialectic) {
-      if (!thought.dialectic.synthesis) {
-        enhancements.suggestions!.push(
-          "Develop a synthesis that transcends thesis and antithesis",
-        );
-      }
-    }
-
-    // Fallacy warnings
-    if (fallacies.length > 0) {
-      enhancements.warnings = enhancements.warnings || [];
-      for (const fallacy of fallacies) {
-        enhancements.warnings.push(
-          `${fallacy.severity} fallacy: ${fallacy.name} - ${fallacy.description}`,
-        );
-      }
-    }
-
-    // Argument strength assessment
-    if (thought.argumentStrength < 0.5) {
-      enhancements.suggestions!.push(
-        "Argument strength is low - consider adding more grounds or strengthening warrants",
-      );
-    } else if (thought.argumentStrength > 0.8) {
-      enhancements.suggestions!.push(
-        "Strong argument - consider addressing potential rebuttals",
-      );
-    }
-
-    // Guiding questions
-    enhancements.guidingQuestions!.push(
-      "Is the evidence sufficient and relevant to the claim?",
-      "Are there unstated assumptions in the warrants?",
-      "What are the strongest counter-arguments?",
-      "Does the qualifier appropriately limit the claim's scope?",
-    );
-
-    return enhancements;
   }
 
   supportsThoughtType(thoughtType: string): boolean {

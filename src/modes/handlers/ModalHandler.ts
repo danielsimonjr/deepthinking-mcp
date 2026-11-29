@@ -9,7 +9,7 @@
  */
 
 import { randomUUID } from "crypto";
-import { ThinkingMode, Thought } from "../../types/core.js";
+import { ThinkingMode } from "../../types/core.js";
 import type {
   ModalThought,
   PossibleWorld,
@@ -22,7 +22,6 @@ import {
   ModeHandler,
   ValidationResult,
   ValidationWarning,
-  ModeEnhancements,
   checkThoughtBasics,
   checkThoughtType,
   createThoughtBase,
@@ -269,187 +268,6 @@ export class ModalHandler implements ModeHandler {
   }
 
   /**
-   * Get modal-specific enhancements
-   */
-  getEnhancements(thought: Thought): ModeEnhancements {
-    const modalThought = thought as ModalThought;
-    const worlds = modalThought.worlds || [];
-    const propositions = modalThought.propositions || [];
-    const accessibilityRelations = modalThought.accessibilityRelations || [];
-
-    const enhancements: ModeEnhancements = {
-      suggestions: [],
-      relatedModes: [
-        ThinkingMode.FORMALLOGIC,
-        ThinkingMode.COUNTERFACTUAL,
-        ThinkingMode.DEDUCTIVE,
-      ],
-      guidingQuestions: [],
-      warnings: [],
-      metrics: {
-        worldCount: worlds.length,
-        propositionCount: propositions.length,
-        relationCount: accessibilityRelations.length,
-        inferenceCount: modalThought.inferences?.length || 0,
-      },
-      mentalModels: [
-        "Possible Worlds Semantics",
-        "Kripke Frames",
-        "Necessity vs Possibility",
-        "Accessibility Relations",
-        "Modal Validity",
-      ],
-    };
-
-    // Logic system info
-    const logicType =
-      modalThought.modalLogicType || modalThought.logicSystem || "K";
-    enhancements.suggestions!.push(
-      `Logic system: ${logicType} (${modalThought.modalDomain})`,
-    );
-
-    // Add logic system properties
-    const systemProperties = this.getLogicSystemProperties(logicType);
-    if (systemProperties.length > 0) {
-      enhancements.suggestions!.push(
-        `Properties: ${systemProperties.join(", ")}`,
-      );
-    }
-
-    // Thought type-specific guidance
-    switch (modalThought.thoughtType) {
-      case "world_definition":
-        enhancements.guidingQuestions!.push(
-          "What propositions are true in each world?",
-          "Which world represents the actual state of affairs?",
-          "How are the worlds related (accessibility)?",
-        );
-        enhancements.suggestions!.push(
-          `Defined ${worlds.length} possible world(s)`,
-        );
-        break;
-
-      case "proposition_analysis": {
-        enhancements.guidingQuestions!.push(
-          "Is the proposition necessarily true (true in all accessible worlds)?",
-          "Is the proposition possibly true (true in some accessible world)?",
-          "Is the proposition contingent (could be true or false)?",
-        );
-        const necessaryCount = propositions.filter(
-          (p) => p.operator === "necessary",
-        ).length;
-        const possibleCount = propositions.filter(
-          (p) => p.operator === "possible",
-        ).length;
-        enhancements.suggestions!.push(
-          `Propositions: ${necessaryCount} necessary, ${possibleCount} possible`,
-        );
-        break;
-      }
-
-      case "accessibility_analysis":
-        enhancements.guidingQuestions!.push(
-          "Is the accessibility relation reflexive (every world accesses itself)?",
-          "Is the relation symmetric (if w1 accesses w2, does w2 access w1)?",
-          "Is the relation transitive (if w1→w2→w3, does w1→w3)?",
-        );
-        break;
-
-      case "necessity_proof":
-        enhancements.guidingQuestions!.push(
-          "Is the proposition true in ALL accessible worlds?",
-          "Are there any counterexample worlds?",
-          "Does necessity hold under the current logic system?",
-        );
-        break;
-
-      case "possibility_proof":
-        enhancements.guidingQuestions!.push(
-          "Is the proposition true in AT LEAST ONE accessible world?",
-          "Can we construct a world where it holds?",
-          "What makes this possibility genuine vs. merely apparent?",
-        );
-        break;
-
-      case "modal_inference":
-        enhancements.guidingQuestions!.push(
-          "Is the inference valid in the current modal logic?",
-          "Does the rule preserve truth across all frames?",
-          "Are there countermodels to this inference?",
-        );
-        if (modalThought.inferences) {
-          const validCount = modalThought.inferences.filter(
-            (i) => i.valid,
-          ).length;
-          enhancements.suggestions!.push(
-            `Inferences: ${validCount}/${modalThought.inferences.length} valid`,
-          );
-        }
-        break;
-
-      case "countermodel":
-        enhancements.guidingQuestions!.push(
-          "What world/truth-value assignment falsifies the claim?",
-          "Are the accessibility relations satisfied?",
-          "Is this a minimal countermodel?",
-        );
-        break;
-    }
-
-    // Domain-specific guidance
-    switch (modalThought.modalDomain) {
-      case "epistemic":
-        enhancements.suggestions!.push(
-          "Epistemic: □p = agent knows p, ◇p = p is compatible with knowledge",
-        );
-        enhancements.mentalModels!.push("Knowledge States", "Belief Revision");
-        break;
-      case "deontic":
-        enhancements.suggestions!.push(
-          "Deontic: □p = p is obligatory, ◇p = p is permissible",
-        );
-        enhancements.mentalModels!.push(
-          "Moral Obligations",
-          "Permission Logic",
-        );
-        break;
-      case "temporal":
-        enhancements.suggestions!.push(
-          "Temporal: □p = always p, ◇p = eventually p",
-        );
-        enhancements.mentalModels!.push(
-          "Temporal Ordering",
-          "Future Possibilities",
-        );
-        break;
-      case "alethic":
-        enhancements.suggestions!.push(
-          "Alethic: □p = necessarily p, ◇p = possibly p",
-        );
-        break;
-    }
-
-    // Check for common issues
-    if (worlds.length === 1) {
-      enhancements.warnings!.push(
-        "Only one world defined - modal distinctions may collapse",
-      );
-    }
-
-    // Validate accessibility matches logic system
-    if (logicType === "S5" && accessibilityRelations.length > 0) {
-      const hasUniversalAccess = this.checkUniversalAccessibility(modalThought);
-      if (!hasUniversalAccess) {
-        enhancements.warnings!.push(
-          "S5 requires universal accessibility - not all worlds are connected",
-        );
-      }
-    }
-
-    return enhancements;
-  }
-
-  /**
    * Check if this handler supports a specific thought type
    */
   supportsThoughtType(thoughtType: string): boolean {
@@ -478,22 +296,6 @@ export class ModalHandler implements ModeHandler {
       return domain as ModalThought["modalDomain"];
     }
     return "alethic";
-  }
-
-  /**
-   * Get properties of a logic system
-   */
-  private getLogicSystemProperties(system: string): string[] {
-    const properties: Record<string, string[]> = {
-      K: ["basic modal logic"],
-      T: ["reflexive"],
-      S4: ["reflexive", "transitive"],
-      S5: ["reflexive", "symmetric", "transitive"],
-      D: ["serial"],
-      B: ["reflexive", "symmetric"],
-      custom: ["user-defined"],
-    };
-    return properties[system] || [];
   }
 
   /**
@@ -581,45 +383,5 @@ export class ModalHandler implements ModeHandler {
       valid: inf.valid ?? false,
       justification: inf.justification || "",
     };
-  }
-
-  /**
-   * Check if all worlds are mutually accessible (for S5)
-   */
-  private checkUniversalAccessibility(thought: ModalThought): boolean {
-    const worlds = thought.worlds || [];
-    const relations = thought.accessibilityRelations || [];
-
-    const worldIds = new Set(worlds.map((w) => w.id));
-    const accessMap = new Map<string, Set<string>>();
-
-    // Initialize access map with self-loops (reflexive)
-    for (const id of worldIds) {
-      accessMap.set(id, new Set([id]));
-    }
-
-    // Add explicit relations
-    for (const rel of relations) {
-      const fromWorld = rel.fromWorld || "";
-      const toWorld = rel.toWorld || "";
-      if (fromWorld && accessMap.has(fromWorld)) {
-        accessMap.get(fromWorld)!.add(toWorld);
-      }
-      // For S5, make symmetric
-      if (toWorld && accessMap.has(toWorld)) {
-        accessMap.get(toWorld)!.add(fromWorld);
-      }
-    }
-
-    // Check if all pairs are connected
-    for (const w1 of worldIds) {
-      for (const w2 of worldIds) {
-        if (!accessMap.get(w1)?.has(w2)) {
-          return false;
-        }
-      }
-    }
-
-    return true;
   }
 }

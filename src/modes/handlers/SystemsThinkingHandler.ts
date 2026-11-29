@@ -2,10 +2,8 @@
  * SystemsThinkingHandler - Phase 10 Sprint 2B (v8.2.0)
  *
  * Specialized handler for Systems Thinking mode with:
- * - Systems Archetypes detection (8 classic archetypes)
  * - Feedback loop analysis
  * - Leverage point identification
- * - Warning signs and intervention suggestions
  */
 
 import { ThinkingMode, SystemsThinkingThought } from "../../types/core.js";
@@ -21,8 +19,6 @@ import {
   ValidationResult,
   HandlerValidationError,
   ValidationWarning,
-  ModeEnhancements,
-  DetectedArchetype,
   checkThoughtBasics,
   createThoughtBase,
   validationSuccess,
@@ -30,165 +26,6 @@ import {
   createValidationWarning,
   resolveThoughtType,
 } from "./ModeHandler.js";
-
-/**
- * Systems Archetype definitions
- * Based on Peter Senge's "The Fifth Discipline" and other systems thinking literature
- */
-interface SystemArchetype {
-  name: string;
-  description: string;
-  pattern: string;
-  warningSigns: string[];
-  interventions: string[];
-  loopSignature: {
-    reinforcingCount?: number;
-    balancingCount?: number;
-    hasDelay?: boolean;
-  };
-}
-
-const SYSTEMS_ARCHETYPES: SystemArchetype[] = [
-  {
-    name: "Fixes that Fail",
-    description:
-      "A quick fix creates unintended consequences that make the problem worse",
-    pattern:
-      "Solution → Short-term relief → Unintended consequences → Original problem worsened",
-    warningSigns: [
-      "Quick fixes that keep recurring",
-      "Side effects appearing after solution",
-      "Escalating interventions required",
-    ],
-    interventions: [
-      "Address root cause instead of symptoms",
-      "Consider long-term consequences before acting",
-      "Monitor for unintended side effects",
-    ],
-    loopSignature: { reinforcingCount: 1, balancingCount: 1, hasDelay: true },
-  },
-  {
-    name: "Shifting the Burden",
-    description: "A symptomatic solution undermines the fundamental solution",
-    pattern:
-      "Symptom → Quick fix AND Fundamental solution, Quick fix erodes capacity for fundamental solution",
-    warningSigns: [
-      "Increasing dependence on quick fixes",
-      "Atrophying fundamental capabilities",
-      "Growing gap between symptoms and root causes",
-    ],
-    interventions: [
-      "Strengthen the fundamental solution",
-      "Reduce reliance on symptomatic solutions",
-      "Build capacity while managing symptoms",
-    ],
-    loopSignature: { reinforcingCount: 1, balancingCount: 2, hasDelay: true },
-  },
-  {
-    name: "Limits to Growth",
-    description:
-      "Growth approaches a limit which slows or stops further growth",
-    pattern:
-      "Growth process → Success → Limiting condition activated → Growth slows/stops",
-    warningSigns: [
-      "Initial rapid growth",
-      "Gradual slowdown despite continued effort",
-      "Diminishing returns on investment",
-    ],
-    interventions: [
-      "Identify and address limiting factors early",
-      "Prepare for growth constraints",
-      "Shift focus from pushing growth to removing limits",
-    ],
-    loopSignature: { reinforcingCount: 1, balancingCount: 1, hasDelay: false },
-  },
-  {
-    name: "Success to the Successful",
-    description: "Success breeds more success, starving other activities",
-    pattern:
-      "Initial advantage → More resources allocated → Greater success → Competitors starved",
-    warningSigns: [
-      "Winner-take-all dynamics",
-      "Declining diversity of options",
-      "Concentration of resources",
-    ],
-    interventions: [
-      "Ensure fair resource allocation",
-      "Support weaker parties",
-      "Maintain diverse options",
-    ],
-    loopSignature: { reinforcingCount: 2, balancingCount: 0, hasDelay: false },
-  },
-  {
-    name: "Tragedy of the Commons",
-    description: "Individual overuse depletes a shared resource",
-    pattern:
-      "Shared resource → Individual exploitation → Resource depletion → Harm to all",
-    warningSigns: [
-      "Declining shared resource",
-      "Increasing individual consumption",
-      "Rational individual behavior leading to collective harm",
-    ],
-    interventions: [
-      "Establish governance mechanisms",
-      "Create feedback on individual impact",
-      "Align individual incentives with collective good",
-    ],
-    loopSignature: { reinforcingCount: 1, balancingCount: 1, hasDelay: true },
-  },
-  {
-    name: "Escalation",
-    description: "Two parties compete, each responding to the other's actions",
-    pattern:
-      "Party A acts → Party B perceives threat → Party B responds → Party A perceives threat → Cycle",
-    warningSigns: [
-      "Competitive actions and reactions",
-      "Each side feeling justified",
-      "Escalating intensity over time",
-    ],
-    interventions: [
-      "Break the cycle unilaterally",
-      "Establish communication channels",
-      "Find mutual benefit solutions",
-    ],
-    loopSignature: { reinforcingCount: 2, balancingCount: 0, hasDelay: false },
-  },
-  {
-    name: "Growth and Underinvestment",
-    description: "Growth is limited by underinvestment in capacity",
-    pattern:
-      "Demand grows → Capacity stretched → Performance drops → Investment deferred → Limits growth",
-    warningSigns: [
-      "Quality declining with growth",
-      "Deferred investment in capacity",
-      "Performance standards lowered",
-    ],
-    interventions: [
-      "Invest in capacity ahead of demand",
-      "Maintain performance standards",
-      "Plan for growth requirements",
-    ],
-    loopSignature: { reinforcingCount: 1, balancingCount: 2, hasDelay: true },
-  },
-  {
-    name: "Eroding Goals",
-    description:
-      "Under pressure, goals are lowered rather than addressing the gap",
-    pattern:
-      "Gap between goals and reality → Pressure → Goals lowered → Gap closed artificially",
-    warningSigns: [
-      "Gradual lowering of standards",
-      "Rationalization of declining performance",
-      "Short-term pressure driving decisions",
-    ],
-    interventions: [
-      "Hold firm on essential goals",
-      "Address root causes of gaps",
-      "Distinguish essential from negotiable goals",
-    ],
-    loopSignature: { reinforcingCount: 1, balancingCount: 1, hasDelay: false },
-  },
-];
 
 /**
  * Thought types specific to systems thinking mode
@@ -205,15 +42,13 @@ type SystemsThinkingThoughtType =
  *
  * Provides semantic validation beyond schema validation:
  * - Validates component references in feedback loops
- * - Detects potential systems archetypes based on structure
  * - Identifies leverage points
- * - Suggests warning signs based on detected patterns
  */
 export class SystemsThinkingHandler implements ModeHandler {
   readonly mode = ThinkingMode.SYSTEMSTHINKING;
   readonly modeName = "Systems Thinking";
   readonly description =
-    "Systems analysis with archetype detection, feedback loops, and leverage point identification";
+    "Systems analysis with feedback loops and leverage point identification";
 
   /**
    * Supported thought types for systems thinking mode
@@ -319,129 +154,6 @@ export class SystemsThinkingHandler implements ModeHandler {
     }
 
     return validationSuccess(warnings);
-  }
-
-  /**
-   * Get systems thinking-specific enhancements
-   */
-  getEnhancements(thought: SystemsThinkingThought): ModeEnhancements {
-    const enhancements: ModeEnhancements = {
-      suggestions: [],
-      relatedModes: [
-        ThinkingMode.CAUSAL,
-        ThinkingMode.OPTIMIZATION,
-        ThinkingMode.SCIENTIFICMETHOD,
-      ],
-      guidingQuestions: [],
-      warnings: [],
-      mentalModels: [
-        "Feedback Loops",
-        "Stock and Flow",
-        "Systems Archetypes",
-        "Leverage Points",
-        "Emergence",
-      ],
-    };
-
-    // Calculate metrics
-    const componentCount = thought.components?.length || 0;
-    const feedbackLoopCount = thought.feedbackLoops?.length || 0;
-    const leveragePointCount = thought.leveragePoints?.length || 0;
-    const behaviorCount = thought.behaviors?.length || 0;
-
-    // Count loop types
-    const reinforcingLoops = (thought.feedbackLoops || []).filter(
-      (l) => l.type === "reinforcing",
-    ).length;
-    const balancingLoops = (thought.feedbackLoops || []).filter(
-      (l) => l.type === "balancing",
-    ).length;
-
-    enhancements.metrics = {
-      componentCount,
-      feedbackLoopCount,
-      reinforcingLoops,
-      balancingLoops,
-      leveragePointCount,
-      behaviorCount,
-    };
-
-    // Detect archetypes
-    const detectedArchetypesResult = this.detectArchetypes(thought);
-    if (detectedArchetypesResult.length > 0) {
-      enhancements.detectedArchetypes = detectedArchetypesResult.map(
-        (a) =>
-          ({
-            name: a.name,
-            confidence: a.confidence,
-            matchedPatterns: a.archetype.warningSigns,
-          }) as DetectedArchetype,
-      );
-
-      // Add archetype-specific warnings
-      for (const detected of detectedArchetypesResult) {
-        if (detected.confidence > 0.5) {
-          enhancements.warnings!.push(
-            `Potential "${detected.name}" archetype detected. Watch for: ${detected.archetype.warningSigns[0]}`,
-          );
-        }
-      }
-    }
-
-    // Suggestions based on content
-    if (componentCount === 0) {
-      enhancements.suggestions!.push(
-        "Define system components (stocks, flows, variables) to model the system",
-      );
-    }
-
-    if (componentCount >= 2 && feedbackLoopCount === 0) {
-      enhancements.suggestions!.push(
-        "Identify feedback loops connecting your components",
-      );
-    }
-
-    if (reinforcingLoops > 0 && balancingLoops === 0) {
-      enhancements.warnings!.push(
-        "Only reinforcing loops detected. System may be unstable without balancing feedback.",
-      );
-    }
-
-    if (feedbackLoopCount >= 2 && leveragePointCount === 0) {
-      enhancements.suggestions!.push(
-        "Identify leverage points where small changes could have large effects",
-      );
-    }
-
-    // Guiding questions
-    if (thought.system) {
-      enhancements.guidingQuestions!.push(
-        "What is the system optimizing for? Is that the intended goal?",
-      );
-    }
-
-    if (feedbackLoopCount > 0) {
-      enhancements.guidingQuestions!.push(
-        "Which feedback loop is currently dominant in the system behavior?",
-      );
-    }
-
-    const delayedLoops = (thought.feedbackLoops || []).filter(
-      (l) => l.delay && l.delay > 0,
-    );
-    if (delayedLoops.length > 0) {
-      enhancements.guidingQuestions!.push(
-        "How do delays in feedback affect system predictability?",
-      );
-    }
-
-    if (componentCount >= 3 && behaviorCount === 0) {
-      enhancements.guidingQuestions!.push(
-        "What emergent behaviors arise from the interaction of these components?",
-      );
-    }
-
-    return enhancements;
   }
 
   /**
@@ -664,68 +376,5 @@ export class SystemsThinkingHandler implements ModeHandler {
     }
 
     return validationSuccess(warnings);
-  }
-
-  /**
-   * Detect systems archetypes based on structure
-   */
-  private detectArchetypes(
-    thought: SystemsThinkingThought,
-  ): { name: string; confidence: number; archetype: SystemArchetype }[] {
-    const detected: {
-      name: string;
-      confidence: number;
-      archetype: SystemArchetype;
-    }[] = [];
-    const loops = thought.feedbackLoops || [];
-
-    const reinforcingCount = loops.filter(
-      (l) => l.type === "reinforcing",
-    ).length;
-    const balancingCount = loops.filter((l) => l.type === "balancing").length;
-    const hasDelay = loops.some((l) => l.delay && l.delay > 0);
-
-    for (const archetype of SYSTEMS_ARCHETYPES) {
-      let confidence = 0;
-      const sig = archetype.loopSignature;
-
-      // Match loop counts (fuzzy matching)
-      if (sig.reinforcingCount !== undefined) {
-        if (reinforcingCount === sig.reinforcingCount) {
-          confidence += 0.4;
-        } else if (Math.abs(reinforcingCount - sig.reinforcingCount) === 1) {
-          confidence += 0.2;
-        }
-      }
-
-      if (sig.balancingCount !== undefined) {
-        if (balancingCount === sig.balancingCount) {
-          confidence += 0.4;
-        } else if (Math.abs(balancingCount - sig.balancingCount) === 1) {
-          confidence += 0.2;
-        }
-      }
-
-      if (sig.hasDelay !== undefined) {
-        if (hasDelay === sig.hasDelay) {
-          confidence += 0.2;
-        }
-      }
-
-      // Only report if confidence is meaningful
-      if (confidence >= 0.4) {
-        detected.push({
-          name: archetype.name,
-          confidence: Math.min(confidence, 1),
-          archetype,
-        });
-      }
-    }
-
-    // Sort by confidence
-    detected.sort((a, b) => b.confidence - a.confidence);
-
-    // Return top 3
-    return detected.slice(0, 3);
   }
 }

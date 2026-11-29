@@ -56,36 +56,6 @@ describe('SynthesisHandler Integration Tests', () => {
       const result = handler.validate(input);
       expect(result.valid).toBe(true);
     });
-
-    it('should provide source coverage metrics', () => {
-      const input = createInput({
-        sources: [
-          { id: 'src1', title: 'Source 1', type: 'journal', year: 2023, relevance: 0.9 },
-          { id: 'src2', title: 'Source 2', type: 'book', year: 2021, relevance: 0.7 },
-          { id: 'src3', title: 'Source 3', type: 'paper', year: 2022, relevance: 0.8 },
-        ],
-      });
-
-      const thought = handler.createThought(input, 'session-1');
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.metrics?.sourceCount).toBe(3);
-    });
-
-    it('should warn about low source count', () => {
-      const input = createInput({
-        sources: [
-          { id: 'src1', title: 'Only Source', type: 'paper', relevance: 0.9 },
-        ],
-      });
-
-      const thought = handler.createThought(input, 'session-1');
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.suggestions?.some(s =>
-        s.toLowerCase().includes('source') || s.toLowerCase().includes('additional')
-      )).toBe(true);
-    });
   });
 
   // ===========================================================================
@@ -119,20 +89,6 @@ describe('SynthesisHandler Integration Tests', () => {
       const thought = handler.createThought(input, 'session-1');
       expect(thought.themes).toHaveLength(2);
     });
-
-    it('should provide theme-related metrics', () => {
-      const input = createInput({
-        themes: [
-          { id: 't1', name: 'Theme 1', strength: 0.8 },
-          { id: 't2', name: 'Theme 2', strength: 0.6 },
-        ],
-      });
-
-      const thought = handler.createThought(input, 'session-1');
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.metrics?.themeCount).toBe(2);
-    });
   });
 
   // ===========================================================================
@@ -161,20 +117,6 @@ describe('SynthesisHandler Integration Tests', () => {
       const thought = handler.createThought(input, 'session-1');
       expect(thought.gaps?.[0].type).toBe('methodological');
     });
-
-    it('should provide gap metrics', () => {
-      const input = createInput({
-        gaps: [
-          { id: 'gap1', description: 'Gap 1', type: 'empirical', importance: 'critical' },
-          { id: 'gap2', description: 'Gap 2', type: 'theoretical', importance: 'significant' },
-        ],
-      });
-
-      const thought = handler.createThought(input, 'session-1');
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.metrics?.gapCount).toBe(2);
-    });
   });
 
   // ===========================================================================
@@ -191,22 +133,6 @@ describe('SynthesisHandler Integration Tests', () => {
 
       const thought = handler.createThought(input, 'session-1');
       expect(thought.themes?.find(t => t.consensus === 'strong')).toBeDefined();
-    });
-
-    it('should provide consensus analysis', () => {
-      const input = createInput({
-        themes: [
-          { id: 't1', name: 'Theme 1', strength: 0.8, consensus: 'moderate' },
-          { id: 't2', name: 'Theme 2', strength: 0.7, consensus: 'strong' },
-        ],
-        // Need 2+ themes and no gaps for guiding questions to be added
-      });
-
-      const thought = handler.createThought(input, 'session-1');
-      const enhancements = handler.getEnhancements(thought);
-
-      // Guiding questions added when themeCount >= 2 and no gaps
-      expect(enhancements.guidingQuestions?.length).toBeGreaterThan(0);
     });
   });
 
@@ -230,34 +156,6 @@ describe('SynthesisHandler Integration Tests', () => {
       const thought = handler.createThought(input, 'session-1');
       expect(thought.themes?.[0].sourceIds).toContain('src1');
       expect(thought.themes?.[0].sourceIds).toContain('src2');
-    });
-
-    it('should track theme coverage across sources', () => {
-      const input = createInput({
-        sources: [
-          { id: 'src1', title: 'Source 1', type: 'paper', relevance: 0.9 },
-        ],
-        themes: [
-          { id: 't1', name: 'Theme 1', strength: 0.9, sourceIds: ['src1'] },
-        ],
-      });
-
-      const thought = handler.createThought(input, 'session-1');
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.metrics?.sourceCount).toBe(1);
-      expect(enhancements.metrics?.themeCount).toBe(1);
-    });
-
-    it('should suggest related academic modes', () => {
-      const input = createInput({
-        sources: [{ id: 'src1', title: 'Source', type: 'paper', relevance: 0.9 }],
-      });
-
-      const thought = handler.createThought(input, 'session-1');
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.relatedModes).toContain(ThinkingMode.ARGUMENTATION);
     });
   });
 });

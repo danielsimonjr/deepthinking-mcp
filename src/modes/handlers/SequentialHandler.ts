@@ -12,7 +12,6 @@ import type { ThinkingToolInput } from "../../tools/thinking.js";
 import {
   ModeHandler,
   ValidationResult,
-  ModeEnhancements,
   checkThoughtBasics,
   createThoughtBase,
   validationSuccess,
@@ -131,85 +130,6 @@ export class SequentialHandler implements ModeHandler {
     }
 
     return validationSuccess(warnings);
-  }
-
-  /**
-   * Get sequential-specific enhancements
-   */
-  getEnhancements(thought: SequentialThought): ModeEnhancements {
-    const enhancements: ModeEnhancements = {
-      suggestions: [],
-      relatedModes: [
-        ThinkingMode.HYBRID,
-        ThinkingMode.SHANNON,
-        ThinkingMode.METAREASONING,
-      ],
-      guidingQuestions: [],
-      warnings: [],
-      metrics: {
-        thoughtNumber: thought.thoughtNumber,
-        totalThoughts: thought.totalThoughts,
-        progress: thought.thoughtNumber / thought.totalThoughts,
-      },
-      mentalModels: [
-        "Iterative Refinement",
-        "Step-by-Step Analysis",
-        "Progressive Elaboration",
-      ],
-    };
-
-    // Progress-based suggestions
-    const progress = thought.thoughtNumber / thought.totalThoughts;
-
-    if (progress < 0.3) {
-      enhancements.guidingQuestions!.push(
-        "What are the key elements to explore in this problem?",
-      );
-      enhancements.suggestions!.push(
-        "Focus on understanding the problem space before diving into solutions",
-      );
-    } else if (progress < 0.7) {
-      enhancements.guidingQuestions!.push(
-        "Are there alternative approaches worth considering?",
-      );
-      if (!thought.branchId) {
-        enhancements.suggestions!.push(
-          "Consider branching to explore alternative reasoning paths",
-        );
-      }
-    } else {
-      enhancements.guidingQuestions!.push(
-        "What conclusions can be drawn from the reasoning so far?",
-      );
-      enhancements.suggestions!.push(
-        "Start synthesizing findings into actionable conclusions",
-      );
-    }
-
-    // Revision tracking
-    if (thought.isRevision) {
-      enhancements.metrics!.isRevision = 1;
-      if (!thought.revisionReason) {
-        enhancements.warnings!.push(
-          "This revision lacks a documented reason - consider adding one for clarity",
-        );
-      }
-    }
-
-    // Branching tracking
-    if (thought.branchId) {
-      enhancements.metrics!.hasBranch = 1;
-      enhancements.suggestions!.push(
-        `Currently on branch: ${thought.branchId}`,
-      );
-    }
-
-    // Dependencies tracking
-    if (thought.dependencies && thought.dependencies.length > 0) {
-      enhancements.metrics!.dependencyCount = thought.dependencies.length;
-    }
-
-    return enhancements;
   }
 
   /**

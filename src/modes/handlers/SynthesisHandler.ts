@@ -21,7 +21,6 @@ import type { ThinkingToolInput } from "../../tools/thinking.js";
 import {
   ModeHandler,
   ValidationResult,
-  ModeEnhancements,
   checkThoughtBasics,
   createThoughtBase,
   validationSuccess,
@@ -112,7 +111,7 @@ export class SynthesisHandler implements ModeHandler {
       assumptions: inputAny.assumptions || [],
       uncertainty: inputAny.uncertainty ?? 0.5,
       keyInsight: inputAny.keyInsight,
-      // Store calculated metrics in a way accessible to enhancements
+      // The calculated coverage stays on the thought; no code under src reads it
       _sourceCoverage: sourceCoverage,
     } as SynthesisThought & { _sourceCoverage?: any };
   }
@@ -217,113 +216,6 @@ export class SynthesisHandler implements ModeHandler {
     }
 
     return validationSuccess(warnings);
-  }
-
-  /**
-   * Get synthesis-specific enhancements
-   */
-  getEnhancements(thought: SynthesisThought): ModeEnhancements {
-    const enhancements: ModeEnhancements = {
-      suggestions: [],
-      relatedModes: [
-        ThinkingMode.CRITIQUE,
-        ThinkingMode.ARGUMENTATION,
-        ThinkingMode.ANALYSIS,
-      ],
-      guidingQuestions: [],
-      warnings: [],
-      mentalModels: [
-        "Thematic Analysis",
-        "Systematic Review",
-        "Conceptual Framework",
-        "Evidence Synthesis",
-      ],
-    };
-
-    // Calculate metrics
-    const sourceCount = thought.sources?.length || 0;
-    const themeCount = thought.themes?.length || 0;
-    const contradictionCount = thought.contradictions?.length || 0;
-    const gapCount = thought.gaps?.length || 0;
-
-    // Calculate coverage
-    const coverage = this.calculateSourceCoverage(
-      thought.sources || [],
-      thought.themes || [],
-    );
-
-    enhancements.metrics = {
-      sourceCount,
-      themeCount,
-      contradictionCount,
-      gapCount,
-      sourceCoverage: coverage.coverageRatio,
-      uncoveredSources: coverage.uncoveredSources.length,
-    };
-
-    // Suggestions based on content
-    if (sourceCount === 0) {
-      enhancements.suggestions!.push(
-        "Add sources to synthesize. Include bibliographic details and quality assessments.",
-      );
-    } else if (sourceCount < 5) {
-      enhancements.suggestions!.push(
-        "Consider adding more sources for comprehensive synthesis (typically 10+ for reviews)",
-      );
-    }
-
-    if (sourceCount >= 2 && themeCount === 0) {
-      enhancements.suggestions!.push(
-        "Extract common themes across your sources to begin synthesis",
-      );
-    }
-
-    if (coverage.uncoveredSources.length > 0) {
-      enhancements.warnings!.push(
-        `${coverage.uncoveredSources.length} source(s) not referenced in any theme: consider their contribution`,
-      );
-    }
-
-    if (sourceCount >= 3 && contradictionCount === 0) {
-      enhancements.guidingQuestions!.push(
-        "Are there any disagreements or contradictions between sources?",
-      );
-    }
-
-    if (themeCount >= 2 && gapCount === 0) {
-      enhancements.guidingQuestions!.push(
-        "What gaps exist in the current literature? What questions remain unanswered?",
-      );
-    }
-
-    // Check theme consensus
-    const weakConsensus = (thought.themes || []).filter(
-      (t) => t.consensus === "weak" || t.consensus === "contested",
-    );
-    if (weakConsensus.length > 0) {
-      enhancements.warnings!.push(
-        `${weakConsensus.length} theme(s) have weak/contested consensus. Consider exploring why.`,
-      );
-    }
-
-    // Framework development suggestion
-    if (themeCount >= 3 && !thought.framework) {
-      enhancements.suggestions!.push(
-        "Consider developing a conceptual framework to organize themes and relationships",
-      );
-    }
-
-    // Conclusions suggestion
-    if (
-      themeCount >= 2 &&
-      (!thought.conclusions || thought.conclusions.length === 0)
-    ) {
-      enhancements.guidingQuestions!.push(
-        "What synthesized conclusions can you draw from the themes identified?",
-      );
-    }
-
-    return enhancements;
   }
 
   /**

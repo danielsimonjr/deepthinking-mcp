@@ -248,75 +248,12 @@ describe('CausalHandler Integration Tests', () => {
       expect(thought.causalGraph.nodes).toHaveLength(3);
       expect(thought.causalGraph.edges).toHaveLength(2);
     });
-
-    it('should provide enhancements with graph metrics', () => {
-      const input = createInput({
-        nodes: [
-          { id: 'A', name: 'A' },
-          { id: 'B', name: 'B' },
-          { id: 'C', name: 'C' },
-        ],
-        edges: [
-          { from: 'A', to: 'B' },
-          { from: 'B', to: 'C' },
-        ],
-      });
-
-      const thought = handler.createThought(input, 'session-1');
-      const enhancements = handler.getEnhancements(thought);
-
-      expect(enhancements.metrics?.nodeCount).toBe(3);
-      expect(enhancements.metrics?.edgeCount).toBe(2);
-    });
   });
 
   // ===========================================================================
   // T-HDL-006: D-separation checking (via entry/exit node identification)
   // ===========================================================================
   describe('T-HDL-006: D-Separation Checking', () => {
-    it('should identify entry nodes (root causes)', () => {
-      const input = createInput({
-        nodes: [
-          { id: 'root1', name: 'Root Cause 1' },
-          { id: 'root2', name: 'Root Cause 2' },
-          { id: 'effect', name: 'Effect' },
-        ],
-        edges: [
-          { from: 'root1', to: 'effect' },
-          { from: 'root2', to: 'effect' },
-        ],
-      });
-
-      const thought = handler.createThought(input, 'session-1');
-      const enhancements = handler.getEnhancements(thought);
-
-      // Should ask about root causes
-      expect(enhancements.guidingQuestions?.some(q =>
-        q.includes('Root Cause') || q.includes('root cause')
-      )).toBe(true);
-    });
-
-    it('should identify exit nodes (final effects)', () => {
-      const input = createInput({
-        nodes: [
-          { id: 'cause', name: 'Cause' },
-          { id: 'effect1', name: 'Effect 1' },
-          { id: 'effect2', name: 'Effect 2' },
-        ],
-        edges: [
-          { from: 'cause', to: 'effect1' },
-          { from: 'cause', to: 'effect2' },
-        ],
-      });
-
-      const thought = handler.createThought(input, 'session-1');
-      const enhancements = handler.getEnhancements(thought);
-
-      // Should ask about downstream consequences
-      expect(enhancements.guidingQuestions?.some(q =>
-        q.includes('downstream') || q.includes('consequence')
-      )).toBe(true);
-    });
 
     it('should validate edge references', () => {
       const input = createInput({

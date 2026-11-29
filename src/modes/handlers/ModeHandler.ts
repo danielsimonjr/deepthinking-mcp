@@ -7,7 +7,6 @@
  * Each mode handler encapsulates:
  * - Thought creation logic for a specific mode
  * - Mode-specific validation
- * - Optional enhancements (suggestions, warnings, etc.)
  */
 
 import { randomUUID } from "crypto";
@@ -50,37 +49,6 @@ export interface ValidationWarning {
   message: string;
   /** Suggestion for improvement */
   suggestion?: string;
-}
-
-/**
- * Detected archetype information for systems thinking
- */
-export interface DetectedArchetype {
-  name: string;
-  confidence: number;
-  matchedPatterns: string[];
-}
-
-/**
- * Mode-specific enhancements to include in responses
- */
-export interface ModeEnhancements {
-  /** Suggestions for improving the thought */
-  suggestions?: string[];
-  /** Related modes that might be useful */
-  relatedModes?: ThinkingMode[];
-  /** Mode-specific metrics or scores (can be numeric or descriptive) */
-  metrics?: Record<string, number | string>;
-  /** Guiding questions for the next thought */
-  guidingQuestions?: string[];
-  /** Warnings about potential issues */
-  warnings?: string[];
-  /** Mental models relevant to this mode */
-  mentalModels?: string[];
-  /** Socratic questions for critique mode (by category) */
-  socraticQuestions?: Record<string, string[]>;
-  /** Detected archetypes for systems thinking mode */
-  detectedArchetypes?: DetectedArchetype[];
 }
 
 /**
@@ -140,17 +108,6 @@ export interface ModeHandler {
    * @returns Validation result with errors and warnings
    */
   validate(input: ThinkingToolInput): ValidationResult;
-
-  /**
-   * Get mode-specific enhancements for a thought
-   *
-   * Optional method to provide additional context, suggestions,
-   * or guidance based on the created thought.
-   *
-   * @param thought - The created thought
-   * @returns Enhancements to include in response
-   */
-  getEnhancements?(thought: Thought): ModeEnhancements;
 
   /**
    * Check if this handler supports a specific thought type

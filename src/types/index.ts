@@ -15,7 +15,6 @@ export {
   type ValidationResult,
   type HandlerValidationError,
   type ValidationWarning,
-  type ModeEnhancements,
   type ModeStatus,
   validationSuccess,
   validationFailure,

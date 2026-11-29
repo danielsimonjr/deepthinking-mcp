@@ -25,7 +25,6 @@ import {
   ValidationResult,
   HandlerValidationError,
   ValidationWarning,
-  ModeEnhancements,
   checkThoughtBasics,
   createThoughtBase,
   validationSuccess,
@@ -207,95 +206,6 @@ export class CounterfactualHandler implements ModeHandler {
     }
 
     return validationSuccess(warnings);
-  }
-
-  /**
-   * Get counterfactual-specific enhancements
-   */
-  getEnhancements(thought: CounterfactualThought): ModeEnhancements {
-    const enhancements: ModeEnhancements = {
-      suggestions: [],
-      relatedModes: [
-        ThinkingMode.CAUSAL,
-        ThinkingMode.BAYESIAN,
-        ThinkingMode.TEMPORAL,
-      ],
-      guidingQuestions: [],
-      warnings: [],
-      mentalModels: [
-        "Possible Worlds",
-        "Nearest World Semantics",
-        "Intervention Calculus",
-      ],
-    };
-
-    // Calculate metrics
-    const actualConditions = thought.actual?.conditions?.length || 0;
-    const counterfactualCount = thought.counterfactuals?.length || 0;
-    const totalInterventions = this.countInterventions(thought);
-
-    enhancements.metrics = {
-      actualConditions,
-      counterfactualCount,
-      totalInterventions,
-      comparisonDepth: this.calculateComparisonDepth(thought.comparison),
-    };
-
-    // Suggest based on content
-    if (counterfactualCount === 0) {
-      enhancements.suggestions!.push(
-        "Define at least one counterfactual scenario to explore alternatives",
-      );
-    } else if (counterfactualCount === 1) {
-      enhancements.suggestions!.push(
-        "Consider adding more counterfactual scenarios to explore the decision space",
-      );
-    }
-
-    if (totalInterventions === 0 && counterfactualCount > 0) {
-      enhancements.suggestions!.push(
-        "Mark which conditions were changed from actual using isIntervention: true",
-      );
-    }
-
-    // Add guiding questions
-    if (
-      thought.actual &&
-      thought.actual.outcomes &&
-      thought.actual.outcomes.length > 0
-    ) {
-      enhancements.guidingQuestions!.push(
-        "What single change would have most altered the actual outcome?",
-      );
-    }
-
-    if (thought.interventionPoint && thought.interventionPoint.description) {
-      enhancements.guidingQuestions!.push(
-        `Is the intervention point "${thought.interventionPoint.description}" the earliest possible point of change?`,
-      );
-    }
-
-    if (!thought.causalChains || thought.causalChains.length === 0) {
-      enhancements.guidingQuestions!.push(
-        "What causal chain led from conditions to outcome?",
-      );
-    }
-
-    // Check for common issues
-    if (thought.comparison) {
-      if (thought.comparison.insights.length === 0) {
-        enhancements.warnings!.push(
-          "No insights extracted from comparison. What did the counterfactual analysis reveal?",
-        );
-      }
-      if (thought.comparison.lessons.length === 0) {
-        enhancements.guidingQuestions!.push(
-          "What actionable lessons can be drawn from this counterfactual analysis?",
-        );
-      }
-    }
-
-    return enhancements;
   }
 
   /**
@@ -501,36 +411,5 @@ export class CounterfactualHandler implements ModeHandler {
     }
 
     return validationSuccess(warnings);
-  }
-
-  /**
-   * Count total interventions across all counterfactual scenarios
-   */
-  private countInterventions(thought: CounterfactualThought): number {
-    let count = 0;
-    if (thought.counterfactuals) {
-      for (const cf of thought.counterfactuals) {
-        if (cf.conditions) {
-          count += cf.conditions.filter(
-            (c) => c.isIntervention === true,
-          ).length;
-        }
-      }
-    }
-    return count;
-  }
-
-  /**
-   * Calculate comparison depth based on fields populated
-   */
-  private calculateComparisonDepth(
-    comparison?: CounterfactualComparison,
-  ): number {
-    if (!comparison) return 0;
-    let depth = 0;
-    if (comparison.differences && comparison.differences.length > 0) depth++;
-    if (comparison.insights && comparison.insights.length > 0) depth++;
-    if (comparison.lessons && comparison.lessons.length > 0) depth++;
-    return depth;
   }
 }
