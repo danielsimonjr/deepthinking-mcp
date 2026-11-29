@@ -60503,6 +60503,19 @@ var deepthinking_standard_schema = {
     additionalProperties: false
   }
 };
+var referenceJson = {
+  type: "object",
+  properties: {
+    type: {
+      type: "string",
+      enum: ["paper", "book", "arxiv", "url", "theorem"]
+    },
+    citation: { type: "string" },
+    relevance: { type: "string" },
+    url: { type: "string" }
+  },
+  additionalProperties: false
+};
 var deepthinking_mathematics_schema = {
   name: "deepthinking_mathematics",
   description: "Math/physics/computability: proofs, Turing machines, decidability, tensors, LaTeX, conservation laws",
@@ -60601,6 +60614,49 @@ var deepthinking_mathematics_schema = {
       traceAssumptions: {
         type: "boolean",
         description: "Whether to include assumption chain analysis"
+      },
+      theorems: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            name: { type: "string" },
+            statement: { type: "string" },
+            hypotheses: { type: "array", items: { type: "string" } },
+            conclusion: { type: "string" },
+            proof: { type: "string" },
+            references: { type: "array", items: referenceJson }
+          },
+          additionalProperties: false
+        },
+        description: "Theorems; a proof here feeds the proof advisory (mathematics)"
+      },
+      logicalForm: {
+        type: "object",
+        properties: {
+          premises: { type: "array", items: { type: "string" } },
+          conclusion: { type: "string" },
+          inferenceRule: { type: "string" },
+          rules: { type: "array", items: { type: "string" } }
+        },
+        additionalProperties: false,
+        description: "Premises, conclusion and inference rule (mathematics)"
+      },
+      references: {
+        type: "array",
+        items: referenceJson,
+        description: "Sources (mathematics)"
+      },
+      fieldTheoryContext: {
+        type: "object",
+        properties: {
+          fields: { type: "array", items: { type: "string" } },
+          interactions: { type: "array", items: { type: "string" } },
+          symmetryGroup: { type: "string" },
+          gaugeSymmetries: { type: "array", items: { type: "string" } }
+        },
+        additionalProperties: false,
+        description: "Fields, interactions and symmetry group (physics)"
       }
     },
     required: [...baseThoughtRequired],
@@ -63170,6 +63226,12 @@ var PhysicalInterpretationSchema = z.object({
   units: IdSchema,
   conservationLaws: IdArraySchema
 });
+var ReferenceSchema = z.object({
+  type: z.enum(["paper", "book", "arxiv", "url", "theorem"]).optional(),
+  citation: TextSchema.optional(),
+  relevance: TextSchema.optional(),
+  url: IdSchema.optional()
+});
 var ProofStepInputSchema = z.object({
   stepNumber: z.number().int().positive(),
   statement: TextSchema,
@@ -63190,7 +63252,31 @@ var MathSchema = BaseThoughtSchema.extend({
   hypotheses: IdArraySchema.optional(),
   analysisDepth: z.enum(["shallow", "standard", "deep"]).optional(),
   includeConsistencyCheck: z.boolean().optional(),
-  traceAssumptions: z.boolean().optional()
+  traceAssumptions: z.boolean().optional(),
+  // Fields the mathematics and physics handlers store as sent
+  theorems: z.array(
+    z.object({
+      name: NameSchema.optional(),
+      statement: TextSchema.optional(),
+      hypotheses: TextArraySchema.optional(),
+      conclusion: TextSchema.optional(),
+      proof: TextSchema.optional(),
+      references: z.array(ReferenceSchema).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional()
+    })
+  ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  logicalForm: z.object({
+    premises: TextArraySchema.optional(),
+    conclusion: TextSchema.optional(),
+    inferenceRule: IdSchema.optional(),
+    rules: IdArraySchema.optional()
+  }).optional(),
+  references: z.array(ReferenceSchema).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  fieldTheoryContext: z.object({
+    fields: IdArraySchema.optional(),
+    interactions: IdArraySchema.optional(),
+    symmetryGroup: IdSchema.optional(),
+    gaugeSymmetries: IdArraySchema.optional()
+  }).optional()
 });
 
 // src/tools/schemas/modes/core.ts

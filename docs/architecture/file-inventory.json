@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 540,
+    "totalFiles": 541,
     "byArea": {
       "docs": {
         "files": 2,
@@ -8,15 +8,15 @@
       },
       "src": {
         "files": 243,
-        "loc": 111696
+        "loc": 111807
       },
       "templates": {
         "files": 5,
         "loc": 692
       },
       "tests": {
-        "files": 274,
-        "loc": 101099
+        "files": 275,
+        "loc": 101263
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 231,
       "orphan": 12,
       "template": 5,
-      "test": 274,
+      "test": 275,
       "tool": 14,
       "config": 2
     }
@@ -881,7 +881,7 @@
     {
       "path": "src/tools/json-schemas.ts",
       "area": "src",
-      "loc": 3076,
+      "loc": 3137,
       "disposition": "reachable"
     },
     {
@@ -947,7 +947,7 @@
     {
       "path": "src/tools/schemas/modes/mathematics.ts",
       "area": "src",
-      "loc": 81,
+      "loc": 131,
       "disposition": "reachable"
     },
     {
@@ -1740,6 +1740,12 @@
       "path": "tests/integration/index-tool-dispatch.test.ts",
       "area": "tests",
       "loc": 105,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/integration/mathematics-contract.test.ts",
+      "area": "tests",
+      "loc": 164,
       "disposition": "test"
     },
     {
