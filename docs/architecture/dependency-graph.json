@@ -5877,6 +5877,13 @@
         ],
         "internalDependencies": [
           {
+            "file": "./input-warnings.js",
+            "imports": [
+              "inputWarningsField",
+              "unrecognisedValueWarning"
+            ]
+          },
+          {
             "file": "../../types/core.js",
             "imports": [
               "ThinkingMode"
@@ -6830,6 +6837,13 @@
         ],
         "internalDependencies": [
           {
+            "file": "./input-warnings.js",
+            "imports": [
+              "inputWarningsField",
+              "unrecognisedValueWarning"
+            ]
+          },
+          {
             "file": "../../types/core.js",
             "imports": [
               "ThinkingMode"
@@ -7279,6 +7293,13 @@
           }
         ],
         "internalDependencies": [
+          {
+            "file": "./input-warnings.js",
+            "imports": [
+              "inputWarningsField",
+              "unrecognisedValueWarning"
+            ]
+          },
           {
             "file": "../../types/core.js",
             "imports": [
@@ -8132,6 +8153,12 @@
             "file": "./handlers/GenericModeHandler.js",
             "imports": [
               "GenericModeHandler"
+            ]
+          },
+          {
+            "file": "./handlers/input-warnings.js",
+            "imports": [
+              "unrecognisedValueWarning"
             ]
           }
         ],
@@ -16562,7 +16589,7 @@
   "statistics": {
     "totalTypeScriptFiles": 244,
     "totalModules": 14,
-    "totalLinesOfCode": 111610,
+    "totalLinesOfCode": 111726,
     "totalExports": 1167,
     "totalClasses": 143,
     "totalInterfaces": 536,

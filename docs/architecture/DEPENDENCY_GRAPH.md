@@ -1395,6 +1395,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `./input-warnings.js` | `inputWarningsField, unrecognisedValueWarning` | Import |
 | `../../types/core.js` | `ThinkingMode` | Import |
 | `../../types/modes/constraint.js` | `ConstraintThought, CSPVariable, CSPConstraint, Arc` | Import (type-only) |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
@@ -1701,6 +1702,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `./input-warnings.js` | `inputWarningsField, unrecognisedValueWarning` | Import |
 | `../../types/core.js` | `ThinkingMode` | Import |
 | `../../types/modes/modal.js` | `ModalThought, PossibleWorld, ModalProposition, AccessibilityRelation, ModalInference` | Import (type-only) |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
@@ -1852,6 +1854,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `./input-warnings.js` | `inputWarningsField, unrecognisedValueWarning` | Import |
 | `../../types/core.js` | `ThinkingMode` | Import |
 | `../../types/modes/stochastic.js` | `StochasticThought` | Import (type-only) |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
@@ -2008,6 +2011,7 @@ The codebase is organized into the following modules:
 | `../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
 | `./handlers/ModeHandler.js` | `ModeHandler, ModeStatus, ValidationResult, validationFailure, createValidationError` | Import |
 | `./handlers/GenericModeHandler.js` | `GenericModeHandler` | Import |
+| `./handlers/input-warnings.js` | `unrecognisedValueWarning` | Import |
 
 **Exports:**
 - Classes: `ModeHandlerRegistry`
@@ -4479,7 +4483,7 @@ graph TD
 |----------|-------|
 | Total TypeScript Files | 244 |
 | Total Modules | 14 |
-| Total Lines of Code | 111610 |
+| Total Lines of Code | 111726 |
 | Total Exports | 1167 |
 | Total Re-exports | 516 |
 | Total Classes | 143 |
