@@ -1,612 +1,587 @@
 <!-- repo-map:no-verification -->
 <!-- GENERATED FILE -- do not edit by hand.
-     Regenerate with `repo-tools map`. -->
+     Regenerate with `npm run docs:deps`
+     (npx tsx tools/create-dependency-graph/create-dependency-graph.ts). -->
 
 # Complete File Inventory
 
-This report lists each source file that the map census finds, with a disposition. The census reads the files that git tracks. Outside a git work tree, it walks the folder. The census skips tool state, dependency folders and build output (for example `.git/`, `node_modules/`, `dist/` and `target/`), and `obj/` and `bin/` for C#.
+Every tracked TypeScript file in the repository — **549 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
 
-**Language**: typescript
-
-**Total files**: 554
+> **Disposition is not a deletion list.** `orphan` means no static import path was found from an entry root. A file reached only through a dynamic `import()` is invisible to a static parser and will read as `orphan` while being entirely live. Verify before deleting anything. This package also publishes to npm, so an export nothing uses in-repo may still be public API for an external caller.
 
 ## Disposition counts
 
-| Disposition | Count | Meaning |
-| --- | --: | --- |
-| `reachable` | 234 | A `src`-area file that an entry root reaches. |
-| `build-entry` | 1 | A `src`-area file that is an entry root. |
-| `test-only` | 2 | A `src`-area file that only a test reaches. |
-| `orphan` | 12 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 283 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
-| `tool` | 18 | A file in a `tools/` or `scripts/` folder outside `src/`. |
-| `config` | 2 | A `*.config.*` file of TypeScript or JavaScript. |
-| `example` | 2 | A file in `examples/` or `docs/`. |
-| `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **554** | |
+| Disposition | Files |
+|---|---|
+| config | 2 |
+| orphan | 12 |
+| other | 2 |
+| reachable | 231 |
+| template | 5 |
+| test | 283 |
+| tool | 14 |
 
 ## Per-area counts
 
-| Area | Files |
-| --- | --: |
-| `config` | 2 |
-| `docs` | 2 |
-| `src` | 249 |
-| `tests` | 283 |
-| `tools` | 18 |
-
-## Per-package counts
-
-| Package | Files |
-| --- | --: |
-| `(root)` | 311 |
-| `deepthinking-mcp` | 243 |
+| Area | Files | Lines |
+|---|---|---|
+| config | 2 | 52 |
+| docs | 2 | 1,828 |
+| src | 243 | 114,125 |
+| templates | 5 | 692 |
+| tests | 283 | 102,591 |
+| tools | 14 | 4,626 |
 
 ## All files
 
-| File | Package | Area | Disposition | Lines |
-| --- | --- | --- | --- | --: |
-| `cli/mcp-server-wrapper.mjs` | (root) | src | orphan | 139 |
-| `docs/integrations/shannon-enhanced-starter.ts` | (root) | docs | example | 699 |
-| `docs/planning/archive/Improvement/framework-aligned-implementation.ts` | (root) | docs | example | 1127 |
-| `scripts/check-bundle-content.mjs` | (root) | tools | tool | 176 |
-| `scripts/publish-version-guard.mjs` | (root) | tools | tool | 64 |
-| `src/cache/index.ts` | deepthinking-mcp | src | orphan | 23 |
-| `src/cache/lru.ts` | deepthinking-mcp | src | reachable | 285 |
-| `src/cache/types.ts` | deepthinking-mcp | src | reachable | 197 |
-| `src/config/index.ts` | deepthinking-mcp | src | reachable | 181 |
-| `src/export/file-exporter.ts` | deepthinking-mcp | src | reachable | 491 |
-| `src/export/index.ts` | deepthinking-mcp | src | orphan | 68 |
-| `src/export/profiles.ts` | deepthinking-mcp | src | reachable | 413 |
-| `src/export/visual/graph-render.ts` | deepthinking-mcp | src | reachable | 418 |
-| `src/export/visual/index.ts` | deepthinking-mcp | src | reachable | 20 |
-| `src/export/visual/modes/abductive.ts` | deepthinking-mcp | src | reachable | 819 |
-| `src/export/visual/modes/analogical.ts` | deepthinking-mcp | src | reachable | 987 |
-| `src/export/visual/modes/bayesian.ts` | deepthinking-mcp | src | reachable | 847 |
-| `src/export/visual/modes/causal.ts` | deepthinking-mcp | src | reachable | 1028 |
-| `src/export/visual/modes/computability.ts` | deepthinking-mcp | src | reachable | 1141 |
-| `src/export/visual/modes/counterfactual.ts` | deepthinking-mcp | src | reachable | 971 |
-| `src/export/visual/modes/engineering.ts` | deepthinking-mcp | src | reachable | 2131 |
-| `src/export/visual/modes/evidential.ts` | deepthinking-mcp | src | reachable | 1155 |
-| `src/export/visual/modes/first-principles.ts` | deepthinking-mcp | src | reachable | 1427 |
-| `src/export/visual/modes/formal-logic.ts` | deepthinking-mcp | src | reachable | 1390 |
-| `src/export/visual/modes/game-theory.ts` | deepthinking-mcp | src | reachable | 1210 |
-| `src/export/visual/modes/historical.ts` | deepthinking-mcp | src | reachable | 533 |
-| `src/export/visual/modes/hybrid.ts` | deepthinking-mcp | src | reachable | 1632 |
-| `src/export/visual/modes/index.ts` | deepthinking-mcp | src | reachable | 43 |
-| `src/export/visual/modes/mathematics.ts` | deepthinking-mcp | src | reachable | 1306 |
-| `src/export/visual/modes/metareasoning.ts` | deepthinking-mcp | src | reachable | 1892 |
-| `src/export/visual/modes/optimization.ts` | deepthinking-mcp | src | reachable | 1367 |
-| `src/export/visual/modes/physics.ts` | deepthinking-mcp | src | reachable | 1985 |
-| `src/export/visual/modes/proof-decomposition.ts` | deepthinking-mcp | src | reachable | 1868 |
-| `src/export/visual/modes/scientific-method.ts` | deepthinking-mcp | src | reachable | 1444 |
-| `src/export/visual/modes/sequential.ts` | deepthinking-mcp | src | reachable | 867 |
-| `src/export/visual/modes/shannon.ts` | deepthinking-mcp | src | reachable | 678 |
-| `src/export/visual/modes/systems-thinking.ts` | deepthinking-mcp | src | reachable | 1002 |
-| `src/export/visual/modes/temporal.ts` | deepthinking-mcp | src | reachable | 712 |
-| `src/export/visual/session-graph.ts` | deepthinking-mcp | src | reachable | 124 |
-| `src/export/visual/types.ts` | deepthinking-mcp | src | reachable | 67 |
-| `src/export/visual/utils.ts` | deepthinking-mcp | src | reachable | 31 |
-| `src/export/visual/utils/ascii.ts` | deepthinking-mcp | src | reachable | 1183 |
-| `src/export/visual/utils/dispatch.ts` | deepthinking-mcp | src | reachable | 78 |
-| `src/export/visual/utils/dot.ts` | deepthinking-mcp | src | reachable | 893 |
-| `src/export/visual/utils/graphml.ts` | deepthinking-mcp | src | reachable | 676 |
-| `src/export/visual/utils/html.ts` | deepthinking-mcp | src | reachable | 668 |
-| `src/export/visual/utils/index.ts` | deepthinking-mcp | src | reachable | 20 |
-| `src/export/visual/utils/json.ts` | deepthinking-mcp | src | reachable | 821 |
-| `src/export/visual/utils/latex.ts` | deepthinking-mcp | src | reachable | 1446 |
-| `src/export/visual/utils/markdown.ts` | deepthinking-mcp | src | reachable | 790 |
-| `src/export/visual/utils/mermaid.ts` | deepthinking-mcp | src | reachable | 1356 |
-| `src/export/visual/utils/modelica.ts` | deepthinking-mcp | src | reachable | 557 |
-| `src/export/visual/utils/svg.ts` | deepthinking-mcp | src | reachable | 1194 |
-| `src/export/visual/utils/tikz.ts` | deepthinking-mcp | src | reachable | 1024 |
-| `src/export/visual/utils/uml.ts` | deepthinking-mcp | src | reachable | 925 |
-| `src/export/visual/visual-exporter.ts` | deepthinking-mcp | src | reachable | 229 |
-| `src/index.ts` | deepthinking-mcp | src | build-entry | 1057 |
-| `src/interfaces/ILogger.ts` | deepthinking-mcp | src | reachable | 178 |
-| `src/modes/combinations/analyzer.ts` | deepthinking-mcp | src | reachable | 931 |
-| `src/modes/combinations/combination-types.ts` | deepthinking-mcp | src | reachable | 411 |
-| `src/modes/combinations/conflict-resolver.ts` | deepthinking-mcp | src | reachable | 607 |
-| `src/modes/combinations/index.ts` | deepthinking-mcp | src | reachable | 99 |
-| `src/modes/combinations/merger.ts` | deepthinking-mcp | src | reachable | 711 |
-| `src/modes/combinations/presets.ts` | deepthinking-mcp | src | reachable | 300 |
-| `src/modes/combinations/text-similarity.ts` | deepthinking-mcp | src | reachable | 17 |
-| `src/modes/handlers/AbductiveHandler.ts` | deepthinking-mcp | src | reachable | 270 |
-| `src/modes/handlers/AlgorithmicHandler.ts` | deepthinking-mcp | src | reachable | 950 |
-| `src/modes/handlers/AnalogicalHandler.ts` | deepthinking-mcp | src | reachable | 340 |
-| `src/modes/handlers/AnalysisHandler.ts` | deepthinking-mcp | src | reachable | 468 |
-| `src/modes/handlers/ArgumentationHandler.ts` | deepthinking-mcp | src | reachable | 537 |
-| `src/modes/handlers/BayesianHandler.ts` | deepthinking-mcp | src | reachable | 475 |
-| `src/modes/handlers/CausalHandler.ts` | deepthinking-mcp | src | reachable | 347 |
-| `src/modes/handlers/ComputabilityHandler.ts` | deepthinking-mcp | src | reachable | 414 |
-| `src/modes/handlers/ConstraintHandler.ts` | deepthinking-mcp | src | reachable | 502 |
-| `src/modes/handlers/CounterfactualHandler.ts` | deepthinking-mcp | src | reachable | 415 |
-| `src/modes/handlers/CritiqueHandler.ts` | deepthinking-mcp | src | reachable | 428 |
-| `src/modes/handlers/CryptanalyticHandler.ts` | deepthinking-mcp | src | reachable | 390 |
-| `src/modes/handlers/CustomHandler.ts` | deepthinking-mcp | src | reachable | 352 |
-| `src/modes/handlers/DeductiveHandler.ts` | deepthinking-mcp | src | reachable | 226 |
-| `src/modes/handlers/EngineeringHandler.ts` | deepthinking-mcp | src | reachable | 535 |
-| `src/modes/handlers/EvidentialHandler.ts` | deepthinking-mcp | src | reachable | 183 |
-| `src/modes/handlers/FirstPrinciplesHandler.ts` | deepthinking-mcp | src | reachable | 133 |
-| `src/modes/handlers/FormalLogicHandler.ts` | deepthinking-mcp | src | reachable | 149 |
-| `src/modes/handlers/GameTheoryHandler.ts` | deepthinking-mcp | src | reachable | 694 |
-| `src/modes/handlers/GenericModeHandler.ts` | deepthinking-mcp | src | reachable | 283 |
-| `src/modes/handlers/HistoricalHandler.ts` | deepthinking-mcp | src | reachable | 369 |
-| `src/modes/handlers/HybridHandler.ts` | deepthinking-mcp | src | reachable | 542 |
-| `src/modes/handlers/InductiveHandler.ts` | deepthinking-mcp | src | reachable | 199 |
-| `src/modes/handlers/MathematicsHandler.ts` | deepthinking-mcp | src | reachable | 327 |
-| `src/modes/handlers/MetaReasoningHandler.ts` | deepthinking-mcp | src | reachable | 401 |
-| `src/modes/handlers/ModalHandler.ts` | deepthinking-mcp | src | reachable | 405 |
-| `src/modes/handlers/ModeHandler.ts` | deepthinking-mcp | src | reachable | 360 |
-| `src/modes/handlers/OptimizationHandler.ts` | deepthinking-mcp | src | reachable | 411 |
-| `src/modes/handlers/PhysicsHandler.ts` | deepthinking-mcp | src | reachable | 367 |
-| `src/modes/handlers/RecursiveHandler.ts` | deepthinking-mcp | src | reachable | 415 |
-| `src/modes/handlers/ScientificMethodHandler.ts` | deepthinking-mcp | src | reachable | 175 |
-| `src/modes/handlers/SequentialHandler.ts` | deepthinking-mcp | src | reachable | 141 |
-| `src/modes/handlers/ShannonHandler.ts` | deepthinking-mcp | src | reachable | 249 |
-| `src/modes/handlers/StochasticHandler.ts` | deepthinking-mcp | src | reachable | 638 |
-| `src/modes/handlers/SynthesisHandler.ts` | deepthinking-mcp | src | reachable | 490 |
-| `src/modes/handlers/SystemsThinkingHandler.ts` | deepthinking-mcp | src | reachable | 380 |
-| `src/modes/handlers/TemporalHandler.ts` | deepthinking-mcp | src | reachable | 180 |
-| `src/modes/handlers/causal-fields.ts` | deepthinking-mcp | src | reachable | 60 |
-| `src/modes/handlers/input-warnings.ts` | deepthinking-mcp | src | reachable | 105 |
-| `src/modes/handlers/resolve-mode.ts` | deepthinking-mcp | src | reachable | 52 |
-| `src/modes/index.ts` | deepthinking-mcp | src | reachable | 216 |
-| `src/modes/registry.ts` | deepthinking-mcp | src | reachable | 385 |
-| `src/modes/stochastic/analysis/statistics.ts` | deepthinking-mcp | src | reachable | 566 |
-| `src/modes/stochastic/models/distribution.ts` | deepthinking-mcp | src | test-only | 641 |
-| `src/modes/stochastic/models/moments.ts` | deepthinking-mcp | src | reachable | 170 |
-| `src/modes/stochastic/sampling/rng.ts` | deepthinking-mcp | src | test-only | 323 |
-| `src/modes/stochastic/types.ts` | deepthinking-mcp | src | reachable | 353 |
-| `src/proof/advisory.ts` | deepthinking-mcp | src | reachable | 364 |
-| `src/proof/assumption-tracker.ts` | deepthinking-mcp | src | reachable | 547 |
-| `src/proof/branch-analyzer.ts` | deepthinking-mcp | src | reachable | 520 |
-| `src/proof/branch-types.ts` | deepthinking-mcp | src | reachable | 399 |
-| `src/proof/circular-detector.ts` | deepthinking-mcp | src | reachable | 484 |
-| `src/proof/decomposer.ts` | deepthinking-mcp | src | reachable | 779 |
-| `src/proof/dependency-graph.ts` | deepthinking-mcp | src | reachable | 525 |
-| `src/proof/extended-advisory.ts` | deepthinking-mcp | src | reachable | 437 |
-| `src/proof/gap-analyzer.ts` | deepthinking-mcp | src | reachable | 870 |
-| `src/proof/hierarchical-proof.ts` | deepthinking-mcp | src | reachable | 658 |
-| `src/proof/inconsistency-detector.ts` | deepthinking-mcp | src | reachable | 683 |
-| `src/proof/index.ts` | deepthinking-mcp | src | orphan | 117 |
-| `src/proof/patterns/warnings.ts` | deepthinking-mcp | src | reachable | 405 |
-| `src/proof/strategy-recommender.ts` | deepthinking-mcp | src | reachable | 966 |
-| `src/proof/verifier.ts` | deepthinking-mcp | src | reachable | 683 |
-| `src/proof/word-overlap.ts` | deepthinking-mcp | src | reachable | 48 |
-| `src/services/ExportService.ts` | deepthinking-mcp | src | reachable | 1618 |
-| `src/services/RecommendationService.ts` | deepthinking-mcp | src | reachable | 121 |
-| `src/services/ThoughtFactory.ts` | deepthinking-mcp | src | reachable | 232 |
-| `src/session/SessionMetricsCalculator.ts` | deepthinking-mcp | src | reachable | 280 |
-| `src/session/manager.ts` | deepthinking-mcp | src | reachable | 1186 |
-| `src/session/storage/file-store.ts` | deepthinking-mcp | src | reachable | 619 |
-| `src/session/storage/interface.ts` | deepthinking-mcp | src | reachable | 153 |
-| `src/taxonomy/advisory.ts` | deepthinking-mcp | src | reachable | 338 |
-| `src/taxonomy/classifier.ts` | deepthinking-mcp | src | reachable | 378 |
-| `src/taxonomy/flow-advisory.ts` | deepthinking-mcp | src | reachable | 91 |
-| `src/taxonomy/multi-modal-analyzer.ts` | deepthinking-mcp | src | reachable | 721 |
-| `src/taxonomy/navigator.ts` | deepthinking-mcp | src | reachable | 709 |
-| `src/taxonomy/reasoning-types.ts` | deepthinking-mcp | src | reachable | 1456 |
-| `src/taxonomy/suggestion-engine.ts` | deepthinking-mcp | src | reachable | 1176 |
-| `src/tools/definitions.ts` | deepthinking-mcp | src | reachable | 189 |
-| `src/tools/json-schemas.ts` | deepthinking-mcp | src | reachable | 4434 |
-| `src/tools/schema-bounds.ts` | deepthinking-mcp | src | reachable | 117 |
-| `src/tools/schemas/analyze.ts` | deepthinking-mcp | src | reachable | 258 |
-| `src/tools/schemas/base.ts` | deepthinking-mcp | src | reachable | 82 |
-| `src/tools/schemas/index.ts` | deepthinking-mcp | src | orphan | 26 |
-| `src/tools/schemas/modes/academic.ts` | deepthinking-mcp | src | reachable | 264 |
-| `src/tools/schemas/modes/analytical.ts` | deepthinking-mcp | src | reachable | 423 |
-| `src/tools/schemas/modes/causal.ts` | deepthinking-mcp | src | reachable | 202 |
-| `src/tools/schemas/modes/core.ts` | deepthinking-mcp | src | reachable | 172 |
-| `src/tools/schemas/modes/engineering.ts` | deepthinking-mcp | src | reachable | 721 |
-| `src/tools/schemas/modes/index.ts` | deepthinking-mcp | src | orphan | 19 |
-| `src/tools/schemas/modes/mathematics.ts` | deepthinking-mcp | src | reachable | 130 |
-| `src/tools/schemas/modes/probabilistic.ts` | deepthinking-mcp | src | reachable | 245 |
-| `src/tools/schemas/modes/scientific.ts` | deepthinking-mcp | src | reachable | 436 |
-| `src/tools/schemas/modes/strategic.ts` | deepthinking-mcp | src | reachable | 366 |
-| `src/tools/schemas/modes/temporal.ts` | deepthinking-mcp | src | reachable | 320 |
-| `src/tools/schemas/shared.ts` | deepthinking-mcp | src | reachable | 347 |
-| `src/tools/thinking.ts` | deepthinking-mcp | src | reachable | 1569 |
-| `src/types/core.ts` | deepthinking-mcp | src | reachable | 897 |
-| `src/types/handlers.ts` | deepthinking-mcp | src | reachable | 275 |
-| `src/types/index.ts` | deepthinking-mcp | src | reachable | 270 |
-| `src/types/modes/algorithmic.ts` | deepthinking-mcp | src | reachable | 803 |
-| `src/types/modes/analogical.ts` | deepthinking-mcp | src | reachable | 96 |
-| `src/types/modes/analysis.ts` | deepthinking-mcp | src | reachable | 360 |
-| `src/types/modes/argumentation.ts` | deepthinking-mcp | src | reachable | 280 |
-| `src/types/modes/bayesian.ts` | deepthinking-mcp | src | reachable | 77 |
-| `src/types/modes/causal.ts` | deepthinking-mcp | src | reachable | 92 |
-| `src/types/modes/computability.ts` | deepthinking-mcp | src | reachable | 375 |
-| `src/types/modes/constraint.ts` | deepthinking-mcp | src | reachable | 166 |
-| `src/types/modes/counterfactual.ts` | deepthinking-mcp | src | reachable | 90 |
-| `src/types/modes/critique.ts` | deepthinking-mcp | src | reachable | 332 |
-| `src/types/modes/cryptanalytic.ts` | deepthinking-mcp | src | reachable | 431 |
-| `src/types/modes/custom.ts` | deepthinking-mcp | src | reachable | 78 |
-| `src/types/modes/engineering.ts` | deepthinking-mcp | src | reachable | 385 |
-| `src/types/modes/evidential.ts` | deepthinking-mcp | src | reachable | 121 |
-| `src/types/modes/firstprinciples.ts` | deepthinking-mcp | src | reachable | 67 |
-| `src/types/modes/formallogic.ts` | deepthinking-mcp | src | reachable | 234 |
-| `src/types/modes/gametheory.ts` | deepthinking-mcp | src | reachable | 479 |
-| `src/types/modes/historical.ts` | deepthinking-mcp | src | reachable | 265 |
-| `src/types/modes/hybrid.ts` | deepthinking-mcp | src | reachable | 39 |
-| `src/types/modes/mathematics.ts` | deepthinking-mcp | src | reachable | 341 |
-| `src/types/modes/metareasoning.ts` | deepthinking-mcp | src | reachable | 113 |
-| `src/types/modes/modal.ts` | deepthinking-mcp | src | reachable | 162 |
-| `src/types/modes/optimization.ts` | deepthinking-mcp | src | reachable | 209 |
-| `src/types/modes/physics.ts` | deepthinking-mcp | src | reachable | 73 |
-| `src/types/modes/recommendations.ts` | deepthinking-mcp | src | reachable | 2152 |
-| `src/types/modes/recursive.ts` | deepthinking-mcp | src | reachable | 125 |
-| `src/types/modes/scientificmethod.ts` | deepthinking-mcp | src | reachable | 201 |
-| `src/types/modes/sequential.ts` | deepthinking-mcp | src | reachable | 33 |
-| `src/types/modes/shannon.ts` | deepthinking-mcp | src | reachable | 42 |
-| `src/types/modes/stochastic.ts` | deepthinking-mcp | src | reachable | 154 |
-| `src/types/modes/synthesis.ts` | deepthinking-mcp | src | reachable | 278 |
-| `src/types/modes/systemsthinking.ts` | deepthinking-mcp | src | reachable | 149 |
-| `src/types/modes/temporal.ts` | deepthinking-mcp | src | reachable | 105 |
-| `src/types/session.ts` | deepthinking-mcp | src | reachable | 550 |
-| `src/utils/errors.ts` | deepthinking-mcp | src | reachable | 264 |
-| `src/utils/file-lock.ts` | deepthinking-mcp | src | reachable | 670 |
-| `src/utils/logger-types.ts` | deepthinking-mcp | src | reachable | 36 |
-| `src/utils/logger.ts` | deepthinking-mcp | src | reachable | 179 |
-| `src/utils/sanitization.ts` | deepthinking-mcp | src | reachable | 209 |
-| `src/utils/type-guards.ts` | deepthinking-mcp | src | reachable | 154 |
-| `src/validation/advisory.ts` | deepthinking-mcp | src | reachable | 106 |
-| `src/validation/cache.ts` | deepthinking-mcp | src | reachable | 201 |
-| `src/validation/constants.ts` | deepthinking-mcp | src | reachable | 107 |
-| `src/validation/index.ts` | deepthinking-mcp | src | orphan | 55 |
-| `src/validation/validator.ts` | deepthinking-mcp | src | reachable | 232 |
-| `src/validation/validators/base.ts` | deepthinking-mcp | src | reachable | 34 |
-| `src/validation/validators/index.ts` | deepthinking-mcp | src | reachable | 56 |
-| `src/validation/validators/modes/abductive.ts` | deepthinking-mcp | src | reachable | 114 |
-| `src/validation/validators/modes/algorithmic.ts` | deepthinking-mcp | src | reachable | 135 |
-| `src/validation/validators/modes/analogical.ts` | deepthinking-mcp | src | reachable | 160 |
-| `src/validation/validators/modes/analysis.ts` | deepthinking-mcp | src | reachable | 295 |
-| `src/validation/validators/modes/argumentation.ts` | deepthinking-mcp | src | reachable | 454 |
-| `src/validation/validators/modes/bayesian.ts` | deepthinking-mcp | src | reachable | 156 |
-| `src/validation/validators/modes/causal.ts` | deepthinking-mcp | src | reachable | 222 |
-| `src/validation/validators/modes/computability.ts` | deepthinking-mcp | src | reachable | 615 |
-| `src/validation/validators/modes/constraint.ts` | deepthinking-mcp | src | reachable | 98 |
-| `src/validation/validators/modes/counterfactual.ts` | deepthinking-mcp | src | reachable | 204 |
-| `src/validation/validators/modes/critique.ts` | deepthinking-mcp | src | reachable | 251 |
-| `src/validation/validators/modes/cryptanalytic.ts` | deepthinking-mcp | src | reachable | 418 |
-| `src/validation/validators/modes/deductive.ts` | deepthinking-mcp | src | reachable | 130 |
-| `src/validation/validators/modes/engineering.ts` | deepthinking-mcp | src | reachable | 390 |
-| `src/validation/validators/modes/evidential.ts` | deepthinking-mcp | src | reachable | 192 |
-| `src/validation/validators/modes/firstprinciples.ts` | deepthinking-mcp | src | reachable | 261 |
-| `src/validation/validators/modes/formallogic.ts` | deepthinking-mcp | src | reachable | 403 |
-| `src/validation/validators/modes/gametheory.ts` | deepthinking-mcp | src | reachable | 245 |
-| `src/validation/validators/modes/historical.ts` | deepthinking-mcp | src | reachable | 516 |
-| `src/validation/validators/modes/hybrid.ts` | deepthinking-mcp | src | reachable | 31 |
-| `src/validation/validators/modes/inductive.ts` | deepthinking-mcp | src | reachable | 119 |
-| `src/validation/validators/modes/mathematics.ts` | deepthinking-mcp | src | reachable | 93 |
-| `src/validation/validators/modes/meta.ts` | deepthinking-mcp | src | reachable | 68 |
-| `src/validation/validators/modes/metareasoning.ts` | deepthinking-mcp | src | reachable | 416 |
-| `src/validation/validators/modes/modal.ts` | deepthinking-mcp | src | reachable | 85 |
-| `src/validation/validators/modes/optimization.ts` | deepthinking-mcp | src | reachable | 414 |
-| `src/validation/validators/modes/physics.ts` | deepthinking-mcp | src | reachable | 83 |
-| `src/validation/validators/modes/recursive.ts` | deepthinking-mcp | src | reachable | 127 |
-| `src/validation/validators/modes/scientificmethod.ts` | deepthinking-mcp | src | reachable | 382 |
-| `src/validation/validators/modes/sequential.ts` | deepthinking-mcp | src | reachable | 59 |
-| `src/validation/validators/modes/shannon.ts` | deepthinking-mcp | src | reachable | 65 |
-| `src/validation/validators/modes/stochastic.ts` | deepthinking-mcp | src | reachable | 120 |
-| `src/validation/validators/modes/synthesis.ts` | deepthinking-mcp | src | reachable | 408 |
-| `src/validation/validators/modes/systemsthinking.ts` | deepthinking-mcp | src | reachable | 228 |
-| `src/validation/validators/modes/temporal.ts` | deepthinking-mcp | src | reachable | 202 |
-| `src/validation/validators/registry.ts` | deepthinking-mcp | src | reachable | 358 |
-| `src/validation/validators/validation-utils.ts` | deepthinking-mcp | src | reachable | 250 |
-| `templates/mode-scaffolding/example-mode.handler.ts` | (root) | src | orphan | 183 |
-| `templates/mode-scaffolding/example-mode.json-schema.ts` | (root) | src | orphan | 158 |
-| `templates/mode-scaffolding/example-mode.schema.ts` | (root) | src | orphan | 97 |
-| `templates/mode-scaffolding/example-mode.type.ts` | (root) | src | orphan | 106 |
-| `templates/mode-scaffolding/example-mode.validator.ts` | (root) | src | orphan | 143 |
-| `tests/edge-cases/boundaries.test.ts` | (root) | tests | test | 319 |
-| `tests/edge-cases/error-responses.test.ts` | (root) | tests | test | 256 |
-| `tests/edge-cases/input-validation.test.ts` | (root) | tests | test | 242 |
-| `tests/edge-cases/regression.test.ts` | (root) | tests | test | 367 |
-| `tests/edge-cases/session-edges.test.ts` | (root) | tests | test | 307 |
-| `tests/edge-cases/type-validation.test.ts` | (root) | tests | test | 210 |
-| `tests/integration/algorithmic-contract.test.ts` | (root) | tests | test | 782 |
-| `tests/integration/analytical-contract.test.ts` | (root) | tests | test | 235 |
-| `tests/integration/bayesian-alternatives.test.ts` | (root) | tests | test | 86 |
-| `tests/integration/causal-contract.test.ts` | (root) | tests | test | 188 |
-| `tests/integration/causal-thought-types.test.ts` | (root) | tests | test | 93 |
-| `tests/integration/core-contract.test.ts` | (root) | tests | test | 143 |
-| `tests/integration/critique-critiqued-work.test.ts` | (root) | tests | test | 86 |
-| `tests/integration/dist-bundle-validators.test.ts` | (root) | tests | test | 190 |
-| `tests/integration/engineering-contract.test.ts` | (root) | tests | test | 460 |
-| `tests/integration/error-handling.test.ts` | (root) | tests | test | 544 |
-| `tests/integration/export/batch-export.test.ts` | (root) | tests | test | 121 |
-| `tests/integration/export/visual/builders-integration.test.ts` | (root) | tests | test | 701 |
-| `tests/integration/export/visual/mode-exporters-snapshot.test.ts` | (root) | tests | test | 358 |
-| `tests/integration/exports/ascii.test.ts` | (root) | tests | test | 236 |
-| `tests/integration/exports/dot.test.ts` | (root) | tests | test | 250 |
-| `tests/integration/exports/html.test.ts` | (root) | tests | test | 242 |
-| `tests/integration/exports/json.test.ts` | (root) | tests | test | 219 |
-| `tests/integration/exports/jupyter.test.ts` | (root) | tests | test | 207 |
-| `tests/integration/exports/latex.test.ts` | (root) | tests | test | 245 |
-| `tests/integration/exports/markdown.test.ts` | (root) | tests | test | 237 |
-| `tests/integration/exports/mermaid.test.ts` | (root) | tests | test | 272 |
-| `tests/integration/exports/mode-specific.test.ts` | (root) | tests | test | 383 |
-| `tests/integration/handlers/bayesian.handler.test.ts` | (root) | tests | test | 302 |
-| `tests/integration/handlers/causal.handler.test.ts` | (root) | tests | test | 269 |
-| `tests/integration/handlers/counterfactual.handler.test.ts` | (root) | tests | test | 229 |
-| `tests/integration/handlers/critique.handler.test.ts` | (root) | tests | test | 253 |
-| `tests/integration/handlers/gametheory.handler.test.ts` | (root) | tests | test | 199 |
-| `tests/integration/handlers/synthesis.handler.test.ts` | (root) | tests | test | 161 |
-| `tests/integration/handlers/systemsthinking.handler.test.ts` | (root) | tests | test | 243 |
-| `tests/integration/historical-contract.test.ts` | (root) | tests | test | 128 |
-| `tests/integration/index-importable.test.ts` | (root) | tests | test | 93 |
-| `tests/integration/index-server.test.ts` | (root) | tests | test | 332 |
-| `tests/integration/index-tool-dispatch.test.ts` | (root) | tests | test | 104 |
-| `tests/integration/mathematics-contract.test.ts` | (root) | tests | test | 163 |
-| `tests/integration/mcp-2-compliance.test.ts` | (root) | tests | test | 135 |
-| `tests/integration/mcp-compliance.test.ts` | (root) | tests | test | 294 |
-| `tests/integration/mcp-protocol.test.ts` | (root) | tests | test | 751 |
-| `tests/integration/mode-handler-delegation.test.ts` | (root) | tests | test | 1154 |
-| `tests/integration/multi-session.test.ts` | (root) | tests | test | 571 |
-| `tests/integration/probabilistic-contract.test.ts` | (root) | tests | test | 181 |
-| `tests/integration/proof/decomposition.test.ts` | (root) | tests | test | 408 |
-| `tests/integration/recursive-contract.test.ts` | (root) | tests | test | 524 |
-| `tests/integration/scenarios/complex-branching.test.ts` | (root) | tests | test | 487 |
-| `tests/integration/scenarios/export-roundtrip.test.ts` | (root) | tests | test | 455 |
-| `tests/integration/scenarios/multi-mode.test.ts` | (root) | tests | test | 374 |
-| `tests/integration/scenarios/real-world-workflows.test.ts` | (root) | tests | test | 408 |
-| `tests/integration/scientific-contract.test.ts` | (root) | tests | test | 236 |
-| `tests/integration/session-workflow.test.ts` | (root) | tests | test | 370 |
-| `tests/integration/standard-contract.test.ts` | (root) | tests | test | 213 |
-| `tests/integration/strategic-contract.test.ts` | (root) | tests | test | 221 |
-| `tests/integration/tools/academic-analysis.test.ts` | (root) | tests | test | 801 |
-| `tests/integration/tools/academic-argumentation.test.ts` | (root) | tests | test | 734 |
-| `tests/integration/tools/academic-critique.test.ts` | (root) | tests | test | 663 |
-| `tests/integration/tools/academic-synthesis.test.ts` | (root) | tests | test | 649 |
-| `tests/integration/tools/algorithmic.test.ts` | (root) | tests | test | 752 |
-| `tests/integration/tools/analytical-analogical.test.ts` | (root) | tests | test | 595 |
-| `tests/integration/tools/analytical-cryptanalytic.test.ts` | (root) | tests | test | 512 |
-| `tests/integration/tools/analytical-firstprinciples.test.ts` | (root) | tests | test | 517 |
-| `tests/integration/tools/analytical-metareasoning.test.ts` | (root) | tests | test | 531 |
-| `tests/integration/tools/analyze-confidence-contract.test.ts` | (root) | tests | test | 88 |
-| `tests/integration/tools/analyze.test.ts` | (root) | tests | test | 543 |
-| `tests/integration/tools/causal.test.ts` | (root) | tests | test | 766 |
-| `tests/integration/tools/common-parameters.test.ts` | (root) | tests | test | 1054 |
-| `tests/integration/tools/computability.test.ts` | (root) | tests | test | 558 |
-| `tests/integration/tools/core-abductive.test.ts` | (root) | tests | test | 497 |
-| `tests/integration/tools/core-deductive.test.ts` | (root) | tests | test | 490 |
-| `tests/integration/tools/core-inductive.test.ts` | (root) | tests | test | 546 |
-| `tests/integration/tools/counterfactual.test.ts` | (root) | tests | test | 481 |
-| `tests/integration/tools/engineering.test.ts` | (root) | tests | test | 603 |
-| `tests/integration/tools/mathematics-analysis.test.ts` | (root) | tests | test | 463 |
-| `tests/integration/tools/mathematics-core.test.ts` | (root) | tests | test | 624 |
-| `tests/integration/tools/physics.test.ts` | (root) | tests | test | 594 |
-| `tests/integration/tools/probabilistic-bayesian.test.ts` | (root) | tests | test | 593 |
-| `tests/integration/tools/probabilistic-evidential.test.ts` | (root) | tests | test | 572 |
-| `tests/integration/tools/scientific-formallogic.test.ts` | (root) | tests | test | 522 |
-| `tests/integration/tools/scientific-method.test.ts` | (root) | tests | test | 618 |
-| `tests/integration/tools/scientific-systemsthinking.test.ts` | (root) | tests | test | 972 |
-| `tests/integration/tools/session-actions.test.ts` | (root) | tests | test | 510 |
-| `tests/integration/tools/session-export-all.test.ts` | (root) | tests | test | 179 |
-| `tests/integration/tools/session-lifecycle.test.ts` | (root) | tests | test | 339 |
-| `tests/integration/tools/session-multiinstance.test.ts` | (root) | tests | test | 206 |
-| `tests/integration/tools/standard-hybrid.test.ts` | (root) | tests | test | 628 |
-| `tests/integration/tools/standard-runtime-only.test.ts` | (root) | tests | test | 524 |
-| `tests/integration/tools/standard-sequential.test.ts` | (root) | tests | test | 534 |
-| `tests/integration/tools/standard-shannon.test.ts` | (root) | tests | test | 618 |
-| `tests/integration/tools/strategic-gametheory.test.ts` | (root) | tests | test | 689 |
-| `tests/integration/tools/strategic-optimization.test.ts` | (root) | tests | test | 552 |
-| `tests/integration/tools/temporal-events.test.ts` | (root) | tests | test | 482 |
-| `tests/integration/tools/temporal-relations.test.ts` | (root) | tests | test | 744 |
-| `tests/integration/tools/temporal-timeline.test.ts` | (root) | tests | test | 658 |
-| `tests/integration/validators/mode-validators.test.ts` | (root) | tests | test | 435 |
-| `tests/performance/helpers/work-probe.ts` | (root) | tests | test | 121 |
-| `tests/performance/latency.test.ts` | (root) | tests | test | 445 |
-| `tests/performance/memory.test.ts` | (root) | tests | test | 547 |
-| `tests/performance/stress.test.ts` | (root) | tests | test | 637 |
-| `tests/performance/throughput.test.ts` | (root) | tests | test | 498 |
-| `tests/unit/abductive.test.ts` | (root) | tests | test | 377 |
-| `tests/unit/analogical.test.ts` | (root) | tests | test | 471 |
-| `tests/unit/bayesian.test.ts` | (root) | tests | test | 379 |
-| `tests/unit/benchmarks/metrics-performance.test.ts` | (root) | tests | test | 125 |
-| `tests/unit/benchmarks/validation-performance.test.ts` | (root) | tests | test | 295 |
-| `tests/unit/cache/lru-contract.test.ts` | (root) | tests | test | 43 |
-| `tests/unit/cache/lru.test.ts` | (root) | tests | test | 536 |
-| `tests/unit/causal.test.ts` | (root) | tests | test | 352 |
-| `tests/unit/config-index.test.ts` | (root) | tests | test | 48 |
-| `tests/unit/counterfactual.test.ts` | (root) | tests | test | 389 |
-| `tests/unit/dependency-graph/extract-description.test.ts` | (root) | tests | test | 30 |
-| `tests/unit/docs/claude-md-metrics.test.ts` | (root) | tests | test | 61 |
-| `tests/unit/errors.test.ts` | (root) | tests | test | 136 |
-| `tests/unit/evidential.test.ts` | (root) | tests | test | 645 |
-| `tests/unit/export/duplicate-implementations.test.ts` | (root) | tests | test | 136 |
-| `tests/unit/export/file-exporter.test.ts` | (root) | tests | test | 500 |
-| `tests/unit/export/latex-export.test.ts` | (root) | tests | test | 242 |
-| `tests/unit/export/latex-item-lists.test.ts` | (root) | tests | test | 167 |
-| `tests/unit/export/latex.test.ts` | (root) | tests | test | 598 |
-| `tests/unit/export/mode-exporter-format-matrix.test.ts` | (root) | tests | test | 195 |
-| `tests/unit/export/no-dead-latex-mermaid.test.ts` | (root) | tests | test | 40 |
-| `tests/unit/export/no-dead-uml-builders.test.ts` | (root) | tests | test | 23 |
-| `tests/unit/export/profiles.test.ts` | (root) | tests | test | 533 |
-| `tests/unit/export/proof-decomposition-visual.test.ts` | (root) | tests | test | 449 |
-| `tests/unit/export/visual/modes/dispatch-wiring.test.ts` | (root) | tests | test | 224 |
-| `tests/unit/export/visual/modes/engineering-accepted-input.test.ts` | (root) | tests | test | 99 |
-| `tests/unit/export/visual/modes/snapshot-baseline.test.ts` | (root) | tests | test | 1040 |
-| `tests/unit/export/visual/modes/temporal-event-order.test.ts` | (root) | tests | test | 177 |
-| `tests/unit/export/visual/utils/dispatch.test.ts` | (root) | tests | test | 150 |
-| `tests/unit/export/visual/utils/document-builders.test.ts` | (root) | tests | test | 1126 |
-| `tests/unit/export/visual/utils/dot-output.test.ts` | (root) | tests | test | 152 |
-| `tests/unit/export/visual/utils/graph-builders.test.ts` | (root) | tests | test | 679 |
-| `tests/unit/export/visual/utils/svg-node-renderers.test.ts` | (root) | tests | test | 60 |
-| `tests/unit/export/visual/utils/svg-paint-attributes.test.ts` | (root) | tests | test | 89 |
-| `tests/unit/export/visual/utils/svg-shared-elements.test.ts` | (root) | tests | test | 131 |
-| `tests/unit/export/visual/utils/visual-builders.test.ts` | (root) | tests | test | 954 |
-| `tests/unit/file-lock.test.ts` | (root) | tests | test | 377 |
-| `tests/unit/file-store-storage-error.test.ts` | (root) | tests | test | 82 |
-| `tests/unit/file-store.test.ts` | (root) | tests | test | 541 |
-| `tests/unit/gametheory.test.ts` | (root) | tests | test | 680 |
-| `tests/unit/logger.test.ts` | (root) | tests | test | 143 |
-| `tests/unit/modes/combinations/analyzer-execution.test.ts` | (root) | tests | test | 322 |
-| `tests/unit/modes/combinations/conflict-resolver.test.ts` | (root) | tests | test | 773 |
-| `tests/unit/modes/combinations/merger.test.ts` | (root) | tests | test | 481 |
-| `tests/unit/modes/combinations/presets.test.ts` | (root) | tests | test | 482 |
-| `tests/unit/modes/combinations/text-similarity.test.ts` | (root) | tests | test | 38 |
-| `tests/unit/modes/handler-registration-coverage.test.ts` | (root) | tests | test | 122 |
-| `tests/unit/modes/handlers/AbductiveHandler.test.ts` | (root) | tests | test | 449 |
-| `tests/unit/modes/handlers/AlgorithmicHandler.test.ts` | (root) | tests | test | 876 |
-| `tests/unit/modes/handlers/AnalogicalHandler.test.ts` | (root) | tests | test | 459 |
-| `tests/unit/modes/handlers/AnalysisHandler.test.ts` | (root) | tests | test | 751 |
-| `tests/unit/modes/handlers/ArgumentationHandler.test.ts` | (root) | tests | test | 654 |
-| `tests/unit/modes/handlers/BayesianHandler.test.ts` | (root) | tests | test | 373 |
-| `tests/unit/modes/handlers/CausalHandler.test.ts` | (root) | tests | test | 321 |
-| `tests/unit/modes/handlers/ComputabilityHandler.test.ts` | (root) | tests | test | 748 |
-| `tests/unit/modes/handlers/ConstraintHandler.test.ts` | (root) | tests | test | 433 |
-| `tests/unit/modes/handlers/CounterfactualHandler.test.ts` | (root) | tests | test | 299 |
-| `tests/unit/modes/handlers/CritiqueHandler.test.ts` | (root) | tests | test | 331 |
-| `tests/unit/modes/handlers/CryptanalyticHandler.test.ts` | (root) | tests | test | 641 |
-| `tests/unit/modes/handlers/CustomHandler.test.ts` | (root) | tests | test | 566 |
-| `tests/unit/modes/handlers/DeductiveHandler.test.ts` | (root) | tests | test | 424 |
-| `tests/unit/modes/handlers/EngineeringHandler.test.ts` | (root) | tests | test | 791 |
-| `tests/unit/modes/handlers/EvidentialHandler.test.ts` | (root) | tests | test | 445 |
-| `tests/unit/modes/handlers/FirstPrinciplesHandler.test.ts` | (root) | tests | test | 417 |
-| `tests/unit/modes/handlers/FormalLogicHandler.test.ts` | (root) | tests | test | 462 |
-| `tests/unit/modes/handlers/GameTheoryEquilibria.test.ts` | (root) | tests | test | 133 |
-| `tests/unit/modes/handlers/GameTheoryHandler.test.ts` | (root) | tests | test | 381 |
-| `tests/unit/modes/handlers/GenericModeHandler.test.ts` | (root) | tests | test | 344 |
-| `tests/unit/modes/handlers/HistoricalHandler.test.ts` | (root) | tests | test | 623 |
-| `tests/unit/modes/handlers/HybridHandler.test.ts` | (root) | tests | test | 635 |
-| `tests/unit/modes/handlers/InductiveHandler.test.ts` | (root) | tests | test | 438 |
-| `tests/unit/modes/handlers/MathematicsHandler.test.ts` | (root) | tests | test | 435 |
-| `tests/unit/modes/handlers/MetaReasoningHandler.test.ts` | (root) | tests | test | 495 |
-| `tests/unit/modes/handlers/ModalHandler.test.ts` | (root) | tests | test | 408 |
-| `tests/unit/modes/handlers/ModeHandler.test.ts` | (root) | tests | test | 417 |
-| `tests/unit/modes/handlers/OptimizationHandler.test.ts` | (root) | tests | test | 388 |
-| `tests/unit/modes/handlers/PhysicsHandler.test.ts` | (root) | tests | test | 596 |
-| `tests/unit/modes/handlers/RecursiveHandler.test.ts` | (root) | tests | test | 578 |
-| `tests/unit/modes/handlers/ScientificMethodHandler.test.ts` | (root) | tests | test | 484 |
-| `tests/unit/modes/handlers/SequentialHandler.test.ts` | (root) | tests | test | 411 |
-| `tests/unit/modes/handlers/ShannonHandler.test.ts` | (root) | tests | test | 546 |
-| `tests/unit/modes/handlers/StochasticHandler.test.ts` | (root) | tests | test | 358 |
-| `tests/unit/modes/handlers/SynthesisHandler.test.ts` | (root) | tests | test | 320 |
-| `tests/unit/modes/handlers/SystemsThinkingHandler.test.ts` | (root) | tests | test | 333 |
-| `tests/unit/modes/handlers/TemporalHandler.test.ts` | (root) | tests | test | 490 |
-| `tests/unit/modes/handlers/causal-fields.test.ts` | (root) | tests | test | 309 |
-| `tests/unit/modes/handlers/generic-handler-names.test.ts` | (root) | tests | test | 30 |
-| `tests/unit/modes/handlers/input-warnings.test.ts` | (root) | tests | test | 122 |
-| `tests/unit/modes/handlers/mode-name-resolution.test.ts` | (root) | tests | test | 84 |
-| `tests/unit/modes/handlers/mode-name-warning.test.ts` | (root) | tests | test | 150 |
-| `tests/unit/modes/handlers/no-dead-enhancements.test.ts` | (root) | tests | test | 46 |
-| `tests/unit/modes/handlers/registry.test.ts` | (root) | tests | test | 297 |
-| `tests/unit/modes/handlers/resolve-thought-type.test.ts` | (root) | tests | test | 210 |
-| `tests/unit/modes/handlers/stochastic-engine-wiring.test.ts` | (root) | tests | test | 204 |
-| `tests/unit/modes/handlers/synthesis-source-coverage.test.ts` | (root) | tests | test | 63 |
-| `tests/unit/modes/handlers/thought-tail.test.ts` | (root) | tests | test | 170 |
-| `tests/unit/modes/handlers/validate-checks-wiring.test.ts` | (root) | tests | test | 136 |
-| `tests/unit/modes/no-unreached-causal-graph.test.ts` | (root) | tests | test | 36 |
-| `tests/unit/modes/registry-base-fields.test.ts` | (root) | tests | test | 113 |
-| `tests/unit/modes/registry-supported-thought-types.test.ts` | (root) | tests | test | 45 |
-| `tests/unit/modes/stochastic/distribution.test.ts` | (root) | tests | test | 397 |
-| `tests/unit/modes/stochastic/gamma-variates.test.ts` | (root) | tests | test | 49 |
-| `tests/unit/modes/stochastic/large-sample.test.ts` | (root) | tests | test | 51 |
-| `tests/unit/modes/stochastic/moments.test.ts` | (root) | tests | test | 151 |
-| `tests/unit/modes/stochastic/rng.test.ts` | (root) | tests | test | 365 |
-| `tests/unit/modes/stochastic/statistics-matrices.test.ts` | (root) | tests | test | 149 |
-| `tests/unit/modes/stochastic/statistics.test.ts` | (root) | tests | test | 404 |
-| `tests/unit/modes/vocabulary-warnings.test.ts` | (root) | tests | test | 197 |
-| `tests/unit/proof/advisory.test.ts` | (root) | tests | test | 380 |
-| `tests/unit/proof/branch-analyzer.test.ts` | (root) | tests | test | 431 |
-| `tests/unit/proof/circular-detector.test.ts` | (root) | tests | test | 293 |
-| `tests/unit/proof/dependency-graph.test.ts` | (root) | tests | test | 496 |
-| `tests/unit/proof/hierarchical-proof.test.ts` | (root) | tests | test | 595 |
-| `tests/unit/proof/inconsistency-detector.test.ts` | (root) | tests | test | 198 |
-| `tests/unit/proof/strategy-recommender.test.ts` | (root) | tests | test | 360 |
-| `tests/unit/proof/types.test.ts` | (root) | tests | test | 520 |
-| `tests/unit/proof/verifier.test.ts` | (root) | tests | test | 486 |
-| `tests/unit/proof/warning-patterns.test.ts` | (root) | tests | test | 289 |
-| `tests/unit/proof/word-overlap.test.ts` | (root) | tests | test | 181 |
-| `tests/unit/recommendations.test.ts` | (root) | tests | test | 399 |
-| `tests/unit/sanitization.test.ts` | (root) | tests | test | 158 |
-| `tests/unit/services/ExportService.test.ts` | (root) | tests | test | 397 |
-| `tests/unit/services/ThoughtFactory.test.ts` | (root) | tests | test | 253 |
-| `tests/unit/session-manager-remediation.test.ts` | (root) | tests | test | 361 |
-| `tests/unit/session-manager.test.ts` | (root) | tests | test | 285 |
-| `tests/unit/session/SessionMetricsCalculator.test.ts` | (root) | tests | test | 113 |
-| `tests/unit/session/advisory-validation-wiring.test.ts` | (root) | tests | test | 157 |
-| `tests/unit/session/create-session-mode-sync.test.ts` | (root) | tests | test | 65 |
-| `tests/unit/session/default-config-leak.test.ts` | (root) | tests | test | 15 |
-| `tests/unit/session/input-warnings-persistence.test.ts` | (root) | tests | test | 148 |
-| `tests/unit/session/proof-analysis-wiring.test.ts` | (root) | tests | test | 208 |
-| `tests/unit/session/proof-extended-wiring.test.ts` | (root) | tests | test | 294 |
-| `tests/unit/session/reasoning-flow-wiring.test.ts` | (root) | tests | test | 153 |
-| `tests/unit/taxonomy/classifier.test.ts` | (root) | tests | test | 96 |
-| `tests/unit/taxonomy/multi-modal-adaptability.test.ts` | (root) | tests | test | 50 |
-| `tests/unit/taxonomy/taxonomy-advisory.test.ts` | (root) | tests | test | 274 |
-| `tests/unit/taxonomy/taxonomy-system.test.ts` | (root) | tests | test | 309 |
-| `tests/unit/taxonomy/taxonomy-wiring.test.ts` | (root) | tests | test | 107 |
-| `tests/unit/temporal.test.ts` | (root) | tests | test | 672 |
-| `tests/unit/tools/knowledge-pack-tools.test.ts` | (root) | tests | test | 81 |
-| `tests/unit/tools/mode-reachability.test.ts` | (root) | tests | test | 590 |
-| `tests/unit/tools/schema-bounds.test.ts` | (root) | tests | test | 151 |
-| `tests/unit/tools/schemas/advertised-omissions.ts` | (root) | tools | tool | 68 |
-| `tests/unit/tools/schemas/advertised-schema-conformance.test.ts` | (root) | tests | test | 297 |
-| `tests/unit/tools/schemas/analyze-custom-modes.test.ts` | (root) | tests | test | 64 |
-| `tests/unit/tools/schemas/bounded-inputs.test.ts` | (root) | tests | test | 114 |
-| `tests/unit/tools/schemas/bounds.test.ts` | (root) | tests | test | 538 |
-| `tests/unit/tools/schemas/field-reach.test.ts` | (root) | tests | test | 498 |
-| `tests/unit/tools/schemas/schema-contract.test.ts` | (root) | tests | test | 422 |
-| `tests/unit/tools/schemas/schema-validation.test.ts` | (root) | tests | test | 232 |
-| `tests/unit/tools/schemas/tool-definitions.test.ts` | (root) | tests | test | 324 |
-| `tests/unit/types.test.ts` | (root) | tests | test | 442 |
-| `tests/unit/types/thought-guard-coverage.test.ts` | (root) | tests | test | 164 |
-| `tests/unit/types/thought-guard-single-definition.test.ts` | (root) | tests | test | 73 |
-| `tests/unit/validation/advisory.test.ts` | (root) | tests | test | 195 |
-| `tests/unit/validation/cache-key.test.ts` | (root) | tests | test | 105 |
-| `tests/unit/validation/input-warnings.test.ts` | (root) | tests | test | 90 |
-| `tests/unit/validation/registry-mode-coverage.test.ts` | (root) | tests | test | 165 |
-| `tests/unit/validation/unknown-mode.test.ts` | (root) | tests | test | 70 |
-| `tests/unit/validation/validator-file-coverage.test.ts` | (root) | tests | test | 104 |
-| `tests/unit/validation/validator-load-failure.test.ts` | (root) | tests | test | 58 |
-| `tests/unit/validation/validators/modes/bayesian.test.ts` | (root) | tests | test | 304 |
-| `tests/unit/validation/validators/modes/causal.test.ts` | (root) | tests | test | 418 |
-| `tests/unit/validation/validators/modes/computability.test.ts` | (root) | tests | test | 712 |
-| `tests/unit/validation/validators/modes/constraint.test.ts` | (root) | tests | test | 234 |
-| `tests/unit/validation/validators/modes/cryptanalytic.test.ts` | (root) | tests | test | 662 |
-| `tests/unit/validation/validators/modes/deductive.test.ts` | (root) | tests | test | 310 |
-| `tests/unit/validation/validators/modes/evidential.test.ts` | (root) | tests | test | 404 |
-| `tests/unit/validation/validators/modes/gametheory.test.ts` | (root) | tests | test | 407 |
-| `tests/unit/validation/validators/modes/inductive.test.ts` | (root) | tests | test | 357 |
-| `tests/unit/validation/validators/modes/metareasoning.test.ts` | (root) | tests | test | 667 |
-| `tests/unit/validation/validators/modes/modal.test.ts` | (root) | tests | test | 404 |
-| `tests/unit/validation/validators/modes/optimization.test.ts` | (root) | tests | test | 553 |
-| `tests/unit/validation/validators/modes/recursive.test.ts` | (root) | tests | test | 327 |
-| `tests/unit/validation/validators/modes/stochastic.test.ts` | (root) | tests | test | 458 |
-| `tests/unit/validation/validators/modes/validator-contract.test.ts` | (root) | tests | test | 247 |
-| `tests/unit/visual.test.ts` | (root) | tests | test | 284 |
-| `tests/utils/assertion-helpers.ts` | (root) | tests | test | 329 |
-| `tests/utils/index.ts` | (root) | tests | test | 17 |
-| `tests/utils/mock-data.ts` | (root) | tests | test | 389 |
-| `tests/utils/session-factory.ts` | (root) | tests | test | 111 |
-| `tests/utils/thought-factory.ts` | (root) | tests | test | 512 |
-| `tools/chunking-for-files/chunking-for-files.ts` | (root) | tools | tool | 1254 |
-| `tools/compress-for-context/compress-for-context.ts` | (root) | tools | tool | 1460 |
-| `tools/create-dependency-graph/create-dependency-graph.ts` | (root) | tools | tool | 167 |
-| `tools/create-dependency-graph/src/analysis.ts` | (root) | tools | tool | 331 |
-| `tools/create-dependency-graph/src/config.ts` | (root) | tools | tool | 81 |
-| `tools/create-dependency-graph/src/duplicates.ts` | (root) | tools | tool | 103 |
-| `tools/create-dependency-graph/src/inventory.ts` | (root) | tools | tool | 138 |
-| `tools/create-dependency-graph/src/paths.ts` | (root) | tools | tool | 29 |
-| `tools/create-dependency-graph/src/reporters/census-reports.ts` | (root) | tools | tool | 137 |
-| `tools/create-dependency-graph/src/reporters/json-reports.ts` | (root) | tools | tool | 158 |
-| `tools/create-dependency-graph/src/reporters/markdown-report.ts` | (root) | tools | tool | 302 |
-| `tools/create-dependency-graph/src/reporters/unused-report.ts` | (root) | tools | tool | 86 |
-| `tools/create-dependency-graph/src/scanner.ts` | (root) | tools | tool | 266 |
-| `tools/create-dependency-graph/src/types.ts` | (root) | tools | tool | 100 |
-| `tools/schema-parity/extract-ts-fields.cjs` | (root) | tools | tool | 133 |
-| `tsup.config.ts` | (root) | config | config | 17 |
-| `vitest.config.ts` | (root) | config | config | 33 |
-
-## Skipped links
-
-Links (symbolic links and junctions) that the census did not follow. A link can point to another repository, so no file behind a link is in this inventory or in the graph.
-
-_None._
-
-## Warnings
-
-_None._
+| File | Area | Lines | Disposition |
+|---|---|---|---|
+| `docs/integrations/shannon-enhanced-starter.ts` | docs | 700 | other |
+| `docs/planning/archive/Improvement/framework-aligned-implementation.ts` | docs | 1128 | other |
+| `src/cache/index.ts` | src | 24 | reachable |
+| `src/cache/lru.ts` | src | 286 | reachable |
+| `src/cache/types.ts` | src | 198 | reachable |
+| `src/config/index.ts` | src | 182 | reachable |
+| `src/export/file-exporter.ts` | src | 492 | reachable |
+| `src/export/index.ts` | src | 69 | reachable |
+| `src/export/profiles.ts` | src | 414 | reachable |
+| `src/export/visual/graph-render.ts` | src | 419 | reachable |
+| `src/export/visual/index.ts` | src | 21 | reachable |
+| `src/export/visual/modes/abductive.ts` | src | 820 | reachable |
+| `src/export/visual/modes/analogical.ts` | src | 988 | reachable |
+| `src/export/visual/modes/bayesian.ts` | src | 848 | reachable |
+| `src/export/visual/modes/causal.ts` | src | 1029 | reachable |
+| `src/export/visual/modes/computability.ts` | src | 1142 | reachable |
+| `src/export/visual/modes/counterfactual.ts` | src | 972 | reachable |
+| `src/export/visual/modes/engineering.ts` | src | 2132 | reachable |
+| `src/export/visual/modes/evidential.ts` | src | 1156 | reachable |
+| `src/export/visual/modes/first-principles.ts` | src | 1428 | reachable |
+| `src/export/visual/modes/formal-logic.ts` | src | 1391 | reachable |
+| `src/export/visual/modes/game-theory.ts` | src | 1211 | reachable |
+| `src/export/visual/modes/historical.ts` | src | 534 | reachable |
+| `src/export/visual/modes/hybrid.ts` | src | 1633 | reachable |
+| `src/export/visual/modes/index.ts` | src | 44 | reachable |
+| `src/export/visual/modes/mathematics.ts` | src | 1307 | reachable |
+| `src/export/visual/modes/metareasoning.ts` | src | 1893 | reachable |
+| `src/export/visual/modes/optimization.ts` | src | 1368 | reachable |
+| `src/export/visual/modes/physics.ts` | src | 1986 | reachable |
+| `src/export/visual/modes/proof-decomposition.ts` | src | 1869 | reachable |
+| `src/export/visual/modes/scientific-method.ts` | src | 1445 | reachable |
+| `src/export/visual/modes/sequential.ts` | src | 868 | reachable |
+| `src/export/visual/modes/shannon.ts` | src | 679 | reachable |
+| `src/export/visual/modes/systems-thinking.ts` | src | 1003 | reachable |
+| `src/export/visual/modes/temporal.ts` | src | 713 | reachable |
+| `src/export/visual/session-graph.ts` | src | 125 | reachable |
+| `src/export/visual/types.ts` | src | 68 | reachable |
+| `src/export/visual/utils.ts` | src | 32 | reachable |
+| `src/export/visual/utils/ascii.ts` | src | 1184 | reachable |
+| `src/export/visual/utils/dispatch.ts` | src | 79 | reachable |
+| `src/export/visual/utils/dot.ts` | src | 894 | reachable |
+| `src/export/visual/utils/graphml.ts` | src | 677 | reachable |
+| `src/export/visual/utils/html.ts` | src | 669 | reachable |
+| `src/export/visual/utils/index.ts` | src | 21 | reachable |
+| `src/export/visual/utils/json.ts` | src | 822 | reachable |
+| `src/export/visual/utils/latex.ts` | src | 1447 | reachable |
+| `src/export/visual/utils/markdown.ts` | src | 791 | reachable |
+| `src/export/visual/utils/mermaid.ts` | src | 1357 | reachable |
+| `src/export/visual/utils/modelica.ts` | src | 558 | reachable |
+| `src/export/visual/utils/svg.ts` | src | 1195 | reachable |
+| `src/export/visual/utils/tikz.ts` | src | 1025 | reachable |
+| `src/export/visual/utils/uml.ts` | src | 926 | reachable |
+| `src/export/visual/visual-exporter.ts` | src | 230 | reachable |
+| `src/index.ts` | src | 1058 | reachable |
+| `src/interfaces/ILogger.ts` | src | 179 | reachable |
+| `src/modes/combinations/analyzer.ts` | src | 932 | reachable |
+| `src/modes/combinations/combination-types.ts` | src | 412 | reachable |
+| `src/modes/combinations/conflict-resolver.ts` | src | 608 | reachable |
+| `src/modes/combinations/index.ts` | src | 100 | reachable |
+| `src/modes/combinations/merger.ts` | src | 712 | reachable |
+| `src/modes/combinations/presets.ts` | src | 301 | reachable |
+| `src/modes/combinations/text-similarity.ts` | src | 18 | reachable |
+| `src/modes/handlers/AbductiveHandler.ts` | src | 271 | reachable |
+| `src/modes/handlers/AlgorithmicHandler.ts` | src | 951 | reachable |
+| `src/modes/handlers/AnalogicalHandler.ts` | src | 341 | reachable |
+| `src/modes/handlers/AnalysisHandler.ts` | src | 469 | reachable |
+| `src/modes/handlers/ArgumentationHandler.ts` | src | 538 | reachable |
+| `src/modes/handlers/BayesianHandler.ts` | src | 476 | reachable |
+| `src/modes/handlers/CausalHandler.ts` | src | 348 | reachable |
+| `src/modes/handlers/ComputabilityHandler.ts` | src | 415 | reachable |
+| `src/modes/handlers/ConstraintHandler.ts` | src | 503 | reachable |
+| `src/modes/handlers/CounterfactualHandler.ts` | src | 416 | reachable |
+| `src/modes/handlers/CritiqueHandler.ts` | src | 429 | reachable |
+| `src/modes/handlers/CryptanalyticHandler.ts` | src | 391 | reachable |
+| `src/modes/handlers/CustomHandler.ts` | src | 353 | reachable |
+| `src/modes/handlers/DeductiveHandler.ts` | src | 227 | reachable |
+| `src/modes/handlers/EngineeringHandler.ts` | src | 536 | reachable |
+| `src/modes/handlers/EvidentialHandler.ts` | src | 184 | reachable |
+| `src/modes/handlers/FirstPrinciplesHandler.ts` | src | 134 | reachable |
+| `src/modes/handlers/FormalLogicHandler.ts` | src | 150 | reachable |
+| `src/modes/handlers/GameTheoryHandler.ts` | src | 695 | reachable |
+| `src/modes/handlers/GenericModeHandler.ts` | src | 379 | reachable |
+| `src/modes/handlers/HistoricalHandler.ts` | src | 370 | reachable |
+| `src/modes/handlers/HybridHandler.ts` | src | 543 | reachable |
+| `src/modes/handlers/InductiveHandler.ts` | src | 200 | reachable |
+| `src/modes/handlers/MathematicsHandler.ts` | src | 328 | reachable |
+| `src/modes/handlers/MetaReasoningHandler.ts` | src | 402 | reachable |
+| `src/modes/handlers/ModalHandler.ts` | src | 406 | reachable |
+| `src/modes/handlers/ModeHandler.ts` | src | 361 | reachable |
+| `src/modes/handlers/OptimizationHandler.ts` | src | 412 | reachable |
+| `src/modes/handlers/PhysicsHandler.ts` | src | 368 | reachable |
+| `src/modes/handlers/RecursiveHandler.ts` | src | 416 | reachable |
+| `src/modes/handlers/ScientificMethodHandler.ts` | src | 176 | reachable |
+| `src/modes/handlers/SequentialHandler.ts` | src | 142 | reachable |
+| `src/modes/handlers/ShannonHandler.ts` | src | 250 | reachable |
+| `src/modes/handlers/StochasticHandler.ts` | src | 639 | reachable |
+| `src/modes/handlers/SynthesisHandler.ts` | src | 491 | reachable |
+| `src/modes/handlers/SystemsThinkingHandler.ts` | src | 381 | reachable |
+| `src/modes/handlers/TemporalHandler.ts` | src | 181 | reachable |
+| `src/modes/handlers/causal-fields.ts` | src | 61 | reachable |
+| `src/modes/handlers/input-warnings.ts` | src | 106 | reachable |
+| `src/modes/handlers/resolve-mode.ts` | src | 53 | reachable |
+| `src/modes/index.ts` | src | 217 | reachable |
+| `src/modes/registry.ts` | src | 386 | reachable |
+| `src/modes/stochastic/analysis/statistics.ts` | src | 567 | reachable |
+| `src/modes/stochastic/models/distribution.ts` | src | 642 | orphan |
+| `src/modes/stochastic/models/moments.ts` | src | 171 | reachable |
+| `src/modes/stochastic/sampling/rng.ts` | src | 324 | orphan |
+| `src/modes/stochastic/types.ts` | src | 354 | reachable |
+| `src/proof/advisory.ts` | src | 365 | reachable |
+| `src/proof/assumption-tracker.ts` | src | 548 | reachable |
+| `src/proof/branch-analyzer.ts` | src | 521 | reachable |
+| `src/proof/branch-types.ts` | src | 400 | reachable |
+| `src/proof/circular-detector.ts` | src | 485 | reachable |
+| `src/proof/decomposer.ts` | src | 780 | reachable |
+| `src/proof/dependency-graph.ts` | src | 526 | reachable |
+| `src/proof/extended-advisory.ts` | src | 438 | reachable |
+| `src/proof/gap-analyzer.ts` | src | 871 | reachable |
+| `src/proof/hierarchical-proof.ts` | src | 659 | reachable |
+| `src/proof/inconsistency-detector.ts` | src | 684 | reachable |
+| `src/proof/index.ts` | src | 118 | reachable |
+| `src/proof/patterns/warnings.ts` | src | 406 | reachable |
+| `src/proof/strategy-recommender.ts` | src | 967 | reachable |
+| `src/proof/verifier.ts` | src | 684 | reachable |
+| `src/proof/word-overlap.ts` | src | 49 | reachable |
+| `src/services/ExportService.ts` | src | 1619 | reachable |
+| `src/services/RecommendationService.ts` | src | 122 | reachable |
+| `src/services/ThoughtFactory.ts` | src | 233 | reachable |
+| `src/session/SessionMetricsCalculator.ts` | src | 281 | reachable |
+| `src/session/manager.ts` | src | 1187 | reachable |
+| `src/session/storage/file-store.ts` | src | 620 | reachable |
+| `src/session/storage/interface.ts` | src | 154 | reachable |
+| `src/taxonomy/advisory.ts` | src | 339 | reachable |
+| `src/taxonomy/classifier.ts` | src | 379 | reachable |
+| `src/taxonomy/flow-advisory.ts` | src | 92 | reachable |
+| `src/taxonomy/multi-modal-analyzer.ts` | src | 722 | reachable |
+| `src/taxonomy/navigator.ts` | src | 710 | reachable |
+| `src/taxonomy/reasoning-types.ts` | src | 1457 | reachable |
+| `src/taxonomy/suggestion-engine.ts` | src | 1177 | reachable |
+| `src/tools/definitions.ts` | src | 190 | reachable |
+| `src/tools/json-schemas.ts` | src | 4435 | reachable |
+| `src/tools/schema-bounds.ts` | src | 118 | reachable |
+| `src/tools/schemas/analyze.ts` | src | 259 | reachable |
+| `src/tools/schemas/base.ts` | src | 83 | reachable |
+| `src/tools/schemas/index.ts` | src | 27 | reachable |
+| `src/tools/schemas/modes/academic.ts` | src | 265 | reachable |
+| `src/tools/schemas/modes/analytical.ts` | src | 424 | reachable |
+| `src/tools/schemas/modes/causal.ts` | src | 203 | reachable |
+| `src/tools/schemas/modes/core.ts` | src | 173 | reachable |
+| `src/tools/schemas/modes/engineering.ts` | src | 722 | reachable |
+| `src/tools/schemas/modes/index.ts` | src | 20 | reachable |
+| `src/tools/schemas/modes/mathematics.ts` | src | 131 | reachable |
+| `src/tools/schemas/modes/probabilistic.ts` | src | 246 | reachable |
+| `src/tools/schemas/modes/scientific.ts` | src | 437 | reachable |
+| `src/tools/schemas/modes/strategic.ts` | src | 367 | reachable |
+| `src/tools/schemas/modes/temporal.ts` | src | 321 | reachable |
+| `src/tools/schemas/shared.ts` | src | 348 | reachable |
+| `src/tools/thinking.ts` | src | 1570 | reachable |
+| `src/types/core.ts` | src | 898 | reachable |
+| `src/types/handlers.ts` | src | 276 | reachable |
+| `src/types/index.ts` | src | 271 | reachable |
+| `src/types/modes/algorithmic.ts` | src | 804 | reachable |
+| `src/types/modes/analogical.ts` | src | 97 | reachable |
+| `src/types/modes/analysis.ts` | src | 361 | reachable |
+| `src/types/modes/argumentation.ts` | src | 281 | reachable |
+| `src/types/modes/bayesian.ts` | src | 78 | reachable |
+| `src/types/modes/causal.ts` | src | 93 | reachable |
+| `src/types/modes/computability.ts` | src | 376 | reachable |
+| `src/types/modes/constraint.ts` | src | 167 | reachable |
+| `src/types/modes/counterfactual.ts` | src | 91 | reachable |
+| `src/types/modes/critique.ts` | src | 333 | reachable |
+| `src/types/modes/cryptanalytic.ts` | src | 432 | reachable |
+| `src/types/modes/custom.ts` | src | 79 | reachable |
+| `src/types/modes/engineering.ts` | src | 386 | reachable |
+| `src/types/modes/evidential.ts` | src | 122 | reachable |
+| `src/types/modes/firstprinciples.ts` | src | 68 | reachable |
+| `src/types/modes/formallogic.ts` | src | 235 | reachable |
+| `src/types/modes/gametheory.ts` | src | 480 | reachable |
+| `src/types/modes/historical.ts` | src | 266 | reachable |
+| `src/types/modes/hybrid.ts` | src | 40 | reachable |
+| `src/types/modes/mathematics.ts` | src | 342 | reachable |
+| `src/types/modes/metareasoning.ts` | src | 114 | reachable |
+| `src/types/modes/modal.ts` | src | 163 | reachable |
+| `src/types/modes/optimization.ts` | src | 210 | reachable |
+| `src/types/modes/physics.ts` | src | 74 | reachable |
+| `src/types/modes/recommendations.ts` | src | 2153 | reachable |
+| `src/types/modes/recursive.ts` | src | 126 | reachable |
+| `src/types/modes/scientificmethod.ts` | src | 202 | reachable |
+| `src/types/modes/sequential.ts` | src | 34 | reachable |
+| `src/types/modes/shannon.ts` | src | 43 | reachable |
+| `src/types/modes/stochastic.ts` | src | 155 | reachable |
+| `src/types/modes/synthesis.ts` | src | 279 | reachable |
+| `src/types/modes/systemsthinking.ts` | src | 150 | reachable |
+| `src/types/modes/temporal.ts` | src | 106 | reachable |
+| `src/types/session.ts` | src | 551 | reachable |
+| `src/utils/errors.ts` | src | 265 | reachable |
+| `src/utils/file-lock.ts` | src | 671 | reachable |
+| `src/utils/logger-types.ts` | src | 37 | reachable |
+| `src/utils/logger.ts` | src | 180 | reachable |
+| `src/utils/sanitization.ts` | src | 210 | reachable |
+| `src/utils/type-guards.ts` | src | 155 | reachable |
+| `src/validation/advisory.ts` | src | 107 | reachable |
+| `src/validation/cache.ts` | src | 202 | reachable |
+| `src/validation/constants.ts` | src | 108 | reachable |
+| `src/validation/index.ts` | src | 56 | reachable |
+| `src/validation/validator.ts` | src | 233 | reachable |
+| `src/validation/validators/base.ts` | src | 35 | reachable |
+| `src/validation/validators/index.ts` | src | 57 | reachable |
+| `src/validation/validators/modes/abductive.ts` | src | 115 | reachable |
+| `src/validation/validators/modes/algorithmic.ts` | src | 136 | orphan |
+| `src/validation/validators/modes/analogical.ts` | src | 161 | reachable |
+| `src/validation/validators/modes/analysis.ts` | src | 296 | orphan |
+| `src/validation/validators/modes/argumentation.ts` | src | 455 | orphan |
+| `src/validation/validators/modes/bayesian.ts` | src | 157 | reachable |
+| `src/validation/validators/modes/causal.ts` | src | 223 | reachable |
+| `src/validation/validators/modes/computability.ts` | src | 616 | reachable |
+| `src/validation/validators/modes/constraint.ts` | src | 99 | reachable |
+| `src/validation/validators/modes/counterfactual.ts` | src | 205 | reachable |
+| `src/validation/validators/modes/critique.ts` | src | 252 | orphan |
+| `src/validation/validators/modes/cryptanalytic.ts` | src | 419 | reachable |
+| `src/validation/validators/modes/deductive.ts` | src | 131 | reachable |
+| `src/validation/validators/modes/engineering.ts` | src | 391 | orphan |
+| `src/validation/validators/modes/evidential.ts` | src | 193 | reachable |
+| `src/validation/validators/modes/firstprinciples.ts` | src | 262 | orphan |
+| `src/validation/validators/modes/formallogic.ts` | src | 404 | orphan |
+| `src/validation/validators/modes/gametheory.ts` | src | 246 | reachable |
+| `src/validation/validators/modes/historical.ts` | src | 517 | reachable |
+| `src/validation/validators/modes/hybrid.ts` | src | 32 | reachable |
+| `src/validation/validators/modes/inductive.ts` | src | 120 | reachable |
+| `src/validation/validators/modes/mathematics.ts` | src | 94 | reachable |
+| `src/validation/validators/modes/meta.ts` | src | 69 | reachable |
+| `src/validation/validators/modes/metareasoning.ts` | src | 417 | reachable |
+| `src/validation/validators/modes/modal.ts` | src | 86 | reachable |
+| `src/validation/validators/modes/optimization.ts` | src | 415 | reachable |
+| `src/validation/validators/modes/physics.ts` | src | 84 | reachable |
+| `src/validation/validators/modes/recursive.ts` | src | 128 | reachable |
+| `src/validation/validators/modes/scientificmethod.ts` | src | 383 | orphan |
+| `src/validation/validators/modes/sequential.ts` | src | 60 | reachable |
+| `src/validation/validators/modes/shannon.ts` | src | 66 | reachable |
+| `src/validation/validators/modes/stochastic.ts` | src | 121 | reachable |
+| `src/validation/validators/modes/synthesis.ts` | src | 409 | orphan |
+| `src/validation/validators/modes/systemsthinking.ts` | src | 229 | orphan |
+| `src/validation/validators/modes/temporal.ts` | src | 203 | reachable |
+| `src/validation/validators/registry.ts` | src | 359 | reachable |
+| `src/validation/validators/validation-utils.ts` | src | 251 | reachable |
+| `templates/mode-scaffolding/example-mode.handler.ts` | templates | 184 | template |
+| `templates/mode-scaffolding/example-mode.json-schema.ts` | templates | 159 | template |
+| `templates/mode-scaffolding/example-mode.schema.ts` | templates | 98 | template |
+| `templates/mode-scaffolding/example-mode.type.ts` | templates | 107 | template |
+| `templates/mode-scaffolding/example-mode.validator.ts` | templates | 144 | template |
+| `tests/edge-cases/boundaries.test.ts` | tests | 320 | test |
+| `tests/edge-cases/error-responses.test.ts` | tests | 257 | test |
+| `tests/edge-cases/input-validation.test.ts` | tests | 243 | test |
+| `tests/edge-cases/regression.test.ts` | tests | 368 | test |
+| `tests/edge-cases/session-edges.test.ts` | tests | 308 | test |
+| `tests/edge-cases/type-validation.test.ts` | tests | 211 | test |
+| `tests/integration/algorithmic-contract.test.ts` | tests | 783 | test |
+| `tests/integration/analytical-contract.test.ts` | tests | 236 | test |
+| `tests/integration/bayesian-alternatives.test.ts` | tests | 87 | test |
+| `tests/integration/causal-contract.test.ts` | tests | 189 | test |
+| `tests/integration/causal-thought-types.test.ts` | tests | 94 | test |
+| `tests/integration/core-contract.test.ts` | tests | 144 | test |
+| `tests/integration/critique-critiqued-work.test.ts` | tests | 87 | test |
+| `tests/integration/dist-bundle-validators.test.ts` | tests | 191 | test |
+| `tests/integration/engineering-contract.test.ts` | tests | 461 | test |
+| `tests/integration/error-handling.test.ts` | tests | 545 | test |
+| `tests/integration/export/batch-export.test.ts` | tests | 122 | test |
+| `tests/integration/export/visual/builders-integration.test.ts` | tests | 702 | test |
+| `tests/integration/export/visual/mode-exporters-snapshot.test.ts` | tests | 359 | test |
+| `tests/integration/exports/ascii.test.ts` | tests | 237 | test |
+| `tests/integration/exports/dot.test.ts` | tests | 251 | test |
+| `tests/integration/exports/html.test.ts` | tests | 243 | test |
+| `tests/integration/exports/json.test.ts` | tests | 220 | test |
+| `tests/integration/exports/jupyter.test.ts` | tests | 208 | test |
+| `tests/integration/exports/latex.test.ts` | tests | 246 | test |
+| `tests/integration/exports/markdown.test.ts` | tests | 238 | test |
+| `tests/integration/exports/mermaid.test.ts` | tests | 273 | test |
+| `tests/integration/exports/mode-specific.test.ts` | tests | 384 | test |
+| `tests/integration/handlers/bayesian.handler.test.ts` | tests | 303 | test |
+| `tests/integration/handlers/causal.handler.test.ts` | tests | 270 | test |
+| `tests/integration/handlers/counterfactual.handler.test.ts` | tests | 230 | test |
+| `tests/integration/handlers/critique.handler.test.ts` | tests | 254 | test |
+| `tests/integration/handlers/gametheory.handler.test.ts` | tests | 200 | test |
+| `tests/integration/handlers/synthesis.handler.test.ts` | tests | 162 | test |
+| `tests/integration/handlers/systemsthinking.handler.test.ts` | tests | 244 | test |
+| `tests/integration/historical-contract.test.ts` | tests | 129 | test |
+| `tests/integration/index-importable.test.ts` | tests | 94 | test |
+| `tests/integration/index-server.test.ts` | tests | 333 | test |
+| `tests/integration/index-tool-dispatch.test.ts` | tests | 105 | test |
+| `tests/integration/mathematics-contract.test.ts` | tests | 164 | test |
+| `tests/integration/mcp-2-compliance.test.ts` | tests | 136 | test |
+| `tests/integration/mcp-compliance.test.ts` | tests | 295 | test |
+| `tests/integration/mcp-protocol.test.ts` | tests | 752 | test |
+| `tests/integration/mode-handler-delegation.test.ts` | tests | 1155 | test |
+| `tests/integration/multi-session.test.ts` | tests | 572 | test |
+| `tests/integration/probabilistic-contract.test.ts` | tests | 182 | test |
+| `tests/integration/proof/decomposition.test.ts` | tests | 409 | test |
+| `tests/integration/recursive-contract.test.ts` | tests | 525 | test |
+| `tests/integration/scenarios/complex-branching.test.ts` | tests | 488 | test |
+| `tests/integration/scenarios/export-roundtrip.test.ts` | tests | 456 | test |
+| `tests/integration/scenarios/multi-mode.test.ts` | tests | 375 | test |
+| `tests/integration/scenarios/real-world-workflows.test.ts` | tests | 409 | test |
+| `tests/integration/scientific-contract.test.ts` | tests | 237 | test |
+| `tests/integration/session-workflow.test.ts` | tests | 371 | test |
+| `tests/integration/standard-contract.test.ts` | tests | 214 | test |
+| `tests/integration/strategic-contract.test.ts` | tests | 222 | test |
+| `tests/integration/tools/academic-analysis.test.ts` | tests | 802 | test |
+| `tests/integration/tools/academic-argumentation.test.ts` | tests | 735 | test |
+| `tests/integration/tools/academic-critique.test.ts` | tests | 664 | test |
+| `tests/integration/tools/academic-synthesis.test.ts` | tests | 650 | test |
+| `tests/integration/tools/algorithmic.test.ts` | tests | 753 | test |
+| `tests/integration/tools/analytical-analogical.test.ts` | tests | 596 | test |
+| `tests/integration/tools/analytical-cryptanalytic.test.ts` | tests | 513 | test |
+| `tests/integration/tools/analytical-firstprinciples.test.ts` | tests | 518 | test |
+| `tests/integration/tools/analytical-metareasoning.test.ts` | tests | 532 | test |
+| `tests/integration/tools/analyze-confidence-contract.test.ts` | tests | 89 | test |
+| `tests/integration/tools/analyze.test.ts` | tests | 544 | test |
+| `tests/integration/tools/causal.test.ts` | tests | 767 | test |
+| `tests/integration/tools/common-parameters.test.ts` | tests | 1055 | test |
+| `tests/integration/tools/computability.test.ts` | tests | 559 | test |
+| `tests/integration/tools/core-abductive.test.ts` | tests | 498 | test |
+| `tests/integration/tools/core-deductive.test.ts` | tests | 491 | test |
+| `tests/integration/tools/core-inductive.test.ts` | tests | 547 | test |
+| `tests/integration/tools/counterfactual.test.ts` | tests | 482 | test |
+| `tests/integration/tools/engineering.test.ts` | tests | 604 | test |
+| `tests/integration/tools/mathematics-analysis.test.ts` | tests | 464 | test |
+| `tests/integration/tools/mathematics-core.test.ts` | tests | 625 | test |
+| `tests/integration/tools/physics.test.ts` | tests | 595 | test |
+| `tests/integration/tools/probabilistic-bayesian.test.ts` | tests | 594 | test |
+| `tests/integration/tools/probabilistic-evidential.test.ts` | tests | 573 | test |
+| `tests/integration/tools/scientific-formallogic.test.ts` | tests | 523 | test |
+| `tests/integration/tools/scientific-method.test.ts` | tests | 619 | test |
+| `tests/integration/tools/scientific-systemsthinking.test.ts` | tests | 973 | test |
+| `tests/integration/tools/session-actions.test.ts` | tests | 511 | test |
+| `tests/integration/tools/session-export-all.test.ts` | tests | 180 | test |
+| `tests/integration/tools/session-lifecycle.test.ts` | tests | 340 | test |
+| `tests/integration/tools/session-multiinstance.test.ts` | tests | 207 | test |
+| `tests/integration/tools/standard-hybrid.test.ts` | tests | 629 | test |
+| `tests/integration/tools/standard-runtime-only.test.ts` | tests | 525 | test |
+| `tests/integration/tools/standard-sequential.test.ts` | tests | 535 | test |
+| `tests/integration/tools/standard-shannon.test.ts` | tests | 619 | test |
+| `tests/integration/tools/strategic-gametheory.test.ts` | tests | 690 | test |
+| `tests/integration/tools/strategic-optimization.test.ts` | tests | 553 | test |
+| `tests/integration/tools/temporal-events.test.ts` | tests | 483 | test |
+| `tests/integration/tools/temporal-relations.test.ts` | tests | 745 | test |
+| `tests/integration/tools/temporal-timeline.test.ts` | tests | 659 | test |
+| `tests/integration/validators/mode-validators.test.ts` | tests | 436 | test |
+| `tests/performance/helpers/work-probe.ts` | tests | 122 | test |
+| `tests/performance/latency.test.ts` | tests | 446 | test |
+| `tests/performance/memory.test.ts` | tests | 548 | test |
+| `tests/performance/stress.test.ts` | tests | 638 | test |
+| `tests/performance/throughput.test.ts` | tests | 499 | test |
+| `tests/unit/abductive.test.ts` | tests | 378 | test |
+| `tests/unit/analogical.test.ts` | tests | 472 | test |
+| `tests/unit/bayesian.test.ts` | tests | 380 | test |
+| `tests/unit/benchmarks/metrics-performance.test.ts` | tests | 126 | test |
+| `tests/unit/benchmarks/validation-performance.test.ts` | tests | 296 | test |
+| `tests/unit/cache/lru-contract.test.ts` | tests | 44 | test |
+| `tests/unit/cache/lru.test.ts` | tests | 537 | test |
+| `tests/unit/causal.test.ts` | tests | 353 | test |
+| `tests/unit/config-index.test.ts` | tests | 49 | test |
+| `tests/unit/counterfactual.test.ts` | tests | 390 | test |
+| `tests/unit/dependency-graph/extract-description.test.ts` | tests | 31 | test |
+| `tests/unit/docs/claude-md-metrics.test.ts` | tests | 62 | test |
+| `tests/unit/errors.test.ts` | tests | 137 | test |
+| `tests/unit/evidential.test.ts` | tests | 646 | test |
+| `tests/unit/export/duplicate-implementations.test.ts` | tests | 137 | test |
+| `tests/unit/export/file-exporter.test.ts` | tests | 501 | test |
+| `tests/unit/export/latex-export.test.ts` | tests | 243 | test |
+| `tests/unit/export/latex-item-lists.test.ts` | tests | 168 | test |
+| `tests/unit/export/latex.test.ts` | tests | 599 | test |
+| `tests/unit/export/mode-exporter-format-matrix.test.ts` | tests | 196 | test |
+| `tests/unit/export/no-dead-latex-mermaid.test.ts` | tests | 41 | test |
+| `tests/unit/export/no-dead-uml-builders.test.ts` | tests | 24 | test |
+| `tests/unit/export/profiles.test.ts` | tests | 534 | test |
+| `tests/unit/export/proof-decomposition-visual.test.ts` | tests | 450 | test |
+| `tests/unit/export/visual/modes/dispatch-wiring.test.ts` | tests | 225 | test |
+| `tests/unit/export/visual/modes/engineering-accepted-input.test.ts` | tests | 100 | test |
+| `tests/unit/export/visual/modes/snapshot-baseline.test.ts` | tests | 1041 | test |
+| `tests/unit/export/visual/modes/temporal-event-order.test.ts` | tests | 178 | test |
+| `tests/unit/export/visual/utils/dispatch.test.ts` | tests | 151 | test |
+| `tests/unit/export/visual/utils/document-builders.test.ts` | tests | 1127 | test |
+| `tests/unit/export/visual/utils/dot-output.test.ts` | tests | 153 | test |
+| `tests/unit/export/visual/utils/graph-builders.test.ts` | tests | 680 | test |
+| `tests/unit/export/visual/utils/svg-node-renderers.test.ts` | tests | 61 | test |
+| `tests/unit/export/visual/utils/svg-paint-attributes.test.ts` | tests | 90 | test |
+| `tests/unit/export/visual/utils/svg-shared-elements.test.ts` | tests | 132 | test |
+| `tests/unit/export/visual/utils/visual-builders.test.ts` | tests | 955 | test |
+| `tests/unit/file-lock.test.ts` | tests | 378 | test |
+| `tests/unit/file-store-storage-error.test.ts` | tests | 83 | test |
+| `tests/unit/file-store.test.ts` | tests | 542 | test |
+| `tests/unit/gametheory.test.ts` | tests | 681 | test |
+| `tests/unit/logger.test.ts` | tests | 144 | test |
+| `tests/unit/modes/combinations/analyzer-execution.test.ts` | tests | 323 | test |
+| `tests/unit/modes/combinations/conflict-resolver.test.ts` | tests | 774 | test |
+| `tests/unit/modes/combinations/merger.test.ts` | tests | 482 | test |
+| `tests/unit/modes/combinations/presets.test.ts` | tests | 483 | test |
+| `tests/unit/modes/combinations/text-similarity.test.ts` | tests | 39 | test |
+| `tests/unit/modes/handler-registration-coverage.test.ts` | tests | 123 | test |
+| `tests/unit/modes/handlers/AbductiveHandler.test.ts` | tests | 450 | test |
+| `tests/unit/modes/handlers/AlgorithmicHandler.test.ts` | tests | 877 | test |
+| `tests/unit/modes/handlers/AnalogicalHandler.test.ts` | tests | 460 | test |
+| `tests/unit/modes/handlers/AnalysisHandler.test.ts` | tests | 752 | test |
+| `tests/unit/modes/handlers/ArgumentationHandler.test.ts` | tests | 655 | test |
+| `tests/unit/modes/handlers/BayesianHandler.test.ts` | tests | 374 | test |
+| `tests/unit/modes/handlers/CausalHandler.test.ts` | tests | 322 | test |
+| `tests/unit/modes/handlers/ComputabilityHandler.test.ts` | tests | 749 | test |
+| `tests/unit/modes/handlers/ConstraintHandler.test.ts` | tests | 434 | test |
+| `tests/unit/modes/handlers/CounterfactualHandler.test.ts` | tests | 300 | test |
+| `tests/unit/modes/handlers/CritiqueHandler.test.ts` | tests | 332 | test |
+| `tests/unit/modes/handlers/CryptanalyticHandler.test.ts` | tests | 642 | test |
+| `tests/unit/modes/handlers/CustomHandler.test.ts` | tests | 567 | test |
+| `tests/unit/modes/handlers/DeductiveHandler.test.ts` | tests | 425 | test |
+| `tests/unit/modes/handlers/EngineeringHandler.test.ts` | tests | 792 | test |
+| `tests/unit/modes/handlers/EvidentialHandler.test.ts` | tests | 446 | test |
+| `tests/unit/modes/handlers/FirstPrinciplesHandler.test.ts` | tests | 418 | test |
+| `tests/unit/modes/handlers/FormalLogicHandler.test.ts` | tests | 463 | test |
+| `tests/unit/modes/handlers/GameTheoryEquilibria.test.ts` | tests | 134 | test |
+| `tests/unit/modes/handlers/GameTheoryHandler.test.ts` | tests | 382 | test |
+| `tests/unit/modes/handlers/GenericModeHandler.test.ts` | tests | 345 | test |
+| `tests/unit/modes/handlers/HistoricalHandler.test.ts` | tests | 624 | test |
+| `tests/unit/modes/handlers/HybridHandler.test.ts` | tests | 636 | test |
+| `tests/unit/modes/handlers/InductiveHandler.test.ts` | tests | 439 | test |
+| `tests/unit/modes/handlers/MathematicsHandler.test.ts` | tests | 436 | test |
+| `tests/unit/modes/handlers/MetaReasoningHandler.test.ts` | tests | 496 | test |
+| `tests/unit/modes/handlers/ModalHandler.test.ts` | tests | 409 | test |
+| `tests/unit/modes/handlers/ModeHandler.test.ts` | tests | 418 | test |
+| `tests/unit/modes/handlers/OptimizationHandler.test.ts` | tests | 389 | test |
+| `tests/unit/modes/handlers/PhysicsHandler.test.ts` | tests | 597 | test |
+| `tests/unit/modes/handlers/RecursiveHandler.test.ts` | tests | 579 | test |
+| `tests/unit/modes/handlers/ScientificMethodHandler.test.ts` | tests | 485 | test |
+| `tests/unit/modes/handlers/SequentialHandler.test.ts` | tests | 412 | test |
+| `tests/unit/modes/handlers/ShannonHandler.test.ts` | tests | 547 | test |
+| `tests/unit/modes/handlers/StochasticHandler.test.ts` | tests | 359 | test |
+| `tests/unit/modes/handlers/SynthesisHandler.test.ts` | tests | 321 | test |
+| `tests/unit/modes/handlers/SystemsThinkingHandler.test.ts` | tests | 334 | test |
+| `tests/unit/modes/handlers/TemporalHandler.test.ts` | tests | 491 | test |
+| `tests/unit/modes/handlers/causal-fields.test.ts` | tests | 310 | test |
+| `tests/unit/modes/handlers/input-warnings.test.ts` | tests | 123 | test |
+| `tests/unit/modes/handlers/mode-name-resolution.test.ts` | tests | 85 | test |
+| `tests/unit/modes/handlers/mode-name-warning.test.ts` | tests | 151 | test |
+| `tests/unit/modes/handlers/no-dead-enhancements.test.ts` | tests | 47 | test |
+| `tests/unit/modes/handlers/registry.test.ts` | tests | 298 | test |
+| `tests/unit/modes/handlers/resolve-thought-type.test.ts` | tests | 211 | test |
+| `tests/unit/modes/handlers/stochastic-engine-wiring.test.ts` | tests | 205 | test |
+| `tests/unit/modes/handlers/synthesis-source-coverage.test.ts` | tests | 64 | test |
+| `tests/unit/modes/handlers/thought-tail.test.ts` | tests | 171 | test |
+| `tests/unit/modes/handlers/validate-checks-wiring.test.ts` | tests | 137 | test |
+| `tests/unit/modes/no-unreached-causal-graph.test.ts` | tests | 37 | test |
+| `tests/unit/modes/registry-base-fields.test.ts` | tests | 114 | test |
+| `tests/unit/modes/registry-supported-thought-types.test.ts` | tests | 46 | test |
+| `tests/unit/modes/stochastic/distribution.test.ts` | tests | 398 | test |
+| `tests/unit/modes/stochastic/gamma-variates.test.ts` | tests | 50 | test |
+| `tests/unit/modes/stochastic/large-sample.test.ts` | tests | 52 | test |
+| `tests/unit/modes/stochastic/moments.test.ts` | tests | 152 | test |
+| `tests/unit/modes/stochastic/rng.test.ts` | tests | 366 | test |
+| `tests/unit/modes/stochastic/statistics-matrices.test.ts` | tests | 150 | test |
+| `tests/unit/modes/stochastic/statistics.test.ts` | tests | 405 | test |
+| `tests/unit/modes/vocabulary-warnings.test.ts` | tests | 198 | test |
+| `tests/unit/proof/advisory.test.ts` | tests | 381 | test |
+| `tests/unit/proof/branch-analyzer.test.ts` | tests | 432 | test |
+| `tests/unit/proof/circular-detector.test.ts` | tests | 294 | test |
+| `tests/unit/proof/dependency-graph.test.ts` | tests | 497 | test |
+| `tests/unit/proof/hierarchical-proof.test.ts` | tests | 596 | test |
+| `tests/unit/proof/inconsistency-detector.test.ts` | tests | 199 | test |
+| `tests/unit/proof/strategy-recommender.test.ts` | tests | 361 | test |
+| `tests/unit/proof/types.test.ts` | tests | 521 | test |
+| `tests/unit/proof/verifier.test.ts` | tests | 487 | test |
+| `tests/unit/proof/warning-patterns.test.ts` | tests | 290 | test |
+| `tests/unit/proof/word-overlap.test.ts` | tests | 182 | test |
+| `tests/unit/recommendations.test.ts` | tests | 400 | test |
+| `tests/unit/sanitization.test.ts` | tests | 159 | test |
+| `tests/unit/services/ExportService.test.ts` | tests | 398 | test |
+| `tests/unit/services/ThoughtFactory.test.ts` | tests | 254 | test |
+| `tests/unit/session-manager-remediation.test.ts` | tests | 362 | test |
+| `tests/unit/session-manager.test.ts` | tests | 286 | test |
+| `tests/unit/session/SessionMetricsCalculator.test.ts` | tests | 114 | test |
+| `tests/unit/session/advisory-validation-wiring.test.ts` | tests | 158 | test |
+| `tests/unit/session/create-session-mode-sync.test.ts` | tests | 66 | test |
+| `tests/unit/session/default-config-leak.test.ts` | tests | 16 | test |
+| `tests/unit/session/input-warnings-persistence.test.ts` | tests | 149 | test |
+| `tests/unit/session/proof-analysis-wiring.test.ts` | tests | 209 | test |
+| `tests/unit/session/proof-extended-wiring.test.ts` | tests | 295 | test |
+| `tests/unit/session/reasoning-flow-wiring.test.ts` | tests | 154 | test |
+| `tests/unit/taxonomy/classifier.test.ts` | tests | 97 | test |
+| `tests/unit/taxonomy/multi-modal-adaptability.test.ts` | tests | 51 | test |
+| `tests/unit/taxonomy/taxonomy-advisory.test.ts` | tests | 275 | test |
+| `tests/unit/taxonomy/taxonomy-system.test.ts` | tests | 310 | test |
+| `tests/unit/taxonomy/taxonomy-wiring.test.ts` | tests | 108 | test |
+| `tests/unit/temporal.test.ts` | tests | 673 | test |
+| `tests/unit/tools/knowledge-pack-tools.test.ts` | tests | 82 | test |
+| `tests/unit/tools/mode-reachability.test.ts` | tests | 591 | test |
+| `tests/unit/tools/schema-bounds.test.ts` | tests | 152 | test |
+| `tests/unit/tools/schemas/advertised-omissions.ts` | tests | 69 | test |
+| `tests/unit/tools/schemas/advertised-schema-conformance.test.ts` | tests | 298 | test |
+| `tests/unit/tools/schemas/analyze-custom-modes.test.ts` | tests | 65 | test |
+| `tests/unit/tools/schemas/bounded-inputs.test.ts` | tests | 115 | test |
+| `tests/unit/tools/schemas/bounds.test.ts` | tests | 539 | test |
+| `tests/unit/tools/schemas/field-reach.test.ts` | tests | 499 | test |
+| `tests/unit/tools/schemas/schema-contract.test.ts` | tests | 423 | test |
+| `tests/unit/tools/schemas/schema-validation.test.ts` | tests | 233 | test |
+| `tests/unit/tools/schemas/tool-definitions.test.ts` | tests | 325 | test |
+| `tests/unit/types.test.ts` | tests | 443 | test |
+| `tests/unit/types/thought-guard-coverage.test.ts` | tests | 165 | test |
+| `tests/unit/types/thought-guard-single-definition.test.ts` | tests | 74 | test |
+| `tests/unit/validation/advisory.test.ts` | tests | 196 | test |
+| `tests/unit/validation/cache-key.test.ts` | tests | 106 | test |
+| `tests/unit/validation/input-warnings.test.ts` | tests | 91 | test |
+| `tests/unit/validation/registry-mode-coverage.test.ts` | tests | 166 | test |
+| `tests/unit/validation/unknown-mode.test.ts` | tests | 71 | test |
+| `tests/unit/validation/validator-file-coverage.test.ts` | tests | 105 | test |
+| `tests/unit/validation/validator-load-failure.test.ts` | tests | 59 | test |
+| `tests/unit/validation/validators/modes/bayesian.test.ts` | tests | 305 | test |
+| `tests/unit/validation/validators/modes/causal.test.ts` | tests | 419 | test |
+| `tests/unit/validation/validators/modes/computability.test.ts` | tests | 713 | test |
+| `tests/unit/validation/validators/modes/constraint.test.ts` | tests | 235 | test |
+| `tests/unit/validation/validators/modes/cryptanalytic.test.ts` | tests | 663 | test |
+| `tests/unit/validation/validators/modes/deductive.test.ts` | tests | 311 | test |
+| `tests/unit/validation/validators/modes/evidential.test.ts` | tests | 405 | test |
+| `tests/unit/validation/validators/modes/gametheory.test.ts` | tests | 408 | test |
+| `tests/unit/validation/validators/modes/inductive.test.ts` | tests | 358 | test |
+| `tests/unit/validation/validators/modes/metareasoning.test.ts` | tests | 668 | test |
+| `tests/unit/validation/validators/modes/modal.test.ts` | tests | 405 | test |
+| `tests/unit/validation/validators/modes/optimization.test.ts` | tests | 554 | test |
+| `tests/unit/validation/validators/modes/recursive.test.ts` | tests | 328 | test |
+| `tests/unit/validation/validators/modes/stochastic.test.ts` | tests | 459 | test |
+| `tests/unit/validation/validators/modes/validator-contract.test.ts` | tests | 248 | test |
+| `tests/unit/visual.test.ts` | tests | 285 | test |
+| `tests/utils/assertion-helpers.ts` | tests | 330 | test |
+| `tests/utils/index.ts` | tests | 18 | test |
+| `tests/utils/mock-data.ts` | tests | 390 | test |
+| `tests/utils/session-factory.ts` | tests | 112 | test |
+| `tests/utils/thought-factory.ts` | tests | 513 | test |
+| `tools/chunking-for-files/chunking-for-files.ts` | tools | 1255 | tool |
+| `tools/compress-for-context/compress-for-context.ts` | tools | 1461 | tool |
+| `tools/create-dependency-graph/create-dependency-graph.ts` | tools | 168 | tool |
+| `tools/create-dependency-graph/src/analysis.ts` | tools | 332 | tool |
+| `tools/create-dependency-graph/src/config.ts` | tools | 82 | tool |
+| `tools/create-dependency-graph/src/duplicates.ts` | tools | 104 | tool |
+| `tools/create-dependency-graph/src/inventory.ts` | tools | 139 | tool |
+| `tools/create-dependency-graph/src/paths.ts` | tools | 30 | tool |
+| `tools/create-dependency-graph/src/reporters/census-reports.ts` | tools | 138 | tool |
+| `tools/create-dependency-graph/src/reporters/json-reports.ts` | tools | 159 | tool |
+| `tools/create-dependency-graph/src/reporters/markdown-report.ts` | tools | 303 | tool |
+| `tools/create-dependency-graph/src/reporters/unused-report.ts` | tools | 87 | tool |
+| `tools/create-dependency-graph/src/scanner.ts` | tools | 267 | tool |
+| `tools/create-dependency-graph/src/types.ts` | tools | 101 | tool |
+| `tsup.config.ts` | config | 18 | config |
+| `vitest.config.ts` | config | 34 | config |

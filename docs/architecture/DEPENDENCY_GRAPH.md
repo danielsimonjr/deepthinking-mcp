@@ -1,10 +1,11 @@
 <!-- repo-map:no-verification -->
 <!-- GENERATED FILE -- do not edit by hand.
-     Regenerate with `repo-tools map`. -->
+     Regenerate with `npm run docs:deps`
+     (npx tsx tools/create-dependency-graph/create-dependency-graph.ts). -->
 
 # deepthinking-mcp - Dependency Graph
 
-**Version**: 10.0.2
+**Version**: 10.0.2 | **Last Updated**: 2026-11-29
 
 This document provides a comprehensive dependency graph of all files, components, imports, functions, and variables in the codebase.
 
@@ -13,36 +14,31 @@ This document provides a comprehensive dependency graph of all files, components
 ## Table of Contents
 
 1. [Overview](#overview)
-2. [Package Dependencies](#package-dependencies)
-3. [Cli Dependencies](#cli-dependencies)
-4. [Cache Dependencies](#cache-dependencies)
-5. [Config Dependencies](#config-dependencies)
-6. [Export Dependencies](#export-dependencies)
-7. [Entry Dependencies](#entry-dependencies)
-8. [Interfaces Dependencies](#interfaces-dependencies)
-9. [Modes Dependencies](#modes-dependencies)
-10. [Proof Dependencies](#proof-dependencies)
-11. [Services Dependencies](#services-dependencies)
-12. [Session Dependencies](#session-dependencies)
-13. [Taxonomy Dependencies](#taxonomy-dependencies)
-14. [Tools Dependencies](#tools-dependencies)
-15. [Types Dependencies](#types-dependencies)
-16. [Utils Dependencies](#utils-dependencies)
-17. [Validation Dependencies](#validation-dependencies)
-18. [Templates/mode scaffolding Dependencies](#templates-mode-scaffolding-dependencies)
-19. [Dependency Matrix](#dependency-matrix)
-20. [Circular Dependency Analysis](#circular-dependency-analysis)
-21. [Visual Dependency Graph](#visual-dependency-graph)
-22. [Summary Statistics](#summary-statistics)
+2. [Cache Dependencies](#cache-dependencies)
+3. [Config Dependencies](#config-dependencies)
+4. [Export Dependencies](#export-dependencies)
+5. [Entry Dependencies](#entry-dependencies)
+6. [Interfaces Dependencies](#interfaces-dependencies)
+7. [Modes Dependencies](#modes-dependencies)
+8. [Proof Dependencies](#proof-dependencies)
+9. [Services Dependencies](#services-dependencies)
+10. [Session Dependencies](#session-dependencies)
+11. [Taxonomy Dependencies](#taxonomy-dependencies)
+12. [Tools Dependencies](#tools-dependencies)
+13. [Types Dependencies](#types-dependencies)
+14. [Utils Dependencies](#utils-dependencies)
+15. [Validation Dependencies](#validation-dependencies)
+16. [Dependency Matrix](#dependency-matrix)
+17. [Circular Dependency Analysis](#circular-dependency-analysis)
+18. [Visual Dependency Graph](#visual-dependency-graph)
+19. [Summary Statistics](#summary-statistics)
 
 ---
 
-<a id="overview"></a>
 ## Overview
 
 The codebase is organized into the following modules:
 
-- **cli**: 1 file
 - **cache**: 3 files
 - **config**: 1 file
 - **export**: 47 files
@@ -57,27 +53,8 @@ The codebase is organized into the following modules:
 - **types**: 37 files
 - **utils**: 6 files
 - **validation**: 44 files
-- **templates/mode-scaffolding**: 5 files
 
 ---
-
-<a id="cli-dependencies"></a>
-
-## Cli Dependencies
-
-### `cli/mcp-server-wrapper.mjs` - Launcher for the Claude Code plugin.
-
-**Node.js Built-in Dependencies:**
-| Module | Import |
-|--------|--------|
-| `child_process` | `spawn` |
-| `fs` | `existsSync, readFileSync` |
-| `path` | `dirname, join` |
-| `url` | `fileURLToPath` |
-
----
-
-<a id="cache-dependencies"></a>
 
 ## Cache Dependencies
 
@@ -87,10 +64,9 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `./lru.js` | `LRUCache` | Re-export |
-| `./types.js` | `Cache, CacheConfig, CacheEntry, CacheStats, CacheStrategy` | Re-export (type-only) |
 
 **Exports:**
-- Re-exports: `LRUCache`, `Cache`, `CacheConfig`, `CacheEntry`, `CacheStats`, `CacheStrategy`
+- Re-exports: `LRUCache`
 
 ---
 
@@ -108,13 +84,7 @@ The codebase is organized into the following modules:
 
 ### `src/cache/types.ts` - Cache Types (v3.4.0)
 
-**Exports:**
-- Interfaces: `CacheConfig`, `CacheEntry`, `CacheStats`, `Cache`
-- Types: `CacheStrategy`
-
 ---
-
-<a id="config-dependencies"></a>
 
 ## Config Dependencies
 
@@ -127,8 +97,6 @@ The codebase is organized into the following modules:
 
 ---
 
-<a id="export-dependencies"></a>
-
 ## Export Dependencies
 
 ### `src/export/file-exporter.ts` - File Exporter Module - Phase 12 Sprint 4
@@ -136,9 +104,9 @@ The codebase is organized into the following modules:
 **Node.js Built-in Dependencies:**
 | Module | Import |
 |--------|--------|
-| `fs` | `*` |
-| `os` | `*` |
-| `path` | `*` |
+| `fs` | `* as fs` |
+| `os` | `* as os` |
+| `path` | `* as path` |
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -150,7 +118,6 @@ The codebase is organized into the following modules:
 **Exports:**
 - Classes: `FileExporter`
 - Interfaces: `FileExportConfig`, `FileExportResult`, `BatchExportResult`, `ExportProgress`
-- Types: `ExportProgressCallback`
 - Functions: `resolveSandboxedOutputDir`, `createFileExporter`
 
 ---
@@ -160,28 +127,15 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `./visual/index.js` | `VisualFormat, VisualExportOptions, sanitizeId, VisualExporter, exportCausalGraph, exportTemporalTimeline, exportGameTree, exportBayesianNetwork, exportSequentialDependencyGraph, exportShannonStageFlow, exportAbductiveHypotheses, exportCounterfactualScenarios, exportAnalogicalMapping, exportEvidentialBeliefs, exportFirstPrinciplesDerivation, exportSystemsThinkingCausalLoops, exportScientificMethodExperiment, exportOptimizationSolution, exportFormalLogicProof, exportProofDecomposition` | Re-export |
-| `./visual/utils/latex.js` | `LaTeXExporter, LaTeXExportOptions` | Re-export |
-| `./profiles.js` | `ExportFormatType, ProfileExportOptions, ExportProfile, ExportProfileId, ExportProfileMetadata, EXPORT_PROFILES, getExportProfile, getAllExportProfiles, getExportProfilesByTag, getExportProfilesByFormat, isValidExportProfileId, listExportProfileIds, getExportProfileMetadata, combineExportProfiles, recommendExportProfile` | Re-export |
-| `./file-exporter.js` | `FileExportConfig, FileExportResult, BatchExportResult, ExportProgress, ExportProgressCallback, FileExporter, createFileExporter` | Re-export |
+| `./visual/index.js` | `type VisualFormat, type VisualExportOptions, sanitizeId, VisualExporter, exportCausalGraph, exportTemporalTimeline, exportGameTree, exportBayesianNetwork, exportSequentialDependencyGraph, exportShannonStageFlow, exportAbductiveHypotheses, exportCounterfactualScenarios, exportAnalogicalMapping, exportEvidentialBeliefs, exportFirstPrinciplesDerivation, exportSystemsThinkingCausalLoops, exportScientificMethodExperiment, exportOptimizationSolution, exportFormalLogicProof, // Phase 8: Proof decomposition
+  exportProofDecomposition` | Re-export |
+| `./visual/utils/latex.js` | `LaTeXExporter, type LaTeXExportOptions` | Re-export |
+| `./profiles.js` | `type ExportFormatType, type ProfileExportOptions, type ExportProfile, type ExportProfileId, type ExportProfileMetadata, EXPORT_PROFILES, getExportProfile, getAllExportProfiles, getExportProfilesByTag, getExportProfilesByFormat, isValidExportProfileId, listExportProfileIds, getExportProfileMetadata, combineExportProfiles, recommendExportProfile` | Re-export |
+| `./file-exporter.js` | `type FileExportConfig, type FileExportResult, type BatchExportResult, type ExportProgress, type ExportProgressCallback, FileExporter, createFileExporter` | Re-export |
 
 **Exports:**
-- Re-exports:
-
-  ```text
-  VisualFormat, VisualExportOptions, sanitizeId, VisualExporter, exportCausalGraph,
-  exportTemporalTimeline, exportGameTree, exportBayesianNetwork, exportSequentialDependencyGraph,
-  exportShannonStageFlow, exportAbductiveHypotheses, exportCounterfactualScenarios,
-  exportAnalogicalMapping, exportEvidentialBeliefs, exportFirstPrinciplesDerivation,
-  exportSystemsThinkingCausalLoops, exportScientificMethodExperiment, exportOptimizationSolution,
-  exportFormalLogicProof, exportProofDecomposition, LaTeXExporter, LaTeXExportOptions,
-  ExportFormatType, ProfileExportOptions, ExportProfile, ExportProfileId, ExportProfileMetadata,
-  EXPORT_PROFILES, getExportProfile, getAllExportProfiles, getExportProfilesByTag,
-  getExportProfilesByFormat, isValidExportProfileId, listExportProfileIds, getExportProfileMetadata,
-  combineExportProfiles, recommendExportProfile, FileExportConfig, FileExportResult,
-  BatchExportResult, ExportProgress, ExportProgressCallback, FileExporter, createFileExporter
-  ```
-
+- Re-exports: `type VisualFormat`, `type VisualExportOptions`, `sanitizeId`, `VisualExporter`, `exportCausalGraph`, `exportTemporalTimeline`, `exportGameTree`, `exportBayesianNetwork`, `exportSequentialDependencyGraph`, `exportShannonStageFlow`, `exportAbductiveHypotheses`, `exportCounterfactualScenarios`, `exportAnalogicalMapping`, `exportEvidentialBeliefs`, `exportFirstPrinciplesDerivation`, `exportSystemsThinkingCausalLoops`, `exportScientificMethodExperiment`, `exportOptimizationSolution`, `exportFormalLogicProof`, `// Phase 8: Proof decomposition
+  exportProofDecomposition`, `LaTeXExporter`, `type LaTeXExportOptions`, `type ExportFormatType`, `type ProfileExportOptions`, `type ExportProfile`, `type ExportProfileId`, `type ExportProfileMetadata`, `EXPORT_PROFILES`, `getExportProfile`, `getAllExportProfiles`, `getExportProfilesByTag`, `getExportProfilesByFormat`, `isValidExportProfileId`, `listExportProfileIds`, `getExportProfileMetadata`, `combineExportProfiles`, `recommendExportProfile`, `type FileExportConfig`, `type FileExportResult`, `type BatchExportResult`, `type ExportProgress`, `type ExportProgressCallback`, `FileExporter`, `createFileExporter`
 
 ---
 
@@ -189,15 +143,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `ProfileExportOptions`, `ExportProfile`, `ExportProfileMetadata`
-- Types: `ExportFormatType`, `ExportProfileId`
-- Functions:
-
-  ```text
-  getExportProfile, getAllExportProfiles, getExportProfilesByTag, getExportProfilesByFormat,
-  isValidExportProfileId, listExportProfileIds, getExportProfileMetadata, combineExportProfiles,
-  recommendExportProfile
-  ```
-
+- Functions: `getExportProfile`, `getAllExportProfiles`, `getExportProfilesByTag`, `getExportProfilesByFormat`, `isValidExportProfileId`, `listExportProfileIds`, `getExportProfileMetadata`, `combineExportProfiles`, `recommendExportProfile`
 - Constants: `EXPORT_PROFILES`
 
 ---
@@ -230,14 +176,14 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `./types.js` | `VisualFormat, VisualExportOptions` | Re-export (type-only) |
-| `./utils.js` | `sanitizeId` | Re-export |
-| `./visual-exporter.js` | `VisualExporter` | Re-export |
 | `./modes/index.js` | `*` | Re-export |
 | `./utils/index.js` | `*` | Re-export |
+| `./types.js` | `type VisualFormat, type VisualExportOptions` | Re-export |
+| `./utils.js` | `sanitizeId` | Re-export |
+| `./visual-exporter.js` | `VisualExporter` | Re-export |
 
 **Exports:**
-- Re-exports: `VisualFormat`, `VisualExportOptions`, `sanitizeId`, `VisualExporter`, `* from ./modes/index.js`, `* from ./utils/index.js`
+- Re-exports: `* from ./modes/index.js`, `* from ./utils/index.js`, `type VisualFormat`, `type VisualExportOptions`, `sanitizeId`, `VisualExporter`
 
 ---
 
@@ -415,7 +361,7 @@ The codebase is organized into the following modules:
 | `../utils/markdown.js` | `section, table, list, keyValueSection, mermaidBlock, document, progressBar` | Import |
 
 **Exports:**
-- Functions: `exportEngineeringAnalysis`
+- Functions: `for`, `exportEngineeringAnalysis`
 
 ---
 
@@ -597,18 +543,7 @@ The codebase is organized into the following modules:
 | `./proof-decomposition.js` | `exportProofDecomposition` | Re-export |
 
 **Exports:**
-- Re-exports:
-
-  ```text
-  exportSequentialDependencyGraph, exportShannonStageFlow, exportMathematicsDerivation,
-  exportPhysicsVisualization, exportHybridOrchestration, exportCausalGraph, exportTemporalTimeline,
-  exportHistoricalTimeline, exportCounterfactualScenarios, exportBayesianNetwork,
-  exportEvidentialBeliefs, exportGameTree, exportOptimizationSolution, exportAbductiveHypotheses,
-  exportAnalogicalMapping, exportFirstPrinciplesDerivation, exportMetaReasoningVisualization,
-  exportSystemsThinkingCausalLoops, exportScientificMethodExperiment, exportFormalLogicProof,
-  exportEngineeringAnalysis, exportComputability, exportProofDecomposition
-  ```
-
+- Re-exports: `exportSequentialDependencyGraph`, `exportShannonStageFlow`, `exportMathematicsDerivation`, `exportPhysicsVisualization`, `exportHybridOrchestration`, `exportCausalGraph`, `exportTemporalTimeline`, `exportHistoricalTimeline`, `exportCounterfactualScenarios`, `exportBayesianNetwork`, `exportEvidentialBeliefs`, `exportGameTree`, `exportOptimizationSolution`, `exportAbductiveHypotheses`, `exportAnalogicalMapping`, `exportFirstPrinciplesDerivation`, `exportMetaReasoningVisualization`, `exportSystemsThinkingCausalLoops`, `exportScientificMethodExperiment`, `exportFormalLogicProof`, `exportEngineeringAnalysis`, `exportComputability`, `exportProofDecomposition`
 
 ---
 
@@ -884,10 +819,6 @@ The codebase is organized into the following modules:
 
 ### `src/export/visual/types.ts` - Visual Export Types (v7.1.0)
 
-**Exports:**
-- Interfaces: `VisualExportOptions`
-- Types: `VisualFormat`
-
 ---
 
 ### `src/export/visual/utils/ascii.ts` - ASCII Art Utilities (v8.5.0)
@@ -900,17 +831,7 @@ The codebase is organized into the following modules:
 **Exports:**
 - Classes: `ASCIIDocBuilder`
 - Interfaces: `AsciiNode`, `AsciiEdge`, `AsciiSection`, `AsciiTableColumn`, `AsciiOptions`, `AsciiTreeNode`, `ASCIIDocBuilderOptions`
-- Types: `AsciiBoxStyle`, `AsciiArrowDirection`, `ASCIIHeaderStyle`
-- Functions:
-
-  ```text
-  truncateAscii, padAscii, wrapText, indentText, generateAsciiHeader, generateAsciiSectionHeader,
-  generateAsciiBoxedTitle, generateAsciiBox, generateAsciiBulletList, generateAsciiNumberedList,
-  generateAsciiTreeList, generateAsciiTable, getAsciiArrow, generateAsciiFlowDiagram,
-  generateAsciiSection, generateAsciiDocument, generateAsciiProgressBar, generateAsciiMetric,
-  generateAsciiMetricsPanel, generateAsciiGraph, generateLinearFlowAscii, generateHierarchyAscii
-  ```
-
+- Functions: `truncateAscii`, `padAscii`, `wrapText`, `indentText`, `generateAsciiHeader`, `generateAsciiSectionHeader`, `generateAsciiBoxedTitle`, `generateAsciiBox`, `generateAsciiBulletList`, `generateAsciiNumberedList`, `generateAsciiTreeList`, `generateAsciiTable`, `getAsciiArrow`, `generateAsciiFlowDiagram`, `generateAsciiSection`, `generateAsciiDocument`, `generateAsciiProgressBar`, `generateAsciiMetric`, `generateAsciiMetricsPanel`, `generateAsciiGraph`, `generateLinearFlowAscii`, `generateHierarchyAscii`
 - Constants: `BOX_CHARS`, `ARROWS`, `BULLETS`
 
 ---
@@ -938,15 +859,7 @@ The codebase is organized into the following modules:
 **Exports:**
 - Classes: `DOTGraphBuilder`
 - Interfaces: `DotNode`, `DotEdge`, `DotSubgraph`, `DotOptions`
-- Types: `DotRankDir`, `DotNodeShape`, `DotArrowHead`, `DotEdgeStyle`, `DotNodeStyle`
-- Functions:
-
-  ```text
-  sanitizeDotId, escapeDotString, truncateDotLabel, renderDotNodeAttrs, renderDotEdgeAttrs,
-  renderDotNode, renderDotEdge, getDotColor, generateDotGraph, generateLinearFlowDot,
-  generateHierarchyDot, generateNetworkDot
-  ```
-
+- Functions: `sanitizeDotId`, `escapeDotString`, `truncateDotLabel`, `renderDotNodeAttrs`, `renderDotEdgeAttrs`, `renderDotNode`, `renderDotEdge`, `getDotColor`, `generateDotGraph`, `generateLinearFlowDot`, `generateHierarchyDot`, `generateNetworkDot`
 - Constants: `DOT_COLORS`
 
 ---
@@ -966,13 +879,7 @@ The codebase is organized into the following modules:
 **Exports:**
 - Classes: `HTMLDocBuilder`
 - Interfaces: `HTMLThemeColors`, `HTMLDocBuilderOptions`
-- Functions:
-
-  ```text
-  getHTMLThemeColors, generateHTMLHeader, generateHTMLFooter, escapeHTML, renderMetricCard,
-  renderProgressBar, renderBadge, renderTable, renderSection, renderList
-  ```
-
+- Functions: `getHTMLThemeColors`, `generateHTMLHeader`, `generateHTMLFooter`, `escapeHTML`, `renderMetricCard`, `renderProgressBar`, `renderBadge`, `renderTable`, `renderSection`, `renderList`
 
 ---
 
@@ -995,14 +902,7 @@ The codebase is organized into the following modules:
 | `./latex.js` | `*` | Re-export |
 
 **Exports:**
-- Re-exports:
-
-  ```text
-  * from ./mermaid.js, * from ./dot.js, * from ./ascii.js, * from ./svg.js, * from ./graphml.js,
-  * from ./tikz.js, * from ./html.js, * from ./modelica.js, * from ./uml.js, * from ./json.js,
-  * from ./markdown.js, * from ./latex.js
-  ```
-
+- Re-exports: `* from ./mermaid.js`, `* from ./dot.js`, `* from ./ascii.js`, `* from ./svg.js`, `* from ./graphml.js`, `* from ./tikz.js`, `* from ./html.js`, `* from ./modelica.js`, `* from ./uml.js`, `* from ./json.js`, `* from ./markdown.js`, `* from ./latex.js`
 
 ---
 
@@ -1011,13 +911,7 @@ The codebase is organized into the following modules:
 **Exports:**
 - Classes: `JSONExportBuilder`
 - Interfaces: `JsonVisualNode`, `JsonVisualEdge`, `JsonVisualGraph`, `JsonVisualOptions`, `JSONSectionDef`, `JSONExportBuilderOptions`
-- Functions:
-
-  ```text
-  createJsonGraph, addNode, addEdge, addMetric, addLegendItem, serializeGraph, generateLinearFlowJson,
-  generateHierarchyJson, generateNetworkJson, generateBayesianJson, generateCausalJson
-  ```
-
+- Functions: `createJsonGraph`, `addNode`, `addEdge`, `addMetric`, `addLegendItem`, `serializeGraph`, `generateLinearFlowJson`, `generateHierarchyJson`, `generateNetworkJson`, `generateBayesianJson`, `generateCausalJson`
 
 ---
 
@@ -1047,16 +941,7 @@ The codebase is organized into the following modules:
 **Exports:**
 - Classes: `MarkdownBuilder`
 - Interfaces: `MarkdownBuilderOptions`
-- Types: `HeadingLevel`, `TableAlignment`, `ListStyle`
-- Functions:
-
-  ```text
-  heading, bold, italic, strikethrough, inlineCode, codeBlock, blockquote, horizontalRule, link,
-  image, listItem, list, nestedList, table, definitionList, taskList, collapsible, badge, progressBar,
-  metric, keyValueSection, mermaidBlock, section, frontmatter, document, graphNode, graphEdge, graph,
-  escapeMarkdown, truncate
-  ```
-
+- Functions: `heading`, `bold`, `italic`, `strikethrough`, `inlineCode`, `codeBlock`, `blockquote`, `horizontalRule`, `link`, `image`, `listItem`, `list`, `nestedList`, `table`, `definitionList`, `taskList`, `collapsible`, `badge`, `progressBar`, `metric`, `keyValueSection`, `mermaidBlock`, `section`, `frontmatter`, `document`, `graphNode`, `graphEdge`, `graph`, `escapeMarkdown`, `truncate`
 
 ---
 
@@ -1070,16 +955,7 @@ The codebase is organized into the following modules:
 **Exports:**
 - Classes: `MermaidGraphBuilder`, `MermaidGanttBuilder`, `MermaidStateDiagramBuilder`
 - Interfaces: `MermaidNode`, `MermaidEdge`, `MermaidSubgraph`, `MermaidOptions`, `GanttTask`, `GanttSection`, `StateDiagramState`, `StateTransition`
-- Types: `MermaidDirection`, `MermaidNodeShape`, `MermaidEdgeStyle`, `GanttTaskType`, `StateType`
-- Functions:
-
-  ```text
-  sanitizeMermaidId, escapeMermaidLabel, truncateLabel, getNodeShapeBrackets, renderMermaidNode,
-  renderMermaidNodeStyle, getEdgeArrow, renderMermaidEdge, renderMermaidSubgraph, getMermaidColor,
-  generateMermaidFlowchart, generateLinearFlowMermaid, generateHierarchyMermaid,
-  generateMermaidStateDiagram, generateMermaidClassDiagram
-  ```
-
+- Functions: `sanitizeMermaidId`, `escapeMermaidLabel`, `truncateLabel`, `getNodeShapeBrackets`, `renderMermaidNode`, `renderMermaidNodeStyle`, `getEdgeArrow`, `renderMermaidEdge`, `renderMermaidSubgraph`, `getMermaidColor`, `generateMermaidFlowchart`, `generateLinearFlowMermaid`, `generateHierarchyMermaid`, `generateMermaidStateDiagram`, `generateMermaidClassDiagram`
 - Constants: `MERMAID_COLORS`
 
 ---
@@ -1103,15 +979,7 @@ The codebase is organized into the following modules:
 **Exports:**
 - Classes: `SVGGroupBuilder`, `SVGBuilder`
 - Interfaces: `SVGExportOptions`, `SVGNodePosition`, `SVGEdge`, `ColorPalette`, `SVGShapeOptions`, `SVGTextOptions`, `SVGLineOptions`, `SVGPathOptions`
-- Functions:
-
-  ```text
-  getNodeColor, escapeSVGText, truncateText, generateSVGHeader, generateSVGFooter, renderRectNode,
-  renderStadiumNode, renderDiamondNode, renderHexagonNode, renderEllipseNode, renderParallelogramNode,
-  renderSubroutineNode, renderEdge, renderHorizontalEdge, renderMetricsPanel, renderLegend,
-  layoutNodesInLayers, layoutNodesHorizontally, calculateSVGHeight
-  ```
-
+- Functions: `getNodeColor`, `escapeSVGText`, `truncateText`, `generateSVGHeader`, `generateSVGFooter`, `renderRectNode`, `renderStadiumNode`, `renderDiamondNode`, `renderHexagonNode`, `renderEllipseNode`, `renderParallelogramNode`, `renderSubroutineNode`, `renderEdge`, `renderHorizontalEdge`, `renderMetricsPanel`, `renderLegend`, `layoutNodesInLayers`, `layoutNodesHorizontally`, `calculateSVGHeight`
 - Constants: `DEFAULT_SVG_OPTIONS`, `COLOR_PALETTES`
 
 ---
@@ -1126,14 +994,7 @@ The codebase is organized into the following modules:
 **Exports:**
 - Classes: `TikZBuilder`
 - Interfaces: `TikZNode`, `TikZEdge`, `TikZOptions`, `TikZNodeOptions`, `TikZEdgeOptions`, `TikZScopeOptions`
-- Functions:
-
-  ```text
-  getTikZColor, generateTikZHeader, generateTikZFooter, renderTikZNode, renderTikZNodeRelative,
-  renderTikZEdge, renderTikZMetrics, renderTikZLegend, generateTikZ, createLinearTikZ, createTreeTikZ,
-  createLayeredTikZ
-  ```
-
+- Functions: `getTikZColor`, `generateTikZHeader`, `generateTikZFooter`, `renderTikZNode`, `renderTikZNodeRelative`, `renderTikZEdge`, `renderTikZMetrics`, `renderTikZLegend`, `generateTikZ`, `createLinearTikZ`, `createTreeTikZ`, `createLayeredTikZ`
 - Constants: `DEFAULT_TIKZ_OPTIONS`
 
 ---
@@ -1143,14 +1004,7 @@ The codebase is organized into the following modules:
 **Exports:**
 - Classes: `UMLBuilder`
 - Interfaces: `UmlNode`, `UmlEdge`, `UmlOptions`, `UMLClassDef`, `UMLInterfaceDef`, `UMLRelationDef`, `UMLNoteDef`, `UMLBuilderOptions`
-- Types: `UmlNodeShape`, `UmlEdgeType`, `UMLRelationType`
-- Functions:
-
-  ```text
-  sanitizeUmlId, escapeUml, generateUmlHeader, generateUmlFooter, renderUmlNode, renderUmlEdge,
-  generateUmlDiagram, generateActivityDiagram, generateStateDiagram, generateUseCaseDiagram
-  ```
-
+- Functions: `sanitizeUmlId`, `escapeUml`, `generateUmlHeader`, `generateUmlFooter`, `renderUmlNode`, `renderUmlEdge`, `generateUmlDiagram`, `generateActivityDiagram`, `generateStateDiagram`, `generateUseCaseDiagram`
 
 ---
 
@@ -1180,8 +1034,6 @@ The codebase is organized into the following modules:
 
 ---
 
-<a id="entry-dependencies"></a>
-
 ## Entry Dependencies
 
 ### `src/index.ts` - DeepThinking MCP server entry point: tool registration and the stdio server.
@@ -1209,19 +1061,13 @@ The codebase is organized into the following modules:
 | `./session/storage/file-store.js` | `FileSessionStore` | Import |
 | `./tools/definitions.js` | `isValidTool, modeToToolMap, toolList, toolSchemas` | Import |
 | `./types/index.js` | `ThinkingMode, isFullyImplemented, AddThoughtResponse, AnalyzeResponse, MCPResponse, ProblemCharacteristics` | Import |
-| `./tools/thinking.js` | `ThinkingToolInput, *` | Import |
-| `./config/index.js` | `*` | Import |
-| `./export/file-exporter.js` | `*` | Import |
-| `./export/profiles.js` | `*` | Import |
-| `./modes/combinations/index.js` | `*` | Import |
+| `./tools/thinking.js` | `ThinkingToolInput` | Import |
 
 **Exports:**
 - Functions: `buildServer`, `main`
-- Constants: `MCP_PROTOCOL_VERSION`, `server`
+- Constants: `MCP_PROTOCOL_VERSION`, `server`, `format`
 
 ---
-
-<a id="interfaces-dependencies"></a>
 
 ## Interfaces Dependencies
 
@@ -1232,12 +1078,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../utils/logger-types.js` | `LogLevel, LogEntry` | Import (type-only) |
 
-**Exports:**
-- Interfaces: `ILogger`
-
 ---
-
-<a id="modes-dependencies"></a>
 
 ## Modes Dependencies
 
@@ -1265,7 +1106,6 @@ The codebase is organized into the following modules:
 **Exports:**
 - Classes: `MultiModeAnalyzer`
 - Interfaces: `MultiModeAnalyzerConfig`, `AnalysisProgress`
-- Types: `ProgressCallback`
 - Functions: `analyzeMultiMode`
 
 ---
@@ -1278,15 +1118,7 @@ The codebase is organized into the following modules:
 | `../../types/core.js` | `ThinkingMode` | Import (type-only) |
 
 **Exports:**
-- Interfaces:
-
-  ```text
-  WeightedMergeConfig, HierarchicalMergeConfig, DialecticalMergeConfig, ModeCombination, Insight,
-  ConflictingInsight, ConflictResolution, MergedAnalysis, MergeStatistics, MultiModeAnalysisRequest,
-  MultiModeAnalysisResponse, ModeAnalysisResult, ModeError
-  ```
-
-- Types: `MergeStrategy`, `ConfidenceBasis`, `ConflictType`
+- Interfaces: `WeightedMergeConfig`, `HierarchicalMergeConfig`, `DialecticalMergeConfig`, `ModeCombination`, `Insight`, `ConflictingInsight`, `ConflictResolution`, `MergedAnalysis`, `MergeStatistics`, `MultiModeAnalysisRequest`, `MultiModeAnalysisResponse`, `ModeAnalysisResult`, `ModeError`
 - Constants: `UNSCORED_INSIGHT_WEIGHT`, `SYNTHESIS_CONFIDENCE_NOTE`
 
 ---
@@ -1316,26 +1148,14 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `./combination-types.js` | `MergeStrategy, WeightedMergeConfig, HierarchicalMergeConfig, DialecticalMergeConfig, ModeCombination, Insight, ConflictType, ConflictingInsight, ConflictResolution, MergedAnalysis, MergeStatistics, MultiModeAnalysisRequest, MultiModeAnalysisResponse, ModeAnalysisResult, ModeError` | Re-export (type-only) |
-| `./presets.js` | `PresetId, PRESETS, getPreset, getAllPresets, getPresetsByTag, getPresetsWithMode, getPresetsByStrategy, combinePresets, isValidPresetId, getPresetMetadata, listPresetIds` | Re-export |
-| `./merger.js` | `InsightMerger, MergeResult, InsightMergerConfig` | Re-export |
-| `./conflict-resolver.js` | `ConflictResolver, ResolutionResult, ConflictResolverConfig` | Re-export |
-| `./analyzer.js` | `MultiModeAnalyzer, analyzeMultiMode, MultiModeAnalyzerConfig, ProgressCallback, AnalysisProgress` | Re-export |
+| `./modes/combinations` | `*   MultiModeAnalyzer, *   analyzeMultiMode, *   getPreset, *   InsightMerger, *   ConflictResolver, *` | Import |
+| `./presets.js` | `type PresetId, PRESETS, getPreset, getAllPresets, getPresetsByTag, getPresetsWithMode, getPresetsByStrategy, combinePresets, isValidPresetId, getPresetMetadata, listPresetIds` | Re-export |
+| `./merger.js` | `InsightMerger, type MergeResult, type InsightMergerConfig` | Re-export |
+| `./conflict-resolver.js` | `ConflictResolver, type ResolutionResult, type ConflictResolverConfig` | Re-export |
+| `./analyzer.js` | `MultiModeAnalyzer, analyzeMultiMode, type MultiModeAnalyzerConfig, type ProgressCallback, type AnalysisProgress` | Re-export |
 
 **Exports:**
-- Re-exports:
-
-  ```text
-  MergeStrategy, WeightedMergeConfig, HierarchicalMergeConfig, DialecticalMergeConfig,
-  ModeCombination, Insight, ConflictType, ConflictingInsight, ConflictResolution, MergedAnalysis,
-  MergeStatistics, MultiModeAnalysisRequest, MultiModeAnalysisResponse, ModeAnalysisResult, ModeError,
-  PresetId, PRESETS, getPreset, getAllPresets, getPresetsByTag, getPresetsWithMode,
-  getPresetsByStrategy, combinePresets, isValidPresetId, getPresetMetadata, listPresetIds,
-  InsightMerger, MergeResult, InsightMergerConfig, ConflictResolver, ResolutionResult,
-  ConflictResolverConfig, MultiModeAnalyzer, analyzeMultiMode, MultiModeAnalyzerConfig,
-  ProgressCallback, AnalysisProgress
-  ```
-
+- Re-exports: `type PresetId`, `PRESETS`, `getPreset`, `getAllPresets`, `getPresetsByTag`, `getPresetsWithMode`, `getPresetsByStrategy`, `combinePresets`, `isValidPresetId`, `getPresetMetadata`, `listPresetIds`, `InsightMerger`, `type MergeResult`, `type InsightMergerConfig`, `ConflictResolver`, `type ResolutionResult`, `type ConflictResolverConfig`, `MultiModeAnalyzer`, `analyzeMultiMode`, `type MultiModeAnalyzerConfig`, `type ProgressCallback`, `type AnalysisProgress`
 
 ---
 
@@ -1369,14 +1189,7 @@ The codebase is organized into the following modules:
 | `./combination-types.js` | `ModeCombination, MergeStrategy, WeightedMergeConfig, HierarchicalMergeConfig, DialecticalMergeConfig` | Import (type-only) |
 
 **Exports:**
-- Types: `PresetId`
-- Functions:
-
-  ```text
-  getPreset, getAllPresets, getPresetsByTag, getPresetsWithMode, getPresetsByStrategy, combinePresets,
-  isValidPresetId, getPresetMetadata, listPresetIds
-  ```
-
+- Functions: `getPreset`, `getAllPresets`, `getPresetsByTag`, `getPresetsWithMode`, `getPresetsByStrategy`, `combinePresets`, `isValidPresetId`, `getPresetMetadata`, `listPresetIds`
 - Constants: `PRESETS`
 
 ---
@@ -1501,6 +1314,22 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Classes: `BayesianHandler`
+
+---
+
+### `src/modes/handlers/causal-fields.ts` - The causal fields of a causal thought.
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../../types/core.js` | `ThinkingMode` | Import |
+| `../../types/core.js` | `CausalThought, ExtendedThoughtType` | Import (type-only) |
+| `../../types/modes/causal.js` | `CausalGraph` | Import (type-only) |
+| `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
+| `../../utils/type-guards.js` | `toExtendedThoughtType` | Import |
+
+**Exports:**
+- Functions: `readCausalGraph`, `createCausalFields`
 
 ---
 
@@ -1810,6 +1639,13 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/modes/handlers/input-warnings.ts` - Input warnings
+
+**Exports:**
+- Functions: `unrecognisedValueWarning`, `droppedValueWarning`, `ignoredMembersWarning`, `inputWarningsField`
+
+---
+
 ### `src/modes/handlers/MathematicsHandler.ts` - MathematicsHandler - Phase 10 Sprint 3 (v8.4.0)
 
 **Internal Dependencies:**
@@ -1876,14 +1712,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `ValidationResult`, `HandlerValidationError`, `ValidationWarning`, `ModeHandler`, `ModeStatus`
-- Functions:
-
-  ```text
-  validationSuccess, validationFailure, createValidationError, checkThoughtBasics, checkThoughtType,
-  resolveThoughtType, checkUncertaintyRange, createThoughtBase, createThoughtTail,
-  createValidationWarning
-  ```
-
+- Functions: `validationSuccess`, `validationFailure`, `createValidationError`, `checkThoughtBasics`, `checkThoughtType`, `resolveThoughtType`, `checkUncertaintyRange`, `createThoughtBase`, `createThoughtTail`, `createValidationWarning`
 
 ---
 
@@ -1941,6 +1770,19 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Classes: `RecursiveHandler`
+
+---
+
+### `src/modes/handlers/resolve-mode.ts` - Mode-name resolution
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../../types/core.js` | `ThinkingMode` | Import |
+| `./input-warnings.js` | `unrecognisedValueWarning` | Import |
+
+**Exports:**
+- Functions: `resolveMode`, `unknownModeWarnings`
 
 ---
 
@@ -2058,47 +1900,47 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/modes/handlers/causal-fields.ts` - The causal fields of a causal thought.
-
-**Internal Dependencies:**
-| File | Imports | Type |
-|------|---------|------|
-| `../../types/core.js` | `ThinkingMode` | Import |
-| `../../types/core.js` | `CausalThought, ExtendedThoughtType` | Import (type-only) |
-| `../../types/modes/causal.js` | `CausalGraph` | Import (type-only) |
-| `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `../../utils/type-guards.js` | `toExtendedThoughtType` | Import |
-
-**Exports:**
-- Functions: `readCausalGraph`, `createCausalFields`
-
----
-
-### `src/modes/handlers/input-warnings.ts` - Input warnings
-
-**Exports:**
-- Functions: `unrecognisedValueWarning`, `droppedValueWarning`, `ignoredMembersWarning`, `inputWarningsField`
-
----
-
-### `src/modes/handlers/resolve-mode.ts` - Mode-name resolution
-
-**Internal Dependencies:**
-| File | Imports | Type |
-|------|---------|------|
-| `../../types/core.js` | `ThinkingMode` | Import |
-| `./input-warnings.js` | `unrecognisedValueWarning` | Import |
-
-**Exports:**
-- Functions: `resolveMode`, `unknownModeWarnings`
-
----
-
 ### `src/modes/index.ts` - Mode Handlers Index - v9.1.0
 
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
+| `./handlers/SequentialHandler.js` | `SequentialHandler` | Import |
+| `./handlers/ShannonHandler.js` | `ShannonHandler` | Import |
+| `./handlers/MathematicsHandler.js` | `MathematicsHandler` | Import |
+| `./handlers/PhysicsHandler.js` | `PhysicsHandler` | Import |
+| `./handlers/HybridHandler.js` | `HybridHandler` | Import |
+| `./handlers/InductiveHandler.js` | `InductiveHandler` | Import |
+| `./handlers/DeductiveHandler.js` | `DeductiveHandler` | Import |
+| `./handlers/AbductiveHandler.js` | `AbductiveHandler` | Import |
+| `./handlers/CausalHandler.js` | `CausalHandler` | Import |
+| `./handlers/BayesianHandler.js` | `BayesianHandler` | Import |
+| `./handlers/CounterfactualHandler.js` | `CounterfactualHandler` | Import |
+| `./handlers/TemporalHandler.js` | `TemporalHandler` | Import |
+| `./handlers/HistoricalHandler.js` | `HistoricalHandler` | Import |
+| `./handlers/GameTheoryHandler.js` | `GameTheoryHandler` | Import |
+| `./handlers/EvidentialHandler.js` | `EvidentialHandler` | Import |
+| `./handlers/AnalogicalHandler.js` | `AnalogicalHandler` | Import |
+| `./handlers/FirstPrinciplesHandler.js` | `FirstPrinciplesHandler` | Import |
+| `./handlers/SystemsThinkingHandler.js` | `SystemsThinkingHandler` | Import |
+| `./handlers/ScientificMethodHandler.js` | `ScientificMethodHandler` | Import |
+| `./handlers/FormalLogicHandler.js` | `FormalLogicHandler` | Import |
+| `./handlers/SynthesisHandler.js` | `SynthesisHandler` | Import |
+| `./handlers/ArgumentationHandler.js` | `ArgumentationHandler` | Import |
+| `./handlers/CritiqueHandler.js` | `CritiqueHandler` | Import |
+| `./handlers/AnalysisHandler.js` | `AnalysisHandler` | Import |
+| `./handlers/EngineeringHandler.js` | `EngineeringHandler` | Import |
+| `./handlers/ComputabilityHandler.js` | `ComputabilityHandler` | Import |
+| `./handlers/CryptanalyticHandler.js` | `CryptanalyticHandler` | Import |
+| `./handlers/AlgorithmicHandler.js` | `AlgorithmicHandler` | Import |
+| `./handlers/MetaReasoningHandler.js` | `MetaReasoningHandler` | Import |
+| `./handlers/RecursiveHandler.js` | `RecursiveHandler` | Import |
+| `./handlers/ModalHandler.js` | `ModalHandler` | Import |
+| `./handlers/StochasticHandler.js` | `StochasticHandler` | Import |
+| `./handlers/ConstraintHandler.js` | `ConstraintHandler` | Import |
+| `./handlers/OptimizationHandler.js` | `OptimizationHandler` | Import |
+| `./handlers/CustomHandler.js` | `CustomHandler` | Import |
+| `./registry.js` | `getRegistry` | Import |
 | `./handlers/ModeHandler.js` | `ModeHandler, ValidationResult, HandlerValidationError, ValidationWarning, ModeStatus, validationSuccess, validationFailure, createValidationError, createValidationWarning` | Re-export |
 | `./handlers/GenericModeHandler.js` | `GenericModeHandler` | Re-export |
 | `./handlers/SequentialHandler.js` | `SequentialHandler` | Re-export |
@@ -2137,61 +1979,10 @@ The codebase is organized into the following modules:
 | `./handlers/OptimizationHandler.js` | `OptimizationHandler` | Re-export |
 | `./handlers/CustomHandler.js` | `CustomHandler` | Re-export |
 | `./registry.js` | `ModeHandlerRegistry, RegistryStats, getRegistry, registerHandler, createThought` | Re-export |
-| `./handlers/SequentialHandler.js` | `SequentialHandler` | Import |
-| `./handlers/ShannonHandler.js` | `ShannonHandler` | Import |
-| `./handlers/MathematicsHandler.js` | `MathematicsHandler` | Import |
-| `./handlers/PhysicsHandler.js` | `PhysicsHandler` | Import |
-| `./handlers/HybridHandler.js` | `HybridHandler` | Import |
-| `./handlers/InductiveHandler.js` | `InductiveHandler` | Import |
-| `./handlers/DeductiveHandler.js` | `DeductiveHandler` | Import |
-| `./handlers/AbductiveHandler.js` | `AbductiveHandler` | Import |
-| `./handlers/CausalHandler.js` | `CausalHandler` | Import |
-| `./handlers/BayesianHandler.js` | `BayesianHandler` | Import |
-| `./handlers/CounterfactualHandler.js` | `CounterfactualHandler` | Import |
-| `./handlers/TemporalHandler.js` | `TemporalHandler` | Import |
-| `./handlers/HistoricalHandler.js` | `HistoricalHandler` | Import |
-| `./handlers/GameTheoryHandler.js` | `GameTheoryHandler` | Import |
-| `./handlers/EvidentialHandler.js` | `EvidentialHandler` | Import |
-| `./handlers/AnalogicalHandler.js` | `AnalogicalHandler` | Import |
-| `./handlers/FirstPrinciplesHandler.js` | `FirstPrinciplesHandler` | Import |
-| `./handlers/SystemsThinkingHandler.js` | `SystemsThinkingHandler` | Import |
-| `./handlers/ScientificMethodHandler.js` | `ScientificMethodHandler` | Import |
-| `./handlers/FormalLogicHandler.js` | `FormalLogicHandler` | Import |
-| `./handlers/SynthesisHandler.js` | `SynthesisHandler` | Import |
-| `./handlers/ArgumentationHandler.js` | `ArgumentationHandler` | Import |
-| `./handlers/CritiqueHandler.js` | `CritiqueHandler` | Import |
-| `./handlers/AnalysisHandler.js` | `AnalysisHandler` | Import |
-| `./handlers/EngineeringHandler.js` | `EngineeringHandler` | Import |
-| `./handlers/ComputabilityHandler.js` | `ComputabilityHandler` | Import |
-| `./handlers/CryptanalyticHandler.js` | `CryptanalyticHandler` | Import |
-| `./handlers/AlgorithmicHandler.js` | `AlgorithmicHandler` | Import |
-| `./handlers/MetaReasoningHandler.js` | `MetaReasoningHandler` | Import |
-| `./handlers/RecursiveHandler.js` | `RecursiveHandler` | Import |
-| `./handlers/ModalHandler.js` | `ModalHandler` | Import |
-| `./handlers/StochasticHandler.js` | `StochasticHandler` | Import |
-| `./handlers/ConstraintHandler.js` | `ConstraintHandler` | Import |
-| `./handlers/OptimizationHandler.js` | `OptimizationHandler` | Import |
-| `./handlers/CustomHandler.js` | `CustomHandler` | Import |
-| `./registry.js` | `getRegistry` | Import |
 
 **Exports:**
 - Functions: `registerAllHandlers`
-- Re-exports:
-
-  ```text
-  ModeHandler, ValidationResult, HandlerValidationError, ValidationWarning, ModeStatus,
-  validationSuccess, validationFailure, createValidationError, createValidationWarning,
-  GenericModeHandler, SequentialHandler, ShannonHandler, MathematicsHandler, PhysicsHandler,
-  HybridHandler, InductiveHandler, DeductiveHandler, AbductiveHandler, CausalHandler, BayesianHandler,
-  CounterfactualHandler, TemporalHandler, HistoricalHandler, GameTheoryHandler, EvidentialHandler,
-  AnalogicalHandler, FirstPrinciplesHandler, SystemsThinkingHandler, ScientificMethodHandler,
-  FormalLogicHandler, SynthesisHandler, ArgumentationHandler, CritiqueHandler, AnalysisHandler,
-  EngineeringHandler, ComputabilityHandler, CryptanalyticHandler, AlgorithmicHandler,
-  MetaReasoningHandler, RecursiveHandler, ModalHandler, StochasticHandler, ConstraintHandler,
-  OptimizationHandler, CustomHandler, ModeHandlerRegistry, RegistryStats, getRegistry,
-  registerHandler, createThought
-  ```
-
+- Re-exports: `ModeHandler`, `ValidationResult`, `HandlerValidationError`, `ValidationWarning`, `ModeStatus`, `validationSuccess`, `validationFailure`, `createValidationError`, `createValidationWarning`, `GenericModeHandler`, `SequentialHandler`, `ShannonHandler`, `MathematicsHandler`, `PhysicsHandler`, `HybridHandler`, `InductiveHandler`, `DeductiveHandler`, `AbductiveHandler`, `CausalHandler`, `BayesianHandler`, `CounterfactualHandler`, `TemporalHandler`, `HistoricalHandler`, `GameTheoryHandler`, `EvidentialHandler`, `AnalogicalHandler`, `FirstPrinciplesHandler`, `SystemsThinkingHandler`, `ScientificMethodHandler`, `FormalLogicHandler`, `SynthesisHandler`, `ArgumentationHandler`, `CritiqueHandler`, `AnalysisHandler`, `EngineeringHandler`, `ComputabilityHandler`, `CryptanalyticHandler`, `AlgorithmicHandler`, `MetaReasoningHandler`, `RecursiveHandler`, `ModalHandler`, `StochasticHandler`, `ConstraintHandler`, `OptimizationHandler`, `CustomHandler`, `ModeHandlerRegistry`, `RegistryStats`, `getRegistry`, `registerHandler`, `createThought`
 
 ---
 
@@ -2222,15 +2013,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `CredibleInterval`, `PosteriorSummary`, `HistogramBin`
-- Functions:
-
-  ```text
-  mean, variance, stdDev, median, percentile, percentiles, skewness, kurtosis, mode, covariance,
-  correlation, correlationMatrix, covarianceMatrix, equalTailedInterval, hpdInterval,
-  computeSampleStatistics, mcse, estimateESS, summarizePosterior, summarizeAllPosteriors,
-  probExceedsThreshold, probInRange, probAExceedsB, histogram, kde
-  ```
-
+- Functions: `mean`, `variance`, `stdDev`, `median`, `percentile`, `percentiles`, `skewness`, `kurtosis`, `mode`, `covariance`, `correlation`, `correlationMatrix`, `covarianceMatrix`, `equalTailedInterval`, `hpdInterval`, `computeSampleStatistics`, `mcse`, `estimateESS`, `summarizePosterior`, `summarizeAllPosteriors`, `probExceedsThreshold`, `probInRange`, `probAExceedsB`, `histogram`, `kde`
 
 ---
 
@@ -2271,20 +2054,7 @@ The codebase is organized into the following modules:
 
 ### `src/modes/stochastic/types.ts` - Monte Carlo Extension Types for Stochastic Reasoning
 
-**Exports:**
-- Interfaces:
-
-  ```text
-  StochasticVariable, Dependency, Constraint, StochasticModel, MonteCarloConfig, SimulationProgress,
-  SampleStatistics, ConvergenceDiagnostics, MonteCarloResult, RNGState, SeededRNGInterface,
-  SamplerConfig, SamplingResult
-  ```
-
-- Types: `Distribution`, `Domain`
-
 ---
-
-<a id="proof-dependencies"></a>
 
 ## Proof Dependencies
 
@@ -2348,17 +2118,6 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `./decomposer.js` | `ProofStep` | Import (type-only) |
-
-**Exports:**
-- Interfaces:
-
-  ```text
-  ProofBranch, BranchAnalysisResult, HierarchicalProof, ProofTree, ProofTemplate,
-  ProofTemplateSection, StrategyRecommendation, TheoremFeatures, VerificationError,
-  VerificationWarning, VerificationCoverage, VerificationResult, StepJustification
-  ```
-
-- Types: `HierarchicalProofType`, `ProofStrategyType`, `VerificationSeverity`, `VerificationErrorType`, `JustificationType`
 
 ---
 
@@ -2431,14 +2190,7 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `ExtendedProofDeps`
 - Functions: `analyzeProofExtended`
-- Constants:
-
-  ```text
-  MAX_EXTENDED_PROOF_STEPS, MAX_EXTENDED_ASSUMPTIONS, MAX_EXTENDED_CONCLUSIONS,
-  MAX_VERIFICATION_ITEMS, MAX_PROOF_BRANCHES, MAX_SUB_PROOFS, MAX_STRATEGY_RECOMMENDATIONS,
-  MAX_FALLACY_HITS, MAX_EXTENDED_NOTES, MAX_FALLACY_STATEMENT_CHARS, MAX_FALLACY_EXCERPT_CHARS
-  ```
-
+- Constants: `MAX_EXTENDED_PROOF_STEPS`, `MAX_EXTENDED_ASSUMPTIONS`, `MAX_EXTENDED_CONCLUSIONS`, `MAX_VERIFICATION_ITEMS`, `MAX_PROOF_BRANCHES`, `MAX_SUB_PROOFS`, `MAX_STRATEGY_RECOMMENDATIONS`, `MAX_FALLACY_HITS`, `MAX_EXTENDED_NOTES`, `MAX_FALLACY_STATEMENT_CHARS`, `MAX_FALLACY_EXCERPT_CHARS`
 
 ---
 
@@ -2493,42 +2245,22 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `./advisory.js` | `analyzeProofAdvisory, ProofAnalysisDeps` | Re-export |
-| `./extended-advisory.js` | `analyzeProofExtended, ExtendedProofDeps, MAX_EXTENDED_PROOF_STEPS` | Re-export |
+| `./advisory.js` | `analyzeProofAdvisory, type ProofAnalysisDeps` | Re-export |
+| `./extended-advisory.js` | `analyzeProofExtended, type ExtendedProofDeps, MAX_EXTENDED_PROOF_STEPS` | Re-export |
 | `./dependency-graph.js` | `DependencyGraphBuilder` | Re-export |
-| `./decomposer.js` | `ProofDecomposer, ProofStep` | Re-export |
-| `./gap-analyzer.js` | `GapAnalyzer, GapAnalyzerConfig` | Re-export |
+| `./decomposer.js` | `ProofDecomposer, type ProofStep` | Re-export |
+| `./gap-analyzer.js` | `GapAnalyzer, type GapAnalyzerConfig` | Re-export |
 | `./assumption-tracker.js` | `AssumptionTracker` | Re-export |
-| `./inconsistency-detector.js` | `InconsistencyDetector, InconsistencyDetectorConfig` | Re-export |
-| `./circular-detector.js` | `CircularReasoningDetector, CircularReasoningResult` | Re-export |
-| `./patterns/warnings.js` | `WarningPattern, WarningCategory, ALL_WARNING_PATTERNS, getPatternsByCategory, getPatternsBySeverity, checkStatement, checkProof` | Re-export |
-| `./branch-types.js` | `ProofBranch, BranchAnalysisResult, HierarchicalProof, HierarchicalProofType, ProofTree, ProofStrategyType, ProofTemplate, ProofTemplateSection, StrategyRecommendation, TheoremFeatures, VerificationSeverity, VerificationErrorType, VerificationError, VerificationWarning, VerificationCoverage, VerificationResult, JustificationType, StepJustification` | Re-export (type-only) |
-| `./branch-analyzer.js` | `BranchAnalyzer, BranchAnalyzerOptions` | Re-export |
-| `./strategy-recommender.js` | `StrategyRecommender, StrategyRecommenderConfig` | Re-export |
-| `./verifier.js` | `ProofVerifier, ProofVerifierConfig` | Re-export |
-| `./hierarchical-proof.js` | `HierarchicalProofManager, HierarchicalProofOptions, ProofElementInput` | Re-export |
-| `../types/modes/mathematics.js` | `AtomicStatement, DependencyEdge, DependencyGraph, InferenceRule, ProofDecomposition, ProofGap, ImplicitAssumption, AssumptionChain, InconsistencyType, Inconsistency, CircularPath, ConsistencyReport, GapAnalysis, AssumptionAnalysis` | Re-export (type-only) |
+| `./inconsistency-detector.js` | `InconsistencyDetector, type InconsistencyDetectorConfig` | Re-export |
+| `./circular-detector.js` | `CircularReasoningDetector, type CircularReasoningResult` | Re-export |
+| `./patterns/warnings.js` | `type WarningPattern, type WarningCategory, ALL_WARNING_PATTERNS, getPatternsByCategory, getPatternsBySeverity, checkStatement, checkProof` | Re-export |
+| `./branch-analyzer.js` | `BranchAnalyzer, type BranchAnalyzerOptions` | Re-export |
+| `./strategy-recommender.js` | `StrategyRecommender, type StrategyRecommenderConfig` | Re-export |
+| `./verifier.js` | `ProofVerifier, type ProofVerifierConfig` | Re-export |
+| `./hierarchical-proof.js` | `HierarchicalProofManager, type HierarchicalProofOptions, type ProofElementInput` | Re-export |
 
 **Exports:**
-- Re-exports:
-
-  ```text
-  analyzeProofAdvisory, ProofAnalysisDeps, analyzeProofExtended, ExtendedProofDeps,
-  MAX_EXTENDED_PROOF_STEPS, DependencyGraphBuilder, ProofDecomposer, ProofStep, GapAnalyzer,
-  GapAnalyzerConfig, AssumptionTracker, InconsistencyDetector, InconsistencyDetectorConfig,
-  CircularReasoningDetector, CircularReasoningResult, WarningPattern, WarningCategory,
-  ALL_WARNING_PATTERNS, getPatternsByCategory, getPatternsBySeverity, checkStatement, checkProof,
-  ProofBranch, BranchAnalysisResult, HierarchicalProof, HierarchicalProofType, ProofTree,
-  ProofStrategyType, ProofTemplate, ProofTemplateSection, StrategyRecommendation, TheoremFeatures,
-  VerificationSeverity, VerificationErrorType, VerificationError, VerificationWarning,
-  VerificationCoverage, VerificationResult, JustificationType, StepJustification, BranchAnalyzer,
-  BranchAnalyzerOptions, StrategyRecommender, StrategyRecommenderConfig, ProofVerifier,
-  ProofVerifierConfig, HierarchicalProofManager, HierarchicalProofOptions, ProofElementInput,
-  AtomicStatement, DependencyEdge, DependencyGraph, InferenceRule, ProofDecomposition, ProofGap,
-  ImplicitAssumption, AssumptionChain, InconsistencyType, Inconsistency, CircularPath,
-  ConsistencyReport, GapAnalysis, AssumptionAnalysis
-  ```
-
+- Re-exports: `analyzeProofAdvisory`, `type ProofAnalysisDeps`, `analyzeProofExtended`, `type ExtendedProofDeps`, `MAX_EXTENDED_PROOF_STEPS`, `DependencyGraphBuilder`, `ProofDecomposer`, `type ProofStep`, `GapAnalyzer`, `type GapAnalyzerConfig`, `AssumptionTracker`, `InconsistencyDetector`, `type InconsistencyDetectorConfig`, `CircularReasoningDetector`, `type CircularReasoningResult`, `type WarningPattern`, `type WarningCategory`, `ALL_WARNING_PATTERNS`, `getPatternsByCategory`, `getPatternsBySeverity`, `checkStatement`, `checkProof`, `BranchAnalyzer`, `type BranchAnalyzerOptions`, `StrategyRecommender`, `type StrategyRecommenderConfig`, `ProofVerifier`, `type ProofVerifierConfig`, `HierarchicalProofManager`, `type HierarchicalProofOptions`, `type ProofElementInput`
 
 ---
 
@@ -2536,17 +2268,8 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `WarningPattern`
-- Types: `WarningCategory`
 - Functions: `getPatternsByCategory`, `getPatternsBySeverity`, `checkStatement`, `checkProof`
-- Constants:
-
-  ```text
-  DIVISION_BY_HIDDEN_ZERO, ASSUMING_CONCLUSION, AFFIRMING_CONSEQUENT, DENYING_ANTECEDENT,
-  HASTY_GENERALIZATION, AMBIGUOUS_MIDDLE, ILLEGAL_CANCELLATION, INFINITY_ARITHMETIC,
-  NECESSARY_SUFFICIENT_CONFUSION, EXISTENTIAL_INSTANTIATION_ERROR, SQRT_SIGN_ERROR,
-  LIMIT_EXCHANGE_ERROR, ALL_WARNING_PATTERNS
-  ```
-
+- Constants: `DIVISION_BY_HIDDEN_ZERO`, `ASSUMING_CONCLUSION`, `AFFIRMING_CONSEQUENT`, `DENYING_ANTECEDENT`, `HASTY_GENERALIZATION`, `AMBIGUOUS_MIDDLE`, `ILLEGAL_CANCELLATION`, `INFINITY_ARITHMETIC`, `NECESSARY_SUFFICIENT_CONFUSION`, `EXISTENTIAL_INSTANTIATION_ERROR`, `SQRT_SIGN_ERROR`, `LIMIT_EXCHANGE_ERROR`, `ALL_WARNING_PATTERNS`
 
 ---
 
@@ -2585,8 +2308,6 @@ The codebase is organized into the following modules:
 
 ---
 
-<a id="services-dependencies"></a>
-
 ## Services Dependencies
 
 ### `src/services/ExportService.ts` - Export Service (v9.1.0)
@@ -2594,7 +2315,8 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../types/index.js` | `ThinkingSession, ThinkingMode, Thought, CausalThought, TemporalThought, GameTheoryThought, BayesianThought, FirstPrinciplesThought, isMetaReasoningThought, isCausalThought, isBayesianThought, isTemporalThought, isGameTheoryThought, isFirstPrinciplesThought, isSystemsThinkingThought, isSynthesisThought, isArgumentationThought, isAnalysisThought, isAlgorithmicThought, isScientificMethodThought, isHistoricalThought, isComputabilityThought, HybridThought, SequentialThought, ShannonThought, AbductiveThought, CounterfactualThought, AnalogicalThought, EvidentialThought, SystemsThinkingThought, ScientificMethodThought, OptimizationThought, FormalLogicThought` | Import |
+| `../types/index.js` | `ThinkingSession, ThinkingMode, Thought, CausalThought, TemporalThought, GameTheoryThought, BayesianThought, FirstPrinciplesThought, isMetaReasoningThought, isCausalThought, isBayesianThought, isTemporalThought, isGameTheoryThought, isFirstPrinciplesThought, isSystemsThinkingThought, isSynthesisThought, isArgumentationThought, isAnalysisThought, isAlgorithmicThought, isScientificMethodThought, isHistoricalThought, isComputabilityThought, HybridThought, // Sprint 1: Visual export integration types
+  SequentialThought, ShannonThought, AbductiveThought, CounterfactualThought, AnalogicalThought, EvidentialThought, SystemsThinkingThought, ScientificMethodThought, OptimizationThought, FormalLogicThought` | Import |
 | `../types/modes/mathematics.js` | `MathematicsThought` | Import (type-only) |
 | `../types/modes/physics.js` | `PhysicsThought` | Import (type-only) |
 | `../types/modes/metareasoning.js` | `MetaReasoningThought` | Import (type-only) |
@@ -2641,23 +2363,7 @@ The codebase is organized into the following modules:
 
 ---
 
-<a id="session-dependencies"></a>
-
 ## Session Dependencies
-
-### `src/session/SessionMetricsCalculator.ts` - Session Metrics Calculator (v3.4.5)
-
-**Internal Dependencies:**
-| File | Imports | Type |
-|------|---------|------|
-| `../types/index.js` | `ThinkingSession, SessionMetrics, Thought` | Import |
-| `../types/core.js` | `isTemporalThought, isGameTheoryThought, isEvidentialThought` | Import |
-| `../validation/cache.js` | `validationCache` | Import |
-
-**Exports:**
-- Classes: `SessionMetricsCalculator`
-
----
 
 ### `src/session/manager.ts` - Session Manager for DeepThinking MCP (v9.0.0)
 
@@ -2683,9 +2389,25 @@ The codebase is organized into the following modules:
 | `../cache/types.js` | `CacheStats` | Import (type-only) |
 | `./SessionMetricsCalculator.js` | `SessionMetricsCalculator` | Import |
 | `../config/index.js` | `getConfig` | Import |
+| `./utils/logger.js` | `createLogger, LogLevel` | Import |
+| `./storage/file-store.js` | `FileSessionStore` | Import |
 
 **Exports:**
 - Classes: `SessionManager`
+
+---
+
+### `src/session/SessionMetricsCalculator.ts` - Session Metrics Calculator (v3.4.5)
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../types/index.js` | `ThinkingSession, SessionMetrics, Thought` | Import |
+| `../types/core.js` | `isTemporalThought, isGameTheoryThought, isEvidentialThought` | Import |
+| `../validation/cache.js` | `validationCache` | Import |
+
+**Exports:**
+- Classes: `SessionMetricsCalculator`
 
 ---
 
@@ -2695,7 +2417,7 @@ The codebase is organized into the following modules:
 | Module | Import |
 |--------|--------|
 | `fs` | `promises` |
-| `path` | `*` |
+| `path` | `* as path` |
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -2725,8 +2447,6 @@ The codebase is organized into the following modules:
 
 ---
 
-<a id="taxonomy-dependencies"></a>
-
 ## Taxonomy Dependencies
 
 ### `src/taxonomy/advisory.ts` - Advisory reasoning-type wrapper
@@ -2741,7 +2461,6 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `SuggestedReasoningType`, `ProblemClassification`, `TaxonomyAdviceAvailable`, `TaxonomyAdviceUnavailable`, `TaxonomyAdviceInput`, `TaxonomyAdviceDeps`
-- Types: `TaxonomyAdvice`
 - Functions: `toTaxonomyCharacteristics`, `suggestReasoningTypesAdvisory`, `renderReasoningTypeAdvice`
 - Constants: `MAX_TAXONOMY_SUGGESTIONS`, `MAX_TAXONOMY_RATIONALE`, `MAX_TAXONOMY_WARNINGS`, `MAX_TAXONOMY_KEYWORDS`
 
@@ -2783,7 +2502,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../types/index.js` | `ThinkingSession` | Import (type-only) |
 | `../types/core.js` | `ThinkingMode, Thought` | Import |
-| `./reasoning-types.js` | `ReasoningCategory` | Import (type-only) |
+| `./reasoning-types.js` | `ReasoningCategory` | Import |
 
 **Exports:**
 - Classes: `MultiModalAnalyzer`
@@ -2808,7 +2527,6 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `ReasoningType`
-- Types: `ReasoningCategory`
 - Functions: `getReasoningType`, `getReasoningTypesByCategory`, `searchReasoningTypes`, `getRelatedTypes`, `getTaxonomyStats`
 - Constants: `REASONING_TAXONOMY`
 
@@ -2826,11 +2544,8 @@ The codebase is organized into the following modules:
 **Exports:**
 - Classes: `SuggestionEngine`
 - Interfaces: `QualityMetrics`, `EnhancedMetadata`, `ProblemCharacteristics`, `ReasoningSuggestion`, `SessionAnalysis`
-- Types: `CognitiveLoad`, `DualProcessType`
 
 ---
-
-<a id="tools-dependencies"></a>
 
 ## Tools Dependencies
 
@@ -2868,16 +2583,7 @@ The codebase is organized into the following modules:
 | `../export/profiles.js` | `EXPORT_PROFILES, listExportProfileIds` | Import |
 
 **Exports:**
-- Constants:
-
-  ```text
-  deepthinking_core_schema, deepthinking_standard_schema, deepthinking_mathematics_schema,
-  deepthinking_temporal_schema, deepthinking_probabilistic_schema, deepthinking_causal_schema,
-  deepthinking_strategic_schema, deepthinking_analytical_schema, deepthinking_scientific_schema,
-  deepthinking_engineering_schema, deepthinking_academic_schema, deepthinking_session_schema,
-  deepthinking_analyze_schema, jsonSchemas
-  ```
-
+- Constants: `deepthinking_core_schema`, `deepthinking_standard_schema`, `deepthinking_mathematics_schema`, `deepthinking_temporal_schema`, `deepthinking_probabilistic_schema`, `deepthinking_causal_schema`, `deepthinking_strategic_schema`, `deepthinking_analytical_schema`, `deepthinking_scientific_schema`, `deepthinking_engineering_schema`, `deepthinking_academic_schema`, `deepthinking_session_schema`, `deepthinking_analyze_schema`, `jsonSchemas`
 
 ---
 
@@ -2906,7 +2612,6 @@ The codebase is organized into the following modules:
 | `../../utils/sanitization.js` | `MAX_LENGTHS` | Import |
 
 **Exports:**
-- Types: `AnalyzeInput`, `AnalyzeOutput`
 - Constants: `analyzeInputSchema`, `analyzeOutputSchema`, `analyzeToolDefinition`
 
 ---
@@ -2924,7 +2629,6 @@ The codebase is organized into the following modules:
 | `./shared.js` | `ConfidenceSchema, PositiveIntSchema, SessionActionEnum, ExportFormatEnum, ExportProfileEnum, LevelEnum, IdSchema, SessionIdSchema, TextSchema, ThoughtTextSchema, IdArraySchema` | Import |
 
 **Exports:**
-- Types: `BaseThoughtInput`, `SessionActionInput`
 - Constants: `BaseThoughtSchema`, `SessionActionSchema`
 
 ---
@@ -2934,26 +2638,18 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `./base.js` | `BaseThoughtSchema, SessionActionSchema, BaseThoughtInput, SessionActionInput` | Re-export |
-| `./modes/core.js` | `CoreSchema, CoreInput` | Re-export |
-| `./modes/mathematics.js` | `MathSchema, MathInput` | Re-export |
-| `./modes/temporal.js` | `TemporalSchema, TemporalInput` | Re-export |
-| `./modes/probabilistic.js` | `ProbabilisticSchema, ProbabilisticInput` | Re-export |
-| `./modes/causal.js` | `CausalSchema, CausalInput` | Re-export |
-| `./modes/strategic.js` | `StrategicSchema, StrategicInput` | Re-export |
-| `./modes/analytical.js` | `AnalyticalSchema, AnalyticalInput` | Re-export |
-| `./modes/scientific.js` | `ScientificSchema, ScientificInput` | Re-export |
+| `./base.js` | `BaseThoughtSchema, SessionActionSchema, type BaseThoughtInput, type SessionActionInput` | Re-export |
+| `./modes/core.js` | `CoreSchema, type CoreInput` | Re-export |
+| `./modes/mathematics.js` | `MathSchema, type MathInput` | Re-export |
+| `./modes/temporal.js` | `TemporalSchema, type TemporalInput` | Re-export |
+| `./modes/probabilistic.js` | `ProbabilisticSchema, type ProbabilisticInput` | Re-export |
+| `./modes/causal.js` | `CausalSchema, type CausalInput` | Re-export |
+| `./modes/strategic.js` | `StrategicSchema, type StrategicInput` | Re-export |
+| `./modes/analytical.js` | `AnalyticalSchema, type AnalyticalInput` | Re-export |
+| `./modes/scientific.js` | `ScientificSchema, type ScientificInput` | Re-export |
 
 **Exports:**
-- Re-exports:
-
-  ```text
-  BaseThoughtSchema, SessionActionSchema, BaseThoughtInput, SessionActionInput, CoreSchema, CoreInput,
-  MathSchema, MathInput, TemporalSchema, TemporalInput, ProbabilisticSchema, ProbabilisticInput,
-  CausalSchema, CausalInput, StrategicSchema, StrategicInput, AnalyticalSchema, AnalyticalInput,
-  ScientificSchema, ScientificInput
-  ```
-
+- Re-exports: `BaseThoughtSchema`, `SessionActionSchema`, `type BaseThoughtInput`, `type SessionActionInput`, `CoreSchema`, `type CoreInput`, `MathSchema`, `type MathInput`, `TemporalSchema`, `type TemporalInput`, `ProbabilisticSchema`, `type ProbabilisticInput`, `CausalSchema`, `type CausalInput`, `StrategicSchema`, `type StrategicInput`, `AnalyticalSchema`, `type AnalyticalInput`, `ScientificSchema`, `type ScientificInput`
 
 ---
 
@@ -2972,7 +2668,6 @@ The codebase is organized into the following modules:
 | `../../../utils/sanitization.js` | `MAX_LENGTHS` | Import |
 
 **Exports:**
-- Types: `AcademicInput`
 - Constants: `AcademicModeEnum`, `AcademicSchema`
 
 ---
@@ -2992,7 +2687,6 @@ The codebase is organized into the following modules:
 | `../../../utils/sanitization.js` | `MAX_LENGTHS` | Import |
 
 **Exports:**
-- Types: `AnalyticalInput`
 - Constants: `AnalyticalSchema`
 
 ---
@@ -3012,7 +2706,6 @@ The codebase is organized into the following modules:
 | `../../../utils/sanitization.js` | `MAX_LENGTHS` | Import |
 
 **Exports:**
-- Types: `CausalInput`
 - Constants: `CausalSchema`
 
 ---
@@ -3033,7 +2726,6 @@ The codebase is organized into the following modules:
 | `../../../utils/sanitization.js` | `MAX_LENGTHS` | Import |
 
 **Exports:**
-- Types: `StandardInput`, `CoreModeInput`, `CoreInput`
 - Constants: `StandardSchema`, `CoreModeSchema`, `CoreSchema`
 
 ---
@@ -3053,7 +2745,6 @@ The codebase is organized into the following modules:
 | `../../../utils/sanitization.js` | `MAX_LENGTHS` | Import |
 
 **Exports:**
-- Types: `EngineeringInput`
 - Constants: `EngineeringSchema`
 
 ---
@@ -3063,27 +2754,19 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `./core.js` | `CoreSchema, CoreInput` | Re-export |
-| `./mathematics.js` | `MathSchema, MathInput` | Re-export |
-| `./temporal.js` | `TemporalSchema, TemporalInput` | Re-export |
-| `./probabilistic.js` | `ProbabilisticSchema, ProbabilisticInput` | Re-export |
-| `./causal.js` | `CausalSchema, CausalInput` | Re-export |
-| `./strategic.js` | `StrategicSchema, StrategicInput` | Re-export |
-| `./analytical.js` | `AnalyticalSchema, AnalyticalInput` | Re-export |
-| `./scientific.js` | `ScientificSchema, ScientificInput` | Re-export |
-| `./engineering.js` | `EngineeringSchema, EngineeringInput` | Re-export |
-| `./academic.js` | `AcademicSchema, AcademicInput` | Re-export |
+| `./core.js` | `CoreSchema, type CoreInput` | Re-export |
+| `./mathematics.js` | `MathSchema, type MathInput` | Re-export |
+| `./temporal.js` | `TemporalSchema, type TemporalInput` | Re-export |
+| `./probabilistic.js` | `ProbabilisticSchema, type ProbabilisticInput` | Re-export |
+| `./causal.js` | `CausalSchema, type CausalInput` | Re-export |
+| `./strategic.js` | `StrategicSchema, type StrategicInput` | Re-export |
+| `./analytical.js` | `AnalyticalSchema, type AnalyticalInput` | Re-export |
+| `./scientific.js` | `ScientificSchema, type ScientificInput` | Re-export |
+| `./engineering.js` | `EngineeringSchema, type EngineeringInput` | Re-export |
+| `./academic.js` | `AcademicSchema, type AcademicInput` | Re-export |
 
 **Exports:**
-- Re-exports:
-
-  ```text
-  CoreSchema, CoreInput, MathSchema, MathInput, TemporalSchema, TemporalInput, ProbabilisticSchema,
-  ProbabilisticInput, CausalSchema, CausalInput, StrategicSchema, StrategicInput, AnalyticalSchema,
-  AnalyticalInput, ScientificSchema, ScientificInput, EngineeringSchema, EngineeringInput,
-  AcademicSchema, AcademicInput
-  ```
-
+- Re-exports: `CoreSchema`, `type CoreInput`, `MathSchema`, `type MathInput`, `TemporalSchema`, `type TemporalInput`, `ProbabilisticSchema`, `type ProbabilisticInput`, `CausalSchema`, `type CausalInput`, `StrategicSchema`, `type StrategicInput`, `AnalyticalSchema`, `type AnalyticalInput`, `ScientificSchema`, `type ScientificInput`, `EngineeringSchema`, `type EngineeringInput`, `AcademicSchema`, `type AcademicInput`
 
 ---
 
@@ -3102,7 +2785,6 @@ The codebase is organized into the following modules:
 | `../../../utils/sanitization.js` | `MAX_LENGTHS` | Import |
 
 **Exports:**
-- Types: `MathInput`
 - Constants: `MathematicalModelSchema`, `TensorPropertiesSchema`, `PhysicalInterpretationSchema`, `MathSchema`
 
 ---
@@ -3122,7 +2804,6 @@ The codebase is organized into the following modules:
 | `../../../utils/sanitization.js` | `MAX_LENGTHS` | Import |
 
 **Exports:**
-- Types: `ProbabilisticInput`
 - Constants: `ProbabilisticSchema`
 
 ---
@@ -3142,7 +2823,6 @@ The codebase is organized into the following modules:
 | `../../../utils/sanitization.js` | `MAX_LENGTHS` | Import |
 
 **Exports:**
-- Types: `ScientificInput`
 - Constants: `ScientificSchema`
 
 ---
@@ -3162,7 +2842,6 @@ The codebase is organized into the following modules:
 | `../../../utils/sanitization.js` | `MAX_LENGTHS` | Import |
 
 **Exports:**
-- Types: `StrategicInput`
 - Constants: `StrategicSchema`
 
 ---
@@ -3182,7 +2861,6 @@ The codebase is organized into the following modules:
 | `../../../utils/sanitization.js` | `MAX_LENGTHS` | Import |
 
 **Exports:**
-- Types: `TemporalInput`, `HistoricalInput`
 - Constants: `TemporalSchema`
 
 ---
@@ -3200,24 +2878,8 @@ The codebase is organized into the following modules:
 | `../../utils/sanitization.js` | `MAX_LENGTHS` | Import |
 
 **Exports:**
-- Types:
-
-  ```text
-  Confidence, Level, Impact, ExportFormat, SessionAction, ProofType, TimeUnit, TemporalConstraint,
-  TemporalRelation, EventType, Transformation, ShannonStage
-  ```
-
 - Functions: `boundedArray`, `boundedRecord`
-- Constants:
-
-  ```text
-  ConfidenceSchema, PositiveIntSchema, IdSchema, SessionIdSchema, NameSchema, TextSchema,
-  ThoughtTextSchema, IdArraySchema, TextArraySchema, PropertyValueSchema, LevelEnum, ImpactEnum,
-  ExportFormatEnum, SessionActionEnum, ExportProfileEnum, ProofTypeEnum, TimeUnitEnum,
-  TemporalConstraintEnum, TemporalRelationEnum, EventTypeEnum, TransformationEnum, ShannonStageEnum,
-  EntitySchema, DescribedEntitySchema
-  ```
-
+- Constants: `ConfidenceSchema`, `PositiveIntSchema`, `IdSchema`, `SessionIdSchema`, `NameSchema`, `TextSchema`, `ThoughtTextSchema`, `IdArraySchema`, `TextArraySchema`, `PropertyValueSchema`, `LevelEnum`, `ImpactEnum`, `ExportFormatEnum`, `SessionActionEnum`, `ExportProfileEnum`, `ProofTypeEnum`, `TimeUnitEnum`, `TemporalConstraintEnum`, `TemporalRelationEnum`, `EventTypeEnum`, `TransformationEnum`, `ShannonStageEnum`, `EntitySchema`, `DescribedEntitySchema`
 
 ---
 
@@ -3235,12 +2897,9 @@ The codebase is organized into the following modules:
 | `./schemas/shared.js` | `boundedRecord, PropertyValueSchema` | Import |
 
 **Exports:**
-- Types: `ThinkingToolInput`
 - Constants: `ThinkingToolSchema`, `thinkingTool`
 
 ---
-
-<a id="types-dependencies"></a>
 
 ## Types Dependencies
 
@@ -3285,22 +2944,8 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `BaseThought`, `InductiveThought`, `DeductiveThought`, `Observation`, `Hypothesis`, `Evidence`, `EvaluationCriteria`, `AbductiveThought`
-- Types: `ExtendedThoughtType`, `Thought`
 - Enums: `ThinkingMode`, `ShannonStage`
-- Functions:
-
-  ```text
-  isFullyImplemented, isInductiveThought, isDeductiveThought, isAbductiveThought, isSequentialThought,
-  isShannonThought, isMathematicsThought, isPhysicsThought, isHybridThought, isEngineeringThought,
-  isComputabilityThought, isCryptanalyticThought, isAlgorithmicThought, isMetaReasoningThought,
-  isOptimizationThought, isCausalThought, isBayesianThought, isCounterfactualThought,
-  isTemporalThought, isHistoricalThought, isGameTheoryThought, isEvidentialThought,
-  isAnalogicalThought, isFirstPrinciplesThought, isSystemsThinkingThought, isScientificMethodThought,
-  isFormalLogicThought, isSynthesisThought, isArgumentationThought, isCritiqueThought,
-  isAnalysisThought, isRecursiveThought, isModalThought, isStochasticThought, isConstraintThought,
-  isCustomThought
-  ```
-
+- Functions: `isFullyImplemented`, `isInductiveThought`, `isDeductiveThought`, `isAbductiveThought`, `isSequentialThought`, `isShannonThought`, `isMathematicsThought`, `isPhysicsThought`, `isHybridThought`, `isEngineeringThought`, `isComputabilityThought`, `isCryptanalyticThought`, `isAlgorithmicThought`, `isMetaReasoningThought`, `isOptimizationThought`, `isCausalThought`, `isBayesianThought`, `isCounterfactualThought`, `isTemporalThought`, `isHistoricalThought`, `isGameTheoryThought`, `isEvidentialThought`, `isAnalogicalThought`, `isFirstPrinciplesThought`, `isSystemsThinkingThought`, `isScientificMethodThought`, `isFormalLogicThought`, `isSynthesisThought`, `isArgumentationThought`, `isCritiqueThought`, `isAnalysisThought`, `isRecursiveThought`, `isModalThought`, `isStochasticThought`, `isConstraintThought`, `isCustomThought`
 - Constants: `FULLY_IMPLEMENTED_MODES`, `EXPERIMENTAL_MODES`
 
 ---
@@ -3314,20 +2959,10 @@ The codebase is organized into the following modules:
 | `./session.js` | `AdvisoryProofAnalysis, AdvisoryValidation` | Import (type-only) |
 | `../tools/schemas/base.js` | `SessionActionInput` | Import (type-only) |
 | `../tools/schemas/analyze.js` | `AnalyzeInput` | Import (type-only) |
-| `../tools/schemas/base.js` | `SessionActionInput` | Re-export (type-only) |
-| `../tools/schemas/analyze.js` | `AnalyzeInput` | Re-export (type-only) |
 
 **Exports:**
-- Interfaces:
-
-  ```text
-  MCPTextContent, MCPResponse, AddThoughtInput, SummarizeInput, ExportInput, ExportAllInput,
-  SwitchModeInput, GetSessionInput, RecommendModeInput, DeleteSessionInput, ModeStatus,
-  AddThoughtResponse, AnalyzeResponse
-  ```
-
+- Interfaces: `MCPTextContent`, `MCPResponse`, `AddThoughtInput`, `SummarizeInput`, `ExportInput`, `ExportAllInput`, `SwitchModeInput`, `GetSessionInput`, `RecommendModeInput`, `DeleteSessionInput`, `ModeStatus`, `AddThoughtResponse`, `AnalyzeResponse`
 - Functions: `isAddThoughtInput`, `isSessionActionInput`, `isAnalyzeInput`
-- Re-exports: `SessionActionInput`, `AnalyzeInput`
 
 ---
 
@@ -3338,68 +2973,25 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `./core.js` | `*` | Re-export |
 | `./session.js` | `*` | Re-export |
-| `../modes/handlers/ModeHandler.js` | `ModeHandler, ValidationResult, HandlerValidationError, ValidationWarning, ModeStatus, validationSuccess, validationFailure, createValidationError, createValidationWarning` | Re-export |
 | `./modes/recommendations.js` | `*` | Re-export |
-| `./modes/engineering.js` | `Requirement, RequirementPriority, RequirementSource, RequirementStatus, RequirementsTraceability, TradeAlternative, TradeCriterion, TradeScore, TradeStudy, FailureMode, FailureModeAnalysis, SeverityRating, OccurrenceRating, DetectionRating, DesignDecision, DecisionStatus, DecisionAlternative, DesignDecisionLog, EngineeringAnalysisType, isEngineeringThought` | Re-export |
-| `./modes/computability.js` | `ComputabilityThoughtType, TuringTransition, TuringMachine, ComputationStep, ComputationTrace, DecisionProblem, Reduction, DiagonalizationArgument, DecidabilityProof, ComplexityAnalysis, OracleAnalysis, ClassicUndecidableProblem, isComputabilityThought, createSimpleMachine, reductionPreservesDecidability, isPolynomialReduction` | Re-export |
-| `./modes/gametheory.js` | `MinimaxAnalysis, CooperativeGame, CoalitionValue, CoreAllocation, CoalitionAnalysis, ShapleyValueDetails, createCharacteristicFunction, checkSuperadditivity, calculateShapleyValue` | Re-export |
-| `./modes/cryptanalytic.js` | `CryptanalyticThoughtType, DecibanEvidence, EvidenceChain, KeySpaceAnalysis, FrequencyAnalysis, BanburismusAnalysis, CribAnalysis, CipherType, CryptographicHypothesis, IsomorphismPattern, isCryptanalyticThought, toDecibans, fromDecibans, decibansToOdds, decibansToProbability, accumulateEvidence, calculateIndexOfCoincidence, LANGUAGE_IC, ENGLISH_FREQUENCIES` | Re-export |
-| `./modes/synthesis.js` | `SynthesisThoughtType, SourceType, SourceQuality, Source, Concept, Theme, Finding, Pattern, ConceptRelation, LiteratureGap, Contradiction, ConceptualFramework, SynthesisConclusion, ReviewMetadata, isSynthesisThought` | Re-export |
-| `./modes/argumentation.js` | `ArgumentationThoughtType, Claim, Grounds, Warrant, Backing, Qualifier, Rebuttal, RebuttalResponse, ToulminArgument, ArgumentChain, DialecticPosition, DialecticAnalysis, RhetoricalAppeal, RhetoricalStrategy, AudienceConsideration, LogicalFallacy, isArgumentationThought` | Re-export |
-| `./modes/critique.js` | `CritiqueThoughtType, WorkType, CritiquedWork, DesignAssessment, SampleAssessment, AnalysisAssessment, MethodologyEvaluation, ValidityAssessment, LogicalStructure, ArgumentCritique, EvidenceQuality, EvidenceUseCritique, NoveltyAssessment, ImpactAssessment, ContributionEvaluation, CritiquePoint, ImprovementSuggestion, CritiqueVerdict, isCritiqueThought` | Re-export |
-| `./modes/analysis.js` | `AnalysisThoughtType, AnalysisMethodology, DataSource, DataSegment, CodeType, Code, CodeCooccurrence, Codebook, ThemeLevel, QualitativeTheme, ThematicMap, MemoType, AnalyticalMemo, GTCategory, TheoreticalSampling, DiscoursePattern, QualitativeRigor, isAnalysisThought` | Re-export |
-| `./modes/recursive.js` | `RecursiveStrategy, Subproblem, BaseCase, RecurrenceRelation, RecursiveCall, MemoizationState, isRecursiveThought` | Re-export |
-| `./modes/modal.js` | `ModalLogicSystem, ModalDomain, PossibleWorld, AccessibilityRelation, ModalProposition, ModalOperator, KripkeFrame, KripkeProperty, isModalThought` | Re-export |
-| `./modes/stochastic.js` | `StochasticProcessType, StochasticState, StateTransition, MarkovChain, RandomVariable, DistributionType, SimulationResult, SimulationStatistics, isStochasticThought` | Re-export |
-| `./modes/constraint.js` | `CSPVariable, CSPConstraint, ConstraintType, Arc, PropagationMethod, SearchStrategy, ConsistencyLevel, Assignment, isConstraintThought` | Re-export |
-| `./modes/custom.js` | `CustomField, CustomFieldType, CustomStage, CustomValidationRule, isCustomThought` | Re-export |
-| `./handlers.js` | `MCPTextContent, MCPResponse, AddThoughtInput, SummarizeInput, ExportInput, ExportAllInput, SwitchModeInput, GetSessionInput, RecommendModeInput, DeleteSessionInput, ModeStatus, AddThoughtResponse, AnalyzeResponse, isAddThoughtInput, isSessionActionInput, isAnalyzeInput` | Re-export |
+| `../modes/handlers/ModeHandler.js` | `type ModeHandler, type ValidationResult, type HandlerValidationError, type ValidationWarning, type ModeStatus, validationSuccess, validationFailure, createValidationError, createValidationWarning` | Re-export |
+| `./modes/engineering.js` | `type Requirement, type RequirementPriority, type RequirementSource, type RequirementStatus, type RequirementsTraceability, type TradeAlternative, type TradeCriterion, type TradeScore, type TradeStudy, type FailureMode, type FailureModeAnalysis, type SeverityRating, type OccurrenceRating, type DetectionRating, type DesignDecision, type DecisionStatus, type DecisionAlternative, type DesignDecisionLog, type EngineeringAnalysisType, isEngineeringThought` | Re-export |
+| `./modes/computability.js` | `type ComputabilityThoughtType, type TuringTransition, type TuringMachine, type ComputationStep, type ComputationTrace, type DecisionProblem, type Reduction, type DiagonalizationArgument, type DecidabilityProof, type ComplexityAnalysis, type OracleAnalysis, type ClassicUndecidableProblem, isComputabilityThought, createSimpleMachine, reductionPreservesDecidability, isPolynomialReduction` | Re-export |
+| `./modes/gametheory.js` | `type MinimaxAnalysis, type CooperativeGame, type CoalitionValue, type CoreAllocation, type CoalitionAnalysis, type ShapleyValueDetails, createCharacteristicFunction, checkSuperadditivity, calculateShapleyValue` | Re-export |
+| `./modes/cryptanalytic.js` | `type CryptanalyticThoughtType, type DecibanEvidence, type EvidenceChain, type KeySpaceAnalysis, type FrequencyAnalysis, type BanburismusAnalysis, type CribAnalysis, type CipherType, type CryptographicHypothesis, type IsomorphismPattern, isCryptanalyticThought, toDecibans, fromDecibans, decibansToOdds, decibansToProbability, accumulateEvidence, calculateIndexOfCoincidence, LANGUAGE_IC, ENGLISH_FREQUENCIES` | Re-export |
+| `./modes/synthesis.js` | `type SynthesisThoughtType, type SourceType, type SourceQuality, type Source, type Concept, type Theme, type Finding, type Pattern, type ConceptRelation, type LiteratureGap, type Contradiction, type ConceptualFramework, type SynthesisConclusion, type ReviewMetadata, isSynthesisThought` | Re-export |
+| `./modes/argumentation.js` | `type ArgumentationThoughtType, type Claim, type Grounds, type Warrant, type Backing, type Qualifier, type Rebuttal, type RebuttalResponse, type ToulminArgument, type ArgumentChain, type DialecticPosition, type DialecticAnalysis, type RhetoricalAppeal, type RhetoricalStrategy, type AudienceConsideration, type LogicalFallacy, isArgumentationThought` | Re-export |
+| `./modes/critique.js` | `type CritiqueThoughtType, type WorkType, type CritiquedWork, type DesignAssessment, type SampleAssessment, type AnalysisAssessment, type MethodologyEvaluation, type ValidityAssessment, type LogicalStructure, type ArgumentCritique, type EvidenceQuality, type EvidenceUseCritique, type NoveltyAssessment, type ImpactAssessment, type ContributionEvaluation, type CritiquePoint, type ImprovementSuggestion, type CritiqueVerdict, isCritiqueThought` | Re-export |
+| `./modes/analysis.js` | `type AnalysisThoughtType, type AnalysisMethodology, type DataSource, type DataSegment, type CodeType, type Code, type CodeCooccurrence, type Codebook, type ThemeLevel, type QualitativeTheme, type ThematicMap, type MemoType, type AnalyticalMemo, type GTCategory, type TheoreticalSampling, type DiscoursePattern, type QualitativeRigor, isAnalysisThought` | Re-export |
+| `./modes/recursive.js` | `type RecursiveStrategy, type Subproblem, type BaseCase, type RecurrenceRelation, type RecursiveCall, type MemoizationState, isRecursiveThought` | Re-export |
+| `./modes/modal.js` | `type ModalLogicSystem, type ModalDomain, type PossibleWorld, type AccessibilityRelation, type ModalProposition, type ModalOperator, type KripkeFrame, type KripkeProperty, isModalThought` | Re-export |
+| `./modes/stochastic.js` | `type StochasticProcessType, type StochasticState, type StateTransition, type MarkovChain, type RandomVariable, type DistributionType, type SimulationResult, type SimulationStatistics, isStochasticThought` | Re-export |
+| `./modes/constraint.js` | `type CSPVariable, type CSPConstraint, type ConstraintType, type Arc, type PropagationMethod, type SearchStrategy, type ConsistencyLevel, type Assignment, isConstraintThought` | Re-export |
+| `./modes/custom.js` | `type CustomField, type CustomFieldType, type CustomStage, type CustomValidationRule, isCustomThought` | Re-export |
+| `./handlers.js` | `type MCPTextContent, type MCPResponse, type AddThoughtInput, type SummarizeInput, type ExportInput, type ExportAllInput, type SwitchModeInput, type GetSessionInput, type RecommendModeInput, type DeleteSessionInput, type ModeStatus, type AddThoughtResponse, type AnalyzeResponse, isAddThoughtInput, isSessionActionInput, isAnalyzeInput` | Re-export |
 
 **Exports:**
-- Re-exports:
-
-  ```text
-  * from ./core.js, * from ./session.js, ModeHandler, ValidationResult, HandlerValidationError,
-  ValidationWarning, ModeStatus, validationSuccess, validationFailure, createValidationError,
-  createValidationWarning, * from ./modes/recommendations.js, Requirement, RequirementPriority,
-  RequirementSource, RequirementStatus, RequirementsTraceability, TradeAlternative, TradeCriterion,
-  TradeScore, TradeStudy, FailureMode, FailureModeAnalysis, SeverityRating, OccurrenceRating,
-  DetectionRating, DesignDecision, DecisionStatus, DecisionAlternative, DesignDecisionLog,
-  EngineeringAnalysisType, isEngineeringThought, ComputabilityThoughtType, TuringTransition,
-  TuringMachine, ComputationStep, ComputationTrace, DecisionProblem, Reduction,
-  DiagonalizationArgument, DecidabilityProof, ComplexityAnalysis, OracleAnalysis,
-  ClassicUndecidableProblem, isComputabilityThought, createSimpleMachine,
-  reductionPreservesDecidability, isPolynomialReduction, MinimaxAnalysis, CooperativeGame,
-  CoalitionValue, CoreAllocation, CoalitionAnalysis, ShapleyValueDetails,
-  createCharacteristicFunction, checkSuperadditivity, calculateShapleyValue, CryptanalyticThoughtType,
-  DecibanEvidence, EvidenceChain, KeySpaceAnalysis, FrequencyAnalysis, BanburismusAnalysis,
-  CribAnalysis, CipherType, CryptographicHypothesis, IsomorphismPattern, isCryptanalyticThought,
-  toDecibans, fromDecibans, decibansToOdds, decibansToProbability, accumulateEvidence,
-  calculateIndexOfCoincidence, LANGUAGE_IC, ENGLISH_FREQUENCIES, SynthesisThoughtType, SourceType,
-  SourceQuality, Source, Concept, Theme, Finding, Pattern, ConceptRelation, LiteratureGap,
-  Contradiction, ConceptualFramework, SynthesisConclusion, ReviewMetadata, isSynthesisThought,
-  ArgumentationThoughtType, Claim, Grounds, Warrant, Backing, Qualifier, Rebuttal, RebuttalResponse,
-  ToulminArgument, ArgumentChain, DialecticPosition, DialecticAnalysis, RhetoricalAppeal,
-  RhetoricalStrategy, AudienceConsideration, LogicalFallacy, isArgumentationThought,
-  CritiqueThoughtType, WorkType, CritiquedWork, DesignAssessment, SampleAssessment,
-  AnalysisAssessment, MethodologyEvaluation, ValidityAssessment, LogicalStructure, ArgumentCritique,
-  EvidenceQuality, EvidenceUseCritique, NoveltyAssessment, ImpactAssessment, ContributionEvaluation,
-  CritiquePoint, ImprovementSuggestion, CritiqueVerdict, isCritiqueThought, AnalysisThoughtType,
-  AnalysisMethodology, DataSource, DataSegment, CodeType, Code, CodeCooccurrence, Codebook,
-  ThemeLevel, QualitativeTheme, ThematicMap, MemoType, AnalyticalMemo, GTCategory,
-  TheoreticalSampling, DiscoursePattern, QualitativeRigor, isAnalysisThought, RecursiveStrategy,
-  Subproblem, BaseCase, RecurrenceRelation, RecursiveCall, MemoizationState, isRecursiveThought,
-  ModalLogicSystem, ModalDomain, PossibleWorld, AccessibilityRelation, ModalProposition,
-  ModalOperator, KripkeFrame, KripkeProperty, isModalThought, StochasticProcessType, StochasticState,
-  StateTransition, MarkovChain, RandomVariable, DistributionType, SimulationResult,
-  SimulationStatistics, isStochasticThought, CSPVariable, CSPConstraint, ConstraintType, Arc,
-  PropagationMethod, SearchStrategy, ConsistencyLevel, Assignment, isConstraintThought, CustomField,
-  CustomFieldType, CustomStage, CustomValidationRule, isCustomThought, MCPTextContent, MCPResponse,
-  AddThoughtInput, SummarizeInput, ExportInput, ExportAllInput, SwitchModeInput, GetSessionInput,
-  RecommendModeInput, DeleteSessionInput, HandlerModeStatus, AddThoughtResponse, AnalyzeResponse,
-  isAddThoughtInput, isSessionActionInput, isAnalyzeInput
-  ```
-
+- Re-exports: `* from ./core.js`, `* from ./session.js`, `* from ./modes/recommendations.js`, `type ModeHandler`, `type ValidationResult`, `type HandlerValidationError`, `type ValidationWarning`, `type ModeStatus`, `validationSuccess`, `validationFailure`, `createValidationError`, `createValidationWarning`, `type Requirement`, `type RequirementPriority`, `type RequirementSource`, `type RequirementStatus`, `type RequirementsTraceability`, `type TradeAlternative`, `type TradeCriterion`, `type TradeScore`, `type TradeStudy`, `type FailureMode`, `type FailureModeAnalysis`, `type SeverityRating`, `type OccurrenceRating`, `type DetectionRating`, `type DesignDecision`, `type DecisionStatus`, `type DecisionAlternative`, `type DesignDecisionLog`, `type EngineeringAnalysisType`, `isEngineeringThought`, `type ComputabilityThoughtType`, `type TuringTransition`, `type TuringMachine`, `type ComputationStep`, `type ComputationTrace`, `type DecisionProblem`, `type Reduction`, `type DiagonalizationArgument`, `type DecidabilityProof`, `type ComplexityAnalysis`, `type OracleAnalysis`, `type ClassicUndecidableProblem`, `isComputabilityThought`, `createSimpleMachine`, `reductionPreservesDecidability`, `isPolynomialReduction`, `type MinimaxAnalysis`, `type CooperativeGame`, `type CoalitionValue`, `type CoreAllocation`, `type CoalitionAnalysis`, `type ShapleyValueDetails`, `createCharacteristicFunction`, `checkSuperadditivity`, `calculateShapleyValue`, `type CryptanalyticThoughtType`, `type DecibanEvidence`, `type EvidenceChain`, `type KeySpaceAnalysis`, `type FrequencyAnalysis`, `type BanburismusAnalysis`, `type CribAnalysis`, `type CipherType`, `type CryptographicHypothesis`, `type IsomorphismPattern`, `isCryptanalyticThought`, `toDecibans`, `fromDecibans`, `decibansToOdds`, `decibansToProbability`, `accumulateEvidence`, `calculateIndexOfCoincidence`, `LANGUAGE_IC`, `ENGLISH_FREQUENCIES`, `type SynthesisThoughtType`, `type SourceType`, `type SourceQuality`, `type Source`, `type Concept`, `type Theme`, `type Finding`, `type Pattern`, `type ConceptRelation`, `type LiteratureGap`, `type Contradiction`, `type ConceptualFramework`, `type SynthesisConclusion`, `type ReviewMetadata`, `isSynthesisThought`, `type ArgumentationThoughtType`, `type Claim`, `type Grounds`, `type Warrant`, `type Backing`, `type Qualifier`, `type Rebuttal`, `type RebuttalResponse`, `type ToulminArgument`, `type ArgumentChain`, `type DialecticPosition`, `type DialecticAnalysis`, `type RhetoricalAppeal`, `type RhetoricalStrategy`, `type AudienceConsideration`, `type LogicalFallacy`, `isArgumentationThought`, `type CritiqueThoughtType`, `type WorkType`, `type CritiquedWork`, `type DesignAssessment`, `type SampleAssessment`, `type AnalysisAssessment`, `type MethodologyEvaluation`, `type ValidityAssessment`, `type LogicalStructure`, `type ArgumentCritique`, `type EvidenceQuality`, `type EvidenceUseCritique`, `type NoveltyAssessment`, `type ImpactAssessment`, `type ContributionEvaluation`, `type CritiquePoint`, `type ImprovementSuggestion`, `type CritiqueVerdict`, `isCritiqueThought`, `type AnalysisThoughtType`, `type AnalysisMethodology`, `type DataSource`, `type DataSegment`, `type CodeType`, `type Code`, `type CodeCooccurrence`, `type Codebook`, `type ThemeLevel`, `type QualitativeTheme`, `type ThematicMap`, `type MemoType`, `type AnalyticalMemo`, `type GTCategory`, `type TheoreticalSampling`, `type DiscoursePattern`, `type QualitativeRigor`, `isAnalysisThought`, `type RecursiveStrategy`, `type Subproblem`, `type BaseCase`, `type RecurrenceRelation`, `type RecursiveCall`, `type MemoizationState`, `isRecursiveThought`, `type ModalLogicSystem`, `type ModalDomain`, `type PossibleWorld`, `type AccessibilityRelation`, `type ModalProposition`, `type ModalOperator`, `type KripkeFrame`, `type KripkeProperty`, `isModalThought`, `type StochasticProcessType`, `type StochasticState`, `type StateTransition`, `type MarkovChain`, `type RandomVariable`, `type DistributionType`, `type SimulationResult`, `type SimulationStatistics`, `isStochasticThought`, `type CSPVariable`, `type CSPConstraint`, `type ConstraintType`, `type Arc`, `type PropagationMethod`, `type SearchStrategy`, `type ConsistencyLevel`, `type Assignment`, `isConstraintThought`, `type CustomField`, `type CustomFieldType`, `type CustomStage`, `type CustomValidationRule`, `isCustomThought`, `type MCPTextContent`, `type MCPResponse`, `type AddThoughtInput`, `type SummarizeInput`, `type ExportInput`, `type ExportAllInput`, `type SwitchModeInput`, `type GetSessionInput`, `type RecommendModeInput`, `type DeleteSessionInput`, `type AddThoughtResponse`, `type AnalyzeResponse`, `isAddThoughtInput`, `isSessionActionInput`, `isAnalyzeInput`
 
 ---
 
@@ -3412,15 +3004,7 @@ The codebase is organized into the following modules:
 | `../core.js` | `isAlgorithmicThought` | Re-export |
 
 **Exports:**
-- Interfaces:
-
-  ```text
-  TimeComplexity, SpaceComplexity, LoopInvariant, CorrectnessProof, Recurrence, AlgorithmSpec,
-  DPFormulation, GreedyProof, GraphAlgorithmContext, DataStructureSpec, AmortizedAnalysis,
-  AlgorithmComparison, AlgorithmicThought
-  ```
-
-- Types: `AlgorithmicThoughtType`, `DesignPattern`, `ComplexityClass`, `AlgorithmDescription`, `CLRSCategory`, `CLRSAlgorithm`
+- Interfaces: `TimeComplexity`, `SpaceComplexity`, `LoopInvariant`, `CorrectnessProof`, `Recurrence`, `AlgorithmSpec`, `DPFormulation`, `GreedyProof`, `GraphAlgorithmContext`, `DataStructureSpec`, `AmortizedAnalysis`, `AlgorithmComparison`, `AlgorithmicThought`
 - Functions: `suggestDesignPattern`, `applyMasterTheorem`
 - Constants: `COMMON_RECURRENCES`
 - Re-exports: `isAlgorithmicThought`
@@ -3450,14 +3034,7 @@ The codebase is organized into the following modules:
 | `../core.js` | `isAnalysisThought` | Re-export |
 
 **Exports:**
-- Interfaces:
-
-  ```text
-  DataSource, DataSegment, Code, CodeCooccurrence, Codebook, QualitativeTheme, ThematicMap,
-  AnalyticalMemo, GTCategory, TheoreticalSampling, DiscoursePattern, QualitativeRigor, AnalysisThought
-  ```
-
-- Types: `AnalysisThoughtType`, `AnalysisMethodology`, `CodeType`, `ThemeLevel`, `MemoType`
+- Interfaces: `DataSource`, `DataSegment`, `Code`, `CodeCooccurrence`, `Codebook`, `QualitativeTheme`, `ThematicMap`, `AnalyticalMemo`, `GTCategory`, `TheoreticalSampling`, `DiscoursePattern`, `QualitativeRigor`, `AnalysisThought`
 - Re-exports: `isAnalysisThought`
 
 ---
@@ -3471,15 +3048,7 @@ The codebase is organized into the following modules:
 | `../core.js` | `isArgumentationThought` | Re-export |
 
 **Exports:**
-- Interfaces:
-
-  ```text
-  Claim, Grounds, Warrant, Backing, Qualifier, Rebuttal, RebuttalResponse, ToulminArgument,
-  ArgumentChain, DialecticPosition, DialecticAnalysis, RhetoricalStrategy, AudienceConsideration,
-  LogicalFallacy, ArgumentationThought
-  ```
-
-- Types: `ArgumentationThoughtType`, `RhetoricalAppeal`
+- Interfaces: `Claim`, `Grounds`, `Warrant`, `Backing`, `Qualifier`, `Rebuttal`, `RebuttalResponse`, `ToulminArgument`, `ArgumentChain`, `DialecticPosition`, `DialecticAnalysis`, `RhetoricalStrategy`, `AudienceConsideration`, `LogicalFallacy`, `ArgumentationThought`
 - Re-exports: `isArgumentationThought`
 
 ---
@@ -3521,14 +3090,7 @@ The codebase is organized into the following modules:
 | `../core.js` | `isComputabilityThought` | Re-export |
 
 **Exports:**
-- Interfaces:
-
-  ```text
-  TuringTransition, TuringMachine, ComputationStep, ComputationTrace, DecisionProblem, Reduction,
-  DiagonalizationArgument, DecidabilityProof, ComplexityAnalysis, OracleAnalysis, ComputabilityThought
-  ```
-
-- Types: `ComputabilityThoughtType`, `ClassicUndecidableProblem`
+- Interfaces: `TuringTransition`, `TuringMachine`, `ComputationStep`, `ComputationTrace`, `DecisionProblem`, `Reduction`, `DiagonalizationArgument`, `DecidabilityProof`, `ComplexityAnalysis`, `OracleAnalysis`, `ComputabilityThought`
 - Functions: `createSimpleMachine`, `reductionPreservesDecidability`, `isPolynomialReduction`
 - Re-exports: `isComputabilityThought`
 
@@ -3544,7 +3106,6 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `ConstraintThought`, `CSPVariable`, `CSPConstraint`, `Arc`, `AssignmentHistoryEntry`, `Assignment`
-- Types: `ConstraintType`, `PropagationMethod`, `SearchStrategy`, `ConsistencyLevel`
 - Re-exports: `isConstraintThought`
 
 ---
@@ -3572,16 +3133,7 @@ The codebase is organized into the following modules:
 | `../core.js` | `isCritiqueThought` | Re-export |
 
 **Exports:**
-- Interfaces:
-
-  ```text
-  CritiquedWork, DesignAssessment, SampleAssessment, AnalysisAssessment, MethodologyEvaluation,
-  ValidityAssessment, LogicalStructure, ArgumentCritique, EvidenceQuality, EvidenceUseCritique,
-  NoveltyAssessment, ImpactAssessment, ContributionEvaluation, CritiquePoint, ImprovementSuggestion,
-  CritiqueVerdict, CritiqueThought
-  ```
-
-- Types: `CritiqueThoughtType`, `WorkType`
+- Interfaces: `CritiquedWork`, `DesignAssessment`, `SampleAssessment`, `AnalysisAssessment`, `MethodologyEvaluation`, `ValidityAssessment`, `LogicalStructure`, `ArgumentCritique`, `EvidenceQuality`, `EvidenceUseCritique`, `NoveltyAssessment`, `ImpactAssessment`, `ContributionEvaluation`, `CritiquePoint`, `ImprovementSuggestion`, `CritiqueVerdict`, `CritiqueThought`
 - Re-exports: `isCritiqueThought`
 
 ---
@@ -3595,14 +3147,7 @@ The codebase is organized into the following modules:
 | `../core.js` | `isCryptanalyticThought` | Re-export |
 
 **Exports:**
-- Interfaces:
-
-  ```text
-  DecibanEvidence, EvidenceChain, KeySpaceAnalysis, FrequencyAnalysis, BanburismusAnalysis,
-  CribAnalysis, CryptographicHypothesis, IsomorphismPattern, CryptanalyticThought
-  ```
-
-- Types: `CryptanalyticThoughtType`, `CipherType`
+- Interfaces: `DecibanEvidence`, `EvidenceChain`, `KeySpaceAnalysis`, `FrequencyAnalysis`, `BanburismusAnalysis`, `CribAnalysis`, `CryptographicHypothesis`, `IsomorphismPattern`, `CryptanalyticThought`
 - Functions: `toDecibans`, `fromDecibans`, `decibansToOdds`, `decibansToProbability`, `accumulateEvidence`, `calculateIndexOfCoincidence`
 - Constants: `LANGUAGE_IC`, `ENGLISH_FREQUENCIES`
 - Re-exports: `isCryptanalyticThought`
@@ -3619,7 +3164,6 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `CustomThought`, `CustomField`, `CustomStage`, `CustomValidationRule`
-- Types: `CustomFieldType`
 - Re-exports: `isCustomThought`
 
 ---
@@ -3633,15 +3177,7 @@ The codebase is organized into the following modules:
 | `../core.js` | `isEngineeringThought` | Re-export |
 
 **Exports:**
-- Interfaces:
-
-  ```text
-  Requirement, RequirementsTraceability, TradeAlternative, TradeCriterion, TradeScore, TradeStudy,
-  FailureMode, FailureModeAnalysis, DecisionAlternative, DesignDecision, DesignDecisionLog,
-  EngineeringThought
-  ```
-
-- Types: `RequirementPriority`, `RequirementSource`, `RequirementStatus`, `SeverityRating`, `OccurrenceRating`, `DetectionRating`, `DecisionStatus`, `EngineeringAnalysisType`
+- Interfaces: `Requirement`, `RequirementsTraceability`, `TradeAlternative`, `TradeCriterion`, `TradeScore`, `TradeStudy`, `FailureMode`, `FailureModeAnalysis`, `DecisionAlternative`, `DesignDecision`, `DesignDecisionLog`, `EngineeringThought`
 - Re-exports: `isEngineeringThought`
 
 ---
@@ -3655,13 +3191,7 @@ The codebase is organized into the following modules:
 | `../core.js` | `isEvidentialThought` | Re-export |
 
 **Exports:**
-- Interfaces:
-
-  ```text
-  EvidentialThought, Hypothesis, Evidence, BeliefFunction, MassAssignment, PlausibilityFunction,
-  PlausibilityAssignment, Decision, Alternative
-  ```
-
+- Interfaces: `EvidentialThought`, `Hypothesis`, `Evidence`, `BeliefFunction`, `MassAssignment`, `PlausibilityFunction`, `PlausibilityAssignment`, `Decision`, `Alternative`
 - Re-exports: `isEvidentialThought`
 
 ---
@@ -3676,7 +3206,6 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `FirstPrinciplesThought`, `FoundationalPrinciple`, `DerivationStep`, `Conclusion`
-- Types: `PrincipleType`
 - Re-exports: `isFirstPrinciplesThought`
 
 ---
@@ -3690,15 +3219,7 @@ The codebase is organized into the following modules:
 | `../core.js` | `isFormalLogicThought` | Re-export |
 
 **Exports:**
-- Interfaces:
-
-  ```text
-  FormalLogicThought, Proposition, LogicalFormula, Inference, LogicalProof, ProofStep, TruthTable,
-  TruthTableRow, SatisfiabilityResult, ValidityResult, LogicalArgument, Contradiction,
-  LogicalEquivalence, NormalForm
-  ```
-
-- Types: `LogicalOperator`, `InferenceRule`, `ProofTechnique`
+- Interfaces: `FormalLogicThought`, `Proposition`, `LogicalFormula`, `Inference`, `LogicalProof`, `ProofStep`, `TruthTable`, `TruthTableRow`, `SatisfiabilityResult`, `ValidityResult`, `LogicalArgument`, `Contradiction`, `LogicalEquivalence`, `NormalForm`
 - Re-exports: `isFormalLogicThought`
 
 ---
@@ -3712,14 +3233,7 @@ The codebase is organized into the following modules:
 | `../core.js` | `isGameTheoryThought` | Re-export |
 
 **Exports:**
-- Interfaces:
-
-  ```text
-  GameTheoryThought, Game, Player, Strategy, PayoffMatrix, PayoffEntry, NashEquilibrium,
-  DominantStrategy, GameTree, GameNode, InformationSet, BackwardInduction, MinimaxAnalysis,
-  CooperativeGame, CoalitionValue, CoreAllocation, CoalitionAnalysis, ShapleyValueDetails
-  ```
-
+- Interfaces: `GameTheoryThought`, `Game`, `Player`, `Strategy`, `PayoffMatrix`, `PayoffEntry`, `NashEquilibrium`, `DominantStrategy`, `GameTree`, `GameNode`, `InformationSet`, `BackwardInduction`, `MinimaxAnalysis`, `CooperativeGame`, `CoalitionValue`, `CoreAllocation`, `CoalitionAnalysis`, `ShapleyValueDetails`
 - Functions: `createCharacteristicFunction`, `checkSuperadditivity`, `calculateShapleyValue`
 - Re-exports: `isGameTheoryThought`
 
@@ -3734,15 +3248,7 @@ The codebase is organized into the following modules:
 | `../core.js` | `isHistoricalThought` | Re-export |
 
 **Exports:**
-- Interfaces:
-
-  ```text
-  DateRange, SourceBias, HistoricalEvent, HistoricalSource, PeriodTransition, HistoricalPeriod,
-  CausalLink, CausalChain, ActorRelationship, HistoricalActor, HistoricalPattern,
-  HistoricalInterpretation, HistoricalMethodology, HistoricalThought
-  ```
-
-- Types: `HistoricalThoughtType`
+- Interfaces: `DateRange`, `SourceBias`, `HistoricalEvent`, `HistoricalSource`, `PeriodTransition`, `HistoricalPeriod`, `CausalLink`, `CausalChain`, `ActorRelationship`, `HistoricalActor`, `HistoricalPattern`, `HistoricalInterpretation`, `HistoricalMethodology`, `HistoricalThought`
 - Re-exports: `isHistoricalThought`
 
 ---
@@ -3772,15 +3278,7 @@ The codebase is organized into the following modules:
 | `../core.js` | `isMathematicsThought` | Re-export |
 
 **Exports:**
-- Interfaces:
-
-  ```text
-  AtomicStatement, DependencyEdge, DependencyGraph, ProofGap, ImplicitAssumption, AssumptionChain,
-  ProofDecomposition, Inconsistency, CircularPath, ConsistencyReport, GapAnalysis, AssumptionAnalysis,
-  MathematicalModel, ProofStrategy, Theorem, Reference, LogicalForm, MathematicsThought
-  ```
-
-- Types: `MathematicsThoughtType`, `InferenceRule`, `InconsistencyType`
+- Interfaces: `AtomicStatement`, `DependencyEdge`, `DependencyGraph`, `ProofGap`, `ImplicitAssumption`, `AssumptionChain`, `ProofDecomposition`, `Inconsistency`, `CircularPath`, `ConsistencyReport`, `GapAnalysis`, `AssumptionAnalysis`, `MathematicalModel`, `ProofStrategy`, `Theorem`, `Reference`, `LogicalForm`, `MathematicsThought`
 - Re-exports: `isMathematicsThought`
 
 ---
@@ -3795,7 +3293,6 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `CurrentStrategy`, `StrategyEvaluation`, `AlternativeStrategy`, `StrategyRecommendation`, `ResourceAllocation`, `QualityMetrics`, `SessionContext`, `MetaReasoningThought`
-- Types: `MetaAction`
 - Re-exports: `isMetaReasoningThought`
 
 ---
@@ -3810,7 +3307,6 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `ModalThought`, `ModalInference`, `PossibleWorld`, `AccessibilityRelation`, `ModalProposition`, `KripkeFrame`
-- Types: `ModalLogicSystem`, `ModalLogicType`, `ModalDomain`, `ModalOperator`, `KripkeProperty`
 - Re-exports: `isModalThought`
 
 ---
@@ -3824,15 +3320,7 @@ The codebase is organized into the following modules:
 | `../core.js` | `isOptimizationThought` | Re-export |
 
 **Exports:**
-- Interfaces:
-
-  ```text
-  OptimizationThought, OptimizationProblem, DecisionVariable, Constraint, Objective, Solution,
-  ParetoSolution, FeasibleRegion, SensitivityAnalysis, ParameterSensitivity, ConstraintRelaxation,
-  TradeoffAnalysis
-  ```
-
-- Types: `Domain`, `ConstraintType`
+- Interfaces: `OptimizationThought`, `OptimizationProblem`, `DecisionVariable`, `Constraint`, `Objective`, `Solution`, `ParetoSolution`, `FeasibleRegion`, `SensitivityAnalysis`, `ParameterSensitivity`, `ConstraintRelaxation`, `TradeoffAnalysis`
 - Re-exports: `isOptimizationThought`
 
 ---
@@ -3847,7 +3335,6 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `TensorProperties`, `PhysicalInterpretation`, `FieldTheoryContext`, `PhysicsThought`
-- Types: `PhysicsThoughtType`
 - Re-exports: `isPhysicsThought`
 
 ---
@@ -3875,7 +3362,6 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `RecursiveThought`, `Subproblem`, `BaseCase`, `RecurrenceRelation`, `RecursiveCall`, `MemoizationState`
-- Types: `RecursiveStrategy`
 - Re-exports: `isRecursiveThought`
 
 ---
@@ -3889,13 +3375,7 @@ The codebase is organized into the following modules:
 | `../core.js` | `isScientificMethodThought` | Re-export |
 
 **Exports:**
-- Interfaces:
-
-  ```text
-  ScientificMethodThought, ResearchQuestion, Hypothesis, ExperimentDesign, Variable, DataCollection,
-  Observation, Measurement, StatisticalAnalysis, StatisticalTest, ScientificConclusion
-  ```
-
+- Interfaces: `ScientificMethodThought`, `ResearchQuestion`, `Hypothesis`, `ExperimentDesign`, `Variable`, `DataCollection`, `Observation`, `Measurement`, `StatisticalAnalysis`, `StatisticalTest`, `ScientificConclusion`
 - Re-exports: `isScientificMethodThought`
 
 ---
@@ -3938,7 +3418,6 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `StochasticThought`, `StochasticState`, `StateTransition`, `MarkovChain`, `RandomVariable`, `SimulationResult`, `SimulationStatistics`
-- Types: `StochasticProcessType`, `DistributionType`
 - Re-exports: `isStochasticThought`
 
 ---
@@ -3952,14 +3431,7 @@ The codebase is organized into the following modules:
 | `../core.js` | `isSynthesisThought` | Re-export |
 
 **Exports:**
-- Interfaces:
-
-  ```text
-  SourceQuality, Source, Concept, Theme, Finding, Pattern, ConceptRelation, LiteratureGap,
-  Contradiction, ConceptualFramework, SynthesisConclusion, ReviewMetadata, SynthesisThought
-  ```
-
-- Types: `SynthesisThoughtType`, `SourceType`
+- Interfaces: `SourceQuality`, `Source`, `Concept`, `Theme`, `Finding`, `Pattern`, `ConceptRelation`, `LiteratureGap`, `Contradiction`, `ConceptualFramework`, `SynthesisConclusion`, `ReviewMetadata`, `SynthesisThought`
 - Re-exports: `isSynthesisThought`
 
 ---
@@ -3973,14 +3445,7 @@ The codebase is organized into the following modules:
 | `../core.js` | `isSystemsThinkingThought` | Re-export |
 
 **Exports:**
-- Interfaces:
-
-  ```text
-  SystemsThinkingThought, SystemDefinition, SystemComponent, FeedbackLoop, CausalLink, LeveragePoint,
-  EmergentBehavior, StockFlow, SystemDelay
-  ```
-
-- Types: `ComponentType`, `FeedbackType`
+- Interfaces: `SystemsThinkingThought`, `SystemDefinition`, `SystemComponent`, `FeedbackLoop`, `CausalLink`, `LeveragePoint`, `EmergentBehavior`, `StockFlow`, `SystemDelay`
 - Re-exports: `isSystemsThinkingThought`
 
 ---
@@ -4008,39 +3473,14 @@ The codebase is organized into the following modules:
 | `./modes/mathematics.js` | `AtomicStatement, CircularPath, ImplicitAssumption, Inconsistency, ProofGap` | Import (type-only) |
 | `../proof/branch-types.js` | `HierarchicalProofType, ProofStrategyType, VerificationCoverage, VerificationError, VerificationWarning` | Import (type-only) |
 
-**Exports:**
-- Interfaces:
-
-  ```text
-  ThinkingSession, SessionConfig, ModeConfig, SessionMetrics, SessionMetadata, Attachment,
-  ValidationResult, AdvisoryValidationResult, AdvisoryValidationUnavailable, ProofAnalysisTruncation,
-  ProofAnalysisTotals, ProofAnalysisResult, AssumptionDependencyEntry, ExplicitAssumptionSummary,
-  ProofAssumptionAnalysis, ProofVerificationAnalysis, ProofBranchSummary, ProofBranchAnalysis,
-  SubProofSummary, ProofStructureAnalysis, ProofStrategySuggestion, ProofStrategyAnalysis,
-  ProofFallacyHit, ProofFallacyAnalysis, ProofExtendedAnalysis, ProofAnalysisUnavailable,
-  ValidationIssue
-  ```
-
-- Types: `ExportFormat`, `AdvisoryValidation`, `ProofAnalysisSource`, `AdvisoryProofAnalysis`
-
 ---
-
-<a id="utils-dependencies"></a>
 
 ## Utils Dependencies
 
 ### `src/utils/errors.ts` - Custom error classes for DeepThinking MCP
 
 **Exports:**
-- Classes:
-
-  ```text
-  DeepThinkingError, SessionError, SessionNotFoundError, SessionAlreadyExistsError, ValidationError,
-  InputValidationError, ConfigurationError, InvalidModeError, ThoughtProcessingError, ExportError,
-  ResourceLimitError, ErrorFactory, RateLimitError, SecurityError, PathTraversalError, StorageError,
-  BackupError
-  ```
-
+- Classes: `DeepThinkingError`, `SessionError`, `SessionNotFoundError`, `SessionAlreadyExistsError`, `ValidationError`, `InputValidationError`, `ConfigurationError`, `InvalidModeError`, `ThoughtProcessingError`, `ExportError`, `ResourceLimitError`, `ErrorFactory`, `RateLimitError`, `SecurityError`, `PathTraversalError`, `StorageError`, `BackupError`
 
 ---
 
@@ -4050,8 +3490,8 @@ The codebase is organized into the following modules:
 | Module | Import |
 |--------|--------|
 | `fs` | `promises` |
-| `path` | `*` |
-| `os` | `*` |
+| `path` | `* as path` |
+| `os` | `* as os` |
 
 **Internal Dependencies:**
 | File | Imports | Type |
@@ -4079,26 +3519,20 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../interfaces/ILogger.js` | `ILogger` | Import (type-only) |
 | `./logger-types.js` | `LogLevel, LogEntry, LoggerConfig` | Import |
-| `./logger-types.js` | `LogLevel, LogEntry, LoggerConfig` | Re-export |
+| `./logger-types.js` | `LogLevel, type LogEntry, type LoggerConfig` | Re-export |
 
 **Exports:**
 - Classes: `Logger`
 - Functions: `createLogger`
 - Constants: `logger`
-- Re-exports: `LogLevel`, `LogEntry`, `LoggerConfig`
+- Re-exports: `LogLevel`, `type LogEntry`, `type LoggerConfig`
 
 ---
 
 ### `src/utils/sanitization.ts` - Input sanitization utilities for DeepThinking MCP
 
 **Exports:**
-- Functions:
-
-  ```text
-  sanitizeString, sanitizeOptionalString, validateSessionId, sanitizeNumber, sanitizeStringArray,
-  sanitizeThoughtContent, sanitizeTitle, sanitizeDomain, sanitizeAuthor, escapeHtml, escapeLatex
-  ```
-
+- Functions: `sanitizeString`, `sanitizeOptionalString`, `validateSessionId`, `sanitizeNumber`, `sanitizeStringArray`, `sanitizeThoughtContent`, `sanitizeTitle`, `sanitizeDomain`, `sanitizeAuthor`, `escapeHtml`, `escapeLatex`
 - Constants: `MAX_LENGTHS`
 
 ---
@@ -4114,8 +3548,6 @@ The codebase is organized into the following modules:
 - Functions: `isExtendedThoughtType`, `toExtendedThoughtType`, `isNumber`, `isNonEmptyString`, `isArray`, `isPlainObject`, `safeCast`
 
 ---
-
-<a id="validation-dependencies"></a>
 
 ## Validation Dependencies
 
@@ -4165,9 +3597,8 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Interfaces: `ValidationContext`
-- Types: `IssueSeverity`, `IssueSeverity`, `IssueCategory`, `IssueCategory`
 - Functions: `isInRange`, `isValidProbability`, `isValidConfidence`
-- Constants: `ValidationThresholds`, `ValidationMessages`
+- Constants: `IssueSeverity`, `IssueCategory`, `ValidationThresholds`, `ValidationMessages`
 
 ---
 
@@ -4177,18 +3608,11 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `./constants.js` | `IssueSeverity, IssueCategory, ValidationThresholds, ValidationMessages, isInRange, isValidProbability, isValidConfidence` | Re-export |
-| `./validator.js` | `ThoughtValidator, ValidationContext` | Re-export |
-| `./advisory.js` | `validateAdvisory, MAX_ADVISORY_ISSUES, MAX_ADVISORY_SUGGESTIONS, AdvisoryValidatorLike` | Re-export |
+| `./validator.js` | `ThoughtValidator, type ValidationContext` | Re-export |
+| `./advisory.js` | `validateAdvisory, MAX_ADVISORY_ISSUES, MAX_ADVISORY_SUGGESTIONS, type AdvisoryValidatorLike` | Re-export |
 
 **Exports:**
-- Re-exports:
-
-  ```text
-  IssueSeverity, IssueCategory, ValidationThresholds, ValidationMessages, isInRange,
-  isValidProbability, isValidConfidence, ThoughtValidator, ValidationContext, validateAdvisory,
-  MAX_ADVISORY_ISSUES, MAX_ADVISORY_SUGGESTIONS, AdvisoryValidatorLike
-  ```
-
+- Re-exports: `IssueSeverity`, `IssueCategory`, `ValidationThresholds`, `ValidationMessages`, `isInRange`, `isValidProbability`, `isValidConfidence`, `ThoughtValidator`, `type ValidationContext`, `validateAdvisory`, `MAX_ADVISORY_ISSUES`, `MAX_ADVISORY_SUGGESTIONS`, `type AdvisoryValidatorLike`
 
 ---
 
@@ -4203,11 +3627,9 @@ The codebase is organized into the following modules:
 | `../config/index.js` | `getConfig` | Import |
 | `./validators/index.js` | `getSupportedModes, getValidatorForMode` | Import |
 | `./constants.js` | `ValidationContext` | Import (type-only) |
-| `./constants.js` | `ValidationContext` | Re-export (type-only) |
 
 **Exports:**
 - Classes: `ThoughtValidator`
-- Re-exports: `ValidationContext`
 
 ---
 
@@ -4229,7 +3651,6 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `./base.js` | `ModeValidator, BaseValidator` | Re-export (type-only) |
 | `./validation-utils.js` | `validateCommon, validateDependencies, validateUncertainty, validateNumberRange, validateProbability, validateConfidence, validateRequired, validateNonEmptyArray` | Re-export |
 | `./modes/sequential.js` | `SequentialValidator` | Re-export |
 | `./modes/shannon.js` | `ShannonValidator` | Re-export |
@@ -4259,21 +3680,7 @@ The codebase is organized into the following modules:
 | `./registry.js` | `validatorRegistry, getValidatorForMode, getValidatorForModeSync, hasValidatorForMode, getSupportedModes, preloadValidators` | Re-export |
 
 **Exports:**
-- Re-exports:
-
-  ```text
-  ModeValidator, BaseValidator, validateCommon, validateDependencies, validateUncertainty,
-  validateNumberRange, validateProbability, validateConfidence, validateRequired,
-  validateNonEmptyArray, SequentialValidator, ShannonValidator, MathematicsValidator,
-  PhysicsValidator, HybridValidator, InductiveValidator, DeductiveValidator, AbductiveValidator,
-  CausalValidator, BayesianValidator, CounterfactualValidator, AnalogicalValidator, TemporalValidator,
-  HistoricalValidator, GameTheoryValidator, EvidentialValidator, MetaValidator, ModalValidator,
-  ConstraintValidator, OptimizationValidator, StochasticValidator, RecursiveValidator,
-  MetaReasoningValidator, ComputabilityValidator, CryptanalyticValidator, validatorRegistry,
-  getValidatorForMode, getValidatorForModeSync, hasValidatorForMode, getSupportedModes,
-  preloadValidators
-  ```
-
+- Re-exports: `validateCommon`, `validateDependencies`, `validateUncertainty`, `validateNumberRange`, `validateProbability`, `validateConfidence`, `validateRequired`, `validateNonEmptyArray`, `SequentialValidator`, `ShannonValidator`, `MathematicsValidator`, `PhysicsValidator`, `HybridValidator`, `InductiveValidator`, `DeductiveValidator`, `AbductiveValidator`, `CausalValidator`, `BayesianValidator`, `CounterfactualValidator`, `AnalogicalValidator`, `TemporalValidator`, `HistoricalValidator`, `GameTheoryValidator`, `EvidentialValidator`, `MetaValidator`, `ModalValidator`, `ConstraintValidator`, `OptimizationValidator`, `StochasticValidator`, `RecursiveValidator`, `MetaReasoningValidator`, `ComputabilityValidator`, `CryptanalyticValidator`, `validatorRegistry`, `getValidatorForMode`, `getValidatorForModeSync`, `hasValidatorForMode`, `getSupportedModes`, `preloadValidators`
 
 ---
 
@@ -4830,40 +4237,6 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `./base.js` | `ModeValidator` | Import (type-only) |
 | `../../utils/logger.js` | `logger` | Import |
-| `./modes/sequential.js` | `*` | Import |
-| `./modes/shannon.js` | `*` | Import |
-| `./modes/mathematics.js` | `*` | Import |
-| `./modes/physics.js` | `*` | Import |
-| `./modes/hybrid.js` | `*` | Import |
-| `./modes/engineering.js` | `*` | Import |
-| `./modes/computability.js` | `*` | Import |
-| `./modes/cryptanalytic.js` | `*` | Import |
-| `./modes/inductive.js` | `*` | Import |
-| `./modes/deductive.js` | `*` | Import |
-| `./modes/abductive.js` | `*` | Import |
-| `./modes/causal.js` | `*` | Import |
-| `./modes/bayesian.js` | `*` | Import |
-| `./modes/counterfactual.js` | `*` | Import |
-| `./modes/analogical.js` | `*` | Import |
-| `./modes/temporal.js` | `*` | Import |
-| `./modes/gametheory.js` | `*` | Import |
-| `./modes/evidential.js` | `*` | Import |
-| `./modes/firstprinciples.js` | `*` | Import |
-| `./modes/systemsthinking.js` | `*` | Import |
-| `./modes/scientificmethod.js` | `*` | Import |
-| `./modes/optimization.js` | `*` | Import |
-| `./modes/formallogic.js` | `*` | Import |
-| `./modes/metareasoning.js` | `*` | Import |
-| `./modes/algorithmic.js` | `*` | Import |
-| `./modes/synthesis.js` | `*` | Import |
-| `./modes/argumentation.js` | `*` | Import |
-| `./modes/critique.js` | `*` | Import |
-| `./modes/analysis.js` | `*` | Import |
-| `./modes/historical.js` | `*` | Import |
-| `./modes/constraint.js` | `*` | Import |
-| `./modes/modal.js` | `*` | Import |
-| `./modes/recursive.js` | `*` | Import |
-| `./modes/stochastic.js` | `*` | Import |
 
 **Exports:**
 - Functions: `getValidatorForMode`, `getValidatorForModeSync`, `hasValidatorForMode`, `getSupportedModes`, `preloadValidators`
@@ -4884,369 +4257,230 @@ The codebase is organized into the following modules:
 
 ---
 
-<a id="templates-mode-scaffolding-dependencies"></a>
-
-## Templates/mode scaffolding Dependencies
-
-### `templates/mode-scaffolding/example-mode.handler.ts` - ExampleModeHandler - ModeHandler Template (v8+ Architecture)
-
-**Exports:**
-- Classes: `ExampleModeHandler`
-
----
-
-### `templates/mode-scaffolding/example-mode.json-schema.ts` - ExampleMode JSON Schema Template (for MCP Tool Definition)
-
----
-
-### `templates/mode-scaffolding/example-mode.schema.ts` - ExampleMode Zod Schema Template
-
-**External Dependencies:**
-| Package | Import |
-|---------|--------|
-| `zod` | `z` |
-
-**Exports:**
-- Types: `ExampleModeInput`
-- Constants: `ExampleModeSchema`
-
----
-
-### `templates/mode-scaffolding/example-mode.type.ts` - ExampleMode Reasoning - Type Definitions Template
-
-**Exports:**
-- Interfaces: `ExampleModeThought`
-- Functions: `isExampleModeThought`
-
----
-
-### `templates/mode-scaffolding/example-mode.validator.ts` - ExampleMode Validator Template
-
-**Exports:**
-- Classes: `ExampleModeValidator`
-
----
-
-<a id="dependency-matrix"></a>
 ## Dependency Matrix
 
 ### File Import/Export Matrix
 
 | File | Imports From | Exports To |
 |------|--------------|------------|
-| `src/types/core` | 33 files | 88 files |
-| `src/types/index` | 18 files | 67 files |
-| `src/tools/thinking` | 2 files | 42 files |
-| `src/validation/validator` | 6 files | 37 files |
-| `src/modes/handlers/ModeHandler` | 2 files | 40 files |
-| `src/modes/index` | 38 files | 1 file |
-| `src/validation/validators/base` | 2 files | 37 files |
-| `src/validation/validators/validation-utils` | 2 files | 36 files |
-| `src/validation/validators/registry` | 36 files | 1 file |
-| `src/export/visual/utils` | 0 files | 29 files |
-| `src/validation/validators/index` | 28 files | 1 file |
-| `src/export/visual/types` | 0 files | 28 files |
-| `src/export/visual/modes/index` | 23 files | 2 files |
-| `src/export/visual/utils/ascii` | 1 file | 24 files |
-| `src/export/visual/utils/dot` | 1 file | 24 files |
-| `src/export/visual/utils/markdown` | 1 file | 24 files |
-| `src/export/visual/utils/mermaid` | 1 file | 24 files |
-| `src/export/visual/utils/html` | 0 files | 24 files |
-| `src/export/visual/utils/json` | 0 files | 24 files |
-| `src/export/visual/utils/svg` | 1 file | 23 files |
-| `src/export/visual/utils/tikz` | 1 file | 23 files |
-| `src/export/visual/utils/graphml` | 0 files | 23 files |
-| `src/export/visual/utils/uml` | 0 files | 23 files |
-| `src/export/visual/utils/modelica` | 0 files | 22 files |
-| `src/export/visual/utils/dispatch` | 1 file | 20 files |
-| `src/types/modes/mathematics` | 1 file | 17 files |
-| `src/utils/sanitization` | 0 files | 18 files |
-| `src/validation/constants` | 1 file | 17 files |
-| `src/export/visual/modes/abductive` | 15 files | 1 file |
-| `src/export/visual/modes/analogical` | 15 files | 1 file |
-| `src/export/visual/modes/causal` | 15 files | 1 file |
-| `src/export/visual/modes/counterfactual` | 15 files | 1 file |
-| `src/export/visual/modes/evidential` | 15 files | 1 file |
-| `src/export/visual/modes/first-principles` | 15 files | 1 file |
-| `src/export/visual/modes/formal-logic` | 15 files | 1 file |
-| `src/export/visual/modes/game-theory` | 15 files | 1 file |
-| `src/export/visual/modes/hybrid` | 15 files | 1 file |
-| `src/export/visual/modes/mathematics` | 15 files | 1 file |
-| `src/export/visual/modes/metareasoning` | 15 files | 1 file |
-| `src/export/visual/modes/optimization` | 15 files | 1 file |
+| `index` | 1 files | 0 files |
+| `lru` | 1 files | 2 files |
+| `types` | 0 files | 2 files |
+| `index` | 0 files | 3 files |
+| `file-exporter` | 2 files | 1 files |
+| `index` | 4 files | 0 files |
+| `profiles` | 0 files | 3 files |
+| `graph-render` | 10 files | 3 files |
+| `index` | 5 files | 2 files |
+| `abductive` | 15 files | 1 files |
+| `analogical` | 15 files | 1 files |
+| `bayesian` | 14 files | 1 files |
+| `causal` | 15 files | 1 files |
+| `computability` | 13 files | 1 files |
+| `counterfactual` | 15 files | 1 files |
+| `engineering` | 14 files | 1 files |
+| `evidential` | 15 files | 1 files |
+| `first-principles` | 15 files | 1 files |
+| `formal-logic` | 15 files | 1 files |
+| `game-theory` | 15 files | 1 files |
+| `historical` | 7 files | 1 files |
+| `hybrid` | 15 files | 1 files |
+| `index` | 23 files | 2 files |
+| `mathematics` | 15 files | 1 files |
+| `metareasoning` | 15 files | 1 files |
+| `optimization` | 15 files | 1 files |
+| `physics` | 15 files | 1 files |
+| `proof-decomposition` | 11 files | 1 files |
+| `scientific-method` | 15 files | 1 files |
+| `sequential` | 15 files | 1 files |
 
 ---
 
-<a id="circular-dependency-analysis"></a>
 ## Circular Dependency Analysis
 
-**2 cyclic components detected** (strongly connected components of the import graph):
+**58 circular dependencies detected:**
 
-- **Runtime components**: 0 (0 files; require attention)
-- **Type-only components**: 2 (75 files; a type-only import closes each cycle)
+- **Runtime cycles**: 0 (require attention)
+- **Type-only cycles**: 58 (safe, no runtime impact)
 
-### Type-Only Cyclic Components
+### Type-Only Circular Dependencies
 
-Each component needs a type-only import to close its cycle. Type imports are erased at runtime. Each line shows the shortest cycle through the first member:
+These cycles only involve type imports and are safe (erased at runtime):
 
-- src/proof/branch-types.ts -> src/proof/decomposer.ts -> src/types/modes/mathematics.ts -> src/types/core.ts -> src/types/session.ts -> src/proof/branch-types.ts
-  - Members (37): `src/proof/branch-types.ts`, `src/proof/decomposer.ts`, `src/proof/dependency-graph.ts`, `src/types/core.ts`, `src/types/modes/algorithmic.ts`, `src/types/modes/analogical.ts`, `src/types/modes/analysis.ts`, `src/types/modes/argumentation.ts`, `src/types/modes/bayesian.ts`, `src/types/modes/causal.ts`, `src/types/modes/computability.ts`, `src/types/modes/constraint.ts`, `src/types/modes/counterfactual.ts`, `src/types/modes/critique.ts`, `src/types/modes/cryptanalytic.ts`, `src/types/modes/custom.ts`, `src/types/modes/engineering.ts`, `src/types/modes/evidential.ts`, `src/types/modes/firstprinciples.ts`, `src/types/modes/formallogic.ts`, `src/types/modes/gametheory.ts`, `src/types/modes/historical.ts`, `src/types/modes/hybrid.ts`, `src/types/modes/mathematics.ts`, `src/types/modes/metareasoning.ts`, `src/types/modes/modal.ts`, `src/types/modes/optimization.ts`, `src/types/modes/physics.ts`, `src/types/modes/recursive.ts`, `src/types/modes/scientificmethod.ts`, `src/types/modes/sequential.ts`, `src/types/modes/shannon.ts`, `src/types/modes/stochastic.ts`, `src/types/modes/synthesis.ts`, `src/types/modes/systemsthinking.ts`, `src/types/modes/temporal.ts`, `src/types/session.ts`
-- src/validation/validator.ts -> src/validation/validators/index.ts -> src/validation/validators/modes/abductive.ts -> src/validation/validator.ts
-  - Members (38): `src/validation/validator.ts`, `src/validation/validators/index.ts`, `src/validation/validators/modes/abductive.ts`, `src/validation/validators/modes/algorithmic.ts`, `src/validation/validators/modes/analogical.ts`, `src/validation/validators/modes/analysis.ts`, `src/validation/validators/modes/argumentation.ts`, `src/validation/validators/modes/bayesian.ts`, `src/validation/validators/modes/causal.ts`, `src/validation/validators/modes/computability.ts`, `src/validation/validators/modes/constraint.ts`, `src/validation/validators/modes/counterfactual.ts`, `src/validation/validators/modes/critique.ts`, `src/validation/validators/modes/cryptanalytic.ts`, `src/validation/validators/modes/deductive.ts`, `src/validation/validators/modes/engineering.ts`, `src/validation/validators/modes/evidential.ts`, `src/validation/validators/modes/firstprinciples.ts`, `src/validation/validators/modes/formallogic.ts`, `src/validation/validators/modes/gametheory.ts`, `src/validation/validators/modes/historical.ts`, `src/validation/validators/modes/hybrid.ts`, `src/validation/validators/modes/inductive.ts`, `src/validation/validators/modes/mathematics.ts`, `src/validation/validators/modes/meta.ts`, `src/validation/validators/modes/metareasoning.ts`, `src/validation/validators/modes/modal.ts`, `src/validation/validators/modes/optimization.ts`, `src/validation/validators/modes/physics.ts`, `src/validation/validators/modes/recursive.ts`, `src/validation/validators/modes/scientificmethod.ts`, `src/validation/validators/modes/sequential.ts`, `src/validation/validators/modes/shannon.ts`, `src/validation/validators/modes/stochastic.ts`, `src/validation/validators/modes/synthesis.ts`, `src/validation/validators/modes/systemsthinking.ts`, `src/validation/validators/modes/temporal.ts`, `src/validation/validators/registry.ts`
+- src/types/session.ts -> src/types/core.ts -> src/types/session.ts
+- src/types/core.ts -> src/types/modes/sequential.ts -> src/types/core.ts
+- src/types/core.ts -> src/types/modes/shannon.ts -> src/types/core.ts
+- src/types/core.ts -> src/types/modes/mathematics.ts -> src/types/core.ts
+- src/types/core.ts -> src/types/modes/physics.ts -> src/types/core.ts
+- src/types/core.ts -> src/types/modes/hybrid.ts -> src/types/core.ts
+- src/types/core.ts -> src/types/modes/engineering.ts -> src/types/core.ts
+- src/types/core.ts -> src/types/modes/computability.ts -> src/types/core.ts
+- src/types/core.ts -> src/types/modes/cryptanalytic.ts -> src/types/core.ts
+- src/types/core.ts -> src/types/modes/algorithmic.ts -> src/types/core.ts
+- ... and 48 more
 
 ---
 
-<a id="visual-dependency-graph"></a>
 ## Visual Dependency Graph
 
 ```mermaid
 graph TD
-    subgraph Cli
-        N0[mcp-server-wrapper.mjs]
-    end
-
     subgraph Cache
-        N1[index]
-        N2[lru]
-        N3[types]
+        N0[index]
+        N1[lru]
+        N2[types]
     end
 
     subgraph Config
-        N4[index]
+        N3[index]
     end
 
     subgraph Export
-        N5[file-exporter]
-        N6[index]
-        N7[profiles]
-        N8[graph-render]
-        N9[index]
-        N10[abductive]
-        N11[analogical]
-        N12[bayesian]
-        N13[causal]
-        N14[computability]
-        N15[...37 more]
+        N4[file-exporter]
+        N5[index]
+        N6[profiles]
+        N7[graph-render]
+        N8[index]
+        N9[...42 more]
     end
 
     subgraph Entry
-        N16[index]
+        N10[index]
     end
 
     subgraph Interfaces
-        N17[ILogger]
+        N11[ILogger]
     end
 
     subgraph Modes
-        N18[analyzer]
-        N19[combination-types]
-        N20[conflict-resolver]
-        N21[index]
-        N22[merger]
-        N23[presets]
-        N24[text-similarity]
-        N25[AbductiveHandler]
-        N26[AlgorithmicHandler]
-        N27[AnalogicalHandler]
-        N28[...44 more]
+        N12[analyzer]
+        N13[combination-types]
+        N14[conflict-resolver]
+        N15[index]
+        N16[merger]
+        N17[...49 more]
     end
 
     subgraph Proof
-        N29[advisory]
-        N30[assumption-tracker]
-        N31[branch-analyzer]
-        N32[branch-types]
-        N33[circular-detector]
-        N34[decomposer]
-        N35[dependency-graph]
-        N36[extended-advisory]
-        N37[gap-analyzer]
-        N38[hierarchical-proof]
-        N39[...6 more]
+        N18[advisory]
+        N19[assumption-tracker]
+        N20[branch-analyzer]
+        N21[branch-types]
+        N22[circular-detector]
+        N23[...11 more]
     end
 
     subgraph Services
-        N40[ExportService]
-        N41[RecommendationService]
-        N42[ThoughtFactory]
+        N24[ExportService]
+        N25[RecommendationService]
+        N26[ThoughtFactory]
     end
 
     subgraph Session
-        N43[SessionMetricsCalculator]
-        N44[manager]
-        N45[file-store]
-        N46[interface]
+        N27[manager]
+        N28[SessionMetricsCalculator]
+        N29[file-store]
+        N30[interface]
     end
 
     subgraph Taxonomy
-        N47[advisory]
-        N48[classifier]
-        N49[flow-advisory]
-        N50[multi-modal-analyzer]
-        N51[navigator]
-        N52[reasoning-types]
-        N53[suggestion-engine]
+        N31[advisory]
+        N32[classifier]
+        N33[flow-advisory]
+        N34[multi-modal-analyzer]
+        N35[navigator]
+        N36[...2 more]
     end
 
     subgraph Tools
-        N54[definitions]
-        N55[json-schemas]
-        N56[schema-bounds]
-        N57[analyze]
-        N58[base]
-        N59[index]
-        N60[academic]
-        N61[analytical]
-        N62[causal]
-        N63[core]
-        N64[...9 more]
+        N37[definitions]
+        N38[json-schemas]
+        N39[schema-bounds]
+        N40[analyze]
+        N41[base]
+        N42[...14 more]
     end
 
     subgraph Types
-        N65[core]
-        N66[handlers]
-        N67[index]
-        N68[algorithmic]
-        N69[analogical]
-        N70[analysis]
-        N71[argumentation]
-        N72[bayesian]
-        N73[causal]
-        N74[computability]
-        N75[...27 more]
+        N43[core]
+        N44[handlers]
+        N45[index]
+        N46[algorithmic]
+        N47[analogical]
+        N48[...32 more]
     end
 
     subgraph Utils
-        N76[errors]
-        N77[file-lock]
-        N78[logger-types]
-        N79[logger]
-        N80[sanitization]
-        N81[type-guards]
+        N49[errors]
+        N50[file-lock]
+        N51[logger-types]
+        N52[logger]
+        N53[sanitization]
+        N54[...1 more]
     end
 
     subgraph Validation
-        N82[advisory]
-        N83[cache]
-        N84[constants]
-        N85[index]
-        N86[validator]
-        N87[base]
-        N88[index]
-        N89[abductive]
-        N90[algorithmic]
-        N91[analogical]
-        N92[...34 more]
+        N55[advisory]
+        N56[cache]
+        N57[constants]
+        N58[index]
+        N59[validator]
+        N60[...39 more]
     end
 
-    subgraph Templates/mode-scaffolding
-        N93[example-mode.handler]
-        N94[example-mode.json-schema]
-        N95[example-mode.schema]
-        N96[example-mode.type]
-        N97[example-mode.validator]
-    end
-
+    N0 --> N1
     N1 --> N2
-    N1 --> N3
-    N2 --> N3
-    N5 --> N7
-    N6 --> N9
-    N6 --> N7
-    N6 --> N5
-    N10 --> N67
-    N11 --> N67
-    N12 --> N67
-    N13 --> N67
-    N14 --> N67
-    N14 --> N8
-    N16 --> N42
-    N16 --> N40
-    N16 --> N44
-    N16 --> N41
-    N16 --> N45
-    N16 --> N54
-    N16 --> N67
-    N16 --> N4
-    N16 --> N5
-    N16 --> N7
-    N16 --> N21
-    N17 --> N78
-    N18 --> N65
-    N18 --> N42
-    N18 --> N19
+    N4 --> N6
+    N5 --> N8
+    N5 --> N6
+    N5 --> N4
+    N10 --> N26
+    N10 --> N24
+    N10 --> N27
+    N10 --> N25
+    N10 --> N29
+    N10 --> N37
+    N10 --> N45
+    N11 --> N51
+    N12 --> N43
+    N12 --> N26
+    N12 --> N13
+    N12 --> N16
+    N12 --> N14
+    N13 --> N43
+    N14 --> N13
+    N15 --> N16
+    N15 --> N14
+    N15 --> N12
+    N16 --> N43
+    N16 --> N13
+    N18 --> N43
     N18 --> N22
-    N18 --> N20
-    N18 --> N23
-    N19 --> N65
-    N20 --> N19
-    N20 --> N24
-    N21 --> N19
-    N21 --> N23
-    N21 --> N22
-    N21 --> N20
-    N21 --> N18
-    N22 --> N65
-    N22 --> N19
-    N22 --> N24
-    N23 --> N65
-    N23 --> N19
-    N25 --> N65
-    N26 --> N65
-    N26 --> N68
-    N27 --> N65
-    N27 --> N69
-    N29 --> N65
-    N29 --> N34
-    N29 --> N37
-    N29 --> N33
-    N29 --> N36
-    N31 --> N34
-    N31 --> N32
-    N32 --> N34
-    N34 --> N35
-    N36 --> N34
-    N36 --> N30
-    N36 --> N31
-    N36 --> N38
-    N38 --> N34
-    N38 --> N32
-    N40 --> N67
-    N40 --> N9
-    N40 --> N80
-    N40 --> N17
-    N40 --> N79
-    N41 --> N47
-    N42 --> N67
-    N42 --> N17
-    N42 --> N79
-    N43 --> N67
-    N43 --> N65
+    N20 --> N21
+    N24 --> N45
 ```
 
 ---
 
-<a id="summary-statistics"></a>
 ## Summary Statistics
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 554 |
-| Subsystems | 16 |
-| Total Lines of Code | 223812 |
-| Total Exports | 2123 |
-| Total Re-exports | 577 |
-| Total Classes | 149 |
-| Total Interfaces | 569 |
-| Total Functions | 479 |
-| Total Type Guards | 53 |
+| Total TypeScript Files | 243 |
+| Total Modules | 14 |
+| Total Lines of Code | 114125 |
+| Total Exports | 1169 |
+| Total Re-exports | 515 |
+| Total Classes | 142 |
+| Total Interfaces | 535 |
+| Total Functions | 385 |
+| Total Type Guards | 52 |
 | Total Enums | 3 |
-| Type-only Imports | 569 |
-| Runtime Cyclic Components | 0 |
-| Type-only Cyclic Components | 2 |
-| Files in Runtime Cycles | 0 |
-| Files in Type-only Cycles | 75 |
+| Type-only Imports | 336 |
+| Runtime Circular Deps | 0 |
+| Type-only Circular Deps | 58 |
 
 ---
 
+*Last Updated*: 2026-11-29
 *Version*: 10.0.2

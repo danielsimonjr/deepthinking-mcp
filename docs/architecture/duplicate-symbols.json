@@ -1,685 +1,395 @@
 {
-  "note": "`duplicates` groups the names OWN-exported by >=2 'src' files, by name only, with no classification. `runtime` and `types` hold depgraph's classified lists of the same kind of names (see classificationNote); only TRUE_DUPLICATE entries there are merge targets.",
-  "classificationNote": "This report groups names by OWN definition, not by call graph, then classifies each flagged name (see DupEntryTag): TRUE_DUPLICATE (the actionable merge targets), DISPATCH_VARIANT (>=2 mathTyped(...) registrations of the same public name \u2014 distinct dispatch surfaces, not copy-paste bodies), ALIAS_DELEGATION (a const-alias forward to an imported symbol, not an independent body \u2014 excluded once fewer than 2 real bodies remain), and ALLOWLISTED (matches duplicate-allowlist.json: for example hot-path is* guards, mirrors in another language, per-package VERSION strings). NOT detected: same-file typed-dispatch overload polymorphism for different argument shapes within one registration \u2014 a human still triages TRUE_DUPLICATE entries using the defining files + public flags before merging anything.",
   "summary": {
-    "duplicateCount": 26,
-    "totalSymbols": 1313,
-    "runtimeDuplicates": 0,
-    "typeDuplicates": 27,
-    "runtimeByTag": {
-      "TRUE_DUPLICATE": 0,
-      "DISPATCH_VARIANT": 0,
-      "ALIAS_DELEGATION": 0,
-      "ALLOWLISTED": 0
-    },
-    "typeByTag": {
-      "TRUE_DUPLICATE": 27,
-      "DISPATCH_VARIANT": 0,
-      "ALIAS_DELEGATION": 0,
-      "ALLOWLISTED": 0
-    }
+    "duplicateSymbolCount": 27,
+    "driftRiskCount": 23,
+    "nameCollisionCount": 4
   },
-  "duplicates": {
-    "CausalChain": [
-      "src/types/modes/counterfactual.ts",
-      "src/types/modes/historical.ts"
-    ],
-    "CausalLink": [
-      "src/types/modes/historical.ts",
-      "src/types/modes/systemsthinking.ts"
-    ],
-    "Constraint": [
-      "src/modes/stochastic/types.ts",
-      "src/types/modes/optimization.ts"
-    ],
-    "ConstraintType": [
-      "src/types/modes/constraint.ts",
-      "src/types/modes/optimization.ts"
-    ],
-    "Contradiction": [
-      "src/types/modes/formallogic.ts",
-      "src/types/modes/synthesis.ts"
-    ],
-    "Domain": [
-      "src/modes/stochastic/types.ts",
-      "src/types/modes/analogical.ts",
-      "src/types/modes/optimization.ts"
-    ],
-    "Evidence": [
-      "src/types/core.ts",
-      "src/types/modes/evidential.ts"
-    ],
-    "ExportFormat": [
-      "src/tools/schemas/shared.ts",
-      "src/types/session.ts"
-    ],
-    "Hypothesis": [
-      "src/types/core.ts",
-      "src/types/modes/evidential.ts",
-      "src/types/modes/scientificmethod.ts"
-    ],
-    "Inference": [
-      "src/types/modes/analogical.ts",
-      "src/types/modes/formallogic.ts"
-    ],
-    "InferenceRule": [
-      "src/types/modes/formallogic.ts",
-      "src/types/modes/mathematics.ts"
-    ],
-    "Insight": [
-      "src/modes/combinations/combination-types.ts",
-      "src/types/modes/analogical.ts"
-    ],
-    "ModeCombination": [
-      "src/modes/combinations/combination-types.ts",
-      "src/taxonomy/multi-modal-analyzer.ts"
-    ],
-    "ModeStatus": [
-      "src/modes/handlers/ModeHandler.ts",
-      "src/types/handlers.ts"
-    ],
-    "Observation": [
-      "src/types/core.ts",
-      "src/types/modes/scientificmethod.ts"
-    ],
-    "ProblemCharacteristics": [
-      "src/taxonomy/suggestion-engine.ts",
-      "src/types/modes/recommendations.ts"
-    ],
-    "ProofStep": [
-      "src/proof/decomposer.ts",
-      "src/types/modes/formallogic.ts"
-    ],
-    "QualityMetrics": [
-      "src/taxonomy/suggestion-engine.ts",
-      "src/types/modes/metareasoning.ts"
-    ],
-    "RecommendModeInput": [
-      "src/services/RecommendationService.ts",
-      "src/types/handlers.ts"
-    ],
-    "SensitivityAnalysis": [
-      "src/types/modes/bayesian.ts",
-      "src/types/modes/optimization.ts"
-    ],
-    "ShannonStage": [
-      "src/tools/schemas/shared.ts",
-      "src/types/core.ts"
-    ],
-    "StateTransition": [
-      "src/export/visual/utils/mermaid.ts",
-      "src/types/modes/stochastic.ts"
-    ],
-    "StrategyRecommendation": [
-      "src/proof/branch-types.ts",
-      "src/types/modes/metareasoning.ts"
-    ],
-    "TemporalConstraint": [
-      "src/tools/schemas/shared.ts",
-      "src/types/modes/temporal.ts"
-    ],
-    "TemporalRelation": [
-      "src/tools/schemas/shared.ts",
-      "src/types/modes/temporal.ts"
-    ],
-    "ValidationResult": [
-      "src/modes/handlers/ModeHandler.ts",
-      "src/types/session.ts"
-    ]
-  },
-  "runtime": [],
-  "types": [
-    {
-      "name": "Domain",
-      "category": "interface+type",
-      "definers": [
-        {
-          "file": "src/modes/stochastic/types.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        },
-        {
-          "file": "src/types/modes/analogical.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        },
-        {
-          "file": "src/types/modes/optimization.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        }
-      ],
-      "canonicalHint": "internal-only",
-      "tag": "TRUE_DUPLICATE"
-    },
-    {
-      "name": "Hypothesis",
-      "category": "interface",
-      "definers": [
-        {
-          "file": "src/types/core.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        },
-        {
-          "file": "src/types/modes/evidential.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        },
-        {
-          "file": "src/types/modes/scientificmethod.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        }
-      ],
-      "canonicalHint": "internal-only",
-      "tag": "TRUE_DUPLICATE"
-    },
+  "duplicates": [
     {
       "name": "CausalChain",
-      "category": "interface",
-      "definers": [
+      "category": "DRIFT_RISK",
+      "definitions": [
         {
           "file": "src/types/modes/counterfactual.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
+          "kind": "interface"
         },
         {
           "file": "src/types/modes/historical.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
+          "kind": "interface"
         }
-      ],
-      "canonicalHint": "internal-only",
-      "tag": "TRUE_DUPLICATE"
+      ]
     },
     {
       "name": "CausalLink",
-      "category": "interface",
-      "definers": [
+      "category": "DRIFT_RISK",
+      "definitions": [
         {
           "file": "src/types/modes/historical.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
+          "kind": "interface"
         },
         {
           "file": "src/types/modes/systemsthinking.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
+          "kind": "interface"
         }
-      ],
-      "canonicalHint": "internal-only",
-      "tag": "TRUE_DUPLICATE"
+      ]
     },
     {
       "name": "Constraint",
-      "category": "interface",
-      "definers": [
+      "category": "DRIFT_RISK",
+      "definitions": [
         {
           "file": "src/modes/stochastic/types.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
+          "kind": "interface"
         },
         {
           "file": "src/types/modes/optimization.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
+          "kind": "interface"
         }
-      ],
-      "canonicalHint": "internal-only",
-      "tag": "TRUE_DUPLICATE"
+      ]
     },
     {
       "name": "ConstraintType",
-      "category": "type",
-      "definers": [
+      "category": "DRIFT_RISK",
+      "definitions": [
         {
           "file": "src/types/modes/constraint.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
+          "kind": "type"
         },
         {
           "file": "src/types/modes/optimization.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
+          "kind": "type"
         }
-      ],
-      "canonicalHint": "internal-only",
-      "tag": "TRUE_DUPLICATE"
+      ]
     },
     {
       "name": "Contradiction",
-      "category": "interface",
-      "definers": [
+      "category": "DRIFT_RISK",
+      "definitions": [
         {
           "file": "src/types/modes/formallogic.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
+          "kind": "interface"
         },
         {
           "file": "src/types/modes/synthesis.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
+          "kind": "interface"
         }
-      ],
-      "canonicalHint": "internal-only",
-      "tag": "TRUE_DUPLICATE"
+      ]
     },
     {
-      "name": "Evidence",
-      "category": "interface",
-      "definers": [
+      "name": "Domain",
+      "category": "NAME_COLLISION",
+      "definitions": [
         {
-          "file": "src/types/core.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        },
-        {
-          "file": "src/types/modes/evidential.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        }
-      ],
-      "canonicalHint": "internal-only",
-      "tag": "TRUE_DUPLICATE"
-    },
-    {
-      "name": "ExportFormat",
-      "category": "type",
-      "definers": [
-        {
-          "file": "src/tools/schemas/shared.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        },
-        {
-          "file": "src/types/session.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        }
-      ],
-      "canonicalHint": "internal-only",
-      "tag": "TRUE_DUPLICATE"
-    },
-    {
-      "name": "HybridThought",
-      "category": "interface",
-      "definers": [
-        {
-          "file": "src/modes/handlers/HybridHandler.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        },
-        {
-          "file": "src/types/modes/hybrid.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        }
-      ],
-      "canonicalHint": "internal-only",
-      "tag": "TRUE_DUPLICATE"
-    },
-    {
-      "name": "Inference",
-      "category": "interface",
-      "definers": [
-        {
-          "file": "src/types/modes/analogical.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        },
-        {
-          "file": "src/types/modes/formallogic.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        }
-      ],
-      "canonicalHint": "internal-only",
-      "tag": "TRUE_DUPLICATE"
-    },
-    {
-      "name": "InferenceRule",
-      "category": "type",
-      "definers": [
-        {
-          "file": "src/types/modes/formallogic.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        },
-        {
-          "file": "src/types/modes/mathematics.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        }
-      ],
-      "canonicalHint": "internal-only",
-      "tag": "TRUE_DUPLICATE"
-    },
-    {
-      "name": "Insight",
-      "category": "interface",
-      "definers": [
-        {
-          "file": "src/modes/combinations/combination-types.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
+          "file": "src/modes/stochastic/types.ts",
+          "kind": "type"
         },
         {
           "file": "src/types/modes/analogical.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        }
-      ],
-      "canonicalHint": "internal-only",
-      "tag": "TRUE_DUPLICATE"
-    },
-    {
-      "name": "ModeCombination",
-      "category": "interface",
-      "definers": [
-        {
-          "file": "src/modes/combinations/combination-types.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        },
-        {
-          "file": "src/taxonomy/multi-modal-analyzer.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        }
-      ],
-      "canonicalHint": "internal-only",
-      "tag": "TRUE_DUPLICATE"
-    },
-    {
-      "name": "ModeStatus",
-      "category": "interface",
-      "definers": [
-        {
-          "file": "src/modes/handlers/ModeHandler.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        },
-        {
-          "file": "src/types/handlers.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        }
-      ],
-      "canonicalHint": "internal-only",
-      "tag": "TRUE_DUPLICATE"
-    },
-    {
-      "name": "Observation",
-      "category": "interface",
-      "definers": [
-        {
-          "file": "src/types/core.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        },
-        {
-          "file": "src/types/modes/scientificmethod.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        }
-      ],
-      "canonicalHint": "internal-only",
-      "tag": "TRUE_DUPLICATE"
-    },
-    {
-      "name": "ProblemCharacteristics",
-      "category": "interface",
-      "definers": [
-        {
-          "file": "src/taxonomy/suggestion-engine.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        },
-        {
-          "file": "src/types/modes/recommendations.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        }
-      ],
-      "canonicalHint": "internal-only",
-      "tag": "TRUE_DUPLICATE"
-    },
-    {
-      "name": "ProofStep",
-      "category": "interface",
-      "definers": [
-        {
-          "file": "src/proof/decomposer.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        },
-        {
-          "file": "src/types/modes/formallogic.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        }
-      ],
-      "canonicalHint": "internal-only",
-      "tag": "TRUE_DUPLICATE"
-    },
-    {
-      "name": "QualityMetrics",
-      "category": "interface",
-      "definers": [
-        {
-          "file": "src/taxonomy/suggestion-engine.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        },
-        {
-          "file": "src/types/modes/metareasoning.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        }
-      ],
-      "canonicalHint": "internal-only",
-      "tag": "TRUE_DUPLICATE"
-    },
-    {
-      "name": "RecommendModeInput",
-      "category": "interface",
-      "definers": [
-        {
-          "file": "src/services/RecommendationService.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        },
-        {
-          "file": "src/types/handlers.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        }
-      ],
-      "canonicalHint": "internal-only",
-      "tag": "TRUE_DUPLICATE"
-    },
-    {
-      "name": "SensitivityAnalysis",
-      "category": "interface",
-      "definers": [
-        {
-          "file": "src/types/modes/bayesian.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
+          "kind": "interface"
         },
         {
           "file": "src/types/modes/optimization.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
+          "kind": "type"
         }
-      ],
-      "canonicalHint": "internal-only",
-      "tag": "TRUE_DUPLICATE"
+      ]
     },
     {
-      "name": "ShannonStage",
-      "category": "enum+type",
-      "definers": [
-        {
-          "file": "src/tools/schemas/shared.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        },
+      "name": "Evidence",
+      "category": "DRIFT_RISK",
+      "definitions": [
         {
           "file": "src/types/core.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        }
-      ],
-      "canonicalHint": "internal-only",
-      "tag": "TRUE_DUPLICATE"
-    },
-    {
-      "name": "StateTransition",
-      "category": "interface",
-      "definers": [
-        {
-          "file": "src/export/visual/utils/mermaid.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
+          "kind": "interface"
         },
         {
-          "file": "src/types/modes/stochastic.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
+          "file": "src/types/modes/evidential.ts",
+          "kind": "interface"
         }
-      ],
-      "canonicalHint": "internal-only",
-      "tag": "TRUE_DUPLICATE"
+      ]
     },
     {
-      "name": "StrategyRecommendation",
-      "category": "interface",
-      "definers": [
-        {
-          "file": "src/proof/branch-types.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        },
-        {
-          "file": "src/types/modes/metareasoning.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        }
-      ],
-      "canonicalHint": "internal-only",
-      "tag": "TRUE_DUPLICATE"
-    },
-    {
-      "name": "TemporalConstraint",
-      "category": "interface+type",
-      "definers": [
+      "name": "ExportFormat",
+      "category": "DRIFT_RISK",
+      "definitions": [
         {
           "file": "src/tools/schemas/shared.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        },
-        {
-          "file": "src/types/modes/temporal.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        }
-      ],
-      "canonicalHint": "internal-only",
-      "tag": "TRUE_DUPLICATE"
-    },
-    {
-      "name": "TemporalRelation",
-      "category": "interface+type",
-      "definers": [
-        {
-          "file": "src/tools/schemas/shared.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        },
-        {
-          "file": "src/types/modes/temporal.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
-        }
-      ],
-      "canonicalHint": "internal-only",
-      "tag": "TRUE_DUPLICATE"
-    },
-    {
-      "name": "ValidationResult",
-      "category": "interface",
-      "definers": [
-        {
-          "file": "src/modes/handlers/ModeHandler.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
+          "kind": "type"
         },
         {
           "file": "src/types/session.ts",
-          "package": "unknown",
-          "public": false,
-          "tag": "PLAIN"
+          "kind": "type"
         }
-      ],
-      "canonicalHint": "internal-only",
-      "tag": "TRUE_DUPLICATE"
+      ]
+    },
+    {
+      "name": "HybridThought",
+      "category": "DRIFT_RISK",
+      "definitions": [
+        {
+          "file": "src/modes/handlers/HybridHandler.ts",
+          "kind": "interface"
+        },
+        {
+          "file": "src/types/modes/hybrid.ts",
+          "kind": "interface"
+        }
+      ]
+    },
+    {
+      "name": "Hypothesis",
+      "category": "DRIFT_RISK",
+      "definitions": [
+        {
+          "file": "src/types/core.ts",
+          "kind": "interface"
+        },
+        {
+          "file": "src/types/modes/evidential.ts",
+          "kind": "interface"
+        },
+        {
+          "file": "src/types/modes/scientificmethod.ts",
+          "kind": "interface"
+        }
+      ]
+    },
+    {
+      "name": "Inference",
+      "category": "DRIFT_RISK",
+      "definitions": [
+        {
+          "file": "src/types/modes/analogical.ts",
+          "kind": "interface"
+        },
+        {
+          "file": "src/types/modes/formallogic.ts",
+          "kind": "interface"
+        }
+      ]
+    },
+    {
+      "name": "InferenceRule",
+      "category": "DRIFT_RISK",
+      "definitions": [
+        {
+          "file": "src/types/modes/formallogic.ts",
+          "kind": "type"
+        },
+        {
+          "file": "src/types/modes/mathematics.ts",
+          "kind": "type"
+        }
+      ]
+    },
+    {
+      "name": "Insight",
+      "category": "DRIFT_RISK",
+      "definitions": [
+        {
+          "file": "src/modes/combinations/combination-types.ts",
+          "kind": "interface"
+        },
+        {
+          "file": "src/types/modes/analogical.ts",
+          "kind": "interface"
+        }
+      ]
+    },
+    {
+      "name": "ModeCombination",
+      "category": "DRIFT_RISK",
+      "definitions": [
+        {
+          "file": "src/modes/combinations/combination-types.ts",
+          "kind": "interface"
+        },
+        {
+          "file": "src/taxonomy/multi-modal-analyzer.ts",
+          "kind": "interface"
+        }
+      ]
+    },
+    {
+      "name": "ModeStatus",
+      "category": "DRIFT_RISK",
+      "definitions": [
+        {
+          "file": "src/modes/handlers/ModeHandler.ts",
+          "kind": "interface"
+        },
+        {
+          "file": "src/types/handlers.ts",
+          "kind": "interface"
+        }
+      ]
+    },
+    {
+      "name": "Observation",
+      "category": "DRIFT_RISK",
+      "definitions": [
+        {
+          "file": "src/types/core.ts",
+          "kind": "interface"
+        },
+        {
+          "file": "src/types/modes/scientificmethod.ts",
+          "kind": "interface"
+        }
+      ]
+    },
+    {
+      "name": "ProblemCharacteristics",
+      "category": "DRIFT_RISK",
+      "definitions": [
+        {
+          "file": "src/taxonomy/suggestion-engine.ts",
+          "kind": "interface"
+        },
+        {
+          "file": "src/types/modes/recommendations.ts",
+          "kind": "interface"
+        }
+      ]
+    },
+    {
+      "name": "ProofStep",
+      "category": "DRIFT_RISK",
+      "definitions": [
+        {
+          "file": "src/proof/decomposer.ts",
+          "kind": "interface"
+        },
+        {
+          "file": "src/types/modes/formallogic.ts",
+          "kind": "interface"
+        }
+      ]
+    },
+    {
+      "name": "QualityMetrics",
+      "category": "DRIFT_RISK",
+      "definitions": [
+        {
+          "file": "src/taxonomy/suggestion-engine.ts",
+          "kind": "interface"
+        },
+        {
+          "file": "src/types/modes/metareasoning.ts",
+          "kind": "interface"
+        }
+      ]
+    },
+    {
+      "name": "RecommendModeInput",
+      "category": "DRIFT_RISK",
+      "definitions": [
+        {
+          "file": "src/services/RecommendationService.ts",
+          "kind": "interface"
+        },
+        {
+          "file": "src/types/handlers.ts",
+          "kind": "interface"
+        }
+      ]
+    },
+    {
+      "name": "SensitivityAnalysis",
+      "category": "DRIFT_RISK",
+      "definitions": [
+        {
+          "file": "src/types/modes/bayesian.ts",
+          "kind": "interface"
+        },
+        {
+          "file": "src/types/modes/optimization.ts",
+          "kind": "interface"
+        }
+      ]
+    },
+    {
+      "name": "ShannonStage",
+      "category": "NAME_COLLISION",
+      "definitions": [
+        {
+          "file": "src/tools/schemas/shared.ts",
+          "kind": "type"
+        },
+        {
+          "file": "src/types/core.ts",
+          "kind": "enum"
+        }
+      ]
+    },
+    {
+      "name": "StateTransition",
+      "category": "DRIFT_RISK",
+      "definitions": [
+        {
+          "file": "src/export/visual/utils/mermaid.ts",
+          "kind": "interface"
+        },
+        {
+          "file": "src/types/modes/stochastic.ts",
+          "kind": "interface"
+        }
+      ]
+    },
+    {
+      "name": "StrategyRecommendation",
+      "category": "DRIFT_RISK",
+      "definitions": [
+        {
+          "file": "src/proof/branch-types.ts",
+          "kind": "interface"
+        },
+        {
+          "file": "src/types/modes/metareasoning.ts",
+          "kind": "interface"
+        }
+      ]
+    },
+    {
+      "name": "TemporalConstraint",
+      "category": "NAME_COLLISION",
+      "definitions": [
+        {
+          "file": "src/tools/schemas/shared.ts",
+          "kind": "type"
+        },
+        {
+          "file": "src/types/modes/temporal.ts",
+          "kind": "interface"
+        }
+      ]
+    },
+    {
+      "name": "TemporalRelation",
+      "category": "NAME_COLLISION",
+      "definitions": [
+        {
+          "file": "src/tools/schemas/shared.ts",
+          "kind": "type"
+        },
+        {
+          "file": "src/types/modes/temporal.ts",
+          "kind": "interface"
+        }
+      ]
+    },
+    {
+      "name": "ValidationResult",
+      "category": "DRIFT_RISK",
+      "definitions": [
+        {
+          "file": "src/modes/handlers/ModeHandler.ts",
+          "kind": "interface"
+        },
+        {
+          "file": "src/types/session.ts",
+          "kind": "interface"
+        }
+      ]
     }
   ]
 }

@@ -1,98 +1,47 @@
 <!-- repo-map:no-verification -->
 <!-- GENERATED FILE -- do not edit by hand.
-     Regenerate with `repo-tools map`. -->
+     Regenerate with `npm run docs:deps`
+     (npx tsx tools/create-dependency-graph/create-dependency-graph.ts). -->
 
 # Duplicate Symbols
 
-A name is listed here when two or more distinct files across the monorepo define it. A file that only re-exports the name does not count. Each name carries one tag (see `DupEntryTag`), so the actionable subset is clear:
+**27** symbol names are defined in more than one file: **23** drift-risk, **4** name collisions. Re-exports are excluded — a barrel re-exporting a symbol has not defined a second one.
 
-- `TRUE_DUPLICATE`: a real merge target.
-- `DISPATCH_VARIANT`: two or more `mathTyped(...)` registrations of the same public name. The registrations are distinct dispatch surfaces, not copy-paste bodies.
-- `ALIAS_DELEGATION`: a `const X = importedY` forward. The entry is excluded once fewer than two real bodies remain.
-- `ALLOWLISTED`: the name matches `duplicate-allowlist.json`. Examples are hot-path `is*` guards, mirrors in another language and per-package `VERSION` strings.
+> **Do not collapse a duplicate before proving the copies behave identically.** Two functions differing by one escaped character are not duplicates; pin the difference with a test so a later 'unification' fails loudly. Conversely, `DRIFT_RISK` is where real bugs hide: this repo shipped three copies of `escapeLatex`, two of which re-escaped their own braces so every backslash rendered as `\{}`, and no test compared them.
 
-> **Note:** This report groups names by OWN definition, not by call graph, then classifies each flagged name (see DupEntryTag): TRUE_DUPLICATE (the actionable merge targets), DISPATCH_VARIANT (>=2 mathTyped(...) registrations of the same public name — distinct dispatch surfaces, not copy-paste bodies), ALIAS_DELEGATION (a const-alias forward to an imported symbol, not an independent body — excluded once fewer than 2 real bodies remain), and ALLOWLISTED (matches duplicate-allowlist.json: for example hot-path is* guards, mirrors in another language, per-package VERSION strings). NOT detected: same-file typed-dispatch overload polymorphism for different argument shapes within one registration — a human still triages TRUE_DUPLICATE entries using the defining files + public flags before merging anything.
+## Drift risk — same name, same kind, more than one definition
 
-## Summary — runtime (function/constant/class)
+| Symbol | Kind | Defined in |
+|---|---|---|
+| `CausalChain` | interface | `src/types/modes/counterfactual.ts`<br>`src/types/modes/historical.ts` |
+| `CausalLink` | interface | `src/types/modes/historical.ts`<br>`src/types/modes/systemsthinking.ts` |
+| `Constraint` | interface | `src/modes/stochastic/types.ts`<br>`src/types/modes/optimization.ts` |
+| `ConstraintType` | type | `src/types/modes/constraint.ts`<br>`src/types/modes/optimization.ts` |
+| `Contradiction` | interface | `src/types/modes/formallogic.ts`<br>`src/types/modes/synthesis.ts` |
+| `Evidence` | interface | `src/types/core.ts`<br>`src/types/modes/evidential.ts` |
+| `ExportFormat` | type | `src/tools/schemas/shared.ts`<br>`src/types/session.ts` |
+| `HybridThought` | interface | `src/modes/handlers/HybridHandler.ts`<br>`src/types/modes/hybrid.ts` |
+| `Hypothesis` | interface | `src/types/core.ts`<br>`src/types/modes/evidential.ts`<br>`src/types/modes/scientificmethod.ts` |
+| `Inference` | interface | `src/types/modes/analogical.ts`<br>`src/types/modes/formallogic.ts` |
+| `InferenceRule` | type | `src/types/modes/formallogic.ts`<br>`src/types/modes/mathematics.ts` |
+| `Insight` | interface | `src/modes/combinations/combination-types.ts`<br>`src/types/modes/analogical.ts` |
+| `ModeCombination` | interface | `src/modes/combinations/combination-types.ts`<br>`src/taxonomy/multi-modal-analyzer.ts` |
+| `ModeStatus` | interface | `src/modes/handlers/ModeHandler.ts`<br>`src/types/handlers.ts` |
+| `Observation` | interface | `src/types/core.ts`<br>`src/types/modes/scientificmethod.ts` |
+| `ProblemCharacteristics` | interface | `src/taxonomy/suggestion-engine.ts`<br>`src/types/modes/recommendations.ts` |
+| `ProofStep` | interface | `src/proof/decomposer.ts`<br>`src/types/modes/formallogic.ts` |
+| `QualityMetrics` | interface | `src/taxonomy/suggestion-engine.ts`<br>`src/types/modes/metareasoning.ts` |
+| `RecommendModeInput` | interface | `src/services/RecommendationService.ts`<br>`src/types/handlers.ts` |
+| `SensitivityAnalysis` | interface | `src/types/modes/bayesian.ts`<br>`src/types/modes/optimization.ts` |
+| `StateTransition` | interface | `src/export/visual/utils/mermaid.ts`<br>`src/types/modes/stochastic.ts` |
+| `StrategyRecommendation` | interface | `src/proof/branch-types.ts`<br>`src/types/modes/metareasoning.ts` |
+| `ValidationResult` | interface | `src/modes/handlers/ModeHandler.ts`<br>`src/types/session.ts` |
 
-| Category | Count |
-| --- | --: |
-| **TRUE_DUPLICATE** (actionable) | 0 |
-| DISPATCH_VARIANT | 0 |
-| ALIAS_DELEGATION | 0 |
-| ALLOWLISTED | 0 |
-| _Total flagged names_ | 0 |
+## Name collisions — same name, different kinds
 
-## Summary — types (interface/type/enum)
-
-| Category | Count |
-| --- | --: |
-| **TRUE_DUPLICATE** (actionable) | 27 |
-| DISPATCH_VARIANT | 0 |
-| ALIAS_DELEGATION | 0 |
-| ALLOWLISTED | 0 |
-| _Total flagged names_ | 27 |
-
-## Runtime duplicates
-
-### TRUE_DUPLICATE — actionable merge targets
-
-_None._
-
-### DISPATCH_VARIANT — distinct public typed-dispatch surfaces
-
-_None._
-
-### ALIAS_DELEGATION — const-alias forwards (not independent bodies)
-
-_None._
-
-### ALLOWLISTED — accepted layering (see duplicate-allowlist.json)
-
-_None._
-
-## Type duplicates (lower priority)
-
-### TRUE_DUPLICATE
-
-| Name | Category | Defining files (package, public?, sub-tag) | Canonical hint |
-| --- | --- | --- | --- |
-| `Domain` | interface+type | `src/modes/stochastic/types.ts` (unknown, internal, PLAIN)<br>`src/types/modes/analogical.ts` (unknown, internal, PLAIN)<br>`src/types/modes/optimization.ts` (unknown, internal, PLAIN) | `internal-only` |
-| `Hypothesis` | interface | `src/types/core.ts` (unknown, internal, PLAIN)<br>`src/types/modes/evidential.ts` (unknown, internal, PLAIN)<br>`src/types/modes/scientificmethod.ts` (unknown, internal, PLAIN) | `internal-only` |
-| `CausalChain` | interface | `src/types/modes/counterfactual.ts` (unknown, internal, PLAIN)<br>`src/types/modes/historical.ts` (unknown, internal, PLAIN) | `internal-only` |
-| `CausalLink` | interface | `src/types/modes/historical.ts` (unknown, internal, PLAIN)<br>`src/types/modes/systemsthinking.ts` (unknown, internal, PLAIN) | `internal-only` |
-| `Constraint` | interface | `src/modes/stochastic/types.ts` (unknown, internal, PLAIN)<br>`src/types/modes/optimization.ts` (unknown, internal, PLAIN) | `internal-only` |
-| `ConstraintType` | type | `src/types/modes/constraint.ts` (unknown, internal, PLAIN)<br>`src/types/modes/optimization.ts` (unknown, internal, PLAIN) | `internal-only` |
-| `Contradiction` | interface | `src/types/modes/formallogic.ts` (unknown, internal, PLAIN)<br>`src/types/modes/synthesis.ts` (unknown, internal, PLAIN) | `internal-only` |
-| `Evidence` | interface | `src/types/core.ts` (unknown, internal, PLAIN)<br>`src/types/modes/evidential.ts` (unknown, internal, PLAIN) | `internal-only` |
-| `ExportFormat` | type | `src/tools/schemas/shared.ts` (unknown, internal, PLAIN)<br>`src/types/session.ts` (unknown, internal, PLAIN) | `internal-only` |
-| `HybridThought` | interface | `src/modes/handlers/HybridHandler.ts` (unknown, internal, PLAIN)<br>`src/types/modes/hybrid.ts` (unknown, internal, PLAIN) | `internal-only` |
-| `Inference` | interface | `src/types/modes/analogical.ts` (unknown, internal, PLAIN)<br>`src/types/modes/formallogic.ts` (unknown, internal, PLAIN) | `internal-only` |
-| `InferenceRule` | type | `src/types/modes/formallogic.ts` (unknown, internal, PLAIN)<br>`src/types/modes/mathematics.ts` (unknown, internal, PLAIN) | `internal-only` |
-| `Insight` | interface | `src/modes/combinations/combination-types.ts` (unknown, internal, PLAIN)<br>`src/types/modes/analogical.ts` (unknown, internal, PLAIN) | `internal-only` |
-| `ModeCombination` | interface | `src/modes/combinations/combination-types.ts` (unknown, internal, PLAIN)<br>`src/taxonomy/multi-modal-analyzer.ts` (unknown, internal, PLAIN) | `internal-only` |
-| `ModeStatus` | interface | `src/modes/handlers/ModeHandler.ts` (unknown, internal, PLAIN)<br>`src/types/handlers.ts` (unknown, internal, PLAIN) | `internal-only` |
-| `Observation` | interface | `src/types/core.ts` (unknown, internal, PLAIN)<br>`src/types/modes/scientificmethod.ts` (unknown, internal, PLAIN) | `internal-only` |
-| `ProblemCharacteristics` | interface | `src/taxonomy/suggestion-engine.ts` (unknown, internal, PLAIN)<br>`src/types/modes/recommendations.ts` (unknown, internal, PLAIN) | `internal-only` |
-| `ProofStep` | interface | `src/proof/decomposer.ts` (unknown, internal, PLAIN)<br>`src/types/modes/formallogic.ts` (unknown, internal, PLAIN) | `internal-only` |
-| `QualityMetrics` | interface | `src/taxonomy/suggestion-engine.ts` (unknown, internal, PLAIN)<br>`src/types/modes/metareasoning.ts` (unknown, internal, PLAIN) | `internal-only` |
-| `RecommendModeInput` | interface | `src/services/RecommendationService.ts` (unknown, internal, PLAIN)<br>`src/types/handlers.ts` (unknown, internal, PLAIN) | `internal-only` |
-| `SensitivityAnalysis` | interface | `src/types/modes/bayesian.ts` (unknown, internal, PLAIN)<br>`src/types/modes/optimization.ts` (unknown, internal, PLAIN) | `internal-only` |
-| `ShannonStage` | enum+type | `src/tools/schemas/shared.ts` (unknown, internal, PLAIN)<br>`src/types/core.ts` (unknown, internal, PLAIN) | `internal-only` |
-| `StateTransition` | interface | `src/export/visual/utils/mermaid.ts` (unknown, internal, PLAIN)<br>`src/types/modes/stochastic.ts` (unknown, internal, PLAIN) | `internal-only` |
-| `StrategyRecommendation` | interface | `src/proof/branch-types.ts` (unknown, internal, PLAIN)<br>`src/types/modes/metareasoning.ts` (unknown, internal, PLAIN) | `internal-only` |
-| `TemporalConstraint` | interface+type | `src/tools/schemas/shared.ts` (unknown, internal, PLAIN)<br>`src/types/modes/temporal.ts` (unknown, internal, PLAIN) | `internal-only` |
-| `TemporalRelation` | interface+type | `src/tools/schemas/shared.ts` (unknown, internal, PLAIN)<br>`src/types/modes/temporal.ts` (unknown, internal, PLAIN) | `internal-only` |
-| `ValidationResult` | interface | `src/modes/handlers/ModeHandler.ts` (unknown, internal, PLAIN)<br>`src/types/session.ts` (unknown, internal, PLAIN) | `internal-only` |
-
-### DISPATCH_VARIANT
-
-_None._
-
-### ALIAS_DELEGATION
-
-_None._
-
-### ALLOWLISTED
-
-_None._
+| Symbol | Defined in |
+|---|---|
+| `Domain` | `src/modes/stochastic/types.ts` (type)<br>`src/types/modes/analogical.ts` (interface)<br>`src/types/modes/optimization.ts` (type) |
+| `ShannonStage` | `src/tools/schemas/shared.ts` (type)<br>`src/types/core.ts` (enum) |
+| `TemporalConstraint` | `src/tools/schemas/shared.ts` (type)<br>`src/types/modes/temporal.ts` (interface) |
+| `TemporalRelation` | `src/tools/schemas/shared.ts` (type)<br>`src/types/modes/temporal.ts` (interface) |
