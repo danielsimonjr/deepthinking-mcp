@@ -4,7 +4,7 @@ metadata:
   lastUpdated: '2026-11-29'
   totalFiles: 243
   totalModules: 14
-  totalExports: 1166
+  totalExports: 1169
 entryPoints:
   - file: src/index.ts
     type: main
@@ -7074,6 +7074,12 @@ modules:
             - TextSchema
             - IdArraySchema
             - TextArraySchema
+            - LevelEnum
+        - file: ./mathematics.js
+          imports:
+            - MathematicalModelSchema
+            - TensorPropertiesSchema
+            - PhysicalInterpretationSchema
         - file: ../../../utils/sanitization.js
           imports:
             - MAX_LENGTHS
@@ -7231,8 +7237,14 @@ modules:
           imports:
             - MAX_LENGTHS
       exports:
+        - MathematicalModelSchema
+        - TensorPropertiesSchema
+        - PhysicalInterpretationSchema
         - MathSchema
       constants:
+        - MathematicalModelSchema
+        - TensorPropertiesSchema
+        - PhysicalInterpretationSchema
         - MathSchema
     src/tools/schemas/modes/probabilistic.ts:
       description: Probabilistic Mode Schemas (v8.4.0)
@@ -11455,14 +11467,14 @@ dependencyGraph:
 statistics:
   totalTypeScriptFiles: 243
   totalModules: 14
-  totalLinesOfCode: 111503
-  totalExports: 1166
+  totalLinesOfCode: 111696
+  totalExports: 1169
   totalClasses: 142
   totalInterfaces: 535
   totalFunctions: 385
   totalTypeGuards: 52
   totalEnums: 3
-  totalConstants: 135
+  totalConstants: 138
   totalReExports: 515
   totalTypeOnlyImports: 336
   runtimeCircularDeps: 0

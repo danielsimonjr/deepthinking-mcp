@@ -5,7 +5,7 @@
 
 # Complete File Inventory
 
-Every tracked TypeScript file in the repository — **539 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
+Every tracked TypeScript file in the repository — **540 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
 
 > **Disposition is not a deletion list.** `orphan` means no static import path was found from an entry root. A file reached only through a dynamic `import()` is invisible to a static parser and will read as `orphan` while being entirely live. Verify before deleting anything. This package also publishes to npm, so an export nothing uses in-repo may still be public API for an external caller.
 
@@ -18,7 +18,7 @@ Every tracked TypeScript file in the repository — **539 files** — not just t
 | other | 2 |
 | reachable | 231 |
 | template | 5 |
-| test | 273 |
+| test | 274 |
 | tool | 14 |
 
 ## Per-area counts
@@ -27,9 +27,9 @@ Every tracked TypeScript file in the repository — **539 files** — not just t
 |---|---|---|
 | config | 2 | 52 |
 | docs | 2 | 1,828 |
-| src | 243 | 111,503 |
+| src | 243 | 111,696 |
 | templates | 5 | 692 |
-| tests | 273 | 100,885 |
+| tests | 274 | 101,099 |
 | tools | 14 | 4,626 |
 
 ## All files
@@ -176,7 +176,7 @@ Every tracked TypeScript file in the repository — **539 files** — not just t
 | `src/taxonomy/reasoning-types.ts` | src | 1457 | reachable |
 | `src/taxonomy/suggestion-engine.ts` | src | 1177 | reachable |
 | `src/tools/definitions.ts` | src | 190 | reachable |
-| `src/tools/json-schemas.ts` | src | 2951 | reachable |
+| `src/tools/json-schemas.ts` | src | 3076 | reachable |
 | `src/tools/schema-bounds.ts` | src | 118 | reachable |
 | `src/tools/schemas/analyze.ts` | src | 259 | reachable |
 | `src/tools/schemas/base.ts` | src | 83 | reachable |
@@ -184,7 +184,7 @@ Every tracked TypeScript file in the repository — **539 files** — not just t
 | `src/tools/schemas/modes/academic.ts` | src | 265 | reachable |
 | `src/tools/schemas/modes/analytical.ts` | src | 60 | reachable |
 | `src/tools/schemas/modes/causal.ts` | src | 94 | reachable |
-| `src/tools/schemas/modes/core.ts` | src | 105 | reachable |
+| `src/tools/schemas/modes/core.ts` | src | 173 | reachable |
 | `src/tools/schemas/modes/engineering.ts` | src | 722 | reachable |
 | `src/tools/schemas/modes/index.ts` | src | 20 | reachable |
 | `src/tools/schemas/modes/mathematics.ts` | src | 81 | reachable |
@@ -332,6 +332,7 @@ Every tracked TypeScript file in the repository — **539 files** — not just t
 | `tests/integration/scenarios/multi-mode.test.ts` | tests | 375 | test |
 | `tests/integration/scenarios/real-world-workflows.test.ts` | tests | 409 | test |
 | `tests/integration/session-workflow.test.ts` | tests | 371 | test |
+| `tests/integration/standard-contract.test.ts` | tests | 214 | test |
 | `tests/integration/tools/academic-analysis.test.ts` | tests | 802 | test |
 | `tests/integration/tools/academic-argumentation.test.ts` | tests | 735 | test |
 | `tests/integration/tools/academic-critique.test.ts` | tests | 664 | test |

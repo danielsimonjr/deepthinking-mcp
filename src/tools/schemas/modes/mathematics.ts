@@ -21,13 +21,13 @@ const ProofStrategySchema = z.object({
   steps: IdArraySchema,
 });
 
-const MathematicalModelSchema = z.object({
+export const MathematicalModelSchema = z.object({
   latex: TextSchema,
   symbolic: TextSchema,
   ascii: TextSchema.optional(),
 });
 
-const TensorPropertiesSchema = z.object({
+export const TensorPropertiesSchema = z.object({
   rank: z.tuple([z.number(), z.number()]),
   components: TextSchema,
   latex: TextSchema,
@@ -36,7 +36,7 @@ const TensorPropertiesSchema = z.object({
   transformation: TransformationEnum,
 });
 
-const PhysicalInterpretationSchema = z.object({
+export const PhysicalInterpretationSchema = z.object({
   quantity: IdSchema,
   units: IdSchema,
   conservationLaws: IdArraySchema,

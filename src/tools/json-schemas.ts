@@ -224,6 +224,79 @@ export const deepthinking_core_schema = {
 } as const;
 
 /**
+ * A mathematical model: LaTeX and symbolic forms (mathematics, hybrid).
+ */
+const mathematicalModelJson = {
+  type: "object",
+  properties: {
+    latex: { type: "string", description: "LaTeX representation" },
+    symbolic: { type: "string", description: "Symbolic notation" },
+    ascii: { type: "string", description: "ASCII math representation" },
+  },
+  required: ["latex", "symbolic"],
+  additionalProperties: false,
+  description: "Mathematical model representation",
+} as const;
+
+/**
+ * Tensor properties (physics, hybrid).
+ */
+const tensorPropertiesJson = {
+  type: "object",
+  properties: {
+    rank: {
+      type: "array",
+      items: { type: "integer" },
+      minItems: 2,
+      maxItems: 2,
+      description: "Tensor rank as [contravariant, covariant]",
+    },
+    components: { type: "string", description: "Tensor components" },
+    latex: { type: "string", description: "LaTeX representation" },
+    symmetries: {
+      type: "array",
+      items: { type: "string" },
+      description: "Symmetry properties",
+    },
+    invariants: {
+      type: "array",
+      items: { type: "string" },
+      description: "Invariant quantities",
+    },
+    transformation: {
+      type: "string",
+      enum: ["covariant", "contravariant", "mixed"],
+      description: "Transformation type",
+    },
+  },
+  required: ["rank", "components", "latex", "transformation"],
+  additionalProperties: false,
+  description: "Tensor properties for physics calculations",
+} as const;
+
+/**
+ * The physical meaning of a model (physics, hybrid).
+ */
+const physicalInterpretationJson = {
+  type: "object",
+  properties: {
+    quantity: {
+      type: "string",
+      description: "Physical quantity being described",
+    },
+    units: { type: "string", description: "Units of the quantity" },
+    conservationLaws: {
+      type: "array",
+      items: { type: "string" },
+      description: "Conservation laws applicable",
+    },
+  },
+  required: ["quantity", "units", "conservationLaws"],
+  additionalProperties: false,
+  description: "Physical interpretation of the model",
+} as const;
+
+/**
  * deepthinking_standard - Sequential, Shannon, Hybrid modes
  */
 export const deepthinking_standard_schema = {
@@ -254,6 +327,116 @@ export const deepthinking_standard_schema = {
         items: { type: "string" },
         description: "Active sub-modes for hybrid mode",
       },
+      buildUpon: {
+        type: "array",
+        items: { type: "string" },
+        description: "Thought IDs this thought builds on (sequential)",
+      },
+      branchFromThought: {
+        type: "integer",
+        minimum: 1,
+        description: "Thought number of the branch point (sequential)",
+      },
+      recheckStep: {
+        type: "object",
+        properties: {
+          stepToRecheck: { type: "string" },
+          reason: { type: "string" },
+          newInformation: { type: "string" },
+        },
+        additionalProperties: false,
+        description: "A step to check again, and why (shannon)",
+      },
+      confidenceFactors: {
+        type: "object",
+        properties: {
+          dataQuality: { type: "number", minimum: 0, maximum: 1 },
+          methodologyRobustness: { type: "number", minimum: 0, maximum: 1 },
+          assumptionValidity: { type: "number", minimum: 0, maximum: 1 },
+        },
+        additionalProperties: false,
+        description: "Confidence scores; derived when omitted (shannon)",
+      },
+      alternativeApproaches: {
+        type: "array",
+        items: { type: "string" },
+        description: "Other approaches considered (shannon)",
+      },
+      knownLimitations: {
+        type: "array",
+        items: { type: "string" },
+        description: "Known limitations (shannon)",
+      },
+      thoughtType: {
+        type: "string",
+        description: "Hybrid thought type, for example 'synthesis' (hybrid)",
+      },
+      problemCharacteristics: {
+        type: "object",
+        properties: {
+          domain: { type: "string" },
+          complexity: { type: "string", enum: ["low", "medium", "high"] },
+          uncertainty: { type: "string", enum: ["low", "medium", "high"] },
+          timeDependent: { type: "boolean" },
+          multiAgent: { type: "boolean" },
+          requiresProof: { type: "boolean" },
+          requiresQuantification: { type: "boolean" },
+          hasIncompleteInfo: { type: "boolean" },
+          requiresExplanation: { type: "boolean" },
+          hasAlternatives: { type: "boolean" },
+        },
+        additionalProperties: false,
+        description:
+          "Problem traits for mode choice; inferred when omitted (hybrid)",
+      },
+      modeContributions: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            mode: { type: "string" },
+            confidence: { type: "number", minimum: 0, maximum: 1 },
+            insights: { type: "array", items: { type: "string" } },
+            evidence: { type: "array", items: { type: "string" } },
+            agreementWithOthers: { type: "number", minimum: 0, maximum: 1 },
+          },
+          additionalProperties: false,
+        },
+        description: "What each active mode contributed (hybrid)",
+      },
+      convergenceStatus: {
+        type: "object",
+        properties: {
+          currentConfidence: { type: "number", minimum: 0, maximum: 1 },
+          modesAgreeing: { type: "integer", minimum: 0 },
+          convergenceScore: { type: "number", minimum: 0, maximum: 1 },
+        },
+        additionalProperties: false,
+        description: "Values that replace the computed convergence (hybrid)",
+      },
+      synthesisStrategy: {
+        type: "string",
+        enum: ["parallel", "sequential", "weighted"],
+        description: "How to combine the modes; parallel by default (hybrid)",
+      },
+      overallConfidence: {
+        type: "number",
+        minimum: 0,
+        maximum: 1,
+        description: "Replaces the computed overall confidence (hybrid)",
+      },
+      secondaryFeatures: {
+        type: "array",
+        items: { type: "string" },
+        description: "Secondary features; derived when omitted (hybrid)",
+      },
+      switchReason: {
+        type: "string",
+        description: "Why the primary mode changed (hybrid)",
+      },
+      mathematicalModel: mathematicalModelJson,
+      tensorProperties: tensorPropertiesJson,
+      physicalInterpretation: physicalInterpretationJson,
     },
     required: [...baseThoughtRequired],
     additionalProperties: false,
@@ -283,17 +466,7 @@ export const deepthinking_mathematics_schema = {
         description:
           "Specific thought type for mathematics mode. Use 'proof_decomposition', 'dependency_analysis', 'consistency_check', 'gap_identification', or 'assumption_trace' for proof analysis.",
       },
-      mathematicalModel: {
-        type: "object",
-        properties: {
-          latex: { type: "string", description: "LaTeX representation" },
-          symbolic: { type: "string", description: "Symbolic notation" },
-          ascii: { type: "string", description: "ASCII math representation" },
-        },
-        required: ["latex", "symbolic"],
-        additionalProperties: false,
-        description: "Mathematical model representation",
-      },
+      mathematicalModel: mathematicalModelJson,
       proofStrategy: {
         type: "object",
         properties: {
@@ -318,56 +491,8 @@ export const deepthinking_mathematics_schema = {
         additionalProperties: false,
         description: "Proof strategy being used",
       },
-      tensorProperties: {
-        type: "object",
-        properties: {
-          rank: {
-            type: "array",
-            items: { type: "integer" },
-            minItems: 2,
-            maxItems: 2,
-            description: "Tensor rank as [contravariant, covariant]",
-          },
-          components: { type: "string", description: "Tensor components" },
-          latex: { type: "string", description: "LaTeX representation" },
-          symmetries: {
-            type: "array",
-            items: { type: "string" },
-            description: "Symmetry properties",
-          },
-          invariants: {
-            type: "array",
-            items: { type: "string" },
-            description: "Invariant quantities",
-          },
-          transformation: {
-            type: "string",
-            enum: ["covariant", "contravariant", "mixed"],
-            description: "Transformation type",
-          },
-        },
-        required: ["rank", "components", "latex", "transformation"],
-        additionalProperties: false,
-        description: "Tensor properties for physics calculations",
-      },
-      physicalInterpretation: {
-        type: "object",
-        properties: {
-          quantity: {
-            type: "string",
-            description: "Physical quantity being described",
-          },
-          units: { type: "string", description: "Units of the quantity" },
-          conservationLaws: {
-            type: "array",
-            items: { type: "string" },
-            description: "Conservation laws applicable",
-          },
-        },
-        required: ["quantity", "units", "conservationLaws"],
-        additionalProperties: false,
-        description: "Physical interpretation of the model",
-      },
+      tensorProperties: tensorPropertiesJson,
+      physicalInterpretation: physicalInterpretationJson,
       // Phase 8: Proof decomposition fields
       proofSteps: {
         type: "array",

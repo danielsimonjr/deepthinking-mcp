@@ -60300,6 +60300,67 @@ var deepthinking_core_schema = {
     additionalProperties: false
   }
 };
+var mathematicalModelJson = {
+  type: "object",
+  properties: {
+    latex: { type: "string", description: "LaTeX representation" },
+    symbolic: { type: "string", description: "Symbolic notation" },
+    ascii: { type: "string", description: "ASCII math representation" }
+  },
+  required: ["latex", "symbolic"],
+  additionalProperties: false,
+  description: "Mathematical model representation"
+};
+var tensorPropertiesJson = {
+  type: "object",
+  properties: {
+    rank: {
+      type: "array",
+      items: { type: "integer" },
+      minItems: 2,
+      maxItems: 2,
+      description: "Tensor rank as [contravariant, covariant]"
+    },
+    components: { type: "string", description: "Tensor components" },
+    latex: { type: "string", description: "LaTeX representation" },
+    symmetries: {
+      type: "array",
+      items: { type: "string" },
+      description: "Symmetry properties"
+    },
+    invariants: {
+      type: "array",
+      items: { type: "string" },
+      description: "Invariant quantities"
+    },
+    transformation: {
+      type: "string",
+      enum: ["covariant", "contravariant", "mixed"],
+      description: "Transformation type"
+    }
+  },
+  required: ["rank", "components", "latex", "transformation"],
+  additionalProperties: false,
+  description: "Tensor properties for physics calculations"
+};
+var physicalInterpretationJson = {
+  type: "object",
+  properties: {
+    quantity: {
+      type: "string",
+      description: "Physical quantity being described"
+    },
+    units: { type: "string", description: "Units of the quantity" },
+    conservationLaws: {
+      type: "array",
+      items: { type: "string" },
+      description: "Conservation laws applicable"
+    }
+  },
+  required: ["quantity", "units", "conservationLaws"],
+  additionalProperties: false,
+  description: "Physical interpretation of the model"
+};
 var deepthinking_standard_schema = {
   name: "deepthinking_standard",
   description: "Standard workflows: sequential, shannon (5-stage), hybrid",
@@ -60327,7 +60388,116 @@ var deepthinking_standard_schema = {
         type: "array",
         items: { type: "string" },
         description: "Active sub-modes for hybrid mode"
-      }
+      },
+      buildUpon: {
+        type: "array",
+        items: { type: "string" },
+        description: "Thought IDs this thought builds on (sequential)"
+      },
+      branchFromThought: {
+        type: "integer",
+        minimum: 1,
+        description: "Thought number of the branch point (sequential)"
+      },
+      recheckStep: {
+        type: "object",
+        properties: {
+          stepToRecheck: { type: "string" },
+          reason: { type: "string" },
+          newInformation: { type: "string" }
+        },
+        additionalProperties: false,
+        description: "A step to check again, and why (shannon)"
+      },
+      confidenceFactors: {
+        type: "object",
+        properties: {
+          dataQuality: { type: "number", minimum: 0, maximum: 1 },
+          methodologyRobustness: { type: "number", minimum: 0, maximum: 1 },
+          assumptionValidity: { type: "number", minimum: 0, maximum: 1 }
+        },
+        additionalProperties: false,
+        description: "Confidence scores; derived when omitted (shannon)"
+      },
+      alternativeApproaches: {
+        type: "array",
+        items: { type: "string" },
+        description: "Other approaches considered (shannon)"
+      },
+      knownLimitations: {
+        type: "array",
+        items: { type: "string" },
+        description: "Known limitations (shannon)"
+      },
+      thoughtType: {
+        type: "string",
+        description: "Hybrid thought type, for example 'synthesis' (hybrid)"
+      },
+      problemCharacteristics: {
+        type: "object",
+        properties: {
+          domain: { type: "string" },
+          complexity: { type: "string", enum: ["low", "medium", "high"] },
+          uncertainty: { type: "string", enum: ["low", "medium", "high"] },
+          timeDependent: { type: "boolean" },
+          multiAgent: { type: "boolean" },
+          requiresProof: { type: "boolean" },
+          requiresQuantification: { type: "boolean" },
+          hasIncompleteInfo: { type: "boolean" },
+          requiresExplanation: { type: "boolean" },
+          hasAlternatives: { type: "boolean" }
+        },
+        additionalProperties: false,
+        description: "Problem traits for mode choice; inferred when omitted (hybrid)"
+      },
+      modeContributions: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            mode: { type: "string" },
+            confidence: { type: "number", minimum: 0, maximum: 1 },
+            insights: { type: "array", items: { type: "string" } },
+            evidence: { type: "array", items: { type: "string" } },
+            agreementWithOthers: { type: "number", minimum: 0, maximum: 1 }
+          },
+          additionalProperties: false
+        },
+        description: "What each active mode contributed (hybrid)"
+      },
+      convergenceStatus: {
+        type: "object",
+        properties: {
+          currentConfidence: { type: "number", minimum: 0, maximum: 1 },
+          modesAgreeing: { type: "integer", minimum: 0 },
+          convergenceScore: { type: "number", minimum: 0, maximum: 1 }
+        },
+        additionalProperties: false,
+        description: "Values that replace the computed convergence (hybrid)"
+      },
+      synthesisStrategy: {
+        type: "string",
+        enum: ["parallel", "sequential", "weighted"],
+        description: "How to combine the modes; parallel by default (hybrid)"
+      },
+      overallConfidence: {
+        type: "number",
+        minimum: 0,
+        maximum: 1,
+        description: "Replaces the computed overall confidence (hybrid)"
+      },
+      secondaryFeatures: {
+        type: "array",
+        items: { type: "string" },
+        description: "Secondary features; derived when omitted (hybrid)"
+      },
+      switchReason: {
+        type: "string",
+        description: "Why the primary mode changed (hybrid)"
+      },
+      mathematicalModel: mathematicalModelJson,
+      tensorProperties: tensorPropertiesJson,
+      physicalInterpretation: physicalInterpretationJson
     },
     required: [...baseThoughtRequired],
     additionalProperties: false
@@ -60349,17 +60519,7 @@ var deepthinking_mathematics_schema = {
         type: "string",
         description: "Specific thought type for mathematics mode. Use 'proof_decomposition', 'dependency_analysis', 'consistency_check', 'gap_identification', or 'assumption_trace' for proof analysis."
       },
-      mathematicalModel: {
-        type: "object",
-        properties: {
-          latex: { type: "string", description: "LaTeX representation" },
-          symbolic: { type: "string", description: "Symbolic notation" },
-          ascii: { type: "string", description: "ASCII math representation" }
-        },
-        required: ["latex", "symbolic"],
-        additionalProperties: false,
-        description: "Mathematical model representation"
-      },
+      mathematicalModel: mathematicalModelJson,
       proofStrategy: {
         type: "object",
         properties: {
@@ -60384,56 +60544,8 @@ var deepthinking_mathematics_schema = {
         additionalProperties: false,
         description: "Proof strategy being used"
       },
-      tensorProperties: {
-        type: "object",
-        properties: {
-          rank: {
-            type: "array",
-            items: { type: "integer" },
-            minItems: 2,
-            maxItems: 2,
-            description: "Tensor rank as [contravariant, covariant]"
-          },
-          components: { type: "string", description: "Tensor components" },
-          latex: { type: "string", description: "LaTeX representation" },
-          symmetries: {
-            type: "array",
-            items: { type: "string" },
-            description: "Symmetry properties"
-          },
-          invariants: {
-            type: "array",
-            items: { type: "string" },
-            description: "Invariant quantities"
-          },
-          transformation: {
-            type: "string",
-            enum: ["covariant", "contravariant", "mixed"],
-            description: "Transformation type"
-          }
-        },
-        required: ["rank", "components", "latex", "transformation"],
-        additionalProperties: false,
-        description: "Tensor properties for physics calculations"
-      },
-      physicalInterpretation: {
-        type: "object",
-        properties: {
-          quantity: {
-            type: "string",
-            description: "Physical quantity being described"
-          },
-          units: { type: "string", description: "Units of the quantity" },
-          conservationLaws: {
-            type: "array",
-            items: { type: "string" },
-            description: "Conservation laws applicable"
-          }
-        },
-        required: ["quantity", "units", "conservationLaws"],
-        additionalProperties: false,
-        description: "Physical interpretation of the model"
-      },
+      tensorProperties: tensorPropertiesJson,
+      physicalInterpretation: physicalInterpretationJson,
       // Phase 8: Proof decomposition fields
       proofSteps: {
         type: "array",
@@ -63031,55 +63143,6 @@ var SessionActionSchema = z.object({
 // src/tools/schemas/modes/core.ts
 init_esm_shims();
 init_shared();
-init_sanitization();
-var StandardSchema = BaseThoughtSchema.extend({
-  mode: z.enum(["sequential", "shannon", "hybrid"]),
-  stage: ShannonStageEnum.optional(),
-  activeModes: IdArraySchema.optional()
-});
-var CoreModeSchema = BaseThoughtSchema.extend({
-  mode: z.enum(["inductive", "deductive", "abductive"]),
-  // Inductive properties
-  observations: TextArraySchema.optional(),
-  pattern: TextSchema.optional(),
-  generalization: TextSchema.optional(),
-  confidence: z.number().min(0).max(1).optional(),
-  counterexamples: TextArraySchema.optional(),
-  sampleSize: z.number().int().min(1).optional(),
-  // Deductive properties
-  premises: TextArraySchema.optional(),
-  conclusion: TextSchema.optional(),
-  logicForm: TextSchema.optional(),
-  validityCheck: z.boolean().optional(),
-  soundnessCheck: z.boolean().optional(),
-  // Abductive properties
-  hypotheses: z.array(
-    z.object({
-      id: IdSchema,
-      explanation: TextSchema,
-      score: z.number().optional()
-    })
-  ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
-  bestExplanation: z.object({
-    id: IdSchema,
-    explanation: TextSchema,
-    score: z.number().optional()
-  }).optional(),
-  evidence: z.array(
-    z.object({
-      hypothesisId: IdSchema.optional(),
-      type: z.enum(["supporting", "contradicting", "neutral"]).optional(),
-      description: TextSchema.optional(),
-      strength: z.number().min(0).max(1).optional()
-    })
-  ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
-  evaluationCriteria: z.object({
-    parsimony: z.number().min(0).max(1).optional(),
-    explanatoryPower: z.number().min(0).max(1).optional(),
-    plausibility: z.number().min(0).max(1).optional(),
-    testability: z.boolean().optional()
-  }).optional()
-});
 
 // src/tools/schemas/modes/mathematics.ts
 init_esm_shims();
@@ -63128,6 +63191,108 @@ var MathSchema = BaseThoughtSchema.extend({
   analysisDepth: z.enum(["shallow", "standard", "deep"]).optional(),
   includeConsistencyCheck: z.boolean().optional(),
   traceAssumptions: z.boolean().optional()
+});
+
+// src/tools/schemas/modes/core.ts
+init_sanitization();
+var StandardSchema = BaseThoughtSchema.extend({
+  mode: z.enum(["sequential", "shannon", "hybrid"]),
+  stage: ShannonStageEnum.optional(),
+  activeModes: IdArraySchema.optional(),
+  // Sequential
+  buildUpon: IdArraySchema.optional(),
+  branchFromThought: z.number().int().min(1).optional(),
+  // Shannon
+  recheckStep: z.object({
+    stepToRecheck: IdSchema.optional(),
+    reason: TextSchema.optional(),
+    newInformation: TextSchema.optional()
+  }).optional(),
+  confidenceFactors: z.object({
+    dataQuality: z.number().min(0).max(1).optional(),
+    methodologyRobustness: z.number().min(0).max(1).optional(),
+    assumptionValidity: z.number().min(0).max(1).optional()
+  }).optional(),
+  alternativeApproaches: TextArraySchema.optional(),
+  knownLimitations: TextArraySchema.optional(),
+  // Hybrid
+  thoughtType: IdSchema.optional(),
+  problemCharacteristics: z.object({
+    domain: IdSchema.optional(),
+    complexity: LevelEnum.optional(),
+    uncertainty: LevelEnum.optional(),
+    timeDependent: z.boolean().optional(),
+    multiAgent: z.boolean().optional(),
+    requiresProof: z.boolean().optional(),
+    requiresQuantification: z.boolean().optional(),
+    hasIncompleteInfo: z.boolean().optional(),
+    requiresExplanation: z.boolean().optional(),
+    hasAlternatives: z.boolean().optional()
+  }).optional(),
+  modeContributions: z.array(
+    z.object({
+      mode: IdSchema.optional(),
+      confidence: z.number().min(0).max(1).optional(),
+      insights: TextArraySchema.optional(),
+      evidence: TextArraySchema.optional(),
+      agreementWithOthers: z.number().min(0).max(1).optional()
+    })
+  ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  convergenceStatus: z.object({
+    currentConfidence: z.number().min(0).max(1).optional(),
+    modesAgreeing: z.number().int().min(0).optional(),
+    convergenceScore: z.number().min(0).max(1).optional()
+  }).optional(),
+  synthesisStrategy: z.enum(["parallel", "sequential", "weighted"]).optional(),
+  overallConfidence: z.number().min(0).max(1).optional(),
+  secondaryFeatures: IdArraySchema.optional(),
+  switchReason: TextSchema.optional(),
+  mathematicalModel: MathematicalModelSchema.optional(),
+  tensorProperties: TensorPropertiesSchema.optional(),
+  physicalInterpretation: PhysicalInterpretationSchema.optional()
+});
+var CoreModeSchema = BaseThoughtSchema.extend({
+  mode: z.enum(["inductive", "deductive", "abductive"]),
+  // Inductive properties
+  observations: TextArraySchema.optional(),
+  pattern: TextSchema.optional(),
+  generalization: TextSchema.optional(),
+  confidence: z.number().min(0).max(1).optional(),
+  counterexamples: TextArraySchema.optional(),
+  sampleSize: z.number().int().min(1).optional(),
+  // Deductive properties
+  premises: TextArraySchema.optional(),
+  conclusion: TextSchema.optional(),
+  logicForm: TextSchema.optional(),
+  validityCheck: z.boolean().optional(),
+  soundnessCheck: z.boolean().optional(),
+  // Abductive properties
+  hypotheses: z.array(
+    z.object({
+      id: IdSchema,
+      explanation: TextSchema,
+      score: z.number().optional()
+    })
+  ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  bestExplanation: z.object({
+    id: IdSchema,
+    explanation: TextSchema,
+    score: z.number().optional()
+  }).optional(),
+  evidence: z.array(
+    z.object({
+      hypothesisId: IdSchema.optional(),
+      type: z.enum(["supporting", "contradicting", "neutral"]).optional(),
+      description: TextSchema.optional(),
+      strength: z.number().min(0).max(1).optional()
+    })
+  ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  evaluationCriteria: z.object({
+    parsimony: z.number().min(0).max(1).optional(),
+    explanatoryPower: z.number().min(0).max(1).optional(),
+    plausibility: z.number().min(0).max(1).optional(),
+    testability: z.boolean().optional()
+  }).optional()
 });
 
 // src/tools/schemas/modes/temporal.ts

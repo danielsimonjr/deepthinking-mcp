@@ -5,7 +5,7 @@
     "lastUpdated": "2026-11-29",
     "totalFiles": 243,
     "totalModules": 14,
-    "totalExports": 1166
+    "totalExports": 1169
   },
   "entryPoints": [
     {
@@ -10390,7 +10390,16 @@
               "IdSchema",
               "TextSchema",
               "IdArraySchema",
-              "TextArraySchema"
+              "TextArraySchema",
+              "LevelEnum"
+            ]
+          },
+          {
+            "file": "./mathematics.js",
+            "imports": [
+              "MathematicalModelSchema",
+              "TensorPropertiesSchema",
+              "PhysicalInterpretationSchema"
             ]
           },
           {
@@ -10622,9 +10631,15 @@
           }
         ],
         "exports": [
+          "MathematicalModelSchema",
+          "TensorPropertiesSchema",
+          "PhysicalInterpretationSchema",
           "MathSchema"
         ],
         "constants": [
+          "MathematicalModelSchema",
+          "TensorPropertiesSchema",
+          "PhysicalInterpretationSchema",
           "MathSchema"
         ]
       },
@@ -16544,14 +16559,14 @@
   "statistics": {
     "totalTypeScriptFiles": 243,
     "totalModules": 14,
-    "totalLinesOfCode": 111503,
-    "totalExports": 1166,
+    "totalLinesOfCode": 111696,
+    "totalExports": 1169,
     "totalClasses": 142,
     "totalInterfaces": 535,
     "totalFunctions": 385,
     "totalTypeGuards": 52,
     "totalEnums": 3,
-    "totalConstants": 135,
+    "totalConstants": 138,
     "totalReExports": 515,
     "totalTypeOnlyImports": 336,
     "runtimeCircularDeps": 0,
