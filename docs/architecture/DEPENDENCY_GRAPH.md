@@ -2702,7 +2702,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `../base.js` | `BaseThoughtSchema` | Import |
-| `../shared.js` | `IdSchema, NameSchema, TextSchema, IdArraySchema` | Import |
+| `../shared.js` | `IdSchema, NameSchema, TextSchema, IdArraySchema, TextArraySchema` | Import |
 | `../../../utils/sanitization.js` | `MAX_LENGTHS` | Import |
 
 **Exports:**
@@ -4468,7 +4468,7 @@ graph TD
 |----------|-------|
 | Total TypeScript Files | 243 |
 | Total Modules | 14 |
-| Total Lines of Code | 112013 |
+| Total Lines of Code | 112257 |
 | Total Exports | 1169 |
 | Total Re-exports | 515 |
 | Total Classes | 142 |

@@ -10348,7 +10348,8 @@
               "IdSchema",
               "NameSchema",
               "TextSchema",
-              "IdArraySchema"
+              "IdArraySchema",
+              "TextArraySchema"
             ]
           },
           {
@@ -16561,7 +16562,7 @@
   "statistics": {
     "totalTypeScriptFiles": 243,
     "totalModules": 14,
-    "totalLinesOfCode": 112013,
+    "totalLinesOfCode": 112257,
     "totalExports": 1169,
     "totalClasses": 142,
     "totalInterfaces": 535,

@@ -61530,6 +61530,36 @@ var deepthinking_probabilistic_schema = {
     additionalProperties: false
   }
 };
+var conditionJson = {
+  type: "object",
+  properties: {
+    factor: { type: "string" },
+    value: { type: "string" },
+    isIntervention: { type: "boolean" }
+  },
+  additionalProperties: false
+};
+var outcomeJson = {
+  type: "object",
+  properties: {
+    description: { type: "string" },
+    impact: { type: "string", enum: ["positive", "negative", "neutral"] },
+    magnitude: { type: "number", minimum: 0, maximum: 1 }
+  },
+  additionalProperties: false
+};
+var scenarioJson = {
+  type: "object",
+  properties: {
+    id: { type: "string" },
+    name: { type: "string" },
+    description: { type: "string" },
+    conditions: { type: "array", items: conditionJson },
+    outcomes: { type: "array", items: outcomeJson },
+    likelihood: { type: "number", minimum: 0, maximum: 1 }
+  },
+  additionalProperties: false
+};
 var deepthinking_causal_schema = {
   name: "deepthinking_causal",
   description: "Causal: graphs, counterfactuals (abductive moved to core)",
@@ -61657,6 +61687,102 @@ var deepthinking_causal_schema = {
           additionalProperties: false
         },
         description: "Candidate explanations"
+      },
+      thoughtType: {
+        type: "string",
+        description: "Thought type; an unknown value becomes problem_definition (causal)"
+      },
+      mechanisms: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            from: { type: "string" },
+            to: { type: "string" },
+            description: { type: "string" },
+            type: { type: "string", enum: ["direct", "indirect", "feedback"] }
+          },
+          additionalProperties: false
+        },
+        description: "Causal mechanisms between nodes (causal)"
+      },
+      confounders: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            nodeId: { type: "string" },
+            affects: { type: "array", items: { type: "string" } },
+            description: { type: "string" }
+          },
+          additionalProperties: false
+        },
+        description: "Confounders and the nodes they affect (causal)"
+      },
+      actual: {
+        ...scenarioJson,
+        description: "The actual scenario; replaces actualConditions and actualOutcomes (counterfactual)"
+      },
+      actualConditions: {
+        type: "array",
+        items: conditionJson,
+        description: "Conditions of the actual scenario (counterfactual)"
+      },
+      actualOutcomes: {
+        type: "array",
+        items: outcomeJson,
+        description: "Outcomes of the actual scenario (counterfactual)"
+      },
+      counterfactuals: {
+        type: "array",
+        items: scenarioJson,
+        description: "Alternative scenarios (counterfactual)"
+      },
+      comparison: {
+        type: "object",
+        properties: {
+          differences: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                aspect: { type: "string" },
+                actual: { type: "string" },
+                counterfactual: { type: "string" }
+              },
+              additionalProperties: false
+            }
+          },
+          insights: { type: "array", items: { type: "string" } },
+          lessons: { type: "array", items: { type: "string" } }
+        },
+        additionalProperties: false,
+        description: "Differences, insights and lessons (counterfactual)"
+      },
+      interventionPoint: {
+        type: "object",
+        properties: {
+          description: { type: "string" },
+          timing: { type: "string" },
+          feasibility: { type: "number", minimum: 0, maximum: 1 },
+          expectedImpact: { type: "number", minimum: 0, maximum: 1 }
+        },
+        additionalProperties: false,
+        description: "Where to intervene; 0.5 scores by default (counterfactual)"
+      },
+      causalChains: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: { type: "string" },
+            events: { type: "array", items: { type: "string" } },
+            branchingPoint: { type: "string" },
+            divergence: { type: "string" }
+          },
+          additionalProperties: false
+        },
+        description: "Event chains and where they diverge (counterfactual)"
       }
     },
     required: [...baseThoughtRequired],
@@ -63874,6 +64000,24 @@ var CounterfactualSchema = z.object({
   hypothetical: TextSchema.optional(),
   consequence: TextSchema.optional()
 });
+var ConditionSchema = z.object({
+  factor: TextSchema.optional(),
+  value: TextSchema.optional(),
+  isIntervention: z.boolean().optional()
+});
+var OutcomeSchema = z.object({
+  description: TextSchema.optional(),
+  impact: z.enum(["positive", "negative", "neutral"]).optional(),
+  magnitude: z.number().min(0).max(1).optional()
+});
+var ScenarioSchema = z.object({
+  id: IdSchema.optional(),
+  name: NameSchema.optional(),
+  description: TextSchema.optional(),
+  conditions: z.array(ConditionSchema).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  outcomes: z.array(OutcomeSchema).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  likelihood: z.number().min(0).max(1).optional()
+});
 var InterventionSchema = z.object({
   node: IdSchema,
   value: IdSchema.optional(),
@@ -63900,6 +64044,53 @@ var CausalSchema = BaseThoughtSchema.extend({
     z.object({
       hypothesis: TextSchema,
       plausibility: z.number().min(0).max(1).optional()
+    })
+  ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  // Causal fields the handler stores as sent
+  thoughtType: IdSchema.optional(),
+  mechanisms: z.array(
+    z.object({
+      from: IdSchema.optional(),
+      to: IdSchema.optional(),
+      description: TextSchema.optional(),
+      type: z.enum(["direct", "indirect", "feedback"]).optional()
+    })
+  ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  confounders: z.array(
+    z.object({
+      nodeId: IdSchema.optional(),
+      affects: IdArraySchema.optional(),
+      description: TextSchema.optional()
+    })
+  ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  // Counterfactual fields the handler stores as sent
+  actual: ScenarioSchema.optional(),
+  actualConditions: z.array(ConditionSchema).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  actualOutcomes: z.array(OutcomeSchema).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  counterfactuals: z.array(ScenarioSchema).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  comparison: z.object({
+    differences: z.array(
+      z.object({
+        aspect: TextSchema.optional(),
+        actual: TextSchema.optional(),
+        counterfactual: TextSchema.optional()
+      })
+    ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+    insights: TextArraySchema.optional(),
+    lessons: TextArraySchema.optional()
+  }).optional(),
+  interventionPoint: z.object({
+    description: TextSchema.optional(),
+    timing: TextSchema.optional(),
+    feasibility: z.number().min(0).max(1).optional(),
+    expectedImpact: z.number().min(0).max(1).optional()
+  }).optional(),
+  causalChains: z.array(
+    z.object({
+      id: IdSchema.optional(),
+      events: TextArraySchema.optional(),
+      branchingPoint: TextSchema.optional(),
+      divergence: TextSchema.optional()
     })
   ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional()
 });
