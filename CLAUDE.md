@@ -163,7 +163,6 @@ src/
 ├── modes/             # Advanced reasoning mode implementations
 │   ├── handlers/      # Strategy pattern handlers (36 total)
 │   ├── combinations/  # Mode combination logic
-│   ├── causal/        # Causal reasoning implementations
 │   ├── stochastic/    # Stochastic reasoning implementations
 │   ├── registry.ts    # Handler registry
 │   └── index.ts

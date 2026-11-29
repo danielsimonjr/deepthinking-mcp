@@ -5,7 +5,7 @@
 
 # Complete File Inventory
 
-Every tracked TypeScript file in the repository — **543 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
+Every tracked TypeScript file in the repository — **534 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
 
 > **Disposition is not a deletion list.** `orphan` means no static import path was found from an entry root. A file reached only through a dynamic `import()` is invisible to a static parser and will read as `orphan` while being entirely live. Verify before deleting anything. This package also publishes to npm, so an export nothing uses in-repo may still be public API for an external caller.
 
@@ -14,11 +14,11 @@ Every tracked TypeScript file in the repository — **543 files** — not just t
 | Disposition | Files |
 |---|---|
 | config | 2 |
-| orphan | 14 |
+| orphan | 12 |
 | other | 2 |
-| reachable | 235 |
+| reachable | 232 |
 | template | 5 |
-| test | 271 |
+| test | 267 |
 | tool | 14 |
 
 ## Per-area counts
@@ -27,9 +27,9 @@ Every tracked TypeScript file in the repository — **543 files** — not just t
 |---|---|---|
 | config | 2 | 52 |
 | docs | 2 | 1,828 |
-| src | 249 | 114,095 |
+| src | 244 | 111,674 |
 | templates | 5 | 692 |
-| tests | 271 | 102,596 |
+| tests | 267 | 100,423 |
 | tools | 14 | 4,626 |
 
 ## All files
@@ -92,11 +92,6 @@ Every tracked TypeScript file in the repository — **543 files** — not just t
 | `src/export/visual/visual-exporter.ts` | src | 230 | reachable |
 | `src/index.ts` | src | 1058 | reachable |
 | `src/interfaces/ILogger.ts` | src | 179 | reachable |
-| `src/modes/causal/graph/algorithms/centrality.ts` | src | 610 | orphan |
-| `src/modes/causal/graph/algorithms/d-separation.ts` | src | 592 | reachable |
-| `src/modes/causal/graph/algorithms/graph-utils.ts` | src | 65 | reachable |
-| `src/modes/causal/graph/algorithms/intervention.ts` | src | 682 | orphan |
-| `src/modes/causal/graph/types.ts` | src | 472 | reachable |
 | `src/modes/combinations/analyzer.ts` | src | 932 | reachable |
 | `src/modes/combinations/combination-types.ts` | src | 412 | reachable |
 | `src/modes/combinations/conflict-resolver.ts` | src | 608 | reachable |
@@ -328,7 +323,6 @@ Every tracked TypeScript file in the repository — **543 files** — not just t
 | `tests/integration/mcp-compliance.test.ts` | tests | 295 | test |
 | `tests/integration/mcp-protocol.test.ts` | tests | 752 | test |
 | `tests/integration/mode-handler-delegation.test.ts` | tests | 1155 | test |
-| `tests/integration/modes/causal-graph.test.ts` | tests | 422 | test |
 | `tests/integration/multi-session.test.ts` | tests | 572 | test |
 | `tests/integration/proof/decomposition.test.ts` | tests | 409 | test |
 | `tests/integration/recursive-contract.test.ts` | tests | 525 | test |
@@ -422,10 +416,6 @@ Every tracked TypeScript file in the repository — **543 files** — not just t
 | `tests/unit/file-store.test.ts` | tests | 542 | test |
 | `tests/unit/gametheory.test.ts` | tests | 681 | test |
 | `tests/unit/logger.test.ts` | tests | 144 | test |
-| `tests/unit/modes/causal/graph/centrality.test.ts` | tests | 443 | test |
-| `tests/unit/modes/causal/graph/d-separation.test.ts` | tests | 545 | test |
-| `tests/unit/modes/causal/graph/graph-utils.test.ts` | tests | 152 | test |
-| `tests/unit/modes/causal/graph/intervention.test.ts` | tests | 648 | test |
 | `tests/unit/modes/combinations/analyzer-execution.test.ts` | tests | 323 | test |
 | `tests/unit/modes/combinations/conflict-resolver.test.ts` | tests | 774 | test |
 | `tests/unit/modes/combinations/merger.test.ts` | tests | 482 | test |
@@ -480,6 +470,7 @@ Every tracked TypeScript file in the repository — **543 files** — not just t
 | `tests/unit/modes/handlers/stochastic-engine-wiring.test.ts` | tests | 205 | test |
 | `tests/unit/modes/handlers/thought-tail.test.ts` | tests | 171 | test |
 | `tests/unit/modes/handlers/validate-checks-wiring.test.ts` | tests | 137 | test |
+| `tests/unit/modes/no-unreached-causal-graph.test.ts` | tests | 37 | test |
 | `tests/unit/modes/registry-base-fields.test.ts` | tests | 114 | test |
 | `tests/unit/modes/registry-supported-thought-types.test.ts` | tests | 46 | test |
 | `tests/unit/modes/stochastic/distribution.test.ts` | tests | 398 | test |

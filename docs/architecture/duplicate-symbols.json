@@ -1,7 +1,7 @@
 {
   "summary": {
-    "duplicateSymbolCount": 29,
-    "driftRiskCount": 25,
+    "duplicateSymbolCount": 27,
+    "driftRiskCount": 23,
     "nameCollisionCount": 4
   },
   "duplicates": [
@@ -15,20 +15,6 @@
         },
         {
           "file": "src/types/modes/historical.ts",
-          "kind": "interface"
-        }
-      ]
-    },
-    {
-      "name": "CausalGraph",
-      "category": "DRIFT_RISK",
-      "definitions": [
-        {
-          "file": "src/modes/causal/graph/types.ts",
-          "kind": "interface"
-        },
-        {
-          "file": "src/types/modes/causal.ts",
           "kind": "interface"
         }
       ]
@@ -205,20 +191,6 @@
         },
         {
           "file": "src/types/modes/analogical.ts",
-          "kind": "interface"
-        }
-      ]
-    },
-    {
-      "name": "Intervention",
-      "category": "DRIFT_RISK",
-      "definitions": [
-        {
-          "file": "src/modes/causal/graph/types.ts",
-          "kind": "interface"
-        },
-        {
-          "file": "src/types/modes/causal.ts",
           "kind": "interface"
         }
       ]

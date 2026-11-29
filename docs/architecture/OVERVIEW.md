@@ -143,19 +143,19 @@ counts differ for that reason.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalTypeScriptFiles | 547 | repo-tools map (whole repository) |
-| totalLinesOfCode | 223858 | repo-tools map (whole repository) |
-| totalExports | 2180 | repo-tools map (whole repository) |
+| totalTypeScriptFiles | 538 | repo-tools map (whole repository) |
+| totalLinesOfCode | 219273 | repo-tools map (whole repository) |
+| totalExports | 2124 | repo-tools map (whole repository) |
 | totalModules | 5 | repo-tools map (whole repository) |
 | entryRoots | 1 | repo-tools map (whole repository) |
 | reachableFiles | 236 | repo-tools map (whole repository) |
-| dormantFiles | 19 | repo-tools map (whole repository) |
+| dormantFiles | 14 | repo-tools map (whole repository) |
 | orphanedFiles | 12 | repo-tools map (whole repository) |
-| testOnlyFiles | 7 | repo-tools map (whole repository) |
+| testOnlyFiles | 2 | repo-tools map (whole repository) |
 | runtimeCircularDeps | 0 | repo-tools map (whole repository) |
 | typeOnlyCircularDeps | 97 | repo-tools map (whole repository) |
 | noImporterFileCount | 12 | repo-tools map (whole repository) |
-| unusedExportsCount | 209 | repo-tools map (whole repository) |
+| unusedExportsCount | 202 | repo-tools map (whole repository) |
 
 Note on `totalModules`: `repo-tools map` counts 5 top-level project areas (`docs`, `config`, `src`,
 `tools`, `tests`), not `src/` subdirectories. DEPENDENCY_GRAPH.md's "14 modules" counts `src/`

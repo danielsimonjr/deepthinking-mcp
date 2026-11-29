@@ -22,14 +22,14 @@ Most test folders follow the folder names of `src/`: `tests/unit/<area>/` and
 
 | Directory | Test files | Purpose |
 |---|---|---|
-| `tests/unit/` | 173 | Type guards, handlers, validators, exporters, session storage, and regression guards that pin one wiring or one contract. |
-| `tests/integration/` | 81 | Cross-module paths: entry-point dispatch over a real transport, tool-shaped input through the handlers, export round-trips, multi-mode analysis, session lifecycles. |
+| `tests/unit/` | 171 | Type guards, handlers, validators, exporters, session storage, and regression guards that pin one wiring or one contract. |
+| `tests/integration/` | 79 | Cross-module paths: entry-point dispatch over a real transport, tool-shaped input through the handlers, export round-trips, multi-mode analysis, session lifecycles. |
 | `tests/edge-cases/` | 6 | Boundary conditions, malformed input, regressions pinned from past bugs. |
 | `tests/performance/` | 4 | Counted-work checks for cost, throughput, memory and stress. `helpers/work-probe.ts` holds the counters. |
 | `tests/utils/` | 0 (5 helper files) | Shared fixtures, factories, and assertion helpers. 21 test files import them, all under `tests/integration/tools/`. |
 | `tests/test-results/` | 0 | Reporter code and `TEST_RESULTS_v*.md` summaries. Not test code. |
 
-The suite holds 264 test files. `npx vitest list --filesOnly` lists them. This document maps
+The suite holds 260 test files. `npx vitest list --filesOnly` lists them. This document maps
 files. It holds no test count and no pass or fail state. Run the suite to get those.
 
 ### Running each tier
@@ -75,7 +75,7 @@ the root-level files that name the area in their subject.
 |---|---|---|---|---|
 | `index.ts` | 1 | 0 | 1 (8 test files) | `tests/integration/index-server.test.ts` and 7 more files that import the module. See Gaps. |
 | `types/` | 37 | 11 | 18 | Most handler and validator tests import types from here. No test imports 18 of the mode type files directly. |
-| `modes/` (handlers, combinations, causal graph, stochastic) | 59 | 63 | 57 | `tests/integration/handlers/`, `tests/integration/mode-handler-delegation.test.ts`. |
+| `modes/` (handlers, combinations, stochastic) | 54 | 60 | 52 | `tests/integration/handlers/`, `tests/integration/mode-handler-delegation.test.ts`. |
 | `services/` | 3 | 2 | 3 | 68 test files import `ThoughtFactory` or `ExportService` directly. `RecommendationService` has one importer, `tests/unit/taxonomy/taxonomy-wiring.test.ts`. |
 | `session/` | 4 | 11 | 2 | `tests/integration/session-workflow.test.ts`, `multi-session.test.ts`, `edge-cases/session-edges.test.ts`, and 4 `tests/integration/tools/session-*.test.ts` files. |
 | `validation/` | 44 | 21 | 21 | `tests/unit/validation/validators/modes/validator-contract.test.ts` covers all 35 mode validators. See Gaps. |
@@ -104,7 +104,7 @@ directions. Eight files pair one reasoning mode's type guard with `ThoughtValida
 `temporal.test.ts`. `recommendations.test.ts` covers `ModeRecommender` in
 `src/types/modes/recommendations.ts`.
 
-**`modes/` (63 files).** The largest concentration in the suite:
+**`modes/` (60 files).** The largest concentration in the suite:
 - `tests/unit/modes/handlers/` (46 files) has one test per file in `src/modes/handlers/`
   (`AbductiveHandler.test.ts` through `TemporalHandler.test.ts`, and `ModeHandler.test.ts` for the
   interface file). It also holds `registry.test.ts` for the `ModeHandlerRegistry` singleton in
@@ -134,9 +134,6 @@ directions. Eight files pair one reasoning mode's type guard with `ThoughtValida
 - `tests/unit/modes/combinations/` (5 files): `analyzer-execution.test.ts`,
   `conflict-resolver.test.ts`, `merger.test.ts`, `presets.test.ts`, `text-similarity.test.ts`. The first one checks that
   `deepthinking_analyze` runs real modes through `ThoughtFactory`.
-- `tests/unit/modes/causal/graph/` (4 files): `centrality.test.ts`, `d-separation.test.ts`,
-  `graph-utils.test.ts`, `intervention.test.ts`, covering the causal-graph algorithms in
-  `src/modes/causal/graph/algorithms/`.
 - `tests/unit/modes/stochastic/` (6 files): `distribution.test.ts`, `gamma-variates.test.ts`,
   `large-sample.test.ts`, `moments.test.ts`, `rng.test.ts`, `statistics.test.ts`, covering
   `src/modes/stochastic/{models,sampling,analysis}/`.
@@ -303,8 +300,7 @@ formats as text),
 `multi-mode.test.ts` (combining modes in one session), `real-world-workflows.test.ts`
 (end-to-end usage patterns modeled on actual tool call sequences).
 
-**`modes/` (1 file), `proof/` (1 file), `validators/` (1 file).**
-`modes/causal-graph.test.ts` covers causal graph construction from the algorithm modules.
+**`proof/` (1 file), `validators/` (1 file).**
 `proof/decomposition.test.ts` covers `decomposer.ts`, `gap-analyzer.ts`, and
 `assumption-tracker.ts` together. `validators/mode-validators.test.ts` imports validators that
 already have dedicated unit tests, so it does not add coverage for the others. The coverage of
@@ -498,8 +494,8 @@ counts differ for that reason.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalTypeScriptFiles | 547 | repo-tools map (whole repository) |
-| testOnlyFiles | 7 | repo-tools map (whole repository) |
+| totalTypeScriptFiles | 538 | repo-tools map (whole repository) |
+| testOnlyFiles | 2 | repo-tools map (whole repository) |
 | orphanedFiles | 12 | repo-tools map (whole repository) |
 
 The test-file counts are **source-measured**: direct directory listings, and the file list from

@@ -1,22 +1,22 @@
 {
   "summary": {
-    "totalFiles": 543,
+    "totalFiles": 534,
     "byArea": {
       "docs": {
         "files": 2,
         "loc": 1828
       },
       "src": {
-        "files": 249,
-        "loc": 114095
+        "files": 244,
+        "loc": 111674
       },
       "templates": {
         "files": 5,
         "loc": 692
       },
       "tests": {
-        "files": 271,
-        "loc": 102596
+        "files": 267,
+        "loc": 100423
       },
       "tools": {
         "files": 14,
@@ -29,10 +29,10 @@
     },
     "byDisposition": {
       "other": 2,
-      "reachable": 235,
-      "orphan": 14,
+      "reachable": 232,
+      "orphan": 12,
       "template": 5,
-      "test": 271,
+      "test": 267,
       "tool": 14,
       "config": 2
     }
@@ -372,36 +372,6 @@
       "path": "src/interfaces/ILogger.ts",
       "area": "src",
       "loc": 179,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/causal/graph/algorithms/centrality.ts",
-      "area": "src",
-      "loc": 610,
-      "disposition": "orphan"
-    },
-    {
-      "path": "src/modes/causal/graph/algorithms/d-separation.ts",
-      "area": "src",
-      "loc": 592,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/causal/graph/algorithms/graph-utils.ts",
-      "area": "src",
-      "loc": 65,
-      "disposition": "reachable"
-    },
-    {
-      "path": "src/modes/causal/graph/algorithms/intervention.ts",
-      "area": "src",
-      "loc": 682,
-      "disposition": "orphan"
-    },
-    {
-      "path": "src/modes/causal/graph/types.ts",
-      "area": "src",
-      "loc": 472,
       "disposition": "reachable"
     },
     {
@@ -1791,12 +1761,6 @@
       "disposition": "test"
     },
     {
-      "path": "tests/integration/modes/causal-graph.test.ts",
-      "area": "tests",
-      "loc": 422,
-      "disposition": "test"
-    },
-    {
       "path": "tests/integration/multi-session.test.ts",
       "area": "tests",
       "loc": 572,
@@ -2355,30 +2319,6 @@
       "disposition": "test"
     },
     {
-      "path": "tests/unit/modes/causal/graph/centrality.test.ts",
-      "area": "tests",
-      "loc": 443,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/causal/graph/d-separation.test.ts",
-      "area": "tests",
-      "loc": 545,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/causal/graph/graph-utils.test.ts",
-      "area": "tests",
-      "loc": 152,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/modes/causal/graph/intervention.test.ts",
-      "area": "tests",
-      "loc": 648,
-      "disposition": "test"
-    },
-    {
       "path": "tests/unit/modes/combinations/analyzer-execution.test.ts",
       "area": "tests",
       "loc": 323,
@@ -2700,6 +2640,12 @@
       "path": "tests/unit/modes/handlers/validate-checks-wiring.test.ts",
       "area": "tests",
       "loc": 137,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/modes/no-unreached-causal-graph.test.ts",
+      "area": "tests",
+      "loc": 37,
       "disposition": "test"
     },
     {

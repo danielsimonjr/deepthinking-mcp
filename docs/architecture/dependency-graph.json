@@ -3,9 +3,9 @@
     "name": "deepthinking-mcp",
     "version": "10.0.2",
     "lastUpdated": "2026-11-29",
-    "totalFiles": 249,
+    "totalFiles": 244,
     "totalModules": 14,
-    "totalExports": 1202
+    "totalExports": 1169
   },
   "entryPoints": [
     {
@@ -4927,214 +4927,6 @@
       }
     },
     "modes": {
-      "src/modes/causal/graph/algorithms/centrality.ts": {
-        "description": "Centrality Algorithms - Phase 12 Sprint 6",
-        "externalDependencies": [],
-        "nodeDependencies": [],
-        "internalDependencies": [
-          {
-            "file": "../types.js",
-            "imports": [
-              "CausalGraph",
-              "CentralityMeasures",
-              "CentralityConfig",
-              "CentralityResult",
-              "CentralityType"
-            ],
-            "typeOnly": true
-          }
-        ],
-        "exports": [
-          "computeDegreeCentrality",
-          "computeBetweennessCentrality",
-          "computeClosenessCentrality",
-          "computePageRank",
-          "computeEigenvectorCentrality",
-          "computeKatzCentrality",
-          "computeAllCentrality",
-          "getMostCentralNode"
-        ],
-        "functions": [
-          "computeDegreeCentrality",
-          "computeBetweennessCentrality",
-          "computeClosenessCentrality",
-          "computePageRank",
-          "computeEigenvectorCentrality",
-          "computeKatzCentrality",
-          "computeAllCentrality",
-          "getMostCentralNode"
-        ]
-      },
-      "src/modes/causal/graph/algorithms/d-separation.ts": {
-        "description": "D-Separation Analyzer - Phase 12 Sprint 6",
-        "externalDependencies": [],
-        "nodeDependencies": [],
-        "internalDependencies": [
-          {
-            "file": "../types.js",
-            "imports": [
-              "CausalGraph",
-              "GraphEdge",
-              "Path",
-              "PathEdge",
-              "DSeparationResult",
-              "DSeparationRequest",
-              "DSeparationConfig",
-              "VStructure"
-            ],
-            "typeOnly": true
-          },
-          {
-            "file": "./graph-utils.js",
-            "imports": [
-              "combinations",
-              "getAncestors",
-              "getDescendants"
-            ]
-          }
-        ],
-        "exports": [
-          "getAncestors",
-          "findVStructures",
-          "findAllPaths",
-          "isPathBlocked",
-          "checkDSeparation",
-          "findMinimalSeparator",
-          "isValidBackdoorAdjustment",
-          "findBackdoorAdjustmentSet",
-          "computeMarkovBlanket",
-          "getImpliedIndependencies"
-        ],
-        "functions": [
-          "findVStructures",
-          "findAllPaths",
-          "isPathBlocked",
-          "checkDSeparation",
-          "findMinimalSeparator",
-          "isValidBackdoorAdjustment",
-          "findBackdoorAdjustmentSet",
-          "computeMarkovBlanket",
-          "getImpliedIndependencies"
-        ]
-      },
-      "src/modes/causal/graph/algorithms/graph-utils.ts": {
-        "description": "Graph utilities shared by the d-separation and intervention analyzers.",
-        "externalDependencies": [],
-        "nodeDependencies": [],
-        "internalDependencies": [
-          {
-            "file": "../types.js",
-            "imports": [
-              "CausalGraph"
-            ],
-            "typeOnly": true
-          }
-        ],
-        "exports": [
-          "getDescendants",
-          "getAncestors"
-        ],
-        "functions": [
-          "getDescendants",
-          "getAncestors"
-        ]
-      },
-      "src/modes/causal/graph/algorithms/intervention.ts": {
-        "description": "Do-Calculus and Intervention Analysis - Phase 12 Sprint 6",
-        "externalDependencies": [],
-        "nodeDependencies": [],
-        "internalDependencies": [
-          {
-            "file": "../types.js",
-            "imports": [
-              "CausalGraph",
-              "GraphEdge",
-              "Intervention",
-              "InterventionResult",
-              "InterventionRequest",
-              "AdjustmentFormula"
-            ],
-            "typeOnly": true
-          },
-          {
-            "file": "./d-separation.js",
-            "imports": [
-              "checkDSeparation",
-              "findBackdoorAdjustmentSet",
-              "isValidBackdoorAdjustment"
-            ]
-          },
-          {
-            "file": "./graph-utils.js",
-            "imports": [
-              "combinations",
-              "getAncestors",
-              "getDescendants"
-            ]
-          }
-        ],
-        "exports": [
-          "createMutilatedGraph",
-          "createMarginalizedGraph",
-          "isIdentifiable",
-          "findAllBackdoorSets",
-          "generateBackdoorFormula",
-          "checkFrontdoorCriterion",
-          "generateFrontdoorFormula",
-          "findInstrumentalVariable",
-          "generateIVFormula",
-          "applyRule1",
-          "applyRule2",
-          "applyRule3",
-          "analyzeIntervention"
-        ],
-        "functions": [
-          "createMutilatedGraph",
-          "createMarginalizedGraph",
-          "isIdentifiable",
-          "findAllBackdoorSets",
-          "generateBackdoorFormula",
-          "checkFrontdoorCriterion",
-          "generateFrontdoorFormula",
-          "findInstrumentalVariable",
-          "generateIVFormula",
-          "applyRule1",
-          "applyRule2",
-          "applyRule3",
-          "analyzeIntervention"
-        ]
-      },
-      "src/modes/causal/graph/types.ts": {
-        "description": "Enhanced Graph Analysis Types for Causal Reasoning",
-        "externalDependencies": [],
-        "nodeDependencies": [],
-        "internalDependencies": [],
-        "exports": [],
-        "interfaces": [
-          "GraphNode",
-          "GraphEdge",
-          "CausalGraph",
-          "Path",
-          "PathEdge",
-          "CentralityMeasures",
-          "CentralityConfig",
-          "CentralityResult",
-          "DSeparationResult",
-          "DSeparationRequest",
-          "DSeparationConfig",
-          "VStructure",
-          "Intervention",
-          "ProbabilityDistribution",
-          "AdjustmentFormula",
-          "InterventionResult",
-          "InterventionRequest",
-          "CycleDetectionResult",
-          "ShortestPathResult",
-          "ConnectivityResult",
-          "QueryVariables",
-          "CausalQuery"
-        ]
-      },
       "src/modes/combinations/analyzer.ts": {
         "description": "Multi-Mode Analyzer - Phase 12 Sprint 3",
         "externalDependencies": [],
@@ -16537,11 +16329,6 @@
       {
         "name": "Modes",
         "files": [
-          "src/modes/causal/graph/algorithms/centrality.ts",
-          "src/modes/causal/graph/algorithms/d-separation.ts",
-          "src/modes/causal/graph/algorithms/graph-utils.ts",
-          "src/modes/causal/graph/algorithms/intervention.ts",
-          "src/modes/causal/graph/types.ts",
           "src/modes/combinations/analyzer.ts",
           "src/modes/combinations/combination-types.ts",
           "src/modes/combinations/conflict-resolver.ts",
@@ -16777,21 +16564,21 @@
     ]
   },
   "statistics": {
-    "totalTypeScriptFiles": 249,
+    "totalTypeScriptFiles": 244,
     "totalModules": 14,
-    "totalLinesOfCode": 114095,
-    "totalExports": 1202,
+    "totalLinesOfCode": 111674,
+    "totalExports": 1169,
     "totalClasses": 143,
-    "totalInterfaces": 558,
-    "totalFunctions": 419,
-    "totalTypeGuards": 55,
+    "totalInterfaces": 536,
+    "totalFunctions": 387,
+    "totalTypeGuards": 52,
     "totalEnums": 3,
     "totalConstants": 135,
     "totalReExports": 516,
-    "totalTypeOnlyImports": 342,
+    "totalTypeOnlyImports": 338,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 58,
-    "unusedFilesCount": 14,
-    "unusedExportsCount": 436
+    "unusedFilesCount": 12,
+    "unusedExportsCount": 423
   }
 }

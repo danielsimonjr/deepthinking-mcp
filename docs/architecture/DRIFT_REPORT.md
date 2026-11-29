@@ -183,8 +183,7 @@ Re-running `npm run docs:deps` after the fix waves surfaced something the earlie
 | `models/distribution.ts` | 651 |
 | `sampling/rng.ts` | 323 |
 
-No file under `src/` imports any of them — the single apparent importer is a false match on a
-`distribution?:` *field* in `causal/graph/types.ts`. `StochasticHandler` imports none of them.
+No file under `src/` imports any of them. `StochasticHandler` imports none of them.
 Only the test suite does. That is the same pattern as `validation/`, `proof/` and `taxonomy/`:
 a complete, tested layer with no production consumer.
 
