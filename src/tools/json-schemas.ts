@@ -2357,6 +2357,469 @@ export const deepthinking_analytical_schema = {
         items: { type: "string" },
         description: "Insights derived from first principles",
       },
+      insights: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            description: { type: "string" },
+            sourceEvidence: { type: "string" },
+            targetApplication: { type: "string" },
+            novelty: { type: "number", minimum: 0, maximum: 1 },
+          },
+          additionalProperties: false,
+        },
+        description:
+          "Insights from the analogy; strings are accepted too (analogical)",
+      },
+      inferences: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            sourcePattern: { type: "string" },
+            targetPrediction: { type: "string" },
+            confidence: { type: "number", minimum: 0, maximum: 1 },
+            needsVerification: { type: "boolean" },
+          },
+          additionalProperties: false,
+        },
+        description: "Predictions for the target domain (analogical)",
+      },
+      limitations: {
+        type: "array",
+        items: { type: "string" },
+        description: "Limits of the analogy; derived when omitted (analogical)",
+      },
+      analogyStrength: {
+        type: "number",
+        minimum: 0,
+        maximum: 1,
+        description:
+          "Strength of the analogy; computed when omitted (analogical)",
+      },
+      question: {
+        type: "string",
+        description: "The question to answer (firstprinciples)",
+      },
+      principles: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: { type: "string" },
+            type: {
+              type: "string",
+              enum: [
+                "axiom",
+                "definition",
+                "observation",
+                "logical_inference",
+                "assumption",
+              ],
+            },
+            statement: { type: "string" },
+            justification: { type: "string" },
+            dependsOn: { type: "array", items: { type: "string" } },
+            confidence: { type: "number", minimum: 0, maximum: 1 },
+          },
+          additionalProperties: false,
+        },
+        description: "Foundational principles (firstprinciples)",
+      },
+      derivationSteps: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            stepNumber: { type: "integer", minimum: 0 },
+            principle: { type: "string" },
+            inference: { type: "string" },
+            logicalForm: { type: "string" },
+            confidence: { type: "number", minimum: 0, maximum: 1 },
+          },
+          additionalProperties: false,
+        },
+        description: "Steps from the principles (firstprinciples)",
+      },
+      conclusion: {
+        type: "object",
+        properties: {
+          statement: { type: "string" },
+          derivationChain: {
+            type: "array",
+            items: { type: "integer", minimum: 0 },
+          },
+          certainty: { type: "number", minimum: 0, maximum: 1 },
+          limitations: { type: "array", items: { type: "string" } },
+        },
+        additionalProperties: false,
+        description: "The conclusion and its certainty (firstprinciples)",
+      },
+      alternativeInterpretations: {
+        type: "array",
+        items: { type: "string" },
+        description: "Other readings of the result (firstprinciples)",
+      },
+      currentStrategy: {
+        type: "object",
+        properties: {
+          mode: { type: "string" },
+          approach: { type: "string" },
+          thoughtsSpent: { type: "integer", minimum: 0 },
+          progressIndicators: { type: "array", items: { type: "string" } },
+        },
+        additionalProperties: false,
+        description: "The strategy in use (metareasoning)",
+      },
+      strategyEvaluation: {
+        type: "object",
+        properties: {
+          effectiveness: { type: "number", minimum: 0, maximum: 1 },
+          efficiency: { type: "number", minimum: 0, maximum: 1 },
+          confidence: { type: "number", minimum: 0, maximum: 1 },
+          progressRate: { type: "number" },
+          qualityScore: { type: "number", minimum: 0, maximum: 1 },
+          issues: { type: "array", items: { type: "string" } },
+          strengths: { type: "array", items: { type: "string" } },
+        },
+        additionalProperties: false,
+        description:
+          "How well the strategy works; 0.5 scores by default (metareasoning)",
+      },
+      alternativeStrategies: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            mode: { type: "string" },
+            reasoning: { type: "string" },
+            expectedBenefit: { type: "string" },
+            switchingCost: { type: "number", minimum: 0, maximum: 1 },
+            recommendationScore: { type: "number", minimum: 0, maximum: 1 },
+          },
+          additionalProperties: false,
+        },
+        description: "Other strategies (metareasoning)",
+      },
+      recommendation: {
+        type: "object",
+        properties: {
+          action: {
+            type: "string",
+            enum: ["CONTINUE", "SWITCH", "REFINE", "COMBINE"],
+          },
+          targetMode: { type: "string" },
+          justification: { type: "string" },
+          confidence: { type: "number", minimum: 0, maximum: 1 },
+          expectedImprovement: { type: "string" },
+        },
+        additionalProperties: false,
+        description: "What to do next; derived when omitted (metareasoning)",
+      },
+      resourceAllocation: {
+        type: "object",
+        properties: {
+          timeSpent: { type: "number" },
+          thoughtsRemaining: { type: "integer", minimum: 0 },
+          complexityLevel: { type: "string", enum: ["low", "medium", "high"] },
+          urgency: { type: "string", enum: ["low", "medium", "high"] },
+          recommendation: { type: "string" },
+        },
+        additionalProperties: false,
+        description: "Effort and urgency (metareasoning)",
+      },
+      qualityMetrics: {
+        type: "object",
+        properties: {
+          logicalConsistency: { type: "number", minimum: 0, maximum: 1 },
+          evidenceQuality: { type: "number", minimum: 0, maximum: 1 },
+          completeness: { type: "number", minimum: 0, maximum: 1 },
+          originality: { type: "number", minimum: 0, maximum: 1 },
+          clarity: { type: "number", minimum: 0, maximum: 1 },
+          overallQuality: { type: "number", minimum: 0, maximum: 1 },
+        },
+        additionalProperties: false,
+        description: "Quality scores of the reasoning (metareasoning)",
+      },
+      sessionContext: {
+        type: "object",
+        properties: {
+          sessionId: { type: "string" },
+          totalThoughts: { type: "integer", minimum: 0 },
+          modesUsed: { type: "array", items: { type: "string" } },
+          modeSwitches: { type: "integer", minimum: 0 },
+          problemType: { type: "string" },
+          historicalEffectiveness: { type: "number", minimum: 0, maximum: 1 },
+        },
+        additionalProperties: false,
+        description: "Context of the session (metareasoning)",
+      },
+      thoughtType: {
+        type: "string",
+        description:
+          "Cryptanalytic thought type; hypothesis_formation by default (cryptanalytic)",
+      },
+      ciphertext: {
+        type: "string",
+        description: "The ciphertext (cryptanalytic)",
+      },
+      plaintext: {
+        type: "string",
+        description: "The recovered plaintext (cryptanalytic)",
+      },
+      cipherType: {
+        type: "string",
+        enum: [
+          "substitution_simple",
+          "substitution_polyalphabetic",
+          "substitution_polygraphic",
+          "transposition",
+          "rotor",
+          "stream",
+          "block",
+          "unknown",
+        ],
+        description: "The cipher family (cryptanalytic)",
+      },
+      hypotheses: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: { type: "string" },
+            description: { type: "string" },
+            cipherType: {
+              type: "string",
+              enum: [
+                "substitution_simple",
+                "substitution_polyalphabetic",
+                "substitution_polygraphic",
+                "transposition",
+                "rotor",
+                "stream",
+                "block",
+                "unknown",
+              ],
+            },
+            priorProbability: { type: "number", minimum: 0, maximum: 1 },
+            evidence: {
+              type: "array",
+              items: {
+                type: "object",
+                properties: {
+                  observation: { type: "string" },
+                  decibans: { type: "number" },
+                  likelihoodRatio: { type: "number" },
+                  source: {
+                    type: "string",
+                    enum: [
+                      "frequency",
+                      "pattern",
+                      "crib",
+                      "statistical",
+                      "structural",
+                    ],
+                  },
+                  confidence: { type: "number", minimum: 0, maximum: 1 },
+                  explanation: { type: "string" },
+                },
+                additionalProperties: false,
+              },
+            },
+          },
+          additionalProperties: false,
+        },
+        description: "Hypotheses scored in decibans (cryptanalytic)",
+      },
+      currentHypothesis: {
+        type: "object",
+        properties: {
+          id: { type: "string" },
+          description: { type: "string" },
+          cipherType: {
+            type: "string",
+            enum: [
+              "substitution_simple",
+              "substitution_polyalphabetic",
+              "substitution_polygraphic",
+              "transposition",
+              "rotor",
+              "stream",
+              "block",
+              "unknown",
+            ],
+          },
+          priorProbability: { type: "number", minimum: 0, maximum: 1 },
+          evidence: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                observation: { type: "string" },
+                decibans: { type: "number" },
+                likelihoodRatio: { type: "number" },
+                source: {
+                  type: "string",
+                  enum: [
+                    "frequency",
+                    "pattern",
+                    "crib",
+                    "statistical",
+                    "structural",
+                  ],
+                },
+                confidence: { type: "number", minimum: 0, maximum: 1 },
+                explanation: { type: "string" },
+              },
+              additionalProperties: false,
+            },
+          },
+        },
+        additionalProperties: false,
+        description: "The hypothesis in focus (cryptanalytic)",
+      },
+      evidenceChains: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            hypothesis: { type: "string" },
+            observations: {
+              type: "array",
+              items: {
+                type: "object",
+                properties: {
+                  observation: { type: "string" },
+                  decibans: { type: "number" },
+                  likelihoodRatio: { type: "number" },
+                  source: {
+                    type: "string",
+                    enum: [
+                      "frequency",
+                      "pattern",
+                      "crib",
+                      "statistical",
+                      "structural",
+                    ],
+                  },
+                  confidence: { type: "number", minimum: 0, maximum: 1 },
+                  explanation: { type: "string" },
+                },
+                additionalProperties: false,
+              },
+            },
+            confirmationThreshold: { type: "number" },
+            refutationThreshold: { type: "number" },
+          },
+          additionalProperties: false,
+        },
+        description: "Evidence for one hypothesis (cryptanalytic)",
+      },
+      keySpaceAnalysis: {
+        type: "object",
+        properties: {
+          totalKeys: { type: "number" },
+          eliminatedKeys: { type: "number" },
+          remainingKeys: { type: "number" },
+          reductionFactor: { type: "number" },
+          eliminationMethods: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                method: { type: "string" },
+                keysEliminated: { type: "number" },
+                explanation: { type: "string" },
+              },
+              additionalProperties: false,
+            },
+          },
+          estimatedWorkRemaining: { type: "string" },
+        },
+        additionalProperties: false,
+        description: "Key space and its reduction (cryptanalytic)",
+      },
+      frequencyAnalysis: {
+        type: "object",
+        properties: {
+          chiSquared: { type: "number" },
+          degreesOfFreedom: { type: "integer", minimum: 0 },
+          pValue: { type: "number", minimum: 0, maximum: 1 },
+          significantDeviations: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                character: { type: "string" },
+                observed: { type: "number" },
+                expected: { type: "number" },
+                deviation: { type: "number" },
+                isSignificant: { type: "boolean" },
+              },
+              additionalProperties: false,
+            },
+          },
+          indexOfCoincidence: { type: "number" },
+        },
+        additionalProperties: false,
+        description: "Letter frequency statistics (cryptanalytic)",
+      },
+      banburismusAnalysis: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            messageA: { type: "string" },
+            messageB: { type: "string" },
+            offset: { type: "integer", minimum: 0 },
+            coincidences: { type: "integer", minimum: 0 },
+            expectedCoincidences: { type: "number" },
+            decibanScore: { type: "number" },
+            isSignificant: { type: "boolean" },
+            inference: { type: "string" },
+          },
+          additionalProperties: false,
+        },
+        description: "Banburismus comparisons (cryptanalytic)",
+      },
+      cribAnalysis: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            crib: { type: "string" },
+            position: { type: "integer", minimum: 0 },
+            ciphertext: { type: "string" },
+            contradictions: { type: "array", items: { type: "string" } },
+            score: { type: "number" },
+            isViable: { type: "boolean" },
+          },
+          additionalProperties: false,
+        },
+        description: "Crib placements (cryptanalytic)",
+      },
+      patterns: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            pattern: { type: "string" },
+            positions: {
+              type: "array",
+              items: { type: "integer", minimum: 0 },
+            },
+            suggestion: { type: "string" },
+            decibanContribution: { type: "number" },
+          },
+          additionalProperties: false,
+        },
+        description: "Isomorphism patterns (cryptanalytic)",
+      },
+      keyInsight: {
+        type: "string",
+        description: "Key insight (cryptanalytic)",
+      },
     },
     required: [...baseThoughtRequired],
     additionalProperties: false,
