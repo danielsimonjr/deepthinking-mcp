@@ -5,7 +5,7 @@
 
 # Complete File Inventory
 
-Every tracked TypeScript file in the repository — **543 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
+Every tracked TypeScript file in the repository — **542 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
 
 > **Disposition is not a deletion list.** `orphan` means no static import path was found from an entry root. A file reached only through a dynamic `import()` is invisible to a static parser and will read as `orphan` while being entirely live. Verify before deleting anything. This package also publishes to npm, so an export nothing uses in-repo may still be public API for an external caller.
 
@@ -18,7 +18,7 @@ Every tracked TypeScript file in the repository — **543 files** — not just t
 | other | 2 |
 | reachable | 237 |
 | template | 5 |
-| test | 271 |
+| test | 270 |
 | tool | 14 |
 
 ## Per-area counts
@@ -27,9 +27,9 @@ Every tracked TypeScript file in the repository — **543 files** — not just t
 |---|---|---|
 | config | 2 | 52 |
 | docs | 2 | 1,828 |
-| src | 249 | 119,457 |
+| src | 249 | 119,454 |
 | templates | 5 | 758 |
-| tests | 271 | 110,080 |
+| tests | 270 | 108,990 |
 | tools | 14 | 4,626 |
 
 ## All files
@@ -90,7 +90,7 @@ Every tracked TypeScript file in the repository — **543 files** — not just t
 | `src/export/visual/utils/tikz.ts` | src | 1025 | reachable |
 | `src/export/visual/utils/uml.ts` | src | 991 | reachable |
 | `src/export/visual/visual-exporter.ts` | src | 230 | reachable |
-| `src/index.ts` | src | 1061 | reachable |
+| `src/index.ts` | src | 1058 | reachable |
 | `src/interfaces/ILogger.ts` | src | 179 | reachable |
 | `src/modes/causal/graph/algorithms/centrality.ts` | src | 610 | reachable |
 | `src/modes/causal/graph/algorithms/d-separation.ts` | src | 592 | reachable |
@@ -321,7 +321,6 @@ Every tracked TypeScript file in the repository — **543 files** — not just t
 | `tests/integration/handlers/gametheory.handler.test.ts` | tests | 256 | test |
 | `tests/integration/handlers/synthesis.handler.test.ts` | tests | 264 | test |
 | `tests/integration/handlers/systemsthinking.handler.test.ts` | tests | 297 | test |
-| `tests/integration/index-handlers.test.ts` | tests | 1090 | test |
 | `tests/integration/index-importable.test.ts` | tests | 94 | test |
 | `tests/integration/index-server.test.ts` | tests | 333 | test |
 | `tests/integration/index-tool-dispatch.test.ts` | tests | 105 | test |

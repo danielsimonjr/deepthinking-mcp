@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 543,
+    "totalFiles": 542,
     "byArea": {
       "docs": {
         "files": 2,
@@ -8,15 +8,15 @@
       },
       "src": {
         "files": 249,
-        "loc": 119457
+        "loc": 119454
       },
       "templates": {
         "files": 5,
         "loc": 758
       },
       "tests": {
-        "files": 271,
-        "loc": 110080
+        "files": 270,
+        "loc": 108990
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 237,
       "orphan": 12,
       "template": 5,
-      "test": 271,
+      "test": 270,
       "tool": 14,
       "config": 2
     }
@@ -365,7 +365,7 @@
     {
       "path": "src/index.ts",
       "area": "src",
-      "loc": 1061,
+      "loc": 1058,
       "disposition": "reachable"
     },
     {
@@ -1746,12 +1746,6 @@
       "path": "tests/integration/handlers/systemsthinking.handler.test.ts",
       "area": "tests",
       "loc": 297,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/integration/index-handlers.test.ts",
-      "area": "tests",
-      "loc": 1090,
       "disposition": "test"
     },
     {
