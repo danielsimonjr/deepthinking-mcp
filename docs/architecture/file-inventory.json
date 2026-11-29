@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 542,
+    "totalFiles": 543,
     "byArea": {
       "docs": {
         "files": 2,
@@ -15,8 +15,8 @@
         "loc": 758
       },
       "tests": {
-        "files": 270,
-        "loc": 110050
+        "files": 271,
+        "loc": 110080
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 237,
       "orphan": 12,
       "template": 5,
-      "test": 270,
+      "test": 271,
       "tool": 14,
       "config": 2
     }
@@ -2190,6 +2190,12 @@
       "path": "tests/unit/dependency-graph/extract-description.test.ts",
       "area": "tests",
       "loc": 31,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/docs/claude-md-metrics.test.ts",
+      "area": "tests",
+      "loc": 30,
       "disposition": "test"
     },
     {

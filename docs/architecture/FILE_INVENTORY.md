@@ -5,7 +5,7 @@
 
 # Complete File Inventory
 
-Every tracked TypeScript file in the repository — **542 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
+Every tracked TypeScript file in the repository — **543 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
 
 > **Disposition is not a deletion list.** `orphan` means no static import path was found from an entry root. A file reached only through a dynamic `import()` is invisible to a static parser and will read as `orphan` while being entirely live. Verify before deleting anything. This package also publishes to npm, so an export nothing uses in-repo may still be public API for an external caller.
 
@@ -18,7 +18,7 @@ Every tracked TypeScript file in the repository — **542 files** — not just t
 | other | 2 |
 | reachable | 237 |
 | template | 5 |
-| test | 270 |
+| test | 271 |
 | tool | 14 |
 
 ## Per-area counts
@@ -29,7 +29,7 @@ Every tracked TypeScript file in the repository — **542 files** — not just t
 | docs | 2 | 1,828 |
 | src | 249 | 119,457 |
 | templates | 5 | 758 |
-| tests | 270 | 110,050 |
+| tests | 271 | 110,080 |
 | tools | 14 | 4,626 |
 
 ## All files
@@ -395,6 +395,7 @@ Every tracked TypeScript file in the repository — **542 files** — not just t
 | `tests/unit/config-index.test.ts` | tests | 49 | test |
 | `tests/unit/counterfactual.test.ts` | tests | 390 | test |
 | `tests/unit/dependency-graph/extract-description.test.ts` | tests | 31 | test |
+| `tests/unit/docs/claude-md-metrics.test.ts` | tests | 30 | test |
 | `tests/unit/errors.test.ts` | tests | 137 | test |
 | `tests/unit/evidential.test.ts` | tests | 646 | test |
 | `tests/unit/export/duplicate-implementations.test.ts` | tests | 137 | test |
