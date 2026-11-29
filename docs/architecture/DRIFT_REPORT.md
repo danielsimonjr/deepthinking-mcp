@@ -135,9 +135,11 @@ reasoning types are defined but no production path consumes them.
 
 ## Why code went dead here in the first place
 
-`src/index.ts` calls `main()` at module scope, so **importing it starts the stdio server**. No test
-can import it. `tests/integration/index-handlers.test.ts` therefore *re-implements* the handlers it
-means to cover, rather than exercising the real ones.
+When this report was written, `src/index.ts` called `main()` at module scope, so **importing it
+started the stdio server**. No test could import it. A test file therefore *re-implemented* the
+handlers it meant to cover, rather than exercising the real ones. `src/index.ts` now calls `main()`
+only when `isProcessEntryPoint()` is true, `tests/integration/index-server.test.ts` and
+`index-tool-dispatch.test.ts` run the real handlers, and the copy is deleted.
 
 That is the mechanism behind all three dead subsystems. An untestable entry point means tests
 exercise copies; the real handlers drift unobserved; anything reachable only from them dies quietly
