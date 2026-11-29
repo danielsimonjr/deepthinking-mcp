@@ -122,6 +122,16 @@ const AssignmentHistoryEntrySchema = z.object({
   backtracked: z.boolean().optional(),
 });
 
+/** A bounded list of numbers (payoffs, mixed strategies). */
+const NumberArray = z.array(z.number()).max(MAX_LENGTHS.ARRAY_ITEMS);
+
+/** The value of one coalition in a cooperative game. */
+const CoalitionValueSchema = z.object({
+  coalition: IdArraySchema.optional(),
+  value: z.number().optional(),
+  formationReason: TextSchema.optional(),
+});
+
 /**
  * Strategic reasoning schema (Game Theory + Optimization + Constraint)
  */
@@ -168,6 +178,185 @@ export const StrategicSchema = BaseThoughtSchema.extend({
   isArcConsistent: z.boolean().optional(),
   solutionStatus: IdSchema.optional(),
   solutionCount: z.number().int().min(0).optional(),
+
+  // Game-theory fields the handler stores as sent
+  game: z
+    .object({
+      id: IdSchema.optional(),
+      name: NameSchema.optional(),
+      description: TextSchema.optional(),
+      type: z
+        .enum([
+          "normal_form",
+          "extensive_form",
+          "cooperative",
+          "non_cooperative",
+        ])
+        .optional(),
+      numPlayers: z.number().int().min(1).optional(),
+      isZeroSum: z.boolean().optional(),
+      isPerfectInformation: z.boolean().optional(),
+    })
+    .optional(),
+  nashEquilibria: z
+    .array(
+      z.object({
+        id: IdSchema.optional(),
+        strategyProfile: IdArraySchema.optional(),
+        payoffs: NumberArray.optional(),
+        type: z.enum(["pure", "mixed"]).optional(),
+        isStrict: z.boolean().optional(),
+        stability: ConfidenceSchema.optional(),
+        formula: TextSchema.optional(),
+      }),
+    )
+    .max(MAX_LENGTHS.NESTED_ARRAY_ITEMS)
+    .optional(),
+  dominantStrategies: z
+    .array(
+      z.object({
+        playerId: IdSchema.optional(),
+        strategyId: IdSchema.optional(),
+        type: z.enum(["strictly_dominant", "weakly_dominant"]).optional(),
+        dominatesStrategies: IdArraySchema.optional(),
+        justification: TextSchema.optional(),
+        formula: TextSchema.optional(),
+      }),
+    )
+    .max(MAX_LENGTHS.NESTED_ARRAY_ITEMS)
+    .optional(),
+  gameTree: z
+    .object({
+      rootNode: IdSchema.optional(),
+      nodes: z
+        .array(
+          z.object({
+            id: IdSchema.optional(),
+            type: z.enum(["decision", "chance", "terminal"]).optional(),
+            playerId: IdSchema.optional(),
+            parentNode: IdSchema.optional(),
+            childNodes: IdArraySchema.optional(),
+            action: IdSchema.optional(),
+            probability: ConfidenceSchema.optional(),
+            payoffs: NumberArray.optional(),
+          }),
+        )
+        .max(MAX_LENGTHS.NESTED_ARRAY_ITEMS)
+        .optional(),
+      informationSets: z
+        .array(
+          z.object({
+            id: IdSchema.optional(),
+            playerId: IdSchema.optional(),
+            nodes: IdArraySchema.optional(),
+            availableActions: IdArraySchema.optional(),
+          }),
+        )
+        .max(MAX_LENGTHS.NESTED_ARRAY_ITEMS)
+        .optional(),
+    })
+    .optional(),
+  minimaxAnalysis: z
+    .object({
+      gameValue: z.number().optional(),
+      maximin: z.number().optional(),
+      minimax: z.number().optional(),
+      hasSaddlePoint: z.boolean().optional(),
+      saddlePoint: z.tuple([z.number(), z.number()]).optional(),
+      optimalRowStrategy: NumberArray.optional(),
+      optimalColumnStrategy: NumberArray.optional(),
+      solutionMethod: z
+        .enum(["linear_programming", "lemke_howson", "iterative", "analytical"])
+        .optional(),
+      securityLevels: z
+        .object({
+          rowPlayer: z.number().optional(),
+          columnPlayer: z.number().optional(),
+        })
+        .optional(),
+    })
+    .optional(),
+  cooperativeGame: z
+    .object({
+      id: IdSchema.optional(),
+      players: IdArraySchema.optional(),
+      characteristicFunction: z
+        .array(CoalitionValueSchema)
+        .max(MAX_LENGTHS.NESTED_ARRAY_ITEMS)
+        .optional(),
+      isSuperadditive: z.boolean().optional(),
+      isConvex: z.boolean().optional(),
+      hasNonEmptyCore: z.boolean().optional(),
+      shapleyValues: boundedRecord(IdSchema, z.number()).optional(),
+      nucleolus: NumberArray.optional(),
+      banzhafIndex: boundedRecord(IdSchema, z.number()).optional(),
+      description: TextSchema.optional(),
+    })
+    .optional(),
+  coalitionAnalysis: z
+    .object({
+      grandCoalition: z
+        .object({
+          players: IdArraySchema.optional(),
+          value: z.number().optional(),
+        })
+        .optional(),
+      coalitions: z
+        .array(CoalitionValueSchema)
+        .max(MAX_LENGTHS.NESTED_ARRAY_ITEMS)
+        .optional(),
+      vetoPlayers: IdArraySchema.optional(),
+    })
+    .optional(),
+
+  // Optimization fields the handler normalizes
+  problem: z
+    .object({
+      id: IdSchema.optional(),
+      name: NameSchema.optional(),
+      description: TextSchema.optional(),
+      type: z
+        .enum([
+          "linear",
+          "nonlinear",
+          "integer",
+          "mixed_integer",
+          "constraint_satisfaction",
+          "multi_objective",
+        ])
+        .optional(),
+      approach: z
+        .enum(["exact", "heuristic", "metaheuristic", "approximation"])
+        .optional(),
+      complexity: IdSchema.optional(),
+    })
+    .optional(),
+  objectives: z
+    .array(
+      z.object({
+        id: IdSchema.optional(),
+        name: NameSchema.optional(),
+        description: TextSchema.optional(),
+        type: z.enum(["minimize", "maximize"]).optional(),
+        formula: TextSchema.optional(),
+        variables: IdArraySchema.optional(),
+        weight: ConfidenceSchema.optional(),
+      }),
+    )
+    .max(MAX_LENGTHS.NESTED_ARRAY_ITEMS)
+    .optional(),
+  analysis: z
+    .object({
+      id: IdSchema.optional(),
+      robustness: ConfidenceSchema.optional(),
+      criticalConstraints: IdArraySchema.optional(),
+      shadowPrices: boundedRecord(IdSchema, z.number()).optional(),
+      recommendations: z
+        .array(TextSchema)
+        .max(MAX_LENGTHS.ARRAY_ITEMS)
+        .optional(),
+    })
+    .optional(),
 });
 
 /**
