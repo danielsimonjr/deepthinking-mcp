@@ -8,6 +8,10 @@
  * - Multi-modal logic support (epistemic, deontic, alethic, temporal)
  */
 
+import {
+  inputWarningsField,
+  unrecognisedValueWarning,
+} from "./input-warnings.js";
 import { randomUUID } from "crypto";
 import { ThinkingMode } from "../../types/core.js";
 import type {
@@ -149,6 +153,20 @@ export class ModalHandler implements ModeHandler {
       modalLogicType,
       modalDomain,
       inferences,
+      ...inputWarningsField([
+        unrecognisedValueWarning(
+          "modalLogicType",
+          inputAny.modalLogicType,
+          VALID_LOGIC_SYSTEMS,
+          modalLogicType,
+        ),
+        unrecognisedValueWarning(
+          "modalDomain",
+          inputAny.modalDomain,
+          VALID_MODAL_DOMAINS,
+          modalDomain,
+        ),
+      ]),
 
       // Revision tracking
       isRevision: input.isRevision,

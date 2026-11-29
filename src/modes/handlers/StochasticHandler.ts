@@ -8,6 +8,10 @@
  * - Monte Carlo methods support
  */
 
+import {
+  inputWarningsField,
+  unrecognisedValueWarning,
+} from "./input-warnings.js";
 import { randomUUID } from "crypto";
 import { ThinkingMode } from "../../types/core.js";
 import type { StochasticThought } from "../../types/modes/stochastic.js";
@@ -203,6 +207,14 @@ export class StochasticHandler implements ModeHandler {
       stateHistory: inputAny.stateHistory,
       stepCount: inputAny.stepCount ?? 0,
       simulations,
+      ...inputWarningsField([
+        unrecognisedValueWarning(
+          "processType",
+          inputAny.processType,
+          VALID_PROCESS_TYPES,
+          processType,
+        ),
+      ]),
 
       // Revision tracking
       isRevision: input.isRevision,
