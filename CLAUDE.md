@@ -6,13 +6,21 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 DeepThinking MCP is a TypeScript-based Model Context Protocol server featuring **34 reasoning modes** (30 with dedicated thought types + 4 advanced runtime) with taxonomy-based classification (69 implemented reasoning types across 12 categories), enterprise security, proof decomposition, ModeHandler architecture, and visual export capabilities including native SVG.
 
-**Version**: 10.0.2 | **Node**: >=20.0.0 | **Entry Point**: `dist/index.js` | **Module**: ESM-only
+**Version**: 10.0.2 | **Node**: >=18.0.0 | **Entry Point**: `dist/index.js` | **Module**: ESM-only
 
 ## Project Metrics
 
-File, line and export counts are generated. Read them in the Summary Statistics of
-`docs/architecture/DEPENDENCY_GRAPH.md`, and regenerate that file with `npm run docs:deps`.
-This file keeps no counts that change with each commit.
+This file holds no size counts (files, lines, exports, tests). Hand-copied counts drift.
+Read the generated `docs/architecture/OVERVIEW.md` and `docs/architecture/DEPENDENCY_GRAPH.md`.
+Regenerate `DEPENDENCY_GRAPH.md` with `npm run docs:deps`. `repo-tools map` updates the Verification rows of `OVERVIEW.md`.
+The count of tests comes from `npm test`.
+
+These design facts are kept because tests compare them with the source
+(`tests/unit/docs/claude-md-metrics.test.ts` and the tool-list tests):
+
+- Reasoning modes: 34 (`FULLY_IMPLEMENTED_MODES` in `src/types/core.ts`).
+- MCP tools: 13 listed. The legacy `deepthinking` tool is still callable but hidden (see below).
+- Mode handlers: 37 files in `src/modes/handlers/` (34 modes, `GenericModeHandler`, `CustomHandler`, the `ModeHandler` interface).
 
 ## Build & Development Commands
 
@@ -129,7 +137,8 @@ src/
 │   └── ExportService.ts
 ├── session/           # SessionManager, persistence, storage abstraction
 │   ├── manager.ts
-│   └── storage/
+│   ├── storage/
+│   └── locks/
 ├── taxonomy/          # 69 reasoning types, classifier
 ├── export/            # Visual and document exporters
 │   ├── visual/        # Per-mode visual exporters (Mermaid, DOT, ASCII, SVG)
@@ -160,7 +169,8 @@ src/
 │   ├── registry.ts    # Handler registry
 │   └── index.ts
 ├── tools/             # MCP tool definitions and schemas
-│   └── schemas/       # Tool schemas (JSON)
+│   ├── schemas/       # Tool schemas (JSON)
+│   └── validators/    # Tool validators
 ├── validation/        # Zod schemas and validators for input validation
 │   ├── validators/    # Per-mode and cross-mode validators
 │   └── index.ts
@@ -196,7 +206,7 @@ Configured in `tsconfig.json`:
 The server lists **13** tools. A live `tools/list` handshake returns exactly these 13.
 
 The legacy `deepthinking` tool is **hidden from `tools/list`** as of the 2026-08-03 audit (L-2) — it
-advertised itself as deprecated to every client on every session — but its branch in the `tools/call`
+advertised itself as deprecated to every client on every session — but its `CallToolRequestSchema`
 handler is retained, so callers that already hardcode the name keep working and still receive the
 deprecation warning. Its input schema (`src/tools/thinking.ts`) is bounded to the same limits as the focused tools -- strings, arrays AND record entry counts (arrays were missed until 9.3.2); leaving it unbounded would have let a caller bypass the H-2 input caps entirely via
 the old tool name.

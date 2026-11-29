@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+- **`CLAUDE.md` holds no hand-copied size counts.** The Project Metrics table is replaced by a pointer to `docs/architecture/OVERVIEW.md` and the generated `docs/architecture/DEPENDENCY_GRAPH.md`; a new test pins the mode and handler counts that remain and fails if the numeric table returns.
 - **The dependency-graph generator names a module by its file comment.** `extractDescription` in `tools/create-dependency-graph/src/scanner.ts` reads only the comments before the first statement, so a doc comment on a later declaration no longer becomes the module description. `src/index.ts` gains a file comment, and its `DEPENDENCY_GRAPH.md` heading describes the file instead of `MCP_PROTOCOL_VERSION`.
 - **CLAUDE.md states current facts.** The metrics table is replaced by a pointer to `docs/architecture/DEPENDENCY_GRAPH.md`; Node is `>=20.0.0` as in `package.json`; the legacy tool is served by the `tools/call` handler; the directory tree no longer lists `session/locks/` and `tools/validators/`.
 - **ARCHITECTURE.md findings 2 and 3 state the design, not the history of the fix.** The history stays in this file.
