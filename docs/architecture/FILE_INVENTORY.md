@@ -5,7 +5,7 @@
 
 # Complete File Inventory
 
-Every tracked TypeScript file in the repository — **536 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
+Every tracked TypeScript file in the repository — **537 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
 
 > **Disposition is not a deletion list.** `orphan` means no static import path was found from an entry root. A file reached only through a dynamic `import()` is invisible to a static parser and will read as `orphan` while being entirely live. Verify before deleting anything. This package also publishes to npm, so an export nothing uses in-repo may still be public API for an external caller.
 
@@ -18,7 +18,7 @@ Every tracked TypeScript file in the repository — **536 files** — not just t
 | other | 2 |
 | reachable | 231 |
 | template | 5 |
-| test | 270 |
+| test | 271 |
 | tool | 14 |
 
 ## Per-area counts
@@ -27,9 +27,9 @@ Every tracked TypeScript file in the repository — **536 files** — not just t
 |---|---|---|
 | config | 2 | 52 |
 | docs | 2 | 1,828 |
-| src | 243 | 111,207 |
+| src | 243 | 111,323 |
 | templates | 5 | 692 |
-| tests | 270 | 100,414 |
+| tests | 271 | 100,612 |
 | tools | 14 | 4,626 |
 
 ## All files
@@ -106,7 +106,7 @@ Every tracked TypeScript file in the repository — **536 files** — not just t
 | `src/modes/handlers/BayesianHandler.ts` | src | 473 | reachable |
 | `src/modes/handlers/CausalHandler.ts` | src | 348 | reachable |
 | `src/modes/handlers/ComputabilityHandler.ts` | src | 415 | reachable |
-| `src/modes/handlers/ConstraintHandler.ts` | src | 468 | reachable |
+| `src/modes/handlers/ConstraintHandler.ts` | src | 503 | reachable |
 | `src/modes/handlers/CounterfactualHandler.ts` | src | 416 | reachable |
 | `src/modes/handlers/CritiqueHandler.ts` | src | 427 | reachable |
 | `src/modes/handlers/CryptanalyticHandler.ts` | src | 391 | reachable |
@@ -123,7 +123,7 @@ Every tracked TypeScript file in the repository — **536 files** — not just t
 | `src/modes/handlers/InductiveHandler.ts` | src | 200 | reachable |
 | `src/modes/handlers/MathematicsHandler.ts` | src | 328 | reachable |
 | `src/modes/handlers/MetaReasoningHandler.ts` | src | 402 | reachable |
-| `src/modes/handlers/ModalHandler.ts` | src | 388 | reachable |
+| `src/modes/handlers/ModalHandler.ts` | src | 406 | reachable |
 | `src/modes/handlers/ModeHandler.ts` | src | 361 | reachable |
 | `src/modes/handlers/OptimizationHandler.ts` | src | 412 | reachable |
 | `src/modes/handlers/PhysicsHandler.ts` | src | 368 | reachable |
@@ -131,7 +131,7 @@ Every tracked TypeScript file in the repository — **536 files** — not just t
 | `src/modes/handlers/ScientificMethodHandler.ts` | src | 176 | reachable |
 | `src/modes/handlers/SequentialHandler.ts` | src | 142 | reachable |
 | `src/modes/handlers/ShannonHandler.ts` | src | 250 | reachable |
-| `src/modes/handlers/StochasticHandler.ts` | src | 627 | reachable |
+| `src/modes/handlers/StochasticHandler.ts` | src | 639 | reachable |
 | `src/modes/handlers/SynthesisHandler.ts` | src | 491 | reachable |
 | `src/modes/handlers/SystemsThinkingHandler.ts` | src | 381 | reachable |
 | `src/modes/handlers/TemporalHandler.ts` | src | 181 | reachable |
@@ -139,7 +139,7 @@ Every tracked TypeScript file in the repository — **536 files** — not just t
 | `src/modes/handlers/input-warnings.ts` | src | 106 | reachable |
 | `src/modes/handlers/resolve-mode.ts` | src | 53 | reachable |
 | `src/modes/index.ts` | src | 217 | reachable |
-| `src/modes/registry.ts` | src | 335 | reachable |
+| `src/modes/registry.ts` | src | 386 | reachable |
 | `src/modes/stochastic/analysis/statistics.ts` | src | 567 | reachable |
 | `src/modes/stochastic/models/distribution.ts` | src | 642 | orphan |
 | `src/modes/stochastic/models/moments.ts` | src | 171 | reachable |
@@ -482,6 +482,7 @@ Every tracked TypeScript file in the repository — **536 files** — not just t
 | `tests/unit/modes/stochastic/rng.test.ts` | tests | 366 | test |
 | `tests/unit/modes/stochastic/statistics-matrices.test.ts` | tests | 150 | test |
 | `tests/unit/modes/stochastic/statistics.test.ts` | tests | 405 | test |
+| `tests/unit/modes/vocabulary-warnings.test.ts` | tests | 198 | test |
 | `tests/unit/proof/advisory.test.ts` | tests | 381 | test |
 | `tests/unit/proof/branch-analyzer.test.ts` | tests | 432 | test |
 | `tests/unit/proof/circular-detector.test.ts` | tests | 294 | test |

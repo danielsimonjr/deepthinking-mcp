@@ -10472,6 +10472,7 @@ var VALID_THOUGHT_TYPES9, VALID_LOGIC_SYSTEMS, VALID_MODAL_DOMAINS, ModalHandler
 var init_ModalHandler = __esm({
   "src/modes/handlers/ModalHandler.ts"() {
     init_esm_shims();
+    init_input_warnings();
     init_ModeHandler();
     VALID_THOUGHT_TYPES9 = [
       "world_definition",
@@ -10538,6 +10539,20 @@ var init_ModalHandler = __esm({
           modalLogicType,
           modalDomain,
           inferences,
+          ...inputWarningsField([
+            unrecognisedValueWarning(
+              "modalLogicType",
+              inputAny.modalLogicType,
+              VALID_LOGIC_SYSTEMS,
+              modalLogicType
+            ),
+            unrecognisedValueWarning(
+              "modalDomain",
+              inputAny.modalDomain,
+              VALID_MODAL_DOMAINS,
+              modalDomain
+            )
+          ]),
           // Revision tracking
           isRevision: input.isRevision,
           revisesThought: input.revisesThought
@@ -10861,6 +10876,7 @@ var VALID_THOUGHT_TYPES10, VALID_PROCESS_TYPES, StochasticHandler;
 var init_StochasticHandler = __esm({
   "src/modes/handlers/StochasticHandler.ts"() {
     init_esm_shims();
+    init_input_warnings();
     init_ModeHandler();
     init_moments();
     init_statistics();
@@ -10919,6 +10935,14 @@ var init_StochasticHandler = __esm({
           stateHistory: inputAny.stateHistory,
           stepCount: inputAny.stepCount ?? 0,
           simulations,
+          ...inputWarningsField([
+            unrecognisedValueWarning(
+              "processType",
+              inputAny.processType,
+              VALID_PROCESS_TYPES,
+              processType
+            )
+          ]),
           // Revision tracking
           isRevision: input.isRevision,
           revisesThought: input.revisesThought
@@ -11259,10 +11283,11 @@ var init_StochasticHandler = __esm({
     };
   }
 });
-var VALID_THOUGHT_TYPES11, VALID_CONSTRAINT_TYPES, VALID_PRIORITIES, ConstraintHandler;
+var VALID_THOUGHT_TYPES11, VALID_CONSTRAINT_TYPES, VALID_PRIORITIES, VALID_SOLUTION_STATUSES, ConstraintHandler;
 var init_ConstraintHandler = __esm({
   "src/modes/handlers/ConstraintHandler.ts"() {
     init_esm_shims();
+    init_input_warnings();
     init_ModeHandler();
     VALID_THOUGHT_TYPES11 = [
       "problem_formulation",
@@ -11277,6 +11302,12 @@ var init_ConstraintHandler = __esm({
     ];
     VALID_CONSTRAINT_TYPES = ["unary", "binary", "n_ary", "global"];
     VALID_PRIORITIES = ["required", "soft", "preference"];
+    VALID_SOLUTION_STATUSES = [
+      "searching",
+      "found",
+      "infeasible",
+      "timeout"
+    ];
     ConstraintHandler = class {
       mode = "constraint" /* CONSTRAINT */;
       modeName = "Constraint Reasoning";
@@ -11298,9 +11329,27 @@ var init_ConstraintHandler = __esm({
         const variables = (inputAny.variables || []).map(
           (v) => this.normalizeVariable(v)
         );
-        const constraints = this.constraintInputs(inputAny).map(
+        const rawConstraints = this.constraintInputs(inputAny);
+        const constraints = rawConstraints.map(
           (c) => this.normalizeConstraint(c)
         );
+        const notes = [];
+        rawConstraints.forEach((c, i) => {
+          notes.push(
+            unrecognisedValueWarning(
+              `constraints[${i}].type`,
+              c.type,
+              VALID_CONSTRAINT_TYPES,
+              constraints[i].type
+            ),
+            unrecognisedValueWarning(
+              `constraints[${i}].priority`,
+              c.priority,
+              VALID_PRIORITIES,
+              constraints[i].priority
+            )
+          );
+        });
         const arcs = inputAny.arcs ? inputAny.arcs.map((a) => this.normalizeArc(a)) : this.generateArcs(variables, constraints);
         const currentAssignments = inputAny.currentAssignments || {};
         const assignmentHistory = (inputAny.assignmentHistory || []).map(
@@ -11328,6 +11377,15 @@ var init_ConstraintHandler = __esm({
           isArcConsistent,
           solutionStatus,
           solutionCount: inputAny.solutionCount ?? 0,
+          ...inputWarningsField([
+            ...notes,
+            unrecognisedValueWarning(
+              "solutionStatus",
+              inputAny.solutionStatus,
+              VALID_SOLUTION_STATUSES,
+              solutionStatus
+            )
+          ]),
           // Revision tracking
           isRevision: input.isRevision,
           revisesThought: input.revisesThought
@@ -11543,13 +11601,7 @@ var init_ConstraintHandler = __esm({
        * Determine solution status
        */
       determineSolutionStatus(explicit, variables, constraints, assignments) {
-        const validStatuses = [
-          "searching",
-          "found",
-          "infeasible",
-          "timeout"
-        ];
-        if (explicit && validStatuses.includes(explicit)) {
+        if (explicit && VALID_SOLUTION_STATUSES.includes(explicit)) {
           return explicit;
         }
         if (variables.some((v) => v.domain.length === 0)) {
@@ -12102,6 +12154,24 @@ function carryBaseFields(thought, input) {
   }
   return Object.keys(carried).length > 0 ? { ...thought, ...carried } : thought;
 }
+function withThoughtTypeWarning(thought, input, supported) {
+  const sent = input.thoughtType;
+  const stored = thought.thoughtType;
+  if (supported === void 0 || typeof stored !== "string" || sent === stored) {
+    return thought;
+  }
+  const existing = thought.inputWarnings ?? [];
+  if (existing.some((s) => s.startsWith("Unknown thoughtType "))) {
+    return thought;
+  }
+  const sentence = unrecognisedValueWarning(
+    "thoughtType",
+    sent,
+    supported,
+    stored
+  );
+  return sentence === void 0 ? thought : { ...thought, inputWarnings: [...existing, sentence] };
+}
 function getRegistry() {
   return ModeHandlerRegistry.getInstance();
 }
@@ -12112,6 +12182,7 @@ var init_registry = __esm({
     init_core();
     init_ModeHandler();
     init_GenericModeHandler();
+    init_input_warnings();
     CARRIED_BASE_FIELDS = [
       "revisionReason",
       "branchFrom",
@@ -12214,7 +12285,15 @@ var init_registry = __esm({
       createThought(input, sessionId) {
         const mode = input.mode || "hybrid" /* HYBRID */;
         const handler = this.getHandler(mode);
-        return carryBaseFields(handler.createThought(input, sessionId), input);
+        const thought = carryBaseFields(
+          handler.createThought(input, sessionId),
+          input
+        );
+        return withThoughtTypeWarning(
+          thought,
+          input,
+          handler.supportedThoughtTypes
+        );
       }
       /**
        * Validate input using the appropriate handler

@@ -8,6 +8,10 @@
  * - Feasibility analysis
  */
 
+import {
+  inputWarningsField,
+  unrecognisedValueWarning,
+} from "./input-warnings.js";
 import { randomUUID } from "crypto";
 import { ThinkingMode } from "../../types/core.js";
 import type {
@@ -71,6 +75,16 @@ const VALID_CONSTRAINT_TYPES = ["unary", "binary", "n_ary", "global"] as const;
 const VALID_PRIORITIES = ["required", "soft", "preference"] as const;
 
 /**
+ * Valid solution statuses
+ */
+const VALID_SOLUTION_STATUSES = [
+  "searching",
+  "found",
+  "infeasible",
+  "timeout",
+] as const;
+
+/**
  * ConstraintHandler - Specialized handler for constraint reasoning
  *
  * Provides:
@@ -112,9 +126,27 @@ export class ConstraintHandler implements ModeHandler {
     );
 
     // Process constraints
-    const constraints = this.constraintInputs(inputAny).map((c: any) =>
+    const rawConstraints = this.constraintInputs(inputAny);
+    const constraints = rawConstraints.map((c: any) =>
       this.normalizeConstraint(c),
     );
+    const notes: Array<string | undefined> = [];
+    rawConstraints.forEach((c: any, i: number) => {
+      notes.push(
+        unrecognisedValueWarning(
+          `constraints[${i}].type`,
+          c.type,
+          VALID_CONSTRAINT_TYPES,
+          constraints[i]!.type,
+        ),
+        unrecognisedValueWarning(
+          `constraints[${i}].priority`,
+          c.priority,
+          VALID_PRIORITIES,
+          constraints[i]!.priority,
+        ),
+      );
+    });
 
     // Process arcs
     const arcs = inputAny.arcs
@@ -158,6 +190,15 @@ export class ConstraintHandler implements ModeHandler {
       isArcConsistent,
       solutionStatus,
       solutionCount: inputAny.solutionCount ?? 0,
+      ...inputWarningsField([
+        ...notes,
+        unrecognisedValueWarning(
+          "solutionStatus",
+          inputAny.solutionStatus,
+          VALID_SOLUTION_STATUSES,
+          solutionStatus,
+        ),
+      ]),
 
       // Revision tracking
       isRevision: input.isRevision,
@@ -432,13 +473,7 @@ export class ConstraintHandler implements ModeHandler {
     assignments: Record<string, string | number>,
   ): ConstraintThought["solutionStatus"] {
     // Use explicit status if provided and valid
-    const validStatuses = [
-      "searching",
-      "found",
-      "infeasible",
-      "timeout",
-    ] as const;
-    if (explicit && validStatuses.includes(explicit as any)) {
+    if (explicit && VALID_SOLUTION_STATUSES.includes(explicit as any)) {
       return explicit as ConstraintThought["solutionStatus"];
     }
 
