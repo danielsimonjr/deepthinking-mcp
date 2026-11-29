@@ -5,7 +5,7 @@
 
 # Complete File Inventory
 
-Every tracked TypeScript file in the repository — **552 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
+Every tracked TypeScript file in the repository — **553 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
 
 > **Disposition is not a deletion list.** `orphan` means no static import path was found from an entry root. A file reached only through a dynamic `import()` is invisible to a static parser and will read as `orphan` while being entirely live. Verify before deleting anything. This package also publishes to npm, so an export nothing uses in-repo may still be public API for an external caller.
 
@@ -18,7 +18,7 @@ Every tracked TypeScript file in the repository — **552 files** — not just t
 | other | 2 |
 | reachable | 231 |
 | template | 5 |
-| test | 286 |
+| test | 287 |
 | tool | 14 |
 
 ## Per-area counts
@@ -27,9 +27,9 @@ Every tracked TypeScript file in the repository — **552 files** — not just t
 |---|---|---|
 | config | 2 | 52 |
 | docs | 2 | 1,828 |
-| src | 243 | 114,041 |
+| src | 243 | 114,088 |
 | templates | 5 | 692 |
-| tests | 286 | 102,750 |
+| tests | 287 | 102,855 |
 | tools | 14 | 4,626 |
 
 ## All files
@@ -115,7 +115,7 @@ Every tracked TypeScript file in the repository — **552 files** — not just t
 | `src/modes/handlers/EngineeringHandler.ts` | src | 536 | reachable |
 | `src/modes/handlers/EvidentialHandler.ts` | src | 184 | reachable |
 | `src/modes/handlers/FirstPrinciplesHandler.ts` | src | 134 | reachable |
-| `src/modes/handlers/FormalLogicHandler.ts` | src | 150 | reachable |
+| `src/modes/handlers/FormalLogicHandler.ts` | src | 173 | reachable |
 | `src/modes/handlers/GameTheoryHandler.ts` | src | 695 | reachable |
 | `src/modes/handlers/GenericModeHandler.ts` | src | 284 | reachable |
 | `src/modes/handlers/HistoricalHandler.ts` | src | 370 | reachable |
@@ -128,7 +128,7 @@ Every tracked TypeScript file in the repository — **552 files** — not just t
 | `src/modes/handlers/OptimizationHandler.ts` | src | 416 | reachable |
 | `src/modes/handlers/PhysicsHandler.ts` | src | 368 | reachable |
 | `src/modes/handlers/RecursiveHandler.ts` | src | 416 | reachable |
-| `src/modes/handlers/ScientificMethodHandler.ts` | src | 176 | reachable |
+| `src/modes/handlers/ScientificMethodHandler.ts` | src | 200 | reachable |
 | `src/modes/handlers/SequentialHandler.ts` | src | 142 | reachable |
 | `src/modes/handlers/ShannonHandler.ts` | src | 250 | reachable |
 | `src/modes/handlers/StochasticHandler.ts` | src | 639 | reachable |
@@ -340,6 +340,7 @@ Every tracked TypeScript file in the repository — **552 files** — not just t
 | `tests/integration/scenarios/multi-mode.test.ts` | tests | 375 | test |
 | `tests/integration/scenarios/real-world-workflows.test.ts` | tests | 409 | test |
 | `tests/integration/scientific-contract.test.ts` | tests | 237 | test |
+| `tests/integration/scientific-shared-names.test.ts` | tests | 105 | test |
 | `tests/integration/session-workflow.test.ts` | tests | 371 | test |
 | `tests/integration/standard-contract.test.ts` | tests | 214 | test |
 | `tests/integration/strategic-contract.test.ts` | tests | 222 | test |
