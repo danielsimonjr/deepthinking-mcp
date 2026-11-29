@@ -8,7 +8,7 @@ metadata:
 entryPoints:
   - file: src/index.ts
     type: main
-    description: The protocol revision this server actually implements.
+    description: 'DeepThinking MCP server entry point: tool registration and the stdio server.'
 modules:
   cache:
     src/cache/index.ts:
@@ -3303,7 +3303,7 @@ modules:
         - VisualExporter
   entry:
     src/index.ts:
-      description: The protocol revision this server actually implements.
+      description: 'DeepThinking MCP server entry point: tool registration and the stdio server.'
       externalDependencies:
         - package: '@modelcontextprotocol/server'
           imports:
@@ -11713,7 +11713,7 @@ dependencyGraph:
 statistics:
   totalTypeScriptFiles: 249
   totalModules: 14
-  totalLinesOfCode: 119453
+  totalLinesOfCode: 119457
   totalExports: 1205
   totalClasses: 143
   totalInterfaces: 560

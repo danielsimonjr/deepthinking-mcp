@@ -1052,7 +1052,7 @@ The codebase is organized into the following modules:
 
 ## Entry Dependencies
 
-### `src/index.ts` - The protocol revision this server actually implements.
+### `src/index.ts` - DeepThinking MCP server entry point: tool registration and the stdio server.
 
 **External Dependencies:**
 | Package | Import |
@@ -4538,7 +4538,7 @@ graph TD
 |----------|-------|
 | Total TypeScript Files | 249 |
 | Total Modules | 14 |
-| Total Lines of Code | 119453 |
+| Total Lines of Code | 119457 |
 | Total Exports | 1205 |
 | Total Re-exports | 519 |
 | Total Classes | 143 |
