@@ -44,7 +44,7 @@ The codebase is organized into the following modules:
 - **export**: 48 files
 - **entry**: 1 file
 - **interfaces**: 1 file
-- **modes**: 59 files
+- **modes**: 54 files
 - **proof**: 16 files
 - **services**: 3 files
 - **session**: 4 files
@@ -1097,61 +1097,6 @@ The codebase is organized into the following modules:
 ---
 
 ## Modes Dependencies
-
-### `src/modes/causal/graph/algorithms/centrality.ts` - Centrality Algorithms - Phase 12 Sprint 6
-
-**Internal Dependencies:**
-| File | Imports | Type |
-|------|---------|------|
-| `../types.js` | `CausalGraph, CentralityMeasures, CentralityConfig, CentralityResult, CentralityType` | Import (type-only) |
-
-**Exports:**
-- Functions: `computeDegreeCentrality`, `computeBetweennessCentrality`, `computeClosenessCentrality`, `computePageRank`, `computeEigenvectorCentrality`, `computeKatzCentrality`, `computeAllCentrality`, `getMostCentralNode`
-
----
-
-### `src/modes/causal/graph/algorithms/d-separation.ts` - D-Separation Analyzer - Phase 12 Sprint 6
-
-**Internal Dependencies:**
-| File | Imports | Type |
-|------|---------|------|
-| `../types.js` | `CausalGraph, GraphEdge, Path, PathEdge, DSeparationResult, DSeparationRequest, DSeparationConfig, VStructure` | Import (type-only) |
-| `./graph-utils.js` | `combinations, getAncestors, getDescendants` | Import |
-
-**Exports:**
-- Functions: `findVStructures`, `findAllPaths`, `isPathBlocked`, `checkDSeparation`, `findMinimalSeparator`, `isValidBackdoorAdjustment`, `findBackdoorAdjustmentSet`, `computeMarkovBlanket`, `getImpliedIndependencies`
-
----
-
-### `src/modes/causal/graph/algorithms/graph-utils.ts` - Graph utilities shared by the d-separation and intervention analyzers.
-
-**Internal Dependencies:**
-| File | Imports | Type |
-|------|---------|------|
-| `../types.js` | `CausalGraph` | Import (type-only) |
-
-**Exports:**
-- Functions: `getDescendants`, `getAncestors`
-
----
-
-### `src/modes/causal/graph/algorithms/intervention.ts` - Do-Calculus and Intervention Analysis - Phase 12 Sprint 6
-
-**Internal Dependencies:**
-| File | Imports | Type |
-|------|---------|------|
-| `../types.js` | `CausalGraph, GraphEdge, Intervention, InterventionResult, InterventionRequest, AdjustmentFormula` | Import (type-only) |
-| `./d-separation.js` | `checkDSeparation, findBackdoorAdjustmentSet, isValidBackdoorAdjustment` | Import |
-| `./graph-utils.js` | `combinations, getAncestors, getDescendants` | Import |
-
-**Exports:**
-- Functions: `createMutilatedGraph`, `createMarginalizedGraph`, `isIdentifiable`, `findAllBackdoorSets`, `generateBackdoorFormula`, `checkFrontdoorCriterion`, `generateFrontdoorFormula`, `findInstrumentalVariable`, `generateIVFormula`, `applyRule1`, `applyRule2`, `applyRule3`, `analyzeIntervention`
-
----
-
-### `src/modes/causal/graph/types.ts` - Enhanced Graph Analysis Types for Causal Reasoning
-
----
 
 ### `src/modes/combinations/analyzer.ts` - Multi-Mode Analyzer - Phase 12 Sprint 3
 
@@ -4419,12 +4364,12 @@ graph TD
     end
 
     subgraph Modes
-        N12[centrality]
-        N13[d-separation]
-        N14[graph-utils]
-        N15[intervention]
-        N16[types]
-        N17[...54 more]
+        N12[analyzer]
+        N13[combination-types]
+        N14[conflict-resolver]
+        N15[index]
+        N16[merger]
+        N17[...49 more]
     end
 
     subgraph Proof
@@ -4508,22 +4453,22 @@ graph TD
     N10 --> N37
     N10 --> N45
     N11 --> N51
+    N12 --> N43
+    N12 --> N26
+    N12 --> N13
     N12 --> N16
-    N13 --> N16
-    N13 --> N14
-    N14 --> N16
+    N12 --> N14
+    N13 --> N43
+    N14 --> N13
     N15 --> N16
-    N15 --> N13
     N15 --> N14
+    N15 --> N12
+    N16 --> N43
+    N16 --> N13
     N18 --> N43
     N18 --> N22
     N20 --> N21
     N24 --> N45
-    N24 --> N8
-    N24 --> N53
-    N24 --> N11
-    N24 --> N52
-    N25 --> N31
 ```
 
 ---
@@ -4532,17 +4477,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total TypeScript Files | 249 |
+| Total TypeScript Files | 244 |
 | Total Modules | 14 |
-| Total Lines of Code | 114095 |
-| Total Exports | 1202 |
+| Total Lines of Code | 111674 |
+| Total Exports | 1169 |
 | Total Re-exports | 516 |
 | Total Classes | 143 |
-| Total Interfaces | 558 |
-| Total Functions | 419 |
-| Total Type Guards | 55 |
+| Total Interfaces | 536 |
+| Total Functions | 387 |
+| Total Type Guards | 52 |
 | Total Enums | 3 |
-| Type-only Imports | 342 |
+| Type-only Imports | 338 |
 | Runtime Circular Deps | 0 |
 | Type-only Circular Deps | 58 |
 
