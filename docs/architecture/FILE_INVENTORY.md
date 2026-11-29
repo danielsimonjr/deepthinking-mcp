@@ -5,7 +5,7 @@
 
 # Complete File Inventory
 
-Every tracked TypeScript file in the repository — **534 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
+Every tracked TypeScript file in the repository — **535 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
 
 > **Disposition is not a deletion list.** `orphan` means no static import path was found from an entry root. A file reached only through a dynamic `import()` is invisible to a static parser and will read as `orphan` while being entirely live. Verify before deleting anything. This package also publishes to npm, so an export nothing uses in-repo may still be public API for an external caller.
 
@@ -18,7 +18,7 @@ Every tracked TypeScript file in the repository — **534 files** — not just t
 | other | 2 |
 | reachable | 232 |
 | template | 5 |
-| test | 267 |
+| test | 268 |
 | tool | 14 |
 
 ## Per-area counts
@@ -27,9 +27,9 @@ Every tracked TypeScript file in the repository — **534 files** — not just t
 |---|---|---|
 | config | 2 | 52 |
 | docs | 2 | 1,828 |
-| src | 244 | 111,674 |
+| src | 244 | 111,675 |
 | templates | 5 | 692 |
-| tests | 267 | 100,423 |
+| tests | 268 | 100,486 |
 | tools | 14 | 4,626 |
 
 ## All files
@@ -133,7 +133,7 @@ Every tracked TypeScript file in the repository — **534 files** — not just t
 | `src/modes/handlers/SequentialHandler.ts` | src | 142 | reachable |
 | `src/modes/handlers/ShannonHandler.ts` | src | 250 | reachable |
 | `src/modes/handlers/StochasticHandler.ts` | src | 627 | reachable |
-| `src/modes/handlers/SynthesisHandler.ts` | src | 490 | reachable |
+| `src/modes/handlers/SynthesisHandler.ts` | src | 491 | reachable |
 | `src/modes/handlers/SystemsThinkingHandler.ts` | src | 381 | reachable |
 | `src/modes/handlers/TemporalHandler.ts` | src | 181 | reachable |
 | `src/modes/handlers/causal-fields.ts` | src | 61 | reachable |
@@ -457,7 +457,7 @@ Every tracked TypeScript file in the repository — **534 files** — not just t
 | `tests/unit/modes/handlers/SequentialHandler.test.ts` | tests | 412 | test |
 | `tests/unit/modes/handlers/ShannonHandler.test.ts` | tests | 547 | test |
 | `tests/unit/modes/handlers/StochasticHandler.test.ts` | tests | 359 | test |
-| `tests/unit/modes/handlers/SynthesisHandler.test.ts` | tests | 322 | test |
+| `tests/unit/modes/handlers/SynthesisHandler.test.ts` | tests | 321 | test |
 | `tests/unit/modes/handlers/SystemsThinkingHandler.test.ts` | tests | 334 | test |
 | `tests/unit/modes/handlers/TemporalHandler.test.ts` | tests | 491 | test |
 | `tests/unit/modes/handlers/causal-fields.test.ts` | tests | 310 | test |
@@ -468,6 +468,7 @@ Every tracked TypeScript file in the repository — **534 files** — not just t
 | `tests/unit/modes/handlers/registry.test.ts` | tests | 298 | test |
 | `tests/unit/modes/handlers/resolve-thought-type.test.ts` | tests | 211 | test |
 | `tests/unit/modes/handlers/stochastic-engine-wiring.test.ts` | tests | 205 | test |
+| `tests/unit/modes/handlers/synthesis-source-coverage.test.ts` | tests | 64 | test |
 | `tests/unit/modes/handlers/thought-tail.test.ts` | tests | 171 | test |
 | `tests/unit/modes/handlers/validate-checks-wiring.test.ts` | tests | 137 | test |
 | `tests/unit/modes/no-unreached-causal-graph.test.ts` | tests | 37 | test |

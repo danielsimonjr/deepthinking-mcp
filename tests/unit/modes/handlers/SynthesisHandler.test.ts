@@ -6,7 +6,6 @@
  * - Source coverage tracking
  * - Theme validation
  * - Contradiction detection
- * - Enhancements
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
