@@ -1508,6 +1508,42 @@ export const deepthinking_probabilistic_schema = {
   },
 } as const;
 
+/** A condition of a scenario (counterfactual). */
+const conditionJson = {
+  type: "object",
+  properties: {
+    factor: { type: "string" },
+    value: { type: "string" },
+    isIntervention: { type: "boolean" },
+  },
+  additionalProperties: false,
+} as const;
+
+/** An outcome of a scenario (counterfactual). */
+const outcomeJson = {
+  type: "object",
+  properties: {
+    description: { type: "string" },
+    impact: { type: "string", enum: ["positive", "negative", "neutral"] },
+    magnitude: { type: "number", minimum: 0, maximum: 1 },
+  },
+  additionalProperties: false,
+} as const;
+
+/** An actual or counterfactual scenario. */
+const scenarioJson = {
+  type: "object",
+  properties: {
+    id: { type: "string" },
+    name: { type: "string" },
+    description: { type: "string" },
+    conditions: { type: "array", items: conditionJson },
+    outcomes: { type: "array", items: outcomeJson },
+    likelihood: { type: "number", minimum: 0, maximum: 1 },
+  },
+  additionalProperties: false,
+} as const;
+
 /**
  * deepthinking_causal - Causal and Counterfactual reasoning
  */
@@ -1639,6 +1675,105 @@ export const deepthinking_causal_schema = {
           additionalProperties: false,
         },
         description: "Candidate explanations",
+      },
+      thoughtType: {
+        type: "string",
+        description:
+          "Thought type; an unknown value becomes problem_definition (causal)",
+      },
+      mechanisms: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            from: { type: "string" },
+            to: { type: "string" },
+            description: { type: "string" },
+            type: { type: "string", enum: ["direct", "indirect", "feedback"] },
+          },
+          additionalProperties: false,
+        },
+        description: "Causal mechanisms between nodes (causal)",
+      },
+      confounders: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            nodeId: { type: "string" },
+            affects: { type: "array", items: { type: "string" } },
+            description: { type: "string" },
+          },
+          additionalProperties: false,
+        },
+        description: "Confounders and the nodes they affect (causal)",
+      },
+      actual: {
+        ...scenarioJson,
+        description:
+          "The actual scenario; replaces actualConditions and actualOutcomes (counterfactual)",
+      },
+      actualConditions: {
+        type: "array",
+        items: conditionJson,
+        description: "Conditions of the actual scenario (counterfactual)",
+      },
+      actualOutcomes: {
+        type: "array",
+        items: outcomeJson,
+        description: "Outcomes of the actual scenario (counterfactual)",
+      },
+      counterfactuals: {
+        type: "array",
+        items: scenarioJson,
+        description: "Alternative scenarios (counterfactual)",
+      },
+      comparison: {
+        type: "object",
+        properties: {
+          differences: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                aspect: { type: "string" },
+                actual: { type: "string" },
+                counterfactual: { type: "string" },
+              },
+              additionalProperties: false,
+            },
+          },
+          insights: { type: "array", items: { type: "string" } },
+          lessons: { type: "array", items: { type: "string" } },
+        },
+        additionalProperties: false,
+        description: "Differences, insights and lessons (counterfactual)",
+      },
+      interventionPoint: {
+        type: "object",
+        properties: {
+          description: { type: "string" },
+          timing: { type: "string" },
+          feasibility: { type: "number", minimum: 0, maximum: 1 },
+          expectedImpact: { type: "number", minimum: 0, maximum: 1 },
+        },
+        additionalProperties: false,
+        description:
+          "Where to intervene; 0.5 scores by default (counterfactual)",
+      },
+      causalChains: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: { type: "string" },
+            events: { type: "array", items: { type: "string" } },
+            branchingPoint: { type: "string" },
+            divergence: { type: "string" },
+          },
+          additionalProperties: false,
+        },
+        description: "Event chains and where they diverge (counterfactual)",
       },
     },
     required: [...baseThoughtRequired],
