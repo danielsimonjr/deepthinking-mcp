@@ -280,7 +280,7 @@ export class YourModeHandler implements ModeHandler {
   /**
    * Supported thought types for this mode
    */
-  private readonly supportedThoughtTypes = [
+  readonly supportedThoughtTypes = [
     'analysis',
     'synthesis',
     'evaluation',

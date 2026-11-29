@@ -46,7 +46,7 @@ export class TemporalHandler implements ModeHandler {
   readonly description =
     "Timeline analysis with Allen's interval algebra and event sequencing";
 
-  private readonly supportedThoughtTypes: TemporalThoughtType[] = [
+  readonly supportedThoughtTypes: TemporalThoughtType[] = [
     "event_definition",
     "interval_analysis",
     "temporal_constraint",

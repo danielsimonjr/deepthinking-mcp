@@ -7,6 +7,7 @@
  */
 
 import type { ModeValidator } from "./base.js";
+import { logger } from "../../utils/logger.js";
 
 /**
  * Validator configuration entry
@@ -231,18 +232,25 @@ class ValidatorRegistry {
   private async loadValidator(
     mode: string,
   ): Promise<ModeValidator | undefined> {
+    const config = VALIDATOR_REGISTRY[mode];
+
+    if (!config) {
+      return undefined;
+    }
+
+    // A load failure returns undefined, as an unregistered mode does, so the
+    // next call can retry. The failure goes to stderr through the logger, so
+    // it cannot pass for "No validator registered for thinking mode".
     try {
-      const config = VALIDATOR_REGISTRY[mode];
-
-      if (!config) {
-        return undefined;
-      }
-
       const mod = await config.load();
       const ValidatorClass = mod[config.className] as
         (new () => ModeValidator) | undefined;
 
       if (!ValidatorClass) {
+        logger.error(
+          `Validator module for mode "${mode}" does not export ${config.className}`,
+        );
+        this.loadPromises.delete(mode);
         return undefined;
       }
 
@@ -251,9 +259,11 @@ class ValidatorRegistry {
       this.loadPromises.delete(mode);
 
       return validator;
-    } catch {
-      // Module loading failed - could be missing file, syntax error, or missing export
-      // Clean up promise cache and return undefined to indicate validator unavailable
+    } catch (error) {
+      logger.error(
+        `Validator for mode "${mode}" failed to load`,
+        error instanceof Error ? error : new Error(String(error)),
+      );
       this.loadPromises.delete(mode);
       return undefined;
     }

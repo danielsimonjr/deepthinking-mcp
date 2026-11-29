@@ -65,7 +65,7 @@ export class GameTheoryHandler implements ModeHandler {
   /**
    * Supported thought types for game theory mode
    */
-  private readonly supportedThoughtTypes: GameTheoryThoughtType[] = [
+  readonly supportedThoughtTypes: GameTheoryThoughtType[] = [
     "game_definition",
     "strategy_analysis",
     "equilibrium_finding",

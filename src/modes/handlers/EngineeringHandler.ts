@@ -64,7 +64,7 @@ export class EngineeringHandler implements ModeHandler {
   /**
    * Supported thought types for engineering mode
    */
-  private readonly supportedThoughtTypes = [
+  readonly supportedThoughtTypes = [
     "requirements_analysis",
     "trade_study",
     "fmea_analysis",

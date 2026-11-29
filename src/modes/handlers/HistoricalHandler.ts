@@ -49,7 +49,7 @@ export class HistoricalHandler implements ModeHandler {
   readonly description =
     "Historical analysis with source evaluation, pattern recognition, and causal chain analysis";
 
-  private readonly supportedThoughtTypes: HistoricalThoughtType[] = [
+  readonly supportedThoughtTypes: HistoricalThoughtType[] = [
     "event_analysis",
     "source_evaluation",
     "pattern_identification",

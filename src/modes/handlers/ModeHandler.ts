@@ -163,6 +163,13 @@ export interface ModeHandler {
    * @returns true if supported
    */
   supportsThoughtType?(thoughtType: string): boolean;
+
+  /**
+   * The thought types this handler accepts, when it keeps a fixed list.
+   * `ModeHandlerRegistry.getModeStatus()` reports this list. A handler that
+   * accepts any thought type, or has none, leaves it undefined.
+   */
+  readonly supportedThoughtTypes?: readonly string[];
 }
 
 /**

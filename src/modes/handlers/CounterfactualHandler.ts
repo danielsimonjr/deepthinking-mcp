@@ -62,7 +62,7 @@ export class CounterfactualHandler implements ModeHandler {
   /**
    * Supported thought types for counterfactual mode
    */
-  private readonly supportedThoughtTypes: CounterfactualThoughtType[] = [
+  readonly supportedThoughtTypes: CounterfactualThoughtType[] = [
     "problem_definition",
     "scenario_construction",
     "divergence_analysis",

@@ -55,7 +55,7 @@ export class CausalHandler implements ModeHandler {
   /**
    * Supported thought types for causal mode
    */
-  private readonly supportedThoughtTypes = [
+  readonly supportedThoughtTypes = [
     "problem_definition",
     "causal_graph_construction",
     "intervention_analysis",

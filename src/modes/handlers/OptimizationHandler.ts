@@ -88,7 +88,7 @@ export class OptimizationHandler implements ModeHandler {
   /**
    * Supported thought types for optimization mode
    */
-  private readonly supportedThoughtTypes = [...VALID_THOUGHT_TYPES];
+  readonly supportedThoughtTypes = [...VALID_THOUGHT_TYPES];
 
   /**
    * Create an optimization thought from input

@@ -4306,6 +4306,7 @@ The codebase is organized into the following modules:
 | File | Imports | Type |
 |------|---------|------|
 | `./base.js` | `ModeValidator` | Import (type-only) |
+| `../../utils/logger.js` | `logger` | Import |
 
 **Exports:**
 - Functions: `getValidatorForMode`, `getValidatorForModeSync`, `hasValidatorForMode`, `getSupportedModes`, `preloadValidators`
@@ -4537,7 +4538,7 @@ graph TD
 |----------|-------|
 | Total TypeScript Files | 249 |
 | Total Modules | 14 |
-| Total Lines of Code | 119485 |
+| Total Lines of Code | 119453 |
 | Total Exports | 1205 |
 | Total Re-exports | 519 |
 | Total Classes | 143 |

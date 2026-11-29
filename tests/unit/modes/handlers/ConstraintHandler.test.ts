@@ -494,4 +494,56 @@ describe('ConstraintHandler', () => {
       expect(enhancements.suggestions!.some((s) => s.includes('Status: found'))).toBe(true);
     });
   });
+
+  describe('constraints and cspConstraints sent together', () => {
+    // deepthinking_strategic types `constraints` as strings (optimization
+    // mode) and `cspConstraints` as objects. A constraint call can send both.
+    const cspConstraint = {
+      id: 'c1',
+      name: 'csp-one',
+      type: 'unary',
+      variables: ['v1'],
+      expression: 'v1 > 0',
+    };
+    const input = {
+      thought: 'Both lists',
+      thoughtNumber: 1,
+      totalThoughts: 1,
+      nextThoughtNeeded: false,
+      mode: 'constraint',
+      variables: [{ id: 'v1', name: 'v1', domain: [1, 2] }],
+      cspConstraints: [cspConstraint],
+      constraints: ['a string constraint'],
+    } as unknown as ThinkingToolInput;
+
+    it('keeps the CSP constraint and stores no blank constraint', () => {
+      const thought = handler.createThought(input, 'session-123') as any;
+      const ids = thought.constraints.map((c: any) => c.id);
+      expect(ids).toContain('c1');
+      expect(thought.constraints[0]).toMatchObject(cspConstraint);
+      for (const c of thought.constraints) {
+        expect(c.expression).not.toBe('');
+        expect(c.name).not.toBe('');
+      }
+    });
+
+    it('stores a string constraint as the name and expression of a constraint', () => {
+      const thought = handler.createThought(input, 'session-123') as any;
+      expect(thought.constraints).toHaveLength(2);
+      expect(thought.constraints[1]).toMatchObject({
+        name: 'a string constraint',
+        expression: 'a string constraint',
+      });
+    });
+
+    it('validates the CSP constraint objects', () => {
+      const result = handler.validate({
+        ...input,
+        cspConstraints: [{ ...cspConstraint, variables: ['unknown'] }],
+      } as unknown as ThinkingToolInput);
+      expect(
+        result.warnings.some((w) => w.message.includes('unknown variable: unknown')),
+      ).toBe(true);
+    });
+  });
 });

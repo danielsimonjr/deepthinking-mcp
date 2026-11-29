@@ -89,7 +89,7 @@ export class ConstraintHandler implements ModeHandler {
   /**
    * Supported thought types for constraint mode
    */
-  private readonly supportedThoughtTypes = [...VALID_THOUGHT_TYPES];
+  readonly supportedThoughtTypes = [...VALID_THOUGHT_TYPES];
 
   /**
    * Create a constraint thought from input
@@ -113,11 +113,9 @@ export class ConstraintHandler implements ModeHandler {
     );
 
     // Process constraints
-    const constraints = (
-      inputAny.constraints ||
-      inputAny.cspConstraints ||
-      []
-    ).map((c: any) => this.normalizeConstraint(c));
+    const constraints = this.constraintInputs(inputAny).map((c: any) =>
+      this.normalizeConstraint(c),
+    );
 
     // Process arcs
     const arcs = inputAny.arcs
@@ -204,8 +202,7 @@ export class ConstraintHandler implements ModeHandler {
     const varIds = new Set(
       (inputAny.variables || []).map((v: any) => v.id || v.name),
     );
-    const cspConstraints =
-      inputAny.constraints || inputAny.cspConstraints || [];
+    const cspConstraints = this.constraintInputs(inputAny);
 
     for (let i = 0; i < cspConstraints.length; i++) {
       const c = cspConstraints[i];
@@ -502,6 +499,31 @@ export class ConstraintHandler implements ModeHandler {
   /**
    * Normalize constraint
    */
+  /**
+   * Collect the raw constraint entries from both input lists.
+   *
+   * `deepthinking_strategic` types `cspConstraints` as objects and
+   * `constraints` as strings (the optimization mode uses the strings). The
+   * `cspConstraints` entries come first. A string in `constraints` becomes a
+   * constraint whose name and expression are the string, so it is not stored
+   * blank. Other non-object entries are dropped.
+   */
+  private constraintInputs(inputAny: any): any[] {
+    const isObject = (c: unknown): boolean =>
+      typeof c === "object" && c !== null;
+    const csp: any[] = Array.isArray(inputAny.cspConstraints)
+      ? inputAny.cspConstraints.filter(isObject)
+      : [];
+    const plain: any[] = Array.isArray(inputAny.constraints)
+      ? inputAny.constraints
+          .map((c: unknown) =>
+            typeof c === "string" ? { name: c, expression: c } : c,
+          )
+          .filter(isObject)
+      : [];
+    return [...csp, ...plain];
+  }
+
   private normalizeConstraint(constraint: any): CSPConstraint {
     // Determine constraint type from arity if not specified
     let type = constraint.type;

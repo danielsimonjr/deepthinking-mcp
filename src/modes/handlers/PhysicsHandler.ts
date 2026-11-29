@@ -355,6 +355,9 @@ export class PhysicsHandler implements ModeHandler {
     return enhancements;
   }
 
+  /** The thought types this handler accepts. */
+  readonly supportedThoughtTypes: readonly string[] = VALID_THOUGHT_TYPES;
+
   /**
    * Check if this handler supports a specific thought type
    */

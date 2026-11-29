@@ -43,7 +43,7 @@ export class FormalLogicHandler implements ModeHandler {
   readonly description =
     "Propositional and predicate logic with inference validation";
 
-  private readonly supportedThoughtTypes: FormalLogicThoughtType[] = [
+  readonly supportedThoughtTypes: FormalLogicThoughtType[] = [
     "proposition_definition",
     "inference_derivation",
     "proof_construction",

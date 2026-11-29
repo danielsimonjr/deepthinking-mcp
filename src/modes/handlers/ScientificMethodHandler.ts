@@ -44,7 +44,7 @@ export class ScientificMethodHandler implements ModeHandler {
   readonly description =
     "Hypothesis testing with experimental design and falsifiability analysis";
 
-  private readonly supportedThoughtTypes: ScientificMethodThoughtType[] = [
+  readonly supportedThoughtTypes: ScientificMethodThoughtType[] = [
     "question_formulation",
     "hypothesis_generation",
     "experiment_design",

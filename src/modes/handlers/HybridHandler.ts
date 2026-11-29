@@ -120,7 +120,7 @@ export class HybridHandler implements ModeHandler {
   /**
    * Supported thought types for hybrid mode
    */
-  private readonly supportedThoughtTypes = [...VALID_THOUGHT_TYPES];
+  readonly supportedThoughtTypes = [...VALID_THOUGHT_TYPES];
 
   constructor() {
     this.recommender = new ModeRecommender();
