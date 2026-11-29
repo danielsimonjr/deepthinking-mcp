@@ -547,6 +547,9 @@ mode-specific groups of fields. All top-level object arrays below are bounded at
 | `causalChains` | object[] | Each: `{ id, name, links: { cause, effect, mechanism?, confidence: number 0–1, evidence?: string[] }[], confidence: number 0–1, alternativeExplanations?: string[] }`. `id`/`name`/`links`/`confidence` required; each link's `cause`/`effect`/`confidence` required, `links` array ≤ 500 items. |
 | `actors` | object[] | Each: `{ id, name, type: "individual" \| "group" \| "institution" \| "nation" \| "movement" \| "class", period?, roles?, motivations?, relationships?: { actorId, type, description? }[], significance? }`. `id`/`name`/`type` required. `relationships[].type` is one of `ally, rival, subordinate, superior, colleague, influenced_by, mentor, successor`, `relationships` array ≤ 500 items. |
 | `historiographicalSchool` | string | Historiographical school of thought, e.g. Annales, Marxist, Postmodern. `IdSchema`. |
+| `patterns` | object[] | Patterns across events: `{ id, name, type: cyclical\|linear\|dialectical\|contingent\|structural, instances: string[], description, confidence: 0..1, counterexamples?: string[] }`. ≤ 500 items. The handler stores the list as sent and detects patterns itself only when the list is absent or empty. |
+| `interpretations` | object[] | `{ id, claim, school?, evidence: string[] (source IDs), counterarguments?: string[], confidence: 0..1, methodology? }`. ≤ 500 items. Stored as sent. |
+| `methodology` | object | `{ approach: empiricist\|interpretive\|critical\|postmodern\|marxist\|annales\|microhistory\|quantitative, techniques: string[], limitations: string[], strengths: string[] }`. Stored as sent. |
 
 The advertised JSON Schema sets `additionalProperties` to `false`. The server ignores a field
 outside this list and returns no error.
@@ -1714,4 +1717,4 @@ counts differ for that reason.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalTypeScriptFiles | 542 | repo-tools map (whole repository) |
+| totalTypeScriptFiles | 543 | repo-tools map (whole repository) |

@@ -60772,6 +60772,82 @@ var deepthinking_temporal_schema = {
         type: "string",
         description: "Historiographical school of thought (e.g., Annales, Marxist, Postmodern)"
       },
+      patterns: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: { type: "string" },
+            name: { type: "string" },
+            type: {
+              type: "string",
+              enum: [
+                "cyclical",
+                "linear",
+                "dialectical",
+                "contingent",
+                "structural"
+              ]
+            },
+            instances: { type: "array", items: { type: "string" } },
+            description: { type: "string" },
+            confidence: { type: "number", minimum: 0, maximum: 1 },
+            counterexamples: { type: "array", items: { type: "string" } }
+          },
+          required: [
+            "id",
+            "name",
+            "type",
+            "instances",
+            "description",
+            "confidence"
+          ],
+          additionalProperties: false
+        },
+        description: "Patterns across events; replaces auto-detection (historical mode)"
+      },
+      interpretations: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: { type: "string" },
+            claim: { type: "string" },
+            school: { type: "string" },
+            evidence: { type: "array", items: { type: "string" } },
+            counterarguments: { type: "array", items: { type: "string" } },
+            confidence: { type: "number", minimum: 0, maximum: 1 },
+            methodology: { type: "string" }
+          },
+          required: ["id", "claim", "evidence", "confidence"],
+          additionalProperties: false
+        },
+        description: "Interpretations with their source IDs (historical mode)"
+      },
+      methodology: {
+        type: "object",
+        properties: {
+          approach: {
+            type: "string",
+            enum: [
+              "empiricist",
+              "interpretive",
+              "critical",
+              "postmodern",
+              "marxist",
+              "annales",
+              "microhistory",
+              "quantitative"
+            ]
+          },
+          techniques: { type: "array", items: { type: "string" } },
+          limitations: { type: "array", items: { type: "string" } },
+          strengths: { type: "array", items: { type: "string" } }
+        },
+        required: ["approach", "techniques", "limitations", "strengths"],
+        additionalProperties: false,
+        description: "Historiographical method (historical mode)"
+      },
       timeline: {
         type: "object",
         properties: {
@@ -63210,6 +63286,45 @@ var TemporalRelationSchema = z.object({
   strength: ConfidenceSchema,
   delay: z.number().optional()
 });
+var HistoricalPatternSchema = z.object({
+  id: IdSchema,
+  name: TextSchema,
+  type: z.enum([
+    "cyclical",
+    "linear",
+    "dialectical",
+    "contingent",
+    "structural"
+  ]),
+  instances: IdArraySchema,
+  description: TextSchema,
+  confidence: z.number().min(0).max(1),
+  counterexamples: IdArraySchema.optional()
+});
+var HistoricalInterpretationSchema = z.object({
+  id: IdSchema,
+  claim: TextSchema,
+  school: IdSchema.optional(),
+  evidence: IdArraySchema,
+  counterarguments: TextArraySchema.optional(),
+  confidence: z.number().min(0).max(1),
+  methodology: IdSchema.optional()
+});
+var HistoricalMethodologySchema = z.object({
+  approach: z.enum([
+    "empiricist",
+    "interpretive",
+    "critical",
+    "postmodern",
+    "marxist",
+    "annales",
+    "microhistory",
+    "quantitative"
+  ]),
+  techniques: TextArraySchema,
+  limitations: TextArraySchema,
+  strengths: TextArraySchema
+});
 var TemporalSchema = BaseThoughtSchema.extend({
   mode: z.enum(["temporal", "historical"]),
   // Temporal-specific properties
@@ -63225,7 +63340,10 @@ var TemporalSchema = BaseThoughtSchema.extend({
   periods: z.array(HistoricalPeriodSchema).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
   causalChains: z.array(CausalChainSchema).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
   actors: z.array(HistoricalActorSchema).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
-  historiographicalSchool: IdSchema.optional()
+  historiographicalSchool: IdSchema.optional(),
+  patterns: z.array(HistoricalPatternSchema).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  interpretations: z.array(HistoricalInterpretationSchema).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  methodology: HistoricalMethodologySchema.optional()
 });
 
 // src/tools/schemas/modes/probabilistic.ts

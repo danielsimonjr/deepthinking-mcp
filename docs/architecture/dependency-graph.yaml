@@ -7333,6 +7333,7 @@ modules:
             - NameSchema
             - TextSchema
             - IdArraySchema
+            - TextArraySchema
             - PropertyValueSchema
             - boundedRecord
         - file: ../../../utils/sanitization.js
@@ -11454,7 +11455,7 @@ dependencyGraph:
 statistics:
   totalTypeScriptFiles: 243
   totalModules: 14
-  totalLinesOfCode: 111371
+  totalLinesOfCode: 111503
   totalExports: 1166
   totalClasses: 142
   totalInterfaces: 535
