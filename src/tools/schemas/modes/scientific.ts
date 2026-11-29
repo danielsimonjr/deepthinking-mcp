@@ -12,6 +12,7 @@ import {
   NameSchema,
   TextSchema,
   IdArraySchema,
+  TextArraySchema,
   boundedRecord,
 } from "../shared.js";
 import { MAX_LENGTHS } from "../../../utils/sanitization.js";
@@ -167,6 +168,265 @@ export const ScientificSchema = BaseThoughtSchema.extend({
     .optional(),
   modalLogicType: IdSchema.optional(),
   modalDomain: IdSchema.optional(),
+
+  // Fields the scientific-method, systems-thinking and formal-logic handlers store as sent
+  researchQuestion: z
+    .object({
+      id: IdSchema.optional(),
+      question: TextSchema.optional(),
+      background: TextSchema.optional(),
+      rationale: TextSchema.optional(),
+      significance: TextSchema.optional(),
+      variables: z
+        .object({
+          independent: TextArraySchema.optional(),
+          dependent: TextArraySchema.optional(),
+          control: TextArraySchema.optional(),
+        })
+        .optional(),
+    })
+    .optional(),
+  scientificHypotheses: z
+    .array(
+      z.object({
+        id: IdSchema.optional(),
+        type: z
+          .enum(["null", "alternative", "directional", "non_directional"])
+          .optional(),
+        statement: TextSchema.optional(),
+        prediction: TextSchema.optional(),
+        rationale: TextSchema.optional(),
+        testable: z.boolean().optional(),
+        falsifiable: z.boolean().optional(),
+      }),
+    )
+    .max(MAX_LENGTHS.NESTED_ARRAY_ITEMS)
+    .optional(),
+  experiment: z
+    .object({
+      id: IdSchema.optional(),
+      type: z
+        .enum([
+          "experimental",
+          "quasi_experimental",
+          "observational",
+          "correlational",
+        ])
+        .optional(),
+      design: TextSchema.optional(),
+      independentVariables: z
+        .array(
+          z.object({
+            id: IdSchema.optional(),
+            name: TextSchema.optional(),
+            description: TextSchema.optional(),
+            measurementScale: z
+              .enum(["nominal", "ordinal", "interval", "ratio"])
+              .optional(),
+            unit: IdSchema.optional(),
+          }),
+        )
+        .max(MAX_LENGTHS.NESTED_ARRAY_ITEMS)
+        .optional(),
+      dependentVariables: z
+        .array(
+          z.object({
+            id: IdSchema.optional(),
+            name: TextSchema.optional(),
+            description: TextSchema.optional(),
+            measurementScale: z
+              .enum(["nominal", "ordinal", "interval", "ratio"])
+              .optional(),
+            unit: IdSchema.optional(),
+          }),
+        )
+        .max(MAX_LENGTHS.NESTED_ARRAY_ITEMS)
+        .optional(),
+      sampleSize: z.number().int().min(0).optional(),
+      randomization: z.boolean().optional(),
+      blinding: z.enum(["none", "single", "double", "triple"]).optional(),
+      controls: TextArraySchema.optional(),
+      procedure: TextArraySchema.optional(),
+    })
+    .optional(),
+  data: z
+    .object({
+      id: IdSchema.optional(),
+      method: TextArraySchema.optional(),
+      instruments: TextArraySchema.optional(),
+      measurements: z
+        .array(
+          z.object({
+            variableId: IdSchema.optional(),
+            values: z.array(z.number()).max(MAX_LENGTHS.ARRAY_ITEMS).optional(),
+          }),
+        )
+        .max(MAX_LENGTHS.NESTED_ARRAY_ITEMS)
+        .optional(),
+      dataQuality: z
+        .object({
+          completeness: z.number().min(0).max(1).optional(),
+          reliability: z.number().min(0).max(1).optional(),
+          validity: z.number().min(0).max(1).optional(),
+        })
+        .optional(),
+      limitations: TextArraySchema.optional(),
+    })
+    .optional(),
+  analysis: z
+    .object({
+      id: IdSchema.optional(),
+      tests: z
+        .array(
+          z.object({
+            id: IdSchema.optional(),
+            name: TextSchema.optional(),
+            hypothesisTested: IdSchema.optional(),
+            testStatistic: z.number().optional(),
+            pValue: z.number().min(0).max(1).optional(),
+            alpha: z.number().min(0).max(1).optional(),
+            result: z.enum(["reject_null", "fail_to_reject_null"]).optional(),
+            interpretation: TextSchema.optional(),
+          }),
+        )
+        .max(MAX_LENGTHS.NESTED_ARRAY_ITEMS)
+        .optional(),
+      summary: TextSchema.optional(),
+      effectSize: z
+        .object({
+          type: IdSchema.optional(),
+          value: z.number().optional(),
+          interpretation: TextSchema.optional(),
+        })
+        .optional(),
+    })
+    .optional(),
+  system: z
+    .object({
+      id: IdSchema.optional(),
+      name: TextSchema.optional(),
+      description: TextSchema.optional(),
+      boundary: TextSchema.optional(),
+      purpose: TextSchema.optional(),
+      timeHorizon: IdSchema.optional(),
+    })
+    .optional(),
+  components: z
+    .array(
+      z.object({
+        id: IdSchema.optional(),
+        name: TextSchema.optional(),
+        type: z
+          .enum(["stock", "flow", "variable", "parameter", "delay"])
+          .optional(),
+        description: TextSchema.optional(),
+        unit: IdSchema.optional(),
+        initialValue: z.number().optional(),
+        influencedBy: IdArraySchema.optional(),
+      }),
+    )
+    .max(MAX_LENGTHS.NESTED_ARRAY_ITEMS)
+    .optional(),
+  leveragePoints: z
+    .array(
+      z.object({
+        id: IdSchema.optional(),
+        name: TextSchema.optional(),
+        location: IdSchema.optional(),
+        description: TextSchema.optional(),
+        effectiveness: z.number().min(0).max(1).optional(),
+        difficulty: z.number().min(0).max(1).optional(),
+        type: z
+          .enum(["parameter", "feedback", "structure", "goal", "paradigm"])
+          .optional(),
+        interventionExamples: TextArraySchema.optional(),
+      }),
+    )
+    .max(MAX_LENGTHS.NESTED_ARRAY_ITEMS)
+    .optional(),
+  behaviors: z
+    .array(
+      z.object({
+        id: IdSchema.optional(),
+        name: TextSchema.optional(),
+        description: TextSchema.optional(),
+        pattern: IdSchema.optional(),
+        causes: IdArraySchema.optional(),
+        timeframe: IdSchema.optional(),
+      }),
+    )
+    .max(MAX_LENGTHS.NESTED_ARRAY_ITEMS)
+    .optional(),
+  logicalInferences: z
+    .array(
+      z.object({
+        id: IdSchema.optional(),
+        rule: IdSchema.optional(),
+        premises: IdArraySchema.optional(),
+        conclusion: IdSchema.optional(),
+        justification: TextSchema.optional(),
+        valid: z.boolean().optional(),
+      }),
+    )
+    .max(MAX_LENGTHS.NESTED_ARRAY_ITEMS)
+    .optional(),
+  proof: z
+    .object({
+      id: IdSchema.optional(),
+      theorem: TextSchema.optional(),
+      technique: IdSchema.optional(),
+      steps: z
+        .array(
+          z.object({
+            stepNumber: z.number().int().min(0).optional(),
+            statement: TextSchema.optional(),
+            justification: TextSchema.optional(),
+            rule: IdSchema.optional(),
+            referencesSteps: z
+              .array(z.number().int().min(0))
+              .max(MAX_LENGTHS.ARRAY_ITEMS)
+              .optional(),
+          }),
+        )
+        .max(MAX_LENGTHS.NESTED_ARRAY_ITEMS)
+        .optional(),
+      conclusion: TextSchema.optional(),
+      valid: z.boolean().optional(),
+      completeness: z.number().min(0).max(1).optional(),
+    })
+    .optional(),
+  truthTable: z
+    .object({
+      id: IdSchema.optional(),
+      propositions: IdArraySchema.optional(),
+      formula: TextSchema.optional(),
+      rows: z
+        .array(
+          z.object({
+            rowNumber: z.number().int().min(0).optional(),
+            assignments: boundedRecord(IdSchema, z.boolean()).optional(),
+            result: z.boolean().optional(),
+          }),
+        )
+        .max(MAX_LENGTHS.NESTED_ARRAY_ITEMS)
+        .optional(),
+      isTautology: z.boolean().optional(),
+      isContradiction: z.boolean().optional(),
+      isContingent: z.boolean().optional(),
+    })
+    .optional(),
+  satisfiability: z
+    .object({
+      id: IdSchema.optional(),
+      formula: TextSchema.optional(),
+      satisfiable: z.boolean().optional(),
+      model: boundedRecord(IdSchema, z.boolean()).optional(),
+      method: z
+        .enum(["dpll", "cdcl", "resolution", "truth_table", "other"])
+        .optional(),
+      explanation: TextSchema.optional(),
+    })
+    .optional(),
 });
 
 /**
