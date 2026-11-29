@@ -1781,6 +1781,17 @@ export const deepthinking_causal_schema = {
   },
 } as const;
 
+/** The value of one coalition in a cooperative game (gametheory). */
+const coalitionValueJson = {
+  type: "object",
+  properties: {
+    coalition: { type: "array", items: { type: "string" } },
+    value: { type: "number" },
+    formationReason: { type: "string" },
+  },
+  additionalProperties: false,
+} as const;
+
 /**
  * deepthinking_strategic - Game Theory and Optimization
  */
@@ -2027,6 +2038,240 @@ export const deepthinking_strategic_schema = {
         type: "integer",
         minimum: 0,
         description: "Number of solutions found so far",
+      },
+      game: {
+        type: "object",
+        properties: {
+          id: { type: "string" },
+          name: { type: "string" },
+          description: { type: "string" },
+          type: {
+            type: "string",
+            enum: [
+              "normal_form",
+              "extensive_form",
+              "cooperative",
+              "non_cooperative",
+            ],
+          },
+          numPlayers: { type: "integer", minimum: 1 },
+          isZeroSum: { type: "boolean" },
+          isPerfectInformation: { type: "boolean" },
+        },
+        additionalProperties: false,
+        description: "The game (gametheory)",
+      },
+      nashEquilibria: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: { type: "string" },
+            strategyProfile: { type: "array", items: { type: "string" } },
+            payoffs: { type: "array", items: { type: "number" } },
+            type: { type: "string", enum: ["pure", "mixed"] },
+            isStrict: { type: "boolean" },
+            stability: { type: "number", minimum: 0, maximum: 1 },
+            formula: { type: "string" },
+          },
+          additionalProperties: false,
+        },
+        description:
+          "Equilibria; computed from the payoff matrix when omitted (gametheory)",
+      },
+      dominantStrategies: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            playerId: { type: "string" },
+            strategyId: { type: "string" },
+            type: {
+              type: "string",
+              enum: ["strictly_dominant", "weakly_dominant"],
+            },
+            dominatesStrategies: { type: "array", items: { type: "string" } },
+            justification: { type: "string" },
+            formula: { type: "string" },
+          },
+          additionalProperties: false,
+        },
+        description: "Dominant strategies; computed when omitted (gametheory)",
+      },
+      gameTree: {
+        type: "object",
+        properties: {
+          rootNode: { type: "string" },
+          nodes: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                id: { type: "string" },
+                type: {
+                  type: "string",
+                  enum: ["decision", "chance", "terminal"],
+                },
+                playerId: { type: "string" },
+                parentNode: { type: "string" },
+                childNodes: { type: "array", items: { type: "string" } },
+                action: { type: "string" },
+                probability: { type: "number", minimum: 0, maximum: 1 },
+                payoffs: { type: "array", items: { type: "number" } },
+              },
+              additionalProperties: false,
+            },
+          },
+          informationSets: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                id: { type: "string" },
+                playerId: { type: "string" },
+                nodes: { type: "array", items: { type: "string" } },
+                availableActions: { type: "array", items: { type: "string" } },
+              },
+              additionalProperties: false,
+            },
+          },
+        },
+        additionalProperties: false,
+        description: "Extensive-form game tree (gametheory)",
+      },
+      minimaxAnalysis: {
+        type: "object",
+        properties: {
+          gameValue: { type: "number" },
+          maximin: { type: "number" },
+          minimax: { type: "number" },
+          hasSaddlePoint: { type: "boolean" },
+          saddlePoint: {
+            type: "array",
+            items: { type: "number" },
+            minItems: 2,
+            maxItems: 2,
+          },
+          optimalRowStrategy: { type: "array", items: { type: "number" } },
+          optimalColumnStrategy: { type: "array", items: { type: "number" } },
+          solutionMethod: {
+            type: "string",
+            enum: [
+              "linear_programming",
+              "lemke_howson",
+              "iterative",
+              "analytical",
+            ],
+          },
+          securityLevels: {
+            type: "object",
+            properties: {
+              rowPlayer: { type: "number" },
+              columnPlayer: { type: "number" },
+            },
+            additionalProperties: false,
+          },
+        },
+        additionalProperties: false,
+        description: "Zero-sum minimax result (gametheory)",
+      },
+      cooperativeGame: {
+        type: "object",
+        properties: {
+          id: { type: "string" },
+          players: { type: "array", items: { type: "string" } },
+          characteristicFunction: { type: "array", items: coalitionValueJson },
+          isSuperadditive: { type: "boolean" },
+          isConvex: { type: "boolean" },
+          hasNonEmptyCore: { type: "boolean" },
+          shapleyValues: {
+            type: "object",
+            additionalProperties: { type: "number" },
+          },
+          nucleolus: { type: "array", items: { type: "number" } },
+          banzhafIndex: {
+            type: "object",
+            additionalProperties: { type: "number" },
+          },
+          description: { type: "string" },
+        },
+        additionalProperties: false,
+        description: "Cooperative game (gametheory)",
+      },
+      coalitionAnalysis: {
+        type: "object",
+        properties: {
+          grandCoalition: {
+            type: "object",
+            properties: {
+              players: { type: "array", items: { type: "string" } },
+              value: { type: "number" },
+            },
+            additionalProperties: false,
+          },
+          coalitions: { type: "array", items: coalitionValueJson },
+          vetoPlayers: { type: "array", items: { type: "string" } },
+        },
+        additionalProperties: false,
+        description: "Coalitions and veto players (gametheory)",
+      },
+      problem: {
+        type: "object",
+        properties: {
+          id: { type: "string" },
+          name: { type: "string" },
+          description: { type: "string" },
+          type: {
+            type: "string",
+            enum: [
+              "linear",
+              "nonlinear",
+              "integer",
+              "mixed_integer",
+              "constraint_satisfaction",
+              "multi_objective",
+            ],
+          },
+          approach: {
+            type: "string",
+            enum: ["exact", "heuristic", "metaheuristic", "approximation"],
+          },
+          complexity: { type: "string" },
+        },
+        additionalProperties: false,
+        description: "The problem; type linear by default (optimization)",
+      },
+      objectives: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: { type: "string" },
+            name: { type: "string" },
+            description: { type: "string" },
+            type: { type: "string", enum: ["minimize", "maximize"] },
+            formula: { type: "string" },
+            variables: { type: "array", items: { type: "string" } },
+            weight: { type: "number", minimum: 0, maximum: 1 },
+          },
+          additionalProperties: false,
+        },
+        description: "Objectives; minimize by default (optimization)",
+      },
+      analysis: {
+        type: "object",
+        properties: {
+          id: { type: "string" },
+          robustness: { type: "number", minimum: 0, maximum: 1 },
+          criticalConstraints: { type: "array", items: { type: "string" } },
+          shadowPrices: {
+            type: "object",
+            additionalProperties: { type: "number" },
+          },
+          recommendations: { type: "array", items: { type: "string" } },
+        },
+        additionalProperties: false,
+        description: "Sensitivity analysis (optimization)",
       },
     },
     required: [...baseThoughtRequired],

@@ -61789,6 +61789,15 @@ var deepthinking_causal_schema = {
     additionalProperties: false
   }
 };
+var coalitionValueJson = {
+  type: "object",
+  properties: {
+    coalition: { type: "array", items: { type: "string" } },
+    value: { type: "number" },
+    formationReason: { type: "string" }
+  },
+  additionalProperties: false
+};
 var deepthinking_strategic_schema = {
   name: "deepthinking_strategic",
   description: "Strategic: game theory, Nash equilibria, optimization, constraint satisfaction (CSP)",
@@ -62026,6 +62035,239 @@ var deepthinking_strategic_schema = {
         type: "integer",
         minimum: 0,
         description: "Number of solutions found so far"
+      },
+      game: {
+        type: "object",
+        properties: {
+          id: { type: "string" },
+          name: { type: "string" },
+          description: { type: "string" },
+          type: {
+            type: "string",
+            enum: [
+              "normal_form",
+              "extensive_form",
+              "cooperative",
+              "non_cooperative"
+            ]
+          },
+          numPlayers: { type: "integer", minimum: 1 },
+          isZeroSum: { type: "boolean" },
+          isPerfectInformation: { type: "boolean" }
+        },
+        additionalProperties: false,
+        description: "The game (gametheory)"
+      },
+      nashEquilibria: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: { type: "string" },
+            strategyProfile: { type: "array", items: { type: "string" } },
+            payoffs: { type: "array", items: { type: "number" } },
+            type: { type: "string", enum: ["pure", "mixed"] },
+            isStrict: { type: "boolean" },
+            stability: { type: "number", minimum: 0, maximum: 1 },
+            formula: { type: "string" }
+          },
+          additionalProperties: false
+        },
+        description: "Equilibria; computed from the payoff matrix when omitted (gametheory)"
+      },
+      dominantStrategies: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            playerId: { type: "string" },
+            strategyId: { type: "string" },
+            type: {
+              type: "string",
+              enum: ["strictly_dominant", "weakly_dominant"]
+            },
+            dominatesStrategies: { type: "array", items: { type: "string" } },
+            justification: { type: "string" },
+            formula: { type: "string" }
+          },
+          additionalProperties: false
+        },
+        description: "Dominant strategies; computed when omitted (gametheory)"
+      },
+      gameTree: {
+        type: "object",
+        properties: {
+          rootNode: { type: "string" },
+          nodes: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                id: { type: "string" },
+                type: {
+                  type: "string",
+                  enum: ["decision", "chance", "terminal"]
+                },
+                playerId: { type: "string" },
+                parentNode: { type: "string" },
+                childNodes: { type: "array", items: { type: "string" } },
+                action: { type: "string" },
+                probability: { type: "number", minimum: 0, maximum: 1 },
+                payoffs: { type: "array", items: { type: "number" } }
+              },
+              additionalProperties: false
+            }
+          },
+          informationSets: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                id: { type: "string" },
+                playerId: { type: "string" },
+                nodes: { type: "array", items: { type: "string" } },
+                availableActions: { type: "array", items: { type: "string" } }
+              },
+              additionalProperties: false
+            }
+          }
+        },
+        additionalProperties: false,
+        description: "Extensive-form game tree (gametheory)"
+      },
+      minimaxAnalysis: {
+        type: "object",
+        properties: {
+          gameValue: { type: "number" },
+          maximin: { type: "number" },
+          minimax: { type: "number" },
+          hasSaddlePoint: { type: "boolean" },
+          saddlePoint: {
+            type: "array",
+            items: { type: "number" },
+            minItems: 2,
+            maxItems: 2
+          },
+          optimalRowStrategy: { type: "array", items: { type: "number" } },
+          optimalColumnStrategy: { type: "array", items: { type: "number" } },
+          solutionMethod: {
+            type: "string",
+            enum: [
+              "linear_programming",
+              "lemke_howson",
+              "iterative",
+              "analytical"
+            ]
+          },
+          securityLevels: {
+            type: "object",
+            properties: {
+              rowPlayer: { type: "number" },
+              columnPlayer: { type: "number" }
+            },
+            additionalProperties: false
+          }
+        },
+        additionalProperties: false,
+        description: "Zero-sum minimax result (gametheory)"
+      },
+      cooperativeGame: {
+        type: "object",
+        properties: {
+          id: { type: "string" },
+          players: { type: "array", items: { type: "string" } },
+          characteristicFunction: { type: "array", items: coalitionValueJson },
+          isSuperadditive: { type: "boolean" },
+          isConvex: { type: "boolean" },
+          hasNonEmptyCore: { type: "boolean" },
+          shapleyValues: {
+            type: "object",
+            additionalProperties: { type: "number" }
+          },
+          nucleolus: { type: "array", items: { type: "number" } },
+          banzhafIndex: {
+            type: "object",
+            additionalProperties: { type: "number" }
+          },
+          description: { type: "string" }
+        },
+        additionalProperties: false,
+        description: "Cooperative game (gametheory)"
+      },
+      coalitionAnalysis: {
+        type: "object",
+        properties: {
+          grandCoalition: {
+            type: "object",
+            properties: {
+              players: { type: "array", items: { type: "string" } },
+              value: { type: "number" }
+            },
+            additionalProperties: false
+          },
+          coalitions: { type: "array", items: coalitionValueJson },
+          vetoPlayers: { type: "array", items: { type: "string" } }
+        },
+        additionalProperties: false,
+        description: "Coalitions and veto players (gametheory)"
+      },
+      problem: {
+        type: "object",
+        properties: {
+          id: { type: "string" },
+          name: { type: "string" },
+          description: { type: "string" },
+          type: {
+            type: "string",
+            enum: [
+              "linear",
+              "nonlinear",
+              "integer",
+              "mixed_integer",
+              "constraint_satisfaction",
+              "multi_objective"
+            ]
+          },
+          approach: {
+            type: "string",
+            enum: ["exact", "heuristic", "metaheuristic", "approximation"]
+          },
+          complexity: { type: "string" }
+        },
+        additionalProperties: false,
+        description: "The problem; type linear by default (optimization)"
+      },
+      objectives: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: { type: "string" },
+            name: { type: "string" },
+            description: { type: "string" },
+            type: { type: "string", enum: ["minimize", "maximize"] },
+            formula: { type: "string" },
+            variables: { type: "array", items: { type: "string" } },
+            weight: { type: "number", minimum: 0, maximum: 1 }
+          },
+          additionalProperties: false
+        },
+        description: "Objectives; minimize by default (optimization)"
+      },
+      analysis: {
+        type: "object",
+        properties: {
+          id: { type: "string" },
+          robustness: { type: "number", minimum: 0, maximum: 1 },
+          criticalConstraints: { type: "array", items: { type: "string" } },
+          shadowPrices: {
+            type: "object",
+            additionalProperties: { type: "number" }
+          },
+          recommendations: { type: "array", items: { type: "string" } }
+        },
+        additionalProperties: false,
+        description: "Sensitivity analysis (optimization)"
       }
     },
     required: [...baseThoughtRequired],
@@ -64156,6 +64398,12 @@ var AssignmentHistoryEntrySchema = z.object({
   step: z.number().int().min(0).optional(),
   backtracked: z.boolean().optional()
 });
+var NumberArray = z.array(z.number()).max(MAX_LENGTHS.ARRAY_ITEMS);
+var CoalitionValueSchema = z.object({
+  coalition: IdArraySchema.optional(),
+  value: z.number().optional(),
+  formationReason: TextSchema.optional()
+});
 var StrategicSchema = BaseThoughtSchema.extend({
   mode: z.enum(["gametheory", "optimization", "constraint"]),
   /** Mode-specific step label; every handler here resolves it leniently. */
@@ -64182,7 +64430,134 @@ var StrategicSchema = BaseThoughtSchema.extend({
   searchStep: z.number().int().min(0).optional(),
   isArcConsistent: z.boolean().optional(),
   solutionStatus: IdSchema.optional(),
-  solutionCount: z.number().int().min(0).optional()
+  solutionCount: z.number().int().min(0).optional(),
+  // Game-theory fields the handler stores as sent
+  game: z.object({
+    id: IdSchema.optional(),
+    name: NameSchema.optional(),
+    description: TextSchema.optional(),
+    type: z.enum([
+      "normal_form",
+      "extensive_form",
+      "cooperative",
+      "non_cooperative"
+    ]).optional(),
+    numPlayers: z.number().int().min(1).optional(),
+    isZeroSum: z.boolean().optional(),
+    isPerfectInformation: z.boolean().optional()
+  }).optional(),
+  nashEquilibria: z.array(
+    z.object({
+      id: IdSchema.optional(),
+      strategyProfile: IdArraySchema.optional(),
+      payoffs: NumberArray.optional(),
+      type: z.enum(["pure", "mixed"]).optional(),
+      isStrict: z.boolean().optional(),
+      stability: ConfidenceSchema.optional(),
+      formula: TextSchema.optional()
+    })
+  ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  dominantStrategies: z.array(
+    z.object({
+      playerId: IdSchema.optional(),
+      strategyId: IdSchema.optional(),
+      type: z.enum(["strictly_dominant", "weakly_dominant"]).optional(),
+      dominatesStrategies: IdArraySchema.optional(),
+      justification: TextSchema.optional(),
+      formula: TextSchema.optional()
+    })
+  ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  gameTree: z.object({
+    rootNode: IdSchema.optional(),
+    nodes: z.array(
+      z.object({
+        id: IdSchema.optional(),
+        type: z.enum(["decision", "chance", "terminal"]).optional(),
+        playerId: IdSchema.optional(),
+        parentNode: IdSchema.optional(),
+        childNodes: IdArraySchema.optional(),
+        action: IdSchema.optional(),
+        probability: ConfidenceSchema.optional(),
+        payoffs: NumberArray.optional()
+      })
+    ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+    informationSets: z.array(
+      z.object({
+        id: IdSchema.optional(),
+        playerId: IdSchema.optional(),
+        nodes: IdArraySchema.optional(),
+        availableActions: IdArraySchema.optional()
+      })
+    ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional()
+  }).optional(),
+  minimaxAnalysis: z.object({
+    gameValue: z.number().optional(),
+    maximin: z.number().optional(),
+    minimax: z.number().optional(),
+    hasSaddlePoint: z.boolean().optional(),
+    saddlePoint: z.tuple([z.number(), z.number()]).optional(),
+    optimalRowStrategy: NumberArray.optional(),
+    optimalColumnStrategy: NumberArray.optional(),
+    solutionMethod: z.enum(["linear_programming", "lemke_howson", "iterative", "analytical"]).optional(),
+    securityLevels: z.object({
+      rowPlayer: z.number().optional(),
+      columnPlayer: z.number().optional()
+    }).optional()
+  }).optional(),
+  cooperativeGame: z.object({
+    id: IdSchema.optional(),
+    players: IdArraySchema.optional(),
+    characteristicFunction: z.array(CoalitionValueSchema).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+    isSuperadditive: z.boolean().optional(),
+    isConvex: z.boolean().optional(),
+    hasNonEmptyCore: z.boolean().optional(),
+    shapleyValues: boundedRecord(IdSchema, z.number()).optional(),
+    nucleolus: NumberArray.optional(),
+    banzhafIndex: boundedRecord(IdSchema, z.number()).optional(),
+    description: TextSchema.optional()
+  }).optional(),
+  coalitionAnalysis: z.object({
+    grandCoalition: z.object({
+      players: IdArraySchema.optional(),
+      value: z.number().optional()
+    }).optional(),
+    coalitions: z.array(CoalitionValueSchema).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+    vetoPlayers: IdArraySchema.optional()
+  }).optional(),
+  // Optimization fields the handler normalizes
+  problem: z.object({
+    id: IdSchema.optional(),
+    name: NameSchema.optional(),
+    description: TextSchema.optional(),
+    type: z.enum([
+      "linear",
+      "nonlinear",
+      "integer",
+      "mixed_integer",
+      "constraint_satisfaction",
+      "multi_objective"
+    ]).optional(),
+    approach: z.enum(["exact", "heuristic", "metaheuristic", "approximation"]).optional(),
+    complexity: IdSchema.optional()
+  }).optional(),
+  objectives: z.array(
+    z.object({
+      id: IdSchema.optional(),
+      name: NameSchema.optional(),
+      description: TextSchema.optional(),
+      type: z.enum(["minimize", "maximize"]).optional(),
+      formula: TextSchema.optional(),
+      variables: IdArraySchema.optional(),
+      weight: ConfidenceSchema.optional()
+    })
+  ).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
+  analysis: z.object({
+    id: IdSchema.optional(),
+    robustness: ConfidenceSchema.optional(),
+    criticalConstraints: IdArraySchema.optional(),
+    shadowPrices: boundedRecord(IdSchema, z.number()).optional(),
+    recommendations: z.array(TextSchema).max(MAX_LENGTHS.ARRAY_ITEMS).optional()
+  }).optional()
 });
 
 // src/tools/schemas/modes/analytical.ts
