@@ -110,6 +110,25 @@ const SimulationResultSchema = z.object({
 /**
  * Probabilistic reasoning schema (Bayesian + Evidential + Stochastic)
  */
+/**
+ * A Dempster-Shafer belief function: mass assignments from one source.
+ */
+const BeliefFunctionSchema = z.object({
+  id: IdSchema.optional(),
+  source: IdSchema.optional(),
+  massAssignments: z
+    .array(
+      z.object({
+        hypothesisSet: IdArraySchema.optional(),
+        mass: ConfidenceSchema.optional(),
+        justification: TextSchema.optional(),
+      }),
+    )
+    .max(MAX_LENGTHS.NESTED_ARRAY_ITEMS)
+    .optional(),
+  conflictMass: ConfidenceSchema.optional(),
+});
+
 export const ProbabilisticSchema = BaseThoughtSchema.extend({
   mode: z.enum(["bayesian", "evidential", "stochastic"]),
 
@@ -153,6 +172,68 @@ export const ProbabilisticSchema = BaseThoughtSchema.extend({
   // just one of the two would leave half the handler unreachable.
   simulationResults: z
     .array(SimulationResultSchema)
+    .max(MAX_LENGTHS.NESTED_ARRAY_ITEMS)
+    .optional(),
+
+  // Bayesian fields the handler stores as sent
+  hypothesis: z
+    .object({
+      id: IdSchema.optional(),
+      statement: TextSchema.optional(),
+      alternatives: IdArraySchema.optional(),
+    })
+    .optional(),
+  priorJustification: TextSchema.optional(),
+  likelihoodDescription: TextSchema.optional(),
+  sensitivity: z
+    .object({
+      priorRange: z.tuple([z.number(), z.number()]).optional(),
+      posteriorRange: z.tuple([z.number(), z.number()]).optional(),
+    })
+    .optional(),
+
+  // Evidential fields the handler stores as sent
+  beliefFunctions: z
+    .array(BeliefFunctionSchema)
+    .max(MAX_LENGTHS.NESTED_ARRAY_ITEMS)
+    .optional(),
+  combinedBelief: BeliefFunctionSchema.optional(),
+  plausibility: z
+    .object({
+      id: IdSchema.optional(),
+      assignments: z
+        .array(
+          z.object({
+            hypothesisSet: IdArraySchema.optional(),
+            plausibility: ConfidenceSchema.optional(),
+            belief: ConfidenceSchema.optional(),
+            uncertaintyInterval: z.tuple([z.number(), z.number()]).optional(),
+          }),
+        )
+        .max(MAX_LENGTHS.NESTED_ARRAY_ITEMS)
+        .optional(),
+    })
+    .optional(),
+  decisions: z
+    .array(
+      z.object({
+        id: IdSchema.optional(),
+        name: NameSchema.optional(),
+        selectedHypothesis: IdArraySchema.optional(),
+        confidence: ConfidenceSchema.optional(),
+        reasoning: TextSchema.optional(),
+        alternatives: z
+          .array(
+            z.object({
+              hypothesis: IdArraySchema.optional(),
+              expectedUtility: z.number().optional(),
+              risk: z.number().optional(),
+            }),
+          )
+          .max(MAX_LENGTHS.NESTED_ARRAY_ITEMS)
+          .optional(),
+      }),
+    )
     .max(MAX_LENGTHS.NESTED_ARRAY_ITEMS)
     .optional(),
 });
