@@ -75,7 +75,7 @@ jobs:
       - name: Install repo-tools
         if: matrix.os == 'ubuntu-latest' && matrix.node-version == '22.x'
         env:
-          REPO_TOOLS_VERSION: 2.6.1
+          REPO_TOOLS_VERSION: 2.8.0
         run: npm install --global --ignore-scripts "@danielsimonjr/repo-tools@${REPO_TOOLS_VERSION}"
 
       - name: Run code docs and architecture gates
