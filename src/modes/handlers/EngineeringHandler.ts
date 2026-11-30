@@ -445,10 +445,13 @@ export class EngineeringHandler implements ModeHandler {
   private validateTradeStudy(tradeStudy: any): any[] {
     const warnings = [];
 
-    // Check criteria weights sum to 1
-    const weights = (tradeStudy.criteria || []).map((c: any) => c.weight || 0);
+    // Check criteria weights sum to 1. A string criterion has no weight, so the
+    // sum is checked only when at least one criterion carries a numeric weight.
+    const weights: number[] = (tradeStudy.criteria || [])
+      .map((c: any) => c?.weight)
+      .filter((w: unknown): w is number => typeof w === "number");
     const totalWeight = weights.reduce((a: number, b: number) => a + b, 0);
-    if (Math.abs(totalWeight - 1.0) > 0.01) {
+    if (weights.length > 0 && Math.abs(totalWeight - 1.0) > 0.01) {
       warnings.push(
         createValidationWarning(
           "tradeStudy.criteria",
@@ -459,10 +462,16 @@ export class EngineeringHandler implements ModeHandler {
     }
 
     // Check for missing scores
-    const altIds = (tradeStudy.alternatives || []).map((a: any) => a.id);
-    const critIds = (tradeStudy.criteria || []).map((c: any) => c.id);
+    // A string or an entry without an id cannot be named by a score, so only
+    // entries that carry an id count.
+    const altIds = (tradeStudy.alternatives || [])
+      .map((a: any) => a?.id)
+      .filter((id: unknown) => id !== undefined);
+    const critIds = (tradeStudy.criteria || [])
+      .map((c: any) => c?.id)
+      .filter((id: unknown) => id !== undefined);
     const scoreKeys = (tradeStudy.scores || []).map(
-      (s: any) => `${s.alternativeId}-${s.criteriaId}`,
+      (s: any) => `${s?.alternativeId}-${s?.criteriaId}`,
     );
 
     const expectedScores = altIds.flatMap((altId: string) =>
@@ -496,7 +505,7 @@ export class EngineeringHandler implements ModeHandler {
     // Check for high-RPN items without mitigation
     const rpnThreshold = fmea.rpnThreshold || 100;
     const highRpnNoMitigation = failureModes.filter(
-      (fm: any) => fm.rpn >= rpnThreshold && !fm.mitigation,
+      (fm: any) => fm?.rpn >= rpnThreshold && !fm?.mitigation,
     );
 
     if (highRpnNoMitigation.length > 0) {
@@ -512,12 +521,12 @@ export class EngineeringHandler implements ModeHandler {
     // Check for invalid S/O/D ratings
     const invalidRatings = failureModes.filter(
       (fm: any) =>
-        fm.severity < 1 ||
-        fm.severity > 10 ||
-        fm.occurrence < 1 ||
-        fm.occurrence > 10 ||
-        fm.detection < 1 ||
-        fm.detection > 10,
+        fm?.severity < 1 ||
+        fm?.severity > 10 ||
+        fm?.occurrence < 1 ||
+        fm?.occurrence > 10 ||
+        fm?.detection < 1 ||
+        fm?.detection > 10,
     );
 
     if (invalidRatings.length > 0) {
