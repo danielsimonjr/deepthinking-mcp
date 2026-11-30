@@ -5,7 +5,7 @@
 
 # Complete File Inventory
 
-Every tracked TypeScript file in the repository — **580 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
+Every tracked TypeScript file in the repository — **581 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
 
 > **Disposition is not a deletion list.** `orphan` means no static import path was found from an entry root. A file reached only through a dynamic `import()` is invisible to a static parser and will read as `orphan` while being entirely live. Verify before deleting anything. This package also publishes to npm, so an export nothing uses in-repo may still be public API for an external caller.
 
@@ -18,7 +18,7 @@ Every tracked TypeScript file in the repository — **580 files** — not just t
 | other | 2 |
 | reachable | 231 |
 | template | 5 |
-| test | 314 |
+| test | 315 |
 | tool | 14 |
 
 ## Per-area counts
@@ -27,9 +27,9 @@ Every tracked TypeScript file in the repository — **580 files** — not just t
 |---|---|---|
 | config | 2 | 52 |
 | docs | 2 | 1,828 |
-| src | 243 | 111,314 |
+| src | 243 | 111,322 |
 | templates | 5 | 692 |
-| tests | 314 | 103,184 |
+| tests | 315 | 103,218 |
 | tools | 14 | 4,627 |
 
 ## All files
@@ -115,7 +115,7 @@ Every tracked TypeScript file in the repository — **580 files** — not just t
 | `src/modes/handlers/EngineeringHandler.ts` | src | 545 | reachable |
 | `src/modes/handlers/EvidentialHandler.ts` | src | 189 | reachable |
 | `src/modes/handlers/FirstPrinciplesHandler.ts` | src | 136 | reachable |
-| `src/modes/handlers/FormalLogicHandler.ts` | src | 173 | reachable |
+| `src/modes/handlers/FormalLogicHandler.ts` | src | 177 | reachable |
 | `src/modes/handlers/GameTheoryHandler.ts` | src | 727 | reachable |
 | `src/modes/handlers/GenericModeHandler.ts` | src | 284 | reachable |
 | `src/modes/handlers/HistoricalHandler.ts` | src | 370 | reachable |
@@ -212,7 +212,7 @@ Every tracked TypeScript file in the repository — **580 files** — not just t
 | `src/types/modes/engineering.ts` | src | 386 | reachable |
 | `src/types/modes/evidential.ts` | src | 126 | reachable |
 | `src/types/modes/firstprinciples.ts` | src | 72 | reachable |
-| `src/types/modes/formallogic.ts` | src | 235 | reachable |
+| `src/types/modes/formallogic.ts` | src | 239 | reachable |
 | `src/types/modes/gametheory.ts` | src | 480 | reachable |
 | `src/types/modes/historical.ts` | src | 266 | reachable |
 | `src/types/modes/hybrid.ts` | src | 40 | reachable |
@@ -487,6 +487,7 @@ Every tracked TypeScript file in the repository — **580 files** — not just t
 | `tests/unit/modes/handlers/evidential-belief-plausibility.test.ts` | tests | 40 | test |
 | `tests/unit/modes/handlers/evidential-validate-warnings.test.ts` | tests | 122 | test |
 | `tests/unit/modes/handlers/firstprinciples-fundamentals-insights.test.ts` | tests | 42 | test |
+| `tests/unit/modes/handlers/formallogic-simple-fields.test.ts` | tests | 36 | test |
 | `tests/unit/modes/handlers/gametheory-validate-warnings.test.ts` | tests | 160 | test |
 | `tests/unit/modes/handlers/generic-handler-names.test.ts` | tests | 31 | test |
 | `tests/unit/modes/handlers/historical-validate-warnings.test.ts` | tests | 147 | test |
@@ -565,7 +566,7 @@ Every tracked TypeScript file in the repository — **580 files** — not just t
 | `tests/unit/tools/schemas/analyze-custom-modes.test.ts` | tests | 65 | test |
 | `tests/unit/tools/schemas/bounded-inputs.test.ts` | tests | 115 | test |
 | `tests/unit/tools/schemas/bounds.test.ts` | tests | 539 | test |
-| `tests/unit/tools/schemas/field-reach.test.ts` | tests | 471 | test |
+| `tests/unit/tools/schemas/field-reach.test.ts` | tests | 469 | test |
 | `tests/unit/tools/schemas/schema-contract.test.ts` | tests | 423 | test |
 | `tests/unit/tools/schemas/schema-validation.test.ts` | tests | 233 | test |
 | `tests/unit/tools/schemas/tool-definitions.test.ts` | tests | 325 | test |

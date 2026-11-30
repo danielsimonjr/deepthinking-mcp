@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+- **formallogic**: the handler now stores `premises` and `inference` when the request sends them. The tool schema declared both and no handler kept them. A request without them adds no key. Two more ledger leaves left `KNOWN_UNREACHED`; only the systems thinking leaves remain for scientific.
+
 - **scientificmethod**: the handler now stores `hypothesis`, `predictions` and `experiments` when the request sends them. The three fields were in the tool schema but no handler kept them. A request without them adds no key. Four ledger leaves left `KNOWN_UNREACHED`; the systems thinking leaves and the formal logic leaves stay.
 
 - **ci**: `getAllTsFiles` in the dependency-graph generator now sorts the names that `readdirSync` returns. The file system order differs between platforms (Linux does not sort), so the generated reports differed between a Linux and a Windows run. `tests/unit/dependency-graph/scan-order.test.ts` mocks an unsorted listing. Also, the test workflow now regenerates the dependency reports with `npm run docs:deps` on the Ubuntu Node 22 leg, before the tests, and fails when `docs/architecture` then differs from the commit (a changed or a new file). A change that moves exports, files or imports must commit the regenerated reports. The step prints the stale files and the fix command.
