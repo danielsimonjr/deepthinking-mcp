@@ -17,7 +17,13 @@ import { toExtendedThoughtType } from "../../utils/type-guards.js";
  */
 type CausalFields = Pick<
   CausalThought,
-  "mode" | "causalGraph" | "interventions" | "mechanisms" | "confounders"
+  | "mode"
+  | "causalGraph"
+  | "interventions"
+  | "mechanisms"
+  | "confounders"
+  | "observations"
+  | "explanations"
 > & { thoughtType: ExtendedThoughtType };
 
 /**
@@ -69,13 +75,14 @@ export function readInterventions(input: ThinkingToolInput): Intervention[] {
 
 /**
  * Build the six causal fields of a thought, in this order: `mode`, `thoughtType`, `causalGraph`,
- * `interventions`, `mechanisms` and `confounders`.
+ * `interventions`, `mechanisms` and `confounders`. It adds `observations` and `explanations` only when the input sets them.
  *
  * The mode is always causal. A `thoughtType` that is not a thought type becomes
  * `problem_definition`. The graph comes from `readCausalGraph`. The three other fields default to
  * an empty list. A value that is set stays as it is, and no list is copied.
  */
 export function createCausalFields(input: ThinkingToolInput): CausalFields {
+  const sent = input as { explanations?: CausalThought["explanations"] };
   return {
     mode: ThinkingMode.CAUSAL,
     thoughtType: toExtendedThoughtType(input.thoughtType, "problem_definition"),
@@ -83,5 +90,11 @@ export function createCausalFields(input: ThinkingToolInput): CausalFields {
     interventions: readInterventions(input),
     mechanisms: input.mechanisms || [],
     confounders: input.confounders || [],
+    ...(input.observations !== undefined && {
+      observations: input.observations,
+    }),
+    ...(sent.explanations !== undefined && {
+      explanations: sent.explanations,
+    }),
   } as CausalFields;
 }

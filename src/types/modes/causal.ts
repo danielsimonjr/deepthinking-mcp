@@ -88,6 +88,10 @@ export interface CausalThought extends BaseThought {
   counterfactuals?: CounterfactualScenario[];
   mechanisms: CausalMechanism[];
   confounders?: Confounder[];
+  /** Observed facts as plain text (tool field observations). Present only when sent. */
+  observations?: string[];
+  /** Candidate explanations of the observations (tool field explanations). Present only when sent. */
+  explanations?: { hypothesis: string; plausibility?: number }[];
 }
 
 /** Re-exported from core.ts, which holds the one definition. */

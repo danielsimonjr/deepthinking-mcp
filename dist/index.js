@@ -2243,13 +2243,20 @@ function readInterventions(input) {
   );
 }
 function createCausalFields(input) {
+  const sent = input;
   return {
     mode: "causal" /* CAUSAL */,
     thoughtType: toExtendedThoughtType(input.thoughtType, "problem_definition"),
     causalGraph: readCausalGraph(input),
     interventions: readInterventions(input),
     mechanisms: input.mechanisms || [],
-    confounders: input.confounders || []
+    confounders: input.confounders || [],
+    ...input.observations !== void 0 && {
+      observations: input.observations
+    },
+    ...sent.explanations !== void 0 && {
+      explanations: sent.explanations
+    }
   };
 }
 var init_causal_fields = __esm({

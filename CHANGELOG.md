@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+- **causal**: the handler now stores `observations` and `explanations`, which `deepthinking_causal` declares and the handler dropped. Each key is present on the thought only when the request sends it. `CausalThought` gains the two optional members. No schema change. `tests/unit/modes/handlers/causal-observations-explanations.test.ts` pins both fields and the absent case, and the `field-reach` ledger for `deepthinking_causal` loses three entries.
+
 - **firstprinciples**: the handler now stores `fundamentals` and `derivedInsights`, the two text lists that `deepthinking_analytical` declares for the mode. Both were accepted and dropped before. `FirstPrinciplesThought` gains the two optional members. No schema change. `tests/unit/modes/handlers/firstprinciples-fundamentals-insights.test.ts` pins both fields and the absent case, and the `field-reach` ledger entry for `deepthinking_analytical` is now empty.
 
 - **evidential**: the handler now stores `beliefFunction` and `plausibilityFunction`, the two records that `deepthinking_probabilistic` declares for the evidential mode. Both were accepted and dropped before. `EvidentialThought` gains the two optional members. No schema change. `tests/unit/modes/handlers/evidential-belief-plausibility.test.ts` pins both fields and the absent case, and the `field-reach` ledger loses two entries (row 3433).
