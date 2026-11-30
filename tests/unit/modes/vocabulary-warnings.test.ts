@@ -182,6 +182,7 @@ describe("unknown vocabulary values", () => {
   it("constraint: known values give no warning", () => {
     const t = create(ThinkingMode.CONSTRAINT, {
       solutionStatus: "found",
+      variables: [{ id: "x", name: "x", domain: [1, 2] }],
       cspConstraints: [
         {
           name: "c1",

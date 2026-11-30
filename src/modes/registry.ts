@@ -18,7 +18,10 @@ import {
   createValidationError,
 } from "./handlers/ModeHandler.js";
 import { GenericModeHandler } from "./handlers/GenericModeHandler.js";
-import { unrecognisedValueWarning } from "./handlers/input-warnings.js";
+import {
+  unrecognisedValueWarning,
+  validationSentences,
+} from "./handlers/input-warnings.js";
 
 /**
  * Registry statistics
@@ -107,6 +110,56 @@ function withThoughtTypeWarning(
   return sentence === undefined
     ? thought
     : ({ ...thought, inputWarnings: [...existing, sentence] } as Thought);
+}
+
+/**
+ * The modes whose handler `validate()` findings reach the client.
+ *
+ * The add_thought flow calls `createThought` and never `validate`. For a mode
+ * in this set the registry records each `validate()` finding as an
+ * `inputWarnings` sentence. Only handlers whose `validate()` cannot return an
+ * error are listed, and nothing is rejected in any case. `GenericModeHandler`
+ * is a fallback that no mode reaches, so it stays out. `EngineeringHandler`
+ * stays out because its own sentences are pinned by a contract test and its
+ * `validate()` adds a weight-sum sentence that the test forbids. The abductive
+ * handler records its own findings in `createThought`.
+ */
+const VALIDATE_WARNING_MODES: ReadonlySet<ThinkingMode> = new Set([
+  ThinkingMode.ANALOGICAL,
+  ThinkingMode.FIRSTPRINCIPLES,
+  ThinkingMode.FORMALLOGIC,
+  ThinkingMode.SCIENTIFICMETHOD,
+  ThinkingMode.SEQUENTIAL,
+  ThinkingMode.CONSTRAINT,
+  ThinkingMode.CUSTOM,
+  ThinkingMode.DEDUCTIVE,
+  ThinkingMode.HYBRID,
+  ThinkingMode.METAREASONING,
+  ThinkingMode.MODAL,
+  ThinkingMode.OPTIMIZATION,
+  ThinkingMode.RECURSIVE,
+  ThinkingMode.STOCHASTIC,
+]);
+
+/**
+ * Add the `validate()` findings of the handler to `inputWarnings`.
+ *
+ * @param thought - The thought the handler built
+ * @param input - The request the handler read
+ * @param handler - The handler of the mode
+ * @returns The thought, with one more sentence for each finding it does not already carry
+ */
+function withValidateWarnings(
+  thought: Thought,
+  input: ThinkingToolInput,
+  handler: ModeHandler,
+): Thought {
+  if (!VALIDATE_WARNING_MODES.has(handler.mode)) return thought;
+  const existing = thought.inputWarnings ?? [];
+  const added = validationSentences(handler.validate(input), existing);
+  return added.length === 0
+    ? thought
+    : ({ ...thought, inputWarnings: [...existing, ...added] } as Thought);
 }
 
 /**
@@ -244,10 +297,10 @@ export class ModeHandlerRegistry {
       handler.createThought(input, sessionId),
       input,
     );
-    return withThoughtTypeWarning(
-      thought,
+    return withValidateWarnings(
+      withThoughtTypeWarning(thought, input, handler.supportedThoughtTypes),
       input,
-      handler.supportedThoughtTypes,
+      handler,
     );
   }
 
