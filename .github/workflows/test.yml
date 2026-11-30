@@ -48,6 +48,20 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
+      # The dependency reports in docs/architecture are generated files. This step regenerates them
+      # and fails when the committed copy differs, so they cannot drift without a commit. It runs
+      # before the tests, so no test output can change the file census.
+      - name: Check the generated architecture reports are current
+        if: matrix.os == 'ubuntu-latest' && matrix.node-version == '22.x'
+        run: |
+          npm run docs:deps
+          if [ -n "$(git status --porcelain -- docs/architecture)" ]; then
+            git status --short -- docs/architecture
+            git diff --stat -- docs/architecture
+            echo "Generated reports are stale. Run 'npm run docs:deps' and commit the result."
+            exit 1
+          fi
+
       - name: Run type check
         run: bun run typecheck
 
