@@ -1687,7 +1687,7 @@ export class ModeRecommender {
   /**
    * Get a simple mode recommendation based on a few key characteristics
    * Simplified version for quick recommendations
-   * Supports all 28 reasoning modes (v7.2.0)
+   * Maps problem-type keywords to a mode; it does not reach every mode
    */
   quickRecommend(problemType: string): ThinkingMode {
     const typeMap: Record<string, ThinkingMode> = {

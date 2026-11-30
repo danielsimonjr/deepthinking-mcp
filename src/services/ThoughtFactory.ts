@@ -11,7 +11,7 @@
  *
  * ARCHITECTURE:
  * - Uses ModeHandlerRegistry for all mode handling
- * - All 33 modes have dedicated handlers
+ * - All 34 reasoning modes and `custom` have dedicated handlers
  * - Phase 15A: Removed 600+ lines of dead legacy switch statement
  */
 
@@ -47,12 +47,12 @@ export interface ThoughtFactoryConfig {
  * Thought Factory - Creates mode-specific thought objects
  *
  * Handles the complexity of creating properly structured thought objects
- * for all 33 thinking modes via the ModeHandler registry.
+ * for all 34 reasoning modes and `custom` via the ModeHandler registry.
  *
  * As of v8.4.0, all modes have dedicated handlers:
  * - Core (5): Sequential, Shannon, Mathematics, Physics, Hybrid
  * - Fundamental Triad (3): Inductive, Deductive, Abductive
- * - Causal/Probabilistic (6): Causal, Bayesian, Counterfactual, Temporal, GameTheory, Evidential
+ * - Causal/Probabilistic (7): Causal, Bayesian, Counterfactual, Temporal, Historical, GameTheory, Evidential
  * - Analogical/First Principles (2): Analogical, FirstPrinciples
  * - Systems/Scientific (3): SystemsThinking, ScientificMethod, FormalLogic
  * - Academic (4): Synthesis, Argumentation, Critique, Analysis
@@ -78,20 +78,20 @@ export class ThoughtFactory {
     this.registry = ModeHandlerRegistry.getInstance();
     // Phase 15A: Removed useRegistryForAll - always use registry (legacy switch removed)
 
-    // Auto-register all 33 handlers (Phase 10 Sprint 3)
+    // Auto-register all 35 handlers (Phase 10 Sprint 3)
     if (config.autoRegisterHandlers !== false) {
       this.registerAllModeHandlers();
     }
   }
 
   /**
-   * Register all 33 mode handlers (Phase 10 Sprint 3 v8.4.0)
+   * Register all 35 mode handlers (Phase 10 Sprint 3 v8.4.0)
    *
    * Uses the centralized registerAllHandlers() function from modes/index.ts
    * which registers handlers for all ThinkingModes:
    * - Core (5): Sequential, Shannon, Mathematics, Physics, Hybrid
    * - Fundamental Triad (3): Inductive, Deductive, Abductive
-   * - Causal/Probabilistic (6): Causal, Bayesian, Counterfactual, Temporal, GameTheory, Evidential
+   * - Causal/Probabilistic (7): Causal, Bayesian, Counterfactual, Temporal, Historical, GameTheory, Evidential
    * - Analogical/First Principles (2): Analogical, FirstPrinciples
    * - Systems/Scientific (3): SystemsThinking, ScientificMethod, FormalLogic
    * - Academic (4): Synthesis, Argumentation, Critique, Analysis
@@ -108,7 +108,7 @@ export class ThoughtFactory {
       categories: [
         "Core (5)",
         "Fundamental Triad (3)",
-        "Causal/Probabilistic (6)",
+        "Causal/Probabilistic (7)",
         "Analogical/First Principles (2)",
         "Systems/Scientific (3)",
         "Academic (4)",
@@ -178,7 +178,7 @@ export class ThoughtFactory {
    * Phase 15A: Always returns true - legacy switch removed
    */
   private shouldUseRegistry(_mode: ThinkingMode): boolean {
-    // Phase 15A: Always use registry - all 33 modes have handlers
+    // Phase 15A: Always use registry - all 34 reasoning modes and `custom` have handlers
     return true;
   }
 
@@ -222,11 +222,11 @@ export class ThoughtFactory {
       return this.registry.createThought(input, sessionId);
     }
 
-    // Phase 15A: Legacy switch statement removed - all 33 modes have handlers
+    // Phase 15A: Legacy switch statement removed - all 34 reasoning modes and `custom` have handlers
     // If we reach here, it means shouldUseRegistry() returned false unexpectedly
     throw new Error(
       `No handler available for mode "${mode}". This should never happen - ` +
-        `all 33 modes have specialized handlers. Check registry initialization.`,
+        `all 34 reasoning modes and custom have specialized handlers. Check registry initialization.`,
     );
   }
 }

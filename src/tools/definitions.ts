@@ -88,7 +88,7 @@ export const toolList = advertised;
 
 /**
  * Mode to tool name mapping for routing
- * Phase 14: All 29 modes with dedicated thought types are now accessible
+ * Phase 14: every mode in FULLY_IMPLEMENTED_MODES (34 today) is accessible
  * v9.1.0: Added historical mode to temporal tool
  * v9.3.4: Added stochastic, constraint, modal and recursive. Each had a full
  *   handler, a registered validator and a place in FULLY_IMPLEMENTED_MODES, but
