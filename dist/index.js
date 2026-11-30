@@ -6741,7 +6741,16 @@ var init_ScientificMethodHandler = __esm({
           experiment: inputAny.experiment,
           data: inputAny.data,
           analysis: inputAny.analysis,
-          conclusion: toConclusion(inputAny.conclusion)
+          conclusion: toConclusion(inputAny.conclusion),
+          ...inputAny.hypothesis !== void 0 && {
+            hypothesis: inputAny.hypothesis
+          },
+          ...inputAny.predictions !== void 0 && {
+            predictions: inputAny.predictions
+          },
+          ...inputAny.experiments !== void 0 && {
+            experiments: inputAny.experiments
+          }
         };
       }
       /**

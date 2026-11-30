@@ -24,6 +24,12 @@ export interface ScientificMethodThought extends BaseThought {
   data?: DataCollection;
   analysis?: StatisticalAnalysis;
   conclusion?: ScientificConclusion;
+  /** The hypothesis as one sentence, as the request sends it. */
+  hypothesis?: string;
+  /** Prediction ids, as the request sends them. */
+  predictions?: string[];
+  /** The simple experiment list of the request (id, description and optional result). */
+  experiments?: Array<{ id: string; description: string; result?: string }>;
 }
 
 /**
