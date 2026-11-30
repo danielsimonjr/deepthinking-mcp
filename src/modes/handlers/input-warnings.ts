@@ -7,6 +7,8 @@
  * `validation` field of the add_thought answer.
  */
 
+import type { ValidationResult } from "./ModeHandler.js";
+
 /** Longest part of a rejected value that a sentence repeats. */
 const MAX_ECHO = 60;
 
@@ -102,4 +104,23 @@ export function inputWarningsField(
 ): { inputWarnings?: string[] } {
   const kept = sentences.filter((s): s is string => s !== undefined);
   return kept.length > 0 ? { inputWarnings: kept } : {};
+}
+
+/**
+ * Describe the findings of a handler's `validate()` as input warning sentences.
+ *
+ * The add_thought flow keeps the thought whatever `validate()` finds, so an
+ * error is reported as a sentence too and nothing is rejected.
+ *
+ * @param result - The result of the handler's `validate()` for the request
+ * @returns One sentence for each error and each warning, in that order
+ */
+export function validationSentences(result: ValidationResult): string[] {
+  const errors = result.errors.map((e) => `${e.field}: ${e.message}.`);
+  const warnings = result.warnings.map((w) =>
+    w.suggestion === undefined
+      ? `${w.field}: ${w.message}.`
+      : `${w.field}: ${w.message}. ${w.suggestion}.`,
+  );
+  return [...errors, ...warnings];
 }

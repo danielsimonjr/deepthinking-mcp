@@ -26,6 +26,7 @@ import {
   validationSuccess,
   createValidationWarning,
 } from "./ModeHandler.js";
+import { inputWarningsField, validationSentences } from "./input-warnings.js";
 
 /**
  * AbductiveHandler - Specialized handler for abductive reasoning
@@ -83,6 +84,7 @@ export class AbductiveHandler implements ModeHandler {
       evaluationCriteria,
       evidence,
       bestExplanation,
+      ...inputWarningsField(validationSentences(this.validate(input))),
     };
   }
 
