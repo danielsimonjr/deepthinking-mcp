@@ -18,10 +18,7 @@ import { truncateText } from '../../../src/export/visual/utils/svg.js';
 import { truncateDotLabel } from '../../../src/export/visual/utils/dot.js';
 import { truncate as truncateMarkdown } from '../../../src/export/visual/utils/markdown.js';
 import { truncateAscii } from '../../../src/export/visual/utils/ascii.js';
-import {
-  generateGraphML,
-  GraphMLBuilder,
-} from '../../../src/export/visual/utils/graphml.js';
+import { generateGraphML } from '../../../src/export/visual/utils/graphml.js';
 import { escapeHTML } from '../../../src/export/visual/utils/html.js';
 import { escapeHtml, escapeLatex } from '../../../src/utils/sanitization.js';
 
@@ -70,23 +67,10 @@ describe('the truncate family is one implementation', () => {
   });
 });
 
-describe('GraphML escapes identically on both of its paths', () => {
-  // `escapeXML` and `escapeXMLInternal` were byte-identical copies in the same
-  // module, the second carrying a comment claiming it avoided a circular
-  // dependency. Neither is exported, so they are compared through the two
-  // public entry points that use them.
+describe('GraphML escapes the XML metacharacters', () => {
+  // `escapeXML` is the one escaper of the module; it is not exported, so it is
+  // checked through the public `generateGraphML`.
   const HOSTILE = 'a & b < c > d "e" \'f\'';
-
-  it('escapes the graph name the same way through both entry points', () => {
-    const viaFunction = generateGraphML([], [], { graphName: HOSTILE });
-    const viaBuilder = new GraphMLBuilder().setGraphName(HOSTILE).render();
-
-    const extract = (doc: string) =>
-      /<data key="graphName">([^<]*)<\/data>/.exec(doc)?.[1];
-
-    expect(extract(viaFunction)).toBeDefined();
-    expect(extract(viaBuilder)).toBe(extract(viaFunction));
-  });
 
   it('escapes all five XML metacharacters', () => {
     const doc = generateGraphML([], [], { graphName: HOSTILE });

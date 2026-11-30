@@ -1717,4 +1717,4 @@ counts differ for that reason.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalTypeScriptFiles | 557 | repo-tools map (whole repository) |
+| totalTypeScriptFiles | 555 | repo-tools map (whole repository) |

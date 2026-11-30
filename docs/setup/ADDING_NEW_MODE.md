@@ -515,20 +515,12 @@ function toASCII(thought: YourModeThought): string {
 
 **Register in**: `src/export/visual/modes/index.ts`
 
-**Builder Classes** (14 total, Phase 13):
+**Builder Classes** (5 total):
 - `DOTGraphBuilder` - Graphviz DOT format
 - `MermaidGraphBuilder` - Mermaid flowcharts
 - `MermaidGanttBuilder` - Mermaid Gantt charts
 - `MermaidStateDiagramBuilder` - Mermaid state diagrams
-- `GraphMLBuilder` - GraphML XML format
 - `ASCIIDocBuilder` - ASCII art diagrams
-- `SVGBuilder`, `SVGGroupBuilder` - Native SVG
-- `TikZBuilder` - LaTeX TikZ
-- `UMLBuilder` - PlantUML
-- `HTMLDocBuilder` - HTML documents
-- `MarkdownBuilder` - Markdown documents
-- `ModelicaBuilder` - Modelica models
-- `JSONExportBuilder` - Structured JSON
 
 ---
 

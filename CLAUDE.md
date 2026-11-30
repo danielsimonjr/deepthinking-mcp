@@ -529,7 +529,7 @@ tools/create-dependency-graph/create-dependency-graph.exe C:\path\to\project
 
 ## Visual Builder APIs
 
-14 fluent builder classes for visual/document export:
+5 fluent builder classes for visual export:
 
 | Builder | Format | Location |
 |---------|--------|----------|
@@ -537,16 +537,7 @@ tools/create-dependency-graph/create-dependency-graph.exe C:\path\to\project
 | MermaidGraphBuilder | Mermaid diagrams | `src/export/visual/utils/mermaid.ts` |
 | MermaidGanttBuilder | Mermaid Gantt | `src/export/visual/utils/mermaid.ts` |
 | MermaidStateDiagramBuilder | Mermaid state | `src/export/visual/utils/mermaid.ts` |
-| GraphMLBuilder | GraphML | `src/export/visual/utils/graphml.ts` |
 | ASCIIDocBuilder | ASCII art | `src/export/visual/utils/ascii.ts` |
-| SVGBuilder | Native SVG | `src/export/visual/utils/svg.ts` |
-| SVGGroupBuilder | Native SVG (grouped elements) | `src/export/visual/utils/svg.ts` |
-| TikZBuilder | LaTeX TikZ | `src/export/visual/utils/tikz.ts` |
-| UMLBuilder | UML diagrams | `src/export/visual/utils/uml.ts` |
-| HTMLDocBuilder | HTML docs | `src/export/visual/utils/html.ts` |
-| MarkdownBuilder | Markdown | `src/export/visual/utils/markdown.ts` |
-| ModelicaBuilder | Modelica | `src/export/visual/utils/modelica.ts` |
-| JSONExportBuilder | JSON export | `src/export/visual/utils/json.ts` |
 
 **Usage Pattern:**
 ```typescript
