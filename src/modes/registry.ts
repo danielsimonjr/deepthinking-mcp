@@ -147,6 +147,7 @@ const VALIDATE_WARNING_MODES: ReadonlySet<ThinkingMode> = new Set([
   ThinkingMode.HISTORICAL,
   ThinkingMode.TEMPORAL,
   ThinkingMode.COUNTERFACTUAL,
+  ThinkingMode.BAYESIAN,
 ]);
 
 /**

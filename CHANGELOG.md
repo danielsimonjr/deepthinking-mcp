@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+- **bayesian**: `add_thought` now reports the findings of `BayesianHandler.validate()` in `inputWarnings`. Nothing is rejected. An entry of `evidence` that is text, the form the tool schema declares, is no longer reported as missing its id and description.
 - **counterfactual**: `add_thought` now reports the findings of `CounterfactualHandler.validate()` in `inputWarnings`. Nothing is rejected. `validate()` no longer throws on a null scenario, condition, outcome or causal chain. Every field the check reads is declared by the live schema.
 - **historical**: `add_thought` now reports the findings of `HistoricalHandler.validate()` in `inputWarnings`. Nothing is rejected. Every field the check reads is declared by the live schema.
 - **temporal**: `add_thought` now reports the findings of `TemporalHandler.validate()` in `inputWarnings`. Nothing is rejected. `validate()` no longer throws on a null entry in `events` or `relations`. Every field the check reads is declared by the live schema.

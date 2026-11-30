@@ -4465,6 +4465,7 @@ var init_BayesianHandler = __esm({
         if (inputAny.evidence && Array.isArray(inputAny.evidence)) {
           for (let i = 0; i < inputAny.evidence.length; i++) {
             const evidenceItem = inputAny.evidence[i];
+            if (typeof evidenceItem === "string") continue;
             const evidenceValidation = this.validateEvidence(evidenceItem, i);
             if (!evidenceValidation.valid) {
               errors.push(...evidenceValidation.errors);
@@ -12202,7 +12203,8 @@ var init_registry = __esm({
       "physics" /* PHYSICS */,
       "historical" /* HISTORICAL */,
       "temporal" /* TEMPORAL */,
-      "counterfactual" /* COUNTERFACTUAL */
+      "counterfactual" /* COUNTERFACTUAL */,
+      "bayesian" /* BAYESIAN */
     ]);
     ModeHandlerRegistry = class _ModeHandlerRegistry {
       static instance = null;
