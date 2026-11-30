@@ -4,12 +4,12 @@
      generated file-inventory data and in docs with Verification blocks. -->
 # Directory Structure Guide
 
-This document explains what each directory is for. It does not list per-directory file
-counts. A prior revision hand-maintained those counts in two places (an overview tree and a
-per-directory prose line) and the two disagreed with each other in several directories, and
-both disagreed with the codebase. For a current, single-source count of any directory, read
-`DEPENDENCY_GRAPH.md`'s module table or `file-inventory.json` directly — do not hand-copy a
-count into this file again.
+This document explains what each directory is for. This document does not list per-directory file
+counts. A prior revision kept those counts by hand in two places: an overview tree and a
+per-directory prose line. The two disagreed with each other in several directories. Both disagreed with the codebase.
+For a current, single-source count of any directory, read
+the module table of `DEPENDENCY_GRAPH.md` or `file-inventory.json` directly. Do not copy a
+count by hand into this file again.
 
 ## `src/` — the package
 
@@ -76,19 +76,21 @@ Dependency-injection interfaces.
 
 ### `tools/`
 MCP tool definitions and schemas. `definitions.ts` lists the tools and maps each tool name to its
-Zod schema (`toolSchemas`). `schemas/` holds the Zod schemas themselves: `shared.ts` holds the
-shared field schemas and enums, `base.ts` holds `BaseThoughtSchema` and `SessionActionSchema` (the
-schema of the session tool), `analyze.ts` holds the schema of the analyze tool, and the ten
-`modes/<group>.ts` files hold the 11 schemas of the mode-grouping tools (`modes/core.ts` holds two:
-the core tool and the standard tool).
+Zod schema (`toolSchemas`). The `schemas/` directory holds the Zod schemas themselves.
+`shared.ts` holds the shared field schemas and enums.
+`base.ts` holds `BaseThoughtSchema` and `SessionActionSchema` (the schema of the session tool).
+`analyze.ts` holds the schema of the analyze tool.
+The ten `modes/<group>.ts` files hold the 11 schemas of the mode-grouping tools.
+`modes/core.ts` holds two of them: the core tool and the standard tool.
 `json-schemas.ts` holds the JSON Schemas that `tools/list` advertises. `thinking.ts` holds the
 schema of the legacy `deepthinking` tool.
 
 ### `utils/`
-`errors.ts` (the `DeepThinkingError` hierarchy and its subclasses), `logger.ts`, and
-`sanitization.ts` (includes the canonical `escapeLatex`, which `export/visual/utils/tikz.ts`,
-`export/visual/utils/latex.ts` and `services/ExportService.ts` use), and
-`file-lock.ts` (the cross-process file locks).
+`errors.ts` holds the `DeepThinkingError` hierarchy and its subclasses.
+`logger.ts` holds the logger.
+`sanitization.ts` holds the canonical `escapeLatex`. `export/visual/utils/tikz.ts`,
+`export/visual/utils/latex.ts` and `services/ExportService.ts` use it.
+`file-lock.ts` holds the cross-process file locks.
 
 ## `templates/mode-scaffolding/`
 
@@ -104,16 +106,19 @@ Mirrors the `src/` directory structure under `tests/{unit,integration,edge-cases
 
 ## `tools/`
 
-Standalone CLI utilities, built separately from the main package: a markdown-file
-chunker/merger, a context-compression tool, a field extractor for the schema-parity check
-(`schema-parity`), and the dependency-graph generator (`create-dependency-graph`) that produces
-`DEPENDENCY_GRAPH.md`.
+Standalone CLI utilities, built separately from the main package.
+They are a markdown-file chunker/merger, a context-compression tool, a field extractor for the
+schema-parity check (`schema-parity`), and the dependency-graph generator (`create-dependency-graph`).
+The generator produces `DEPENDENCY_GRAPH.md`.
 
-`create-dependency-graph/` keeps orchestration in its entry file and the work in `src/`, layered
-so the module graph stays acyclic: `types.ts` and `paths.ts` are leaves, `config.ts` resolves the
-project root and output paths, `scanner.ts` is the only layer that reads source text, `analysis.ts`
-derives the graph, and `reporters/` render it without re-reading source. Run the generator from
-source with `npm run docs:deps`. The chunker and the context-compression tool are committed as
+`create-dependency-graph/` keeps orchestration in its entry file and the work in `src/`.
+The layers keep the module graph acyclic.
+`types.ts` and `paths.ts` are leaves.
+`config.ts` resolves the project root and output paths.
+`scanner.ts` is the only layer that reads source text.
+`analysis.ts` derives the graph.
+`reporters/` render the graph without re-reading source.
+Run the generator from source with `npm run docs:deps`. The chunker and the context-compression tool are committed as
 `.exe` files that are built from their sources. A committed `.exe` **goes stale silently**, so
 rebuild it whenever its tool changes.
 

@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+- **docs**: DIRECTORY_STRUCTURE.md and OVERVIEW.compact.md rewritten to meet STE: sentences of at most 25 words, no ambiguous pronoun, no passive voice. The facts are unchanged.
+
 - **docs**: DATAFLOW sections 1 to 4 re-audited a second time against the source (line references, counts, defaults, validator registry and barrel). One claim was wrong: the `StandardSchema` example named `deepthinking_core`, but `StandardSchema` is the schema of `deepthinking_standard`.
 
 - **formallogic**: the handler now stores `premises` and `inference` when the request sends them. The tool schema declared both and no handler kept them. A request without them adds no key. Two more ledger leaves left `KNOWN_UNREACHED`; only the systems thinking leaves remain for scientific.

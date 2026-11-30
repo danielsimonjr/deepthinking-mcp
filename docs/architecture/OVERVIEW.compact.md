@@ -35,16 +35,16 @@ docs/architecture/  this doc set + generated reports
 
 ## MCP tools (13, confirmed live from `src/index.ts`)
 
-`deepthinking_core`, `_standard`, `_mathematics`, `_temporal`, `_probabilistic`, `_causal`,
-`_strategic`, `_analytical`, `_scientific`, `_engineering`, `_academic` (11 mode-grouping
-tools, 2-4 modes each), `_session` (7 actions: summarize, export, export_all, get_session,
-switch_mode, recommend_mode, delete_session), `_analyze` (multi-mode analysis).
+There are 11 mode-grouping tools, with 2-4 modes each: `deepthinking_core`, `_standard`,
+`_mathematics`, `_temporal`, `_probabilistic`, `_causal`, `_strategic`, `_analytical`,
+`_scientific`, `_engineering` and `_academic`.
+`_session` has 7 actions: summarize, export, export_all, get_session, switch_mode, recommend_mode and delete_session.
+`_analyze` runs multi-mode analysis.
 
 ## Files with no static importer — 12
 
 - **6 are live or by design.** 5 `templates/mode-scaffolding/` files are copy-paste starting
-  points and are never meant to be imported; `cli/mcp-server-wrapper.mjs` is started by the
-  plugin, not imported.
+  points and are never meant to be imported; The plugin starts `cli/mcp-server-wrapper.mjs`. Nothing imports it.
 - **6 are unused barrels.** `index.ts` in `cache/`, `export/`, `proof/`, `validation/`,
   `tools/schemas/` and `tools/schemas/modes/`.
 
