@@ -4762,7 +4762,7 @@ var init_CounterfactualHandler = __esm({
                 isIntervention: true
               }
             ] : [],
-            outcomes: simple.consequence ? [{ description: simple.consequence, impact: "neutral" }] : []
+            outcomes: simple.consequence ? [{ description: simple.consequence }] : []
           }
         ] : []);
         const comparison = inputAny.comparison || {
