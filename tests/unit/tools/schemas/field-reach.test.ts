@@ -78,7 +78,7 @@ const KNOWN_UNREACHED: Record<string, string[]> = {
     "suggestions[]",
     "weaknesses[]",
   ],
-  deepthinking_analytical: ["derivedInsights[]", "fundamentals[]"],
+  deepthinking_analytical: [],
   deepthinking_causal: [
     "counterfactual.actual",
     "counterfactual.consequence",

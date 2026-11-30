@@ -6308,6 +6308,8 @@ var init_FirstPrinciplesHandler = __esm({
           question: inputAny.question || "",
           principles: inputAny.principles || [],
           derivationSteps: inputAny.derivationSteps || [],
+          fundamentals: inputAny.fundamentals,
+          derivedInsights: inputAny.derivedInsights,
           conclusion: inputAny.conclusion || {
             statement: "",
             derivationChain: [],

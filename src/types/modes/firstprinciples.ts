@@ -15,6 +15,10 @@ export interface FirstPrinciplesThought extends BaseThought {
   derivationSteps: DerivationStep[];
   conclusion: Conclusion;
   alternativeInterpretations?: string[];
+  /** Fundamental truths as plain text (tool field fundamentals). */
+  fundamentals?: string[];
+  /** Insights derived from the fundamentals, as plain text (tool field derivedInsights). */
+  derivedInsights?: string[];
 }
 
 /**
