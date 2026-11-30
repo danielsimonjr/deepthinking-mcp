@@ -11704,8 +11704,14 @@ var init_OptimizationHandler = __esm({
         const optimizationConstraints = inputAny.optimizationConstraints || inputAny.constraints ? (inputAny.optimizationConstraints || inputAny.constraints).map(
           (c) => this.normalizeConstraint(c)
         ) : void 0;
-        const objectives = inputAny.objectives ? inputAny.objectives.map((o) => this.normalizeObjective(o)) : void 0;
-        const solution = inputAny.solution ? this.normalizeSolution(inputAny.solution, optimizationConstraints) : void 0;
+        const objectives = inputAny.objectives ? inputAny.objectives.map((o) => this.normalizeObjective(o)) : inputAny.objectiveFunction ? [this.normalizeObjective({ formula: inputAny.objectiveFunction })] : void 0;
+        const solution = inputAny.solution ? this.normalizeSolution(
+          {
+            ...inputAny.solution,
+            method: inputAny.solution.method ?? inputAny.optimizationMethod
+          },
+          optimizationConstraints
+        ) : void 0;
         const analysis = inputAny.analysis ? this.normalizeAnalysis(inputAny.analysis) : void 0;
         return {
           ...createThoughtBase(input, sessionId),
@@ -11910,7 +11916,9 @@ var init_OptimizationHandler = __esm({
         return {
           id: solution.id || randomUUID(),
           type: VALID_SOLUTION_TYPES.includes(solution.type) ? solution.type : "feasible",
-          variableValues: solution.variableValues || {},
+          // `variables` of the tool schema is the same map as `variableValues`.
+          variableValues: solution.variableValues || solution.variables || {},
+          ...solution.value !== void 0 && { value: solution.value },
           objectiveValues: solution.objectiveValues || {},
           constraintSatisfaction: constraintSatisfaction || [],
           quality: Math.max(0, Math.min(1, solution.quality ?? 0.5)),

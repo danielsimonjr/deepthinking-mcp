@@ -123,6 +123,7 @@ export interface Solution {
   iterations?: number;
   method?: string; // Algorithm used
   guarantees?: string[]; // e.g., "proven optimal", "within 5% of optimal"
+  value?: string; // Value of the solution as text, when the client sent one
 }
 
 /**
