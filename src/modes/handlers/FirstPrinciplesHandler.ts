@@ -51,6 +51,8 @@ export class FirstPrinciplesHandler implements ModeHandler {
       question: inputAny.question || "",
       principles: inputAny.principles || [],
       derivationSteps: inputAny.derivationSteps || [],
+      fundamentals: inputAny.fundamentals,
+      derivedInsights: inputAny.derivedInsights,
       conclusion: inputAny.conclusion || {
         statement: "",
         derivationChain: [],
