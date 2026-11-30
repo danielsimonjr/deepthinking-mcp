@@ -98,7 +98,7 @@ export {
 /**
  * Register all specialized handlers with the registry
  *
- * Call this function to initialize the registry with all 33 specialized handlers.
+ * Call this function to initialize the registry with all 35 specialized handlers (34 reasoning modes and `custom`).
  * This eliminates the need for GenericModeHandler fallback.
  * Should be called once at startup.
  */
