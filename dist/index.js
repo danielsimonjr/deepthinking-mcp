@@ -5964,11 +5964,11 @@ var init_EvidentialHandler = __esm({
         const errors = [];
         const warnings = [];
         const inputAny = input;
-        if (inputAny.beliefFunctions) {
+        if (Array.isArray(inputAny.beliefFunctions)) {
           for (const bf of inputAny.beliefFunctions) {
-            if (bf.massAssignments) {
+            if (Array.isArray(bf?.massAssignments)) {
               const sum = bf.massAssignments.reduce(
-                (acc, ma) => acc + (ma.mass || 0),
+                (acc, ma) => acc + (ma?.mass || 0),
                 0
               );
               if (Math.abs(sum - 1) > 1e-3) {
@@ -5992,9 +5992,9 @@ var init_EvidentialHandler = __esm({
             )
           );
         }
-        if (inputAny.evidence) {
+        if (Array.isArray(inputAny.evidence)) {
           const unreliableEvidence = inputAny.evidence.filter(
-            (e) => e.reliability === void 0
+            (e) => typeof e === "object" && e !== null && e.reliability === void 0
           );
           if (unreliableEvidence.length > 0) {
             warnings.push(
@@ -12222,6 +12222,7 @@ var init_registry = __esm({
       "temporal" /* TEMPORAL */,
       "causal" /* CAUSAL */,
       "counterfactual" /* COUNTERFACTUAL */,
+      "evidential" /* EVIDENTIAL */,
       "bayesian" /* BAYESIAN */
     ]);
     ModeHandlerRegistry = class _ModeHandlerRegistry {
