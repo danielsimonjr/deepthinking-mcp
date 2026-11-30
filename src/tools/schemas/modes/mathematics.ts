@@ -21,6 +21,9 @@ import { MAX_LENGTHS } from "../../../utils/sanitization.js";
 const ProofStrategySchema = z.object({
   type: ProofTypeEnum,
   steps: IdArraySchema,
+  baseCase: TextSchema.optional(),
+  inductiveStep: TextSchema.optional(),
+  completeness: z.number().min(0).max(1).optional(),
 });
 
 export const MathematicalModelSchema = z.object({
