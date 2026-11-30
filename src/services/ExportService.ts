@@ -1254,7 +1254,10 @@ export class ExportService {
           const effectsText = intervention.expectedEffects?.length
             ? ` → ${intervention.expectedEffects.map((e) => e.expectedChange).join(", ")}`
             : "";
-          md += `- ${intervention.nodeId}: ${intervention.action}${effectsText}\n`;
+          const effectText = intervention.effect
+            ? ` → ${intervention.effect}`
+            : "";
+          md += `- ${intervention.nodeId}: ${intervention.action}${effectText}${effectsText}\n`;
         }
         md += `\n`;
       }

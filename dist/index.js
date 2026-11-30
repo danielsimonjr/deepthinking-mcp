@@ -47856,7 +47856,8 @@ var ExportService = class {
 `;
         for (const intervention of thought.interventions) {
           const effectsText = intervention.expectedEffects?.length ? ` \u2192 ${intervention.expectedEffects.map((e) => e.expectedChange).join(", ")}` : "";
-          md += `- ${intervention.nodeId}: ${intervention.action}${effectsText}
+          const effectText = intervention.effect ? ` \u2192 ${intervention.effect}` : "";
+          md += `- ${intervention.nodeId}: ${intervention.action}${effectText}${effectsText}
 `;
         }
         md += `

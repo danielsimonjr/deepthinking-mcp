@@ -40,10 +40,12 @@ export interface CausalGraph {
 export interface Intervention {
   nodeId: string;
   action: string;
+  /** Effect text that the client sent with the intervention. It has no confidence. */
+  effect?: string;
   expectedEffects: {
     nodeId: string;
     expectedChange: string;
-    confidence: number;
+    confidence?: number;
   }[];
 }
 

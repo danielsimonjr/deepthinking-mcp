@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+- **causal**: the effect text of an intervention (`{ node, value, effect }`) now reaches the exporters. `Intervention` gains the optional `effect` member, the markdown export of `ExportService` and `LaTeXExporter` show it, and no confidence is invented for it. `confidence` of an expected effect is optional in the type, and `LaTeXExporter` omits the confidence text when none is set (it printed `NaN%`).
+
 - **gametheory**: `add_thought` now reports the findings of `GameTheoryHandler.validate()` in `inputWarnings`. Nothing is rejected. `validate()` no longer throws on a null player or strategy or a malformed payoff matrix. Every field the check reads is declared by the live schema.
 - **probabilistic**: the `evidence` field of `deepthinking_probabilistic` accepts, besides an evidence id, an object with a required `id` and the optional members `description`, `source`, `likelihoodGivenHypothesis`, `likelihoodGivenNotHypothesis`, `reliability`, `timestamp`, `supports` and `contradicts` (Zod union, JSON `anyOf`; row 3433). The Bayesian handler reads the two likelihoods for the Bayes factor and the evidential handler reads `reliability`; the schema stripped them before. The text form is unchanged. The tool grows from 10,887 B to 11,649 B.
 - **evidential**: `add_thought` now reports the findings of `EvidentialHandler.validate()` in `inputWarnings`. Nothing is rejected. An entry of `evidence` that is text, the form the tool schema declares, is no longer reported as lacking a reliability score. `validate()` no longer throws on a null belief function or mass assignment.
