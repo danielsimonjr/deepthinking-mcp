@@ -104,6 +104,15 @@ export class ScientificMethodHandler implements ModeHandler {
       data: inputAny.data,
       analysis: inputAny.analysis,
       conclusion: toConclusion(inputAny.conclusion),
+      ...(inputAny.hypothesis !== undefined && {
+        hypothesis: inputAny.hypothesis,
+      }),
+      ...(inputAny.predictions !== undefined && {
+        predictions: inputAny.predictions,
+      }),
+      ...(inputAny.experiments !== undefined && {
+        experiments: inputAny.experiments,
+      }),
     };
   }
 

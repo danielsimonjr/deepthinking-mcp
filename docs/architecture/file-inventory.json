@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 579,
+    "totalFiles": 580,
     "byArea": {
       "docs": {
         "files": 2,
@@ -8,15 +8,15 @@
       },
       "src": {
         "files": 243,
-        "loc": 111299
+        "loc": 111314
       },
       "templates": {
         "files": 5,
         "loc": 692
       },
       "tests": {
-        "files": 313,
-        "loc": 103143
+        "files": 314,
+        "loc": 103184
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 231,
       "orphan": 12,
       "template": 5,
-      "test": 313,
+      "test": 314,
       "tool": 14,
       "config": 2
     }
@@ -593,7 +593,7 @@
     {
       "path": "src/modes/handlers/ScientificMethodHandler.ts",
       "area": "src",
-      "loc": 200,
+      "loc": 209,
       "disposition": "reachable"
     },
     {
@@ -1163,7 +1163,7 @@
     {
       "path": "src/types/modes/scientificmethod.ts",
       "area": "src",
-      "loc": 202,
+      "loc": 208,
       "disposition": "reachable"
     },
     {
@@ -2847,6 +2847,12 @@
       "disposition": "test"
     },
     {
+      "path": "tests/unit/modes/handlers/scientificmethod-simple-fields.test.ts",
+      "area": "tests",
+      "loc": 46,
+      "disposition": "test"
+    },
+    {
       "path": "tests/unit/modes/handlers/shannon-validate-warnings.test.ts",
       "area": "tests",
       "loc": 113,
@@ -3209,7 +3215,7 @@
     {
       "path": "tests/unit/tools/schemas/field-reach.test.ts",
       "area": "tests",
-      "loc": 476,
+      "loc": 471,
       "disposition": "test"
     },
     {

@@ -5,7 +5,7 @@
 
 # Complete File Inventory
 
-Every tracked TypeScript file in the repository — **579 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
+Every tracked TypeScript file in the repository — **580 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
 
 > **Disposition is not a deletion list.** `orphan` means no static import path was found from an entry root. A file reached only through a dynamic `import()` is invisible to a static parser and will read as `orphan` while being entirely live. Verify before deleting anything. This package also publishes to npm, so an export nothing uses in-repo may still be public API for an external caller.
 
@@ -18,7 +18,7 @@ Every tracked TypeScript file in the repository — **579 files** — not just t
 | other | 2 |
 | reachable | 231 |
 | template | 5 |
-| test | 313 |
+| test | 314 |
 | tool | 14 |
 
 ## Per-area counts
@@ -27,9 +27,9 @@ Every tracked TypeScript file in the repository — **579 files** — not just t
 |---|---|---|
 | config | 2 | 52 |
 | docs | 2 | 1,828 |
-| src | 243 | 111,299 |
+| src | 243 | 111,314 |
 | templates | 5 | 692 |
-| tests | 313 | 103,143 |
+| tests | 314 | 103,184 |
 | tools | 14 | 4,627 |
 
 ## All files
@@ -128,7 +128,7 @@ Every tracked TypeScript file in the repository — **579 files** — not just t
 | `src/modes/handlers/OptimizationHandler.ts` | src | 428 | reachable |
 | `src/modes/handlers/PhysicsHandler.ts` | src | 368 | reachable |
 | `src/modes/handlers/RecursiveHandler.ts` | src | 416 | reachable |
-| `src/modes/handlers/ScientificMethodHandler.ts` | src | 200 | reachable |
+| `src/modes/handlers/ScientificMethodHandler.ts` | src | 209 | reachable |
 | `src/modes/handlers/SequentialHandler.ts` | src | 142 | reachable |
 | `src/modes/handlers/ShannonHandler.ts` | src | 250 | reachable |
 | `src/modes/handlers/StochasticHandler.ts` | src | 639 | reachable |
@@ -223,7 +223,7 @@ Every tracked TypeScript file in the repository — **579 files** — not just t
 | `src/types/modes/physics.ts` | src | 74 | reachable |
 | `src/types/modes/recommendations.ts` | src | 2153 | reachable |
 | `src/types/modes/recursive.ts` | src | 126 | reachable |
-| `src/types/modes/scientificmethod.ts` | src | 202 | reachable |
+| `src/types/modes/scientificmethod.ts` | src | 208 | reachable |
 | `src/types/modes/sequential.ts` | src | 34 | reachable |
 | `src/types/modes/shannon.ts` | src | 43 | reachable |
 | `src/types/modes/stochastic.ts` | src | 155 | reachable |
@@ -504,6 +504,7 @@ Every tracked TypeScript file in the repository — **579 files** — not just t
 | `tests/unit/modes/handlers/probabilistic-evidence-object-form.test.ts` | tests | 99 | test |
 | `tests/unit/modes/handlers/registry.test.ts` | tests | 298 | test |
 | `tests/unit/modes/handlers/resolve-thought-type.test.ts` | tests | 211 | test |
+| `tests/unit/modes/handlers/scientificmethod-simple-fields.test.ts` | tests | 46 | test |
 | `tests/unit/modes/handlers/shannon-validate-warnings.test.ts` | tests | 113 | test |
 | `tests/unit/modes/handlers/stochastic-engine-wiring.test.ts` | tests | 205 | test |
 | `tests/unit/modes/handlers/synthesis-source-coverage.test.ts` | tests | 64 | test |
@@ -564,7 +565,7 @@ Every tracked TypeScript file in the repository — **579 files** — not just t
 | `tests/unit/tools/schemas/analyze-custom-modes.test.ts` | tests | 65 | test |
 | `tests/unit/tools/schemas/bounded-inputs.test.ts` | tests | 115 | test |
 | `tests/unit/tools/schemas/bounds.test.ts` | tests | 539 | test |
-| `tests/unit/tools/schemas/field-reach.test.ts` | tests | 476 | test |
+| `tests/unit/tools/schemas/field-reach.test.ts` | tests | 471 | test |
 | `tests/unit/tools/schemas/schema-contract.test.ts` | tests | 423 | test |
 | `tests/unit/tools/schemas/schema-validation.test.ts` | tests | 233 | test |
 | `tests/unit/tools/schemas/tool-definitions.test.ts` | tests | 325 | test |
