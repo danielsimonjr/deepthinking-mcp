@@ -1,4 +1,4 @@
-| totalExports | 2093 || totalLinesOfCode | 220368 || totalTypeScriptFiles | 571 |# DeepThinking MCP — Codebase Overview
+| totalExports | 2093 || totalLinesOfCode | 220515 || totalTypeScriptFiles | 572 |# DeepThinking MCP — Codebase Overview
 
 ## Project Summary
 
@@ -143,8 +143,8 @@ counts differ for that reason.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalTypeScriptFiles | 571 | repo-tools map (whole repository) |
-| totalLinesOfCode | 220368 | repo-tools map (whole repository) |
+| totalTypeScriptFiles | 572 | repo-tools map (whole repository) |
+| totalLinesOfCode | 220515 | repo-tools map (whole repository) |
 | totalExports | 2093 | repo-tools map (whole repository) |
 | totalModules | 5 | repo-tools map (whole repository) |
 | entryRoots | 1 | repo-tools map (whole repository) |

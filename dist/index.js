@@ -61275,8 +61275,36 @@ var deepthinking_probabilistic_schema = {
       },
       evidence: {
         type: "array",
-        items: { type: "string" },
-        description: "Evidence considered"
+        items: {
+          anyOf: [
+            { type: "string" },
+            {
+              type: "object",
+              properties: {
+                id: { type: "string" },
+                description: { type: "string" },
+                source: { type: "string" },
+                likelihoodGivenHypothesis: {
+                  type: "number",
+                  minimum: 0,
+                  maximum: 1
+                },
+                likelihoodGivenNotHypothesis: {
+                  type: "number",
+                  minimum: 0,
+                  maximum: 1
+                },
+                reliability: { type: "number", minimum: 0, maximum: 1 },
+                timestamp: { anyOf: [{ type: "string" }, { type: "number" }] },
+                supports: { type: "array", items: { type: "string" } },
+                contradicts: { type: "array", items: { type: "string" } }
+              },
+              required: ["id"],
+              additionalProperties: false
+            }
+          ]
+        },
+        description: "Evidence considered: ids, or objects with likelihoods or reliability"
       },
       hypotheses: {
         type: "array",
@@ -64961,6 +64989,17 @@ var SimulationResultSchema = z.object({
   confidenceInterval: z.tuple([z.number(), z.number()]).optional(),
   samples: z.array(z.number()).max(MAX_LENGTHS.ARRAY_ITEMS).optional()
 });
+var EvidenceObjectSchema = z.object({
+  id: IdSchema,
+  description: TextSchema.optional(),
+  source: IdSchema.optional(),
+  likelihoodGivenHypothesis: ConfidenceSchema.optional(),
+  likelihoodGivenNotHypothesis: ConfidenceSchema.optional(),
+  reliability: ConfidenceSchema.optional(),
+  timestamp: z.union([IdSchema, z.number()]).optional(),
+  supports: IdArraySchema.optional(),
+  contradicts: IdArraySchema.optional()
+});
 var BeliefFunctionSchema = z.object({
   id: IdSchema.optional(),
   source: IdSchema.optional(),
@@ -64982,7 +65021,7 @@ var ProbabilisticSchema = BaseThoughtSchema.extend({
   priorProbability: ConfidenceSchema.optional(),
   likelihood: ConfidenceSchema.optional(),
   posteriorProbability: ConfidenceSchema.optional(),
-  evidence: IdArraySchema.optional(),
+  evidence: z.array(z.union([IdSchema, EvidenceObjectSchema])).max(MAX_LENGTHS.ARRAY_ITEMS).optional(),
   // Evidential (Dempster-Shafer) reasoning
   frameOfDiscernment: IdArraySchema.optional(),
   // `beliefMasses` was superseded by `massFunction`, the only form EvidentialHandler reads.
