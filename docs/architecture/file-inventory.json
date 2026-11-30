@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 582,
+    "totalFiles": 583,
     "byArea": {
       "docs": {
         "files": 2,
@@ -15,12 +15,12 @@
         "loc": 692
       },
       "tests": {
-        "files": 316,
-        "loc": 103261
+        "files": 317,
+        "loc": 103297
       },
       "tools": {
         "files": 14,
-        "loc": 4646
+        "loc": 4651
       },
       "config": {
         "files": 2,
@@ -32,7 +32,7 @@
       "reachable": 231,
       "orphan": 12,
       "template": 5,
-      "test": 316,
+      "test": 317,
       "tool": 14,
       "config": 2
     }
@@ -3063,6 +3063,12 @@
       "disposition": "test"
     },
     {
+      "path": "tests/unit/scripts/update-verification-counts.test.ts",
+      "area": "tests",
+      "loc": 36,
+      "disposition": "test"
+    },
+    {
       "path": "tests/unit/services/ExportService.test.ts",
       "area": "tests",
       "loc": 398,
@@ -3515,7 +3521,7 @@
     {
       "path": "tools/create-dependency-graph/src/types.ts",
       "area": "tools",
-      "loc": 101,
+      "loc": 106,
       "disposition": "tool"
     },
     {
