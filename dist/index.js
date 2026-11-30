@@ -52176,6 +52176,8 @@ var ProofVerifier = class {
 
 // src/proof/branch-analyzer.ts
 init_esm_shims();
+var ROOT_JUSTIFICATION = /^(?:an?\s+|the\s+)?(?:axiom|definition|assumption|premise|given|hypothesis|postulate|assumed)\s*[.:]?$/;
+var ROOT_CONTENT_PREFIX = /^(?:axiom|definition|assum(?:e|ption)|suppose|given|let|premise|hypothesis|postulate)\b/;
 var BranchAnalyzer = class {
   options;
   constructor(options = {}) {
@@ -52282,6 +52284,10 @@ var BranchAnalyzer = class {
         deps.push(currentIdx - 1);
       }
     }
+    const isRoot = ROOT_JUSTIFICATION.test(justification.trim()) || ROOT_CONTENT_PREFIX.test(content.trim());
+    if (isRoot) {
+      return [...new Set(deps)];
+    }
     if (justification.includes("definition") || justification.includes("axiom")) {
       for (let i = 0; i < currentIdx; i++) {
         const stepContent = allSteps[i].content.toLowerCase();
@@ -52291,10 +52297,7 @@ var BranchAnalyzer = class {
       }
     }
     if (deps.length === 0 && currentIdx > 0) {
-      const contentLower = step.content.toLowerCase();
-      if (!contentLower.startsWith("axiom") && !contentLower.startsWith("definition") && !contentLower.startsWith("assume") && !contentLower.startsWith("suppose") && !contentLower.startsWith("given") && !contentLower.startsWith("let")) {
-        deps.push(currentIdx - 1);
-      }
+      deps.push(currentIdx - 1);
     }
     return [...new Set(deps)];
   }
