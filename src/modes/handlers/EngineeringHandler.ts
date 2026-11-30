@@ -462,13 +462,16 @@ export class EngineeringHandler implements ModeHandler {
     }
 
     // Check for missing scores
-    const altIds = (tradeStudy.alternatives || []).map((a: any) => a.id);
-    // A string criterion has no id, so no score can name it.
+    // A string or an entry without an id cannot be named by a score, so only
+    // entries that carry an id count.
+    const altIds = (tradeStudy.alternatives || [])
+      .map((a: any) => a?.id)
+      .filter((id: unknown) => id !== undefined);
     const critIds = (tradeStudy.criteria || [])
       .map((c: any) => c?.id)
       .filter((id: unknown) => id !== undefined);
     const scoreKeys = (tradeStudy.scores || []).map(
-      (s: any) => `${s.alternativeId}-${s.criteriaId}`,
+      (s: any) => `${s?.alternativeId}-${s?.criteriaId}`,
     );
 
     const expectedScores = altIds.flatMap((altId: string) =>
@@ -502,7 +505,7 @@ export class EngineeringHandler implements ModeHandler {
     // Check for high-RPN items without mitigation
     const rpnThreshold = fmea.rpnThreshold || 100;
     const highRpnNoMitigation = failureModes.filter(
-      (fm: any) => fm.rpn >= rpnThreshold && !fm.mitigation,
+      (fm: any) => fm?.rpn >= rpnThreshold && !fm?.mitigation,
     );
 
     if (highRpnNoMitigation.length > 0) {
@@ -518,12 +521,12 @@ export class EngineeringHandler implements ModeHandler {
     // Check for invalid S/O/D ratings
     const invalidRatings = failureModes.filter(
       (fm: any) =>
-        fm.severity < 1 ||
-        fm.severity > 10 ||
-        fm.occurrence < 1 ||
-        fm.occurrence > 10 ||
-        fm.detection < 1 ||
-        fm.detection > 10,
+        fm?.severity < 1 ||
+        fm?.severity > 10 ||
+        fm?.occurrence < 1 ||
+        fm?.occurrence > 10 ||
+        fm?.detection < 1 ||
+        fm?.detection > 10,
     );
 
     if (invalidRatings.length > 0) {

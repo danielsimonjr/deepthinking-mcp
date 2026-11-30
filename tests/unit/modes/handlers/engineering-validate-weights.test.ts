@@ -160,3 +160,63 @@ describe("EngineeringHandler.validate() missing scores", () => {
     ).toEqual(["2 score(s) missing"]);
   });
 });
+
+describe("EngineeringHandler.validate() alternatives without an id", () => {
+  function scoreFindings(input: ThinkingToolInput): string[] {
+    return new EngineeringHandler()
+      .validate(input)
+      .warnings.filter((w) => w.field === "tradeStudy.scores")
+      .map((w) => w.message);
+  }
+
+  const criteria = [
+    { id: "cost", weight: 0.5 },
+    { id: "life", weight: 0.5 },
+  ];
+
+  it("gives no missing-score finding for string alternatives", () => {
+    expect(
+      scoreFindings(
+        inputFor({
+          tradeStudy: { alternatives: ["ball", "roller"], criteria },
+        }),
+      ),
+    ).toEqual([]);
+  });
+
+  it("gives no missing-score finding for alternatives that carry no id", () => {
+    expect(
+      scoreFindings(
+        inputFor({
+          tradeStudy: { alternatives: [{ name: "ball" }, {}], criteria },
+        }),
+      ),
+    ).toEqual([]);
+  });
+
+  it("counts only the id-carrying alternatives of a mixed list", () => {
+    expect(
+      scoreFindings(
+        inputFor({
+          tradeStudy: { alternatives: ["ball", { id: "roller" }], criteria },
+        }),
+      ),
+    ).toEqual(["2 score(s) missing"]);
+  });
+
+  it("does not throw on an empty entry of a list", () => {
+    const handler = new EngineeringHandler();
+    expect(() =>
+      handler.validate(
+        inputFor({
+          tradeStudy: {
+            alternatives: [null],
+            criteria: [null],
+            scores: [null],
+          },
+          fmea: { failureModes: [null] },
+        }),
+      ),
+    ).not.toThrow();
+  });
+});
