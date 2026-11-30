@@ -49,6 +49,7 @@ describe("a throwing validate() cannot fail add_thought", () => {
   // Each request makes the handler's validate() throw while createThought succeeds.
   it.each([
     ["deductive", { conclusion: {} }],
+    ["engineering", { designChallenge: {} }],
     ["firstprinciples", { principles: [null] }],
     ["formallogic", { logicalInferences: [null] }],
     ["scientificmethod", { scientificHypotheses: [null] }],

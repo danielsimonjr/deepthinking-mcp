@@ -119,9 +119,7 @@ function withThoughtTypeWarning(
  * in this set the registry records each `validate()` finding as an
  * `inputWarnings` sentence. Only handlers whose `validate()` cannot return an
  * error are listed, and nothing is rejected in any case. `GenericModeHandler`
- * is a fallback that no mode reaches, so it stays out. `EngineeringHandler`
- * stays out because its own sentences are pinned by a contract test and its
- * `validate()` adds a weight-sum sentence that the test forbids. The abductive
+ * is a fallback that no mode reaches, so it stays out. The abductive
  * handler records its own findings in `createThought`.
  */
 const VALIDATE_WARNING_MODES: ReadonlySet<ThinkingMode> = new Set([
@@ -133,6 +131,7 @@ const VALIDATE_WARNING_MODES: ReadonlySet<ThinkingMode> = new Set([
   ThinkingMode.CONSTRAINT,
   ThinkingMode.CUSTOM,
   ThinkingMode.DEDUCTIVE,
+  ThinkingMode.ENGINEERING,
   ThinkingMode.HYBRID,
   ThinkingMode.METAREASONING,
   ThinkingMode.MODAL,

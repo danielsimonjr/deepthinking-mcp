@@ -8611,9 +8611,9 @@ var init_EngineeringHandler = __esm({
        */
       validateTradeStudy(tradeStudy) {
         const warnings = [];
-        const weights = (tradeStudy.criteria || []).map((c) => c.weight || 0);
+        const weights = (tradeStudy.criteria || []).map((c) => c?.weight).filter((w) => typeof w === "number");
         const totalWeight = weights.reduce((a, b) => a + b, 0);
-        if (Math.abs(totalWeight - 1) > 0.01) {
+        if (weights.length > 0 && Math.abs(totalWeight - 1) > 0.01) {
           warnings.push(
             createValidationWarning(
               "tradeStudy.criteria",
@@ -8622,10 +8622,10 @@ var init_EngineeringHandler = __esm({
             )
           );
         }
-        const altIds = (tradeStudy.alternatives || []).map((a) => a.id);
-        const critIds = (tradeStudy.criteria || []).map((c) => c.id);
+        const altIds = (tradeStudy.alternatives || []).map((a) => a?.id).filter((id) => id !== void 0);
+        const critIds = (tradeStudy.criteria || []).map((c) => c?.id).filter((id) => id !== void 0);
         const scoreKeys = (tradeStudy.scores || []).map(
-          (s) => `${s.alternativeId}-${s.criteriaId}`
+          (s) => `${s?.alternativeId}-${s?.criteriaId}`
         );
         const expectedScores = altIds.flatMap(
           (altId) => critIds.map((critId) => `${altId}-${critId}`)
@@ -8652,7 +8652,7 @@ var init_EngineeringHandler = __esm({
         const failureModes = fmea.failureModes || [];
         const rpnThreshold = fmea.rpnThreshold || 100;
         const highRpnNoMitigation = failureModes.filter(
-          (fm) => fm.rpn >= rpnThreshold && !fm.mitigation
+          (fm) => fm?.rpn >= rpnThreshold && !fm?.mitigation
         );
         if (highRpnNoMitigation.length > 0) {
           warnings.push(
@@ -8664,7 +8664,7 @@ var init_EngineeringHandler = __esm({
           );
         }
         const invalidRatings = failureModes.filter(
-          (fm) => fm.severity < 1 || fm.severity > 10 || fm.occurrence < 1 || fm.occurrence > 10 || fm.detection < 1 || fm.detection > 10
+          (fm) => fm?.severity < 1 || fm?.severity > 10 || fm?.occurrence < 1 || fm?.occurrence > 10 || fm?.detection < 1 || fm?.detection > 10
         );
         if (invalidRatings.length > 0) {
           warnings.push(
@@ -12186,6 +12186,7 @@ var init_registry = __esm({
       "constraint" /* CONSTRAINT */,
       "custom" /* CUSTOM */,
       "deductive" /* DEDUCTIVE */,
+      "engineering" /* ENGINEERING */,
       "hybrid" /* HYBRID */,
       "metareasoning" /* METAREASONING */,
       "modal" /* MODAL */,
