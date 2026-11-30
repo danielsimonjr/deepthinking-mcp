@@ -111,12 +111,7 @@ const KNOWN_UNREACHED: Record<string, string[]> = {
     "systemComponents[].role",
   ],
   deepthinking_standard: [],
-  deepthinking_strategic: [
-    "objectiveFunction",
-    "optimizationMethod",
-    "solution.value",
-    "solution.variables{}",
-  ],
+  deepthinking_strategic: [],
   deepthinking_temporal: [],
 };
 

@@ -124,13 +124,23 @@ export class OptimizationHandler implements ModeHandler {
         : undefined;
 
     // Process objectives
+    // `objectiveFunction` of the tool schema is the formula of one objective.
+    // An explicit `objectives` list wins.
     const objectives = inputAny.objectives
       ? inputAny.objectives.map((o: any) => this.normalizeObjective(o))
-      : undefined;
+      : inputAny.objectiveFunction
+        ? [this.normalizeObjective({ formula: inputAny.objectiveFunction })]
+        : undefined;
 
-    // Process solution
+    // Process solution. `optimizationMethod` of the tool schema is the method of the solution.
     const solution = inputAny.solution
-      ? this.normalizeSolution(inputAny.solution, optimizationConstraints)
+      ? this.normalizeSolution(
+          {
+            ...inputAny.solution,
+            method: inputAny.solution.method ?? inputAny.optimizationMethod,
+          },
+          optimizationConstraints,
+        )
       : undefined;
 
     // Process analysis
@@ -388,7 +398,9 @@ export class OptimizationHandler implements ModeHandler {
       type: VALID_SOLUTION_TYPES.includes(solution.type)
         ? solution.type
         : "feasible",
-      variableValues: solution.variableValues || {},
+      // `variables` of the tool schema is the same map as `variableValues`.
+      variableValues: solution.variableValues || solution.variables || {},
+      ...(solution.value !== undefined && { value: solution.value }),
       objectiveValues: solution.objectiveValues || {},
       constraintSatisfaction: constraintSatisfaction || [],
       quality: Math.max(0, Math.min(1, solution.quality ?? 0.5)),
