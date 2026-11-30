@@ -405,9 +405,9 @@ Carries all [shared thought fields](#shared-thought-fields) plus:
 | `proofSteps` | object[] | No | Structured proof steps. The handler stores it, and the proof analysis reads it as proof content. Each: `{ stepNumber: integer ≥ 1, statement: string, justification?: string, latex?: string, referencesSteps?: number[] }`. `statement`/`justification`/`latex` are `TextSchema`; `referencesSteps` ≤ 1,000 items. Array ≤ 500 items (`NESTED_ARRAY_ITEMS`). |
 | `theorem` | string | No | The theorem being proved. The handler stores it, and the proof analysis reports it as `theorem`. `TextSchema`. |
 | `hypotheses` | string[] | No | Starting hypotheses for the proof. The handler stores it. Array of `IdSchema`, ≤ 1,000 items. |
-| `analysisDepth` | `"shallow" \| "standard" \| "deep"` | No | Depth of proof analysis. The server accepts the field and does not use it. |
-| `includeConsistencyCheck` | boolean | No | Whether to run inconsistency detection. The server accepts the field and does not use it. |
-| `traceAssumptions` | boolean | No | Whether to include assumption chain analysis. The server accepts the field and does not use it. |
+| `analysisDepth` | `"shallow" \| "standard" \| "deep"` | No | Depth of proof analysis. `shallow` leaves out `proofAnalysis.extended`. `standard`, `deep` and an absent field change nothing. |
+| `includeConsistencyCheck` | boolean | No | Whether to run inconsistency detection. `false` leaves out `proofAnalysis.inconsistencies`. `true` and an absent field change nothing. |
+| `traceAssumptions` | boolean | No | Whether to include assumption chain analysis. `false` leaves out `proofAnalysis.implicitAssumptions` and `extended.assumptions`. `true` and an absent field change nothing. |
 
 The advertised JSON Schema sets `additionalProperties` to `false`. The server ignores a field
 outside this list and returns no error.
@@ -462,8 +462,8 @@ Request:
 ```
 
 Response (`content[0].text`, parsed) follows the standard shape. `proofAnalysis` is present because
-`proofSteps` holds three statements, so `source` is `proofSteps`. The server ignores
-`includeConsistencyCheck`, `traceAssumptions` and `analysisDepth`, so no `decomposition`,
+`proofSteps` holds three statements, so `source` is `proofSteps`. The three flags are on or standard, so
+nothing is left out. No `decomposition`,
 `consistencyReport` or `gapAnalysis` appears:
 
 ```jsonc
@@ -1718,4 +1718,4 @@ counts differ for that reason.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalTypeScriptFiles | 581 | repo-tools map (whole repository) |
+| totalTypeScriptFiles | 582 | repo-tools map (whole repository) |
