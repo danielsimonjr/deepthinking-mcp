@@ -141,6 +141,7 @@ const VALIDATE_WARNING_MODES: ReadonlySet<ThinkingMode> = new Set([
   ThinkingMode.CRYPTANALYTIC,
   ThinkingMode.ALGORITHMIC,
   ThinkingMode.MATHEMATICS,
+  ThinkingMode.INDUCTIVE,
 ]);
 
 /**
