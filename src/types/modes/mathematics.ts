@@ -335,6 +335,19 @@ export interface MathematicsThought extends BaseThought {
   consistencyReport?: ConsistencyReport;
   gapAnalysis?: GapAnalysis;
   assumptionAnalysis?: AssumptionAnalysis;
+
+  /** Structured proof steps as the client sent them (tool field proofSteps). */
+  proofSteps?: {
+    stepNumber: number;
+    statement: string;
+    justification?: string;
+    latex?: string;
+    referencesSteps?: number[];
+  }[];
+  /** The theorem being proved (tool field theorem). */
+  theorem?: string;
+  /** Starting hypotheses of the proof (tool field hypotheses). */
+  hypotheses?: string[];
 }
 
 /** Re-exported from core.ts, which holds the one definition. */

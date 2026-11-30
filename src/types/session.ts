@@ -226,6 +226,7 @@ export type AdvisoryValidation =
 export type ProofAnalysisSource =
   | "formallogic.proof.steps"
   | "theorem.proof"
+  | "proofSteps"
   | "proofStrategy.steps"
   | "thought.content"
   | "caller.decomposition";

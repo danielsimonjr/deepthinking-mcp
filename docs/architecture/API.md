@@ -217,8 +217,8 @@ the mode, `issues` holds one warning, `No validator registered for thinking mode
 `suggestions` lists the modes that have a validator. When the validator threw, the
 object is `{ "available": false, "reason": "…" }`. The field is absent when the session sets
 `enableValidation` to `false`. `proofAnalysis` is feedback on proof content. The `proofAnalysis` key is present only when the thought
-holds proof content. The first case is a `mathematics` thought whose `proofStrategy.steps` has at
-least two entries. The second case is a `mathematics` or `formallogic` thought. Its `thoughtType` is
+holds proof content. The first case is a `mathematics` thought whose `proofSteps` has at least two entries. The second case is a `mathematics` thought whose `proofStrategy.steps` has at
+least two entries. The third case is a `mathematics` or `formallogic` thought. Its `thoughtType` is
 a proof-bearing type (`proof_construction` for `formallogic`), and its `thought` text holds at least
 two statements. When the analysis ran, the object holds `available: true`, `source`, `decompositionSource`,
 `theorem` (when known), `completeness`, `rigorLevel`, `maxDependencyDepth`, `gapCompleteness`,
@@ -402,9 +402,9 @@ Carries all [shared thought fields](#shared-thought-fields) plus:
 | `proofStrategy` | object | No | `{ type: ProofType, steps: string[] }`. `type` is one of `direct`, `contradiction`, `induction`, `construction`, `contrapositive`. `steps` is an array of `IdSchema` (≤ 1,000 items). Both fields required if the object is present. |
 | `tensorProperties` | object | No | `{ rank: [number, number], components: string, latex: string, symmetries: string[], invariants: string[], transformation: "covariant" \| "contravariant" \| "mixed" }`. `rank`, `components`, `latex`, `transformation` required. |
 | `physicalInterpretation` | object | No | `{ quantity: string, units: string, conservationLaws: string[] }`, all required. `quantity`/`units` are `IdSchema`; `conservationLaws` an `IdSchema[]` (≤ 1,000 items). |
-| `proofSteps` | object[] | No | Structured proof steps. The server accepts the field and does not use it. Each: `{ stepNumber: integer ≥ 1, statement: string, justification?: string, latex?: string, referencesSteps?: number[] }`. `statement`/`justification`/`latex` are `TextSchema`; `referencesSteps` ≤ 1,000 items. Array ≤ 500 items (`NESTED_ARRAY_ITEMS`). |
-| `theorem` | string | No | The theorem being proved. The server accepts the field and does not use it. `TextSchema`. |
-| `hypotheses` | string[] | No | Starting hypotheses for the proof. The server accepts the field and does not use it. Array of `IdSchema`, ≤ 1,000 items. |
+| `proofSteps` | object[] | No | Structured proof steps. The handler stores it, and the proof analysis reads it as proof content. Each: `{ stepNumber: integer ≥ 1, statement: string, justification?: string, latex?: string, referencesSteps?: number[] }`. `statement`/`justification`/`latex` are `TextSchema`; `referencesSteps` ≤ 1,000 items. Array ≤ 500 items (`NESTED_ARRAY_ITEMS`). |
+| `theorem` | string | No | The theorem being proved. The handler stores it, and the proof analysis reports it as `theorem`. `TextSchema`. |
+| `hypotheses` | string[] | No | Starting hypotheses for the proof. The handler stores it. Array of `IdSchema`, ≤ 1,000 items. |
 | `analysisDepth` | `"shallow" \| "standard" \| "deep"` | No | Depth of proof analysis. The server accepts the field and does not use it. |
 | `includeConsistencyCheck` | boolean | No | Whether to run inconsistency detection. The server accepts the field and does not use it. |
 | `traceAssumptions` | boolean | No | Whether to include assumption chain analysis. The server accepts the field and does not use it. |
@@ -462,7 +462,7 @@ Request:
 ```
 
 Response (`content[0].text`, parsed) follows the standard shape. `proofAnalysis` is present because
-`proofStrategy.steps` holds four statements. The server ignores `theorem`, `proofSteps`,
+`proofSteps` holds three statements, so `source` is `proofSteps`. The server ignores
 `includeConsistencyCheck`, `traceAssumptions` and `analysisDepth`, so no `decomposition`,
 `consistencyReport` or `gapAnalysis` appears:
 
@@ -1718,4 +1718,4 @@ counts differ for that reason.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalTypeScriptFiles | 579 | repo-tools map (whole repository) |
+| totalTypeScriptFiles | 580 | repo-tools map (whole repository) |
