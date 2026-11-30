@@ -5410,6 +5410,12 @@ var init_HistoricalHandler = __esm({
     };
   }
 });
+function isPayoffMatrix(value) {
+  const matrix = value;
+  return !!matrix && Array.isArray(matrix.players) && Array.isArray(matrix.dimensions) && Array.isArray(matrix.payoffs) && matrix.payoffs.every(
+    (entry) => !!entry && Array.isArray(entry.strategyProfile) && Array.isArray(entry.payoffs)
+  );
+}
 var GameTheoryHandler;
 var init_GameTheoryHandler = __esm({
   "src/modes/handlers/GameTheoryHandler.ts"() {
@@ -5496,9 +5502,11 @@ var init_GameTheoryHandler = __esm({
         const inputAny = input;
         const basicFailure = checkThoughtBasics(input);
         if (basicFailure) return basicFailure;
-        const players = inputAny.players || [];
-        const strategies = inputAny.strategies || [];
-        const payoffMatrix = inputAny.payoffMatrix;
+        const players = (Array.isArray(inputAny.players) ? inputAny.players : []).filter(Boolean);
+        const strategies = (Array.isArray(inputAny.strategies) ? inputAny.strategies : []).filter(Boolean);
+        const payoffMatrix = isPayoffMatrix(
+          inputAny.payoffMatrix
+        ) ? inputAny.payoffMatrix : void 0;
         if (players.length > 0) {
           const playerValidation = this.validatePlayers(players, strategies);
           if (!playerValidation.valid) {
@@ -12223,7 +12231,8 @@ var init_registry = __esm({
       "causal" /* CAUSAL */,
       "counterfactual" /* COUNTERFACTUAL */,
       "evidential" /* EVIDENTIAL */,
-      "bayesian" /* BAYESIAN */
+      "bayesian" /* BAYESIAN */,
+      "gametheory" /* GAMETHEORY */
     ]);
     ModeHandlerRegistry = class _ModeHandlerRegistry {
       static instance = null;

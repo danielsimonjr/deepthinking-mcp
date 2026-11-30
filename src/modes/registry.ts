@@ -150,6 +150,7 @@ const VALIDATE_WARNING_MODES: ReadonlySet<ThinkingMode> = new Set([
   ThinkingMode.COUNTERFACTUAL,
   ThinkingMode.EVIDENTIAL,
   ThinkingMode.BAYESIAN,
+  ThinkingMode.GAMETHEORY,
 ]);
 
 /**
