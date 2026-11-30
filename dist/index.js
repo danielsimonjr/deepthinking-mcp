@@ -12194,7 +12194,8 @@ var init_registry = __esm({
       "algorithmic" /* ALGORITHMIC */,
       "mathematics" /* MATHEMATICS */,
       "inductive" /* INDUCTIVE */,
-      "shannon" /* SHANNON */
+      "shannon" /* SHANNON */,
+      "physics" /* PHYSICS */
     ]);
     ModeHandlerRegistry = class _ModeHandlerRegistry {
       static instance = null;
