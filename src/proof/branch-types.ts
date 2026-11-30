@@ -55,8 +55,12 @@ export interface BranchAnalysisResult {
   /** All identified branches */
   branches: ProofBranch[];
 
-  /** Branches grouped by execution level (same level can run in parallel) */
-  executionLevels: ProofBranch[][];
+  /**
+   * Steps grouped by topological level of the step dependency graph. The
+   * steps of one level depend only on earlier levels, so they can run in
+   * parallel.
+   */
+  executionLevels: ProofStep[][];
 
   /** Total number of independent branches */
   independentCount: number;

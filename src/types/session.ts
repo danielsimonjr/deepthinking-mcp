@@ -411,7 +411,7 @@ export interface ProofBranchSummary {
 /** `BranchAnalyzer` output, bounded. */
 export interface ProofBranchAnalysis {
   branches: ProofBranchSummary[];
-  /** Branch count per execution level; same level can be analysed in parallel. */
+  /** Step count per execution level; same level can be analysed in parallel. */
   executionLevelSizes: number[];
   independentCount: number;
   totalComplexity: number;

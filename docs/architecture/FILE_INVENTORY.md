@@ -27,9 +27,9 @@ Every tracked TypeScript file in the repository — **553 files** — not just t
 |---|---|---|
 | config | 2 | 52 |
 | docs | 2 | 1,828 |
-| src | 243 | 114,088 |
+| src | 243 | 114,090 |
 | templates | 5 | 692 |
-| tests | 287 | 102,855 |
+| tests | 287 | 102,864 |
 | tools | 14 | 4,626 |
 
 ## All files
@@ -147,8 +147,8 @@ Every tracked TypeScript file in the repository — **553 files** — not just t
 | `src/modes/stochastic/types.ts` | src | 354 | reachable |
 | `src/proof/advisory.ts` | src | 365 | reachable |
 | `src/proof/assumption-tracker.ts` | src | 548 | reachable |
-| `src/proof/branch-analyzer.ts` | src | 521 | reachable |
-| `src/proof/branch-types.ts` | src | 400 | reachable |
+| `src/proof/branch-analyzer.ts` | src | 519 | reachable |
+| `src/proof/branch-types.ts` | src | 404 | reachable |
 | `src/proof/circular-detector.ts` | src | 485 | reachable |
 | `src/proof/decomposer.ts` | src | 780 | reachable |
 | `src/proof/dependency-graph.ts` | src | 526 | reachable |
@@ -500,7 +500,7 @@ Every tracked TypeScript file in the repository — **553 files** — not just t
 | `tests/unit/modes/stochastic/statistics.test.ts` | tests | 405 | test |
 | `tests/unit/modes/vocabulary-warnings.test.ts` | tests | 198 | test |
 | `tests/unit/proof/advisory.test.ts` | tests | 381 | test |
-| `tests/unit/proof/branch-analyzer.test.ts` | tests | 432 | test |
+| `tests/unit/proof/branch-analyzer.test.ts` | tests | 441 | test |
 | `tests/unit/proof/circular-detector.test.ts` | tests | 294 | test |
 | `tests/unit/proof/dependency-graph.test.ts` | tests | 497 | test |
 | `tests/unit/proof/hierarchical-proof.test.ts` | tests | 596 | test |

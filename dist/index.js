@@ -52160,7 +52160,7 @@ var BranchAnalyzer = class {
     const graph = this.buildDependencyGraph(steps);
     const branches = this.partitionIntoBranches(graph, steps);
     this.markIndependentBranches(branches);
-    const executionLevels = this.getExecutionOrder(branches);
+    const executionLevels = this.getExecutionLevels(graph);
     if (this.options.estimateComplexity) {
       for (const branch of branches) {
         branch.estimatedComplexity = this.estimateComplexity(branch);
@@ -52363,36 +52363,42 @@ var BranchAnalyzer = class {
     }
   }
   /**
-   * Get execution order as topological levels (branches at same level can run in parallel)
+   * Group the steps into topological levels with Kahn's algorithm.
+   *
+   * A step sits on the level after the deepest step it depends on, so the
+   * steps of one level depend only on earlier levels and can be checked in
+   * parallel. Steps within a level keep their proof order. A dependency cycle
+   * cannot come from `parseDependencies` (it reads earlier steps only); if one
+   * is ever supplied, the steps left over form the final level.
+   *
+   * @param graph - The step dependency graph from `buildDependencyGraph`
+   * @returns The steps grouped by level, first level first
    */
-  getExecutionOrder(branches) {
-    if (branches.length === 0) return [];
+  getExecutionLevels(graph) {
+    const remaining = /* @__PURE__ */ new Map();
+    for (const [idx, node] of graph) remaining.set(idx, node.dependencies.size);
     const levels = [];
-    const assigned = /* @__PURE__ */ new Set();
-    while (assigned.size < branches.length) {
-      const currentLevel = [];
-      for (const branch of branches) {
-        if (assigned.has(branch.id)) continue;
-        const depsAssigned = branch.dependencies.every(
-          (depId) => assigned.has(depId)
+    let ready = [...remaining].filter(([, n]) => n === 0).map(([idx]) => idx);
+    while (remaining.size > 0) {
+      if (ready.length === 0) {
+        ready = [...remaining.keys()];
+        levels.push(
+          ready.sort((x, y) => x - y).map((idx) => graph.get(idx).step)
         );
-        if (depsAssigned) {
-          currentLevel.push(branch);
+        break;
+      }
+      ready.sort((x, y) => x - y);
+      levels.push(ready.map((idx) => graph.get(idx).step));
+      const next = [];
+      for (const idx of ready) {
+        remaining.delete(idx);
+        for (const dependent of graph.get(idx).dependents) {
+          const left = (remaining.get(dependent) ?? 0) - 1;
+          remaining.set(dependent, left);
+          if (left === 0) next.push(dependent);
         }
       }
-      if (currentLevel.length === 0) {
-        for (const branch of branches) {
-          if (!assigned.has(branch.id)) {
-            currentLevel.push(branch);
-          }
-        }
-      }
-      for (const branch of currentLevel) {
-        assigned.add(branch.id);
-      }
-      if (currentLevel.length > 0) {
-        levels.push(currentLevel);
-      }
+      ready = next;
     }
     return levels;
   }

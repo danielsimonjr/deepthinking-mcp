@@ -8,7 +8,7 @@
       },
       "src": {
         "files": 243,
-        "loc": 114088
+        "loc": 114090
       },
       "templates": {
         "files": 5,
@@ -16,7 +16,7 @@
       },
       "tests": {
         "files": 287,
-        "loc": 102855
+        "loc": 102864
       },
       "tools": {
         "files": 14,
@@ -707,13 +707,13 @@
     {
       "path": "src/proof/branch-analyzer.ts",
       "area": "src",
-      "loc": 521,
+      "loc": 519,
       "disposition": "reachable"
     },
     {
       "path": "src/proof/branch-types.ts",
       "area": "src",
-      "loc": 400,
+      "loc": 404,
       "disposition": "reachable"
     },
     {
@@ -2825,7 +2825,7 @@
     {
       "path": "tests/unit/proof/branch-analyzer.test.ts",
       "area": "tests",
-      "loc": 432,
+      "loc": 441,
       "disposition": "test"
     },
     {
