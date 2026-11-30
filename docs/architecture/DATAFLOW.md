@@ -447,8 +447,9 @@ The shared `BaseThoughtSchema` fields are `sessionId`,
 Each mode-grouping tool's schema adds the mode-specific structured fields that its handlers consume for enrichment (§2), beyond those shared fields.
 For example, `deepthinking_probabilistic` adds prior/likelihood fields the `BayesianHandler` uses to
 auto-compute a posterior. `deepthinking_strategic` adds a payoff-matrix shape the
-`GameTheoryHandler` searches for equilibria. `deepthinking_scientific` adds fields such as
-`components` and `feedbackLoops`, which `SystemsThinkingHandler` copies onto the thought. Its `validate()`, which checks them, runs
+`GameTheoryHandler` searches for equilibria. `deepthinking_scientific` declares `systemComponents`, `interactions` and `feedbackLoops` for the
+`systemsthinking` mode. `SystemsThinkingHandler` reads `components` and `feedbackLoops` from the input. The schema has no
+`components` field, so a client's `systemComponents` never reaches the thought. Its `validate()`, which checks them, runs
 only in the analyze path (§3b). The routing logic itself, which maps each tool to its handler, is identical across all 11 tools.
 What differs is only which structured fields
 each schema accepts, and therefore which enrichment each handler can run.
@@ -797,8 +798,10 @@ order, and at least two statements are needed:
 
 1. A `formallogic` thought with `proof.steps`.
 2. A `mathematics` or `formallogic` thought whose `theorems` list holds a theorem with proof text.
-3. A `mathematics` or `formallogic` thought with `proofStrategy.steps`.
-4. The thought text itself counts only for the proof-bearing thought types. The types are `proof_construction`,
+3. A `mathematics` or `formallogic` thought with `proofSteps`, sorted by `stepNumber`.
+   The theorem for the pass is the thought's `theorem` field.
+4. A `mathematics` or `formallogic` thought with `proofStrategy.steps`.
+5. The thought text itself counts only for the proof-bearing thought types. The types are `proof_construction`,
    `proof_decomposition`, `lemma_derivation`, `corollary`, `dependency_analysis`,
    `consistency_check`, `gap_identification` and `assumption_trace` for `mathematics`, and
    `proof_construction` for `formallogic`.
@@ -807,12 +810,15 @@ A caller-supplied `decomposition` on the thought also starts the pass. The pass 
 decomposition and never overwrites it; a caller-supplied `gapAnalysis` is reused in the same way.
 A thought with none of these gets no `proofAnalysis` field.
 
-Not every source is reachable through a tool. No tool schema declares a `proof` field, a `theorems`
-field, a `decomposition` field or a `gapAnalysis` field.
+Not every source is reachable through a tool. No tool schema declares a top-level `proof` field, a
+`decomposition` field or a `gapAnalysis` field.
 Zod strips a key that the schema does not declare.
-Through the 13 tools, only sources 3 and 4 can start the pass.
-`ProofStrategySchema` declares `proofStrategy.steps`.
-The `thoughtType` field of the mathematics and scientific tools is a free string. Sources 1 and 2, and a caller-supplied `decomposition` or `gapAnalysis`, exist for
+The mathematics schema declares `theorems` (with a `proof` text for each), `proofSteps` and `proofStrategy.steps`.
+Only the `mathematics` mode of `deepthinking_mathematics` reaches these fields.
+In that mode, sources 2, 3, 4 and 5 can start the pass through the 13 tools.
+The scientific tool declares none of these fields, so a `formallogic` thought can start the pass only through source 5.
+The `thoughtType` field of the mathematics and scientific tools is a free string.
+Source 1, and a caller-supplied `decomposition` or `gapAnalysis`, exist for
 a direct caller of `SessionManager.addThought()`.
 
 The pass feeds the decomposer at most 200 steps (`MAX_PROOF_STEPS`). Every list in the result is
