@@ -138,6 +138,7 @@ const VALIDATE_WARNING_MODES: ReadonlySet<ThinkingMode> = new Set([
   ThinkingMode.OPTIMIZATION,
   ThinkingMode.RECURSIVE,
   ThinkingMode.STOCHASTIC,
+  ThinkingMode.CRYPTANALYTIC,
   ThinkingMode.ALGORITHMIC,
 ]);
 

@@ -12190,6 +12190,7 @@ var init_registry = __esm({
       "optimization" /* OPTIMIZATION */,
       "recursive" /* RECURSIVE */,
       "stochastic" /* STOCHASTIC */,
+      "cryptanalytic" /* CRYPTANALYTIC */,
       "algorithmic" /* ALGORITHMIC */
     ]);
     ModeHandlerRegistry = class _ModeHandlerRegistry {
