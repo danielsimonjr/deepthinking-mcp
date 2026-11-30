@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 576,
+    "totalFiles": 579,
     "byArea": {
       "docs": {
         "files": 2,
@@ -8,19 +8,19 @@
       },
       "src": {
         "files": 243,
-        "loc": 111213
+        "loc": 111299
       },
       "templates": {
         "files": 5,
         "loc": 692
       },
       "tests": {
-        "files": 310,
-        "loc": 102893
+        "files": 313,
+        "loc": 103143
       },
       "tools": {
         "files": 14,
-        "loc": 4626
+        "loc": 4627
       },
       "config": {
         "files": 2,
@@ -32,7 +32,7 @@
       "reachable": 231,
       "orphan": 12,
       "template": 5,
-      "test": 310,
+      "test": 313,
       "tool": 14,
       "config": 2
     }
@@ -551,7 +551,7 @@
     {
       "path": "src/modes/handlers/MathematicsHandler.ts",
       "area": "src",
-      "loc": 328,
+      "loc": 347,
       "disposition": "reachable"
     },
     {
@@ -695,7 +695,7 @@
     {
       "path": "src/proof/advisory.ts",
       "area": "src",
-      "loc": 365,
+      "loc": 404,
       "disposition": "reachable"
     },
     {
@@ -737,7 +737,7 @@
     {
       "path": "src/proof/extended-advisory.ts",
       "area": "src",
-      "loc": 438,
+      "loc": 444,
       "disposition": "reachable"
     },
     {
@@ -1121,7 +1121,7 @@
     {
       "path": "src/types/modes/mathematics.ts",
       "area": "src",
-      "loc": 342,
+      "loc": 361,
       "disposition": "reachable"
     },
     {
@@ -1205,7 +1205,7 @@
     {
       "path": "src/types/session.ts",
       "area": "src",
-      "loc": 551,
+      "loc": 554,
       "disposition": "reachable"
     },
     {
@@ -2229,6 +2229,12 @@
       "disposition": "test"
     },
     {
+      "path": "tests/unit/dependency-graph/scan-order.test.ts",
+      "area": "tests",
+      "loc": 43,
+      "disposition": "test"
+    },
+    {
       "path": "tests/unit/docs/claude-md-metrics.test.ts",
       "area": "tests",
       "loc": 62,
@@ -2775,6 +2781,12 @@
       "disposition": "test"
     },
     {
+      "path": "tests/unit/modes/handlers/mathematics-proof-input.test.ts",
+      "area": "tests",
+      "loc": 86,
+      "disposition": "test"
+    },
+    {
       "path": "tests/unit/modes/handlers/mathematics-proof-strategy-fields.test.ts",
       "area": "tests",
       "loc": 58,
@@ -2946,6 +2958,12 @@
       "path": "tests/unit/modes/vocabulary-warnings.test.ts",
       "area": "tests",
       "loc": 199,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/proof/advisory-flags.test.ts",
+      "area": "tests",
+      "loc": 132,
       "disposition": "test"
     },
     {
@@ -3191,7 +3209,7 @@
     {
       "path": "tests/unit/tools/schemas/field-reach.test.ts",
       "area": "tests",
-      "loc": 487,
+      "loc": 476,
       "disposition": "test"
     },
     {
@@ -3473,7 +3491,7 @@
     {
       "path": "tools/create-dependency-graph/src/scanner.ts",
       "area": "tools",
-      "loc": 267,
+      "loc": 268,
       "disposition": "tool"
     },
     {

@@ -5603,58 +5603,6 @@
           "BayesianHandler"
         ]
       },
-      "src/modes/handlers/causal-fields.ts": {
-        "description": "The causal fields of a causal thought.",
-        "externalDependencies": [],
-        "nodeDependencies": [],
-        "internalDependencies": [
-          {
-            "file": "../../types/core.js",
-            "imports": [
-              "ThinkingMode"
-            ]
-          },
-          {
-            "file": "../../types/core.js",
-            "imports": [
-              "CausalThought",
-              "ExtendedThoughtType"
-            ],
-            "typeOnly": true
-          },
-          {
-            "file": "../../types/modes/causal.js",
-            "imports": [
-              "CausalGraph",
-              "Intervention"
-            ],
-            "typeOnly": true
-          },
-          {
-            "file": "../../tools/thinking.js",
-            "imports": [
-              "ThinkingToolInput"
-            ],
-            "typeOnly": true
-          },
-          {
-            "file": "../../utils/type-guards.js",
-            "imports": [
-              "toExtendedThoughtType"
-            ]
-          }
-        ],
-        "exports": [
-          "readCausalGraph",
-          "readInterventions",
-          "createCausalFields"
-        ],
-        "functions": [
-          "readCausalGraph",
-          "readInterventions",
-          "createCausalFields"
-        ]
-      },
       "src/modes/handlers/CausalHandler.ts": {
         "description": "CausalHandler - Phase 12 Sprint 6 Enhanced (v8.3.0)",
         "externalDependencies": [],
@@ -6609,34 +6557,6 @@
           "InductiveHandler"
         ]
       },
-      "src/modes/handlers/input-warnings.ts": {
-        "description": "Input warnings",
-        "externalDependencies": [],
-        "nodeDependencies": [],
-        "internalDependencies": [
-          {
-            "file": "./ModeHandler.js",
-            "imports": [
-              "ValidationResult"
-            ],
-            "typeOnly": true
-          }
-        ],
-        "exports": [
-          "unrecognisedValueWarning",
-          "droppedValueWarning",
-          "ignoredMembersWarning",
-          "inputWarningsField",
-          "validationSentences"
-        ],
-        "functions": [
-          "unrecognisedValueWarning",
-          "droppedValueWarning",
-          "ignoredMembersWarning",
-          "inputWarningsField",
-          "validationSentences"
-        ]
-      },
       "src/modes/handlers/MathematicsHandler.ts": {
         "description": "MathematicsHandler - Phase 10 Sprint 3 (v8.4.0)",
         "externalDependencies": [],
@@ -7053,33 +6973,6 @@
           "RecursiveHandler"
         ]
       },
-      "src/modes/handlers/resolve-mode.ts": {
-        "description": "Mode-name resolution",
-        "externalDependencies": [],
-        "nodeDependencies": [],
-        "internalDependencies": [
-          {
-            "file": "../../types/core.js",
-            "imports": [
-              "ThinkingMode"
-            ]
-          },
-          {
-            "file": "./input-warnings.js",
-            "imports": [
-              "unrecognisedValueWarning"
-            ]
-          }
-        ],
-        "exports": [
-          "resolveMode",
-          "unknownModeWarnings"
-        ],
-        "functions": [
-          "resolveMode",
-          "unknownModeWarnings"
-        ]
-      },
       "src/modes/handlers/ScientificMethodHandler.ts": {
         "description": "ScientificMethodHandler - Phase 15 (v8.4.0)",
         "externalDependencies": [],
@@ -7426,6 +7319,113 @@
         ],
         "classes": [
           "TemporalHandler"
+        ]
+      },
+      "src/modes/handlers/causal-fields.ts": {
+        "description": "The causal fields of a causal thought.",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../../types/core.js",
+            "imports": [
+              "ThinkingMode"
+            ]
+          },
+          {
+            "file": "../../types/core.js",
+            "imports": [
+              "CausalThought",
+              "ExtendedThoughtType"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../../types/modes/causal.js",
+            "imports": [
+              "CausalGraph",
+              "Intervention"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../../tools/thinking.js",
+            "imports": [
+              "ThinkingToolInput"
+            ],
+            "typeOnly": true
+          },
+          {
+            "file": "../../utils/type-guards.js",
+            "imports": [
+              "toExtendedThoughtType"
+            ]
+          }
+        ],
+        "exports": [
+          "readCausalGraph",
+          "readInterventions",
+          "createCausalFields"
+        ],
+        "functions": [
+          "readCausalGraph",
+          "readInterventions",
+          "createCausalFields"
+        ]
+      },
+      "src/modes/handlers/input-warnings.ts": {
+        "description": "Input warnings",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./ModeHandler.js",
+            "imports": [
+              "ValidationResult"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "exports": [
+          "unrecognisedValueWarning",
+          "droppedValueWarning",
+          "ignoredMembersWarning",
+          "inputWarningsField",
+          "validationSentences"
+        ],
+        "functions": [
+          "unrecognisedValueWarning",
+          "droppedValueWarning",
+          "ignoredMembersWarning",
+          "inputWarningsField",
+          "validationSentences"
+        ]
+      },
+      "src/modes/handlers/resolve-mode.ts": {
+        "description": "Mode-name resolution",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../../types/core.js",
+            "imports": [
+              "ThinkingMode"
+            ]
+          },
+          {
+            "file": "./input-warnings.js",
+            "imports": [
+              "unrecognisedValueWarning"
+            ]
+          }
+        ],
+        "exports": [
+          "resolveMode",
+          "unknownModeWarnings"
+        ],
+        "functions": [
+          "resolveMode",
+          "unknownModeWarnings"
         ]
       },
       "src/modes/index.ts": {
@@ -8309,6 +8309,7 @@
             "imports": [
               "GapAnalysis",
               "Inconsistency",
+              "MathematicsThought",
               "ProofDecomposition",
               "ProofStrategy",
               "Theorem"
@@ -9299,6 +9300,41 @@
       }
     },
     "session": {
+      "src/session/SessionMetricsCalculator.ts": {
+        "description": "Session Metrics Calculator (v3.4.5)",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "../types/index.js",
+            "imports": [
+              "ThinkingSession",
+              "SessionMetrics",
+              "Thought"
+            ]
+          },
+          {
+            "file": "../types/core.js",
+            "imports": [
+              "isTemporalThought",
+              "isGameTheoryThought",
+              "isEvidentialThought"
+            ]
+          },
+          {
+            "file": "../validation/cache.js",
+            "imports": [
+              "validationCache"
+            ]
+          }
+        ],
+        "exports": [
+          "SessionMetricsCalculator"
+        ],
+        "classes": [
+          "SessionMetricsCalculator"
+        ]
+      },
       "src/session/manager.ts": {
         "description": "Session Manager for DeepThinking MCP (v9.0.0)",
         "externalDependencies": [],
@@ -9428,41 +9464,6 @@
         ],
         "classes": [
           "SessionManager"
-        ]
-      },
-      "src/session/SessionMetricsCalculator.ts": {
-        "description": "Session Metrics Calculator (v3.4.5)",
-        "externalDependencies": [],
-        "nodeDependencies": [],
-        "internalDependencies": [
-          {
-            "file": "../types/index.js",
-            "imports": [
-              "ThinkingSession",
-              "SessionMetrics",
-              "Thought"
-            ]
-          },
-          {
-            "file": "../types/core.js",
-            "imports": [
-              "isTemporalThought",
-              "isGameTheoryThought",
-              "isEvidentialThought"
-            ]
-          },
-          {
-            "file": "../validation/cache.js",
-            "imports": [
-              "validationCache"
-            ]
-          }
-        ],
-        "exports": [
-          "SessionMetricsCalculator"
-        ],
-        "classes": [
-          "SessionMetricsCalculator"
         ]
       },
       "src/session/storage/file-store.ts": {
@@ -16305,7 +16306,6 @@
           "src/modes/handlers/AnalysisHandler.ts",
           "src/modes/handlers/ArgumentationHandler.ts",
           "src/modes/handlers/BayesianHandler.ts",
-          "src/modes/handlers/causal-fields.ts",
           "src/modes/handlers/CausalHandler.ts",
           "src/modes/handlers/ComputabilityHandler.ts",
           "src/modes/handlers/ConstraintHandler.ts",
@@ -16323,7 +16323,6 @@
           "src/modes/handlers/HistoricalHandler.ts",
           "src/modes/handlers/HybridHandler.ts",
           "src/modes/handlers/InductiveHandler.ts",
-          "src/modes/handlers/input-warnings.ts",
           "src/modes/handlers/MathematicsHandler.ts",
           "src/modes/handlers/MetaReasoningHandler.ts",
           "src/modes/handlers/ModalHandler.ts",
@@ -16331,7 +16330,6 @@
           "src/modes/handlers/OptimizationHandler.ts",
           "src/modes/handlers/PhysicsHandler.ts",
           "src/modes/handlers/RecursiveHandler.ts",
-          "src/modes/handlers/resolve-mode.ts",
           "src/modes/handlers/ScientificMethodHandler.ts",
           "src/modes/handlers/SequentialHandler.ts",
           "src/modes/handlers/ShannonHandler.ts",
@@ -16339,6 +16337,9 @@
           "src/modes/handlers/SynthesisHandler.ts",
           "src/modes/handlers/SystemsThinkingHandler.ts",
           "src/modes/handlers/TemporalHandler.ts",
+          "src/modes/handlers/causal-fields.ts",
+          "src/modes/handlers/input-warnings.ts",
+          "src/modes/handlers/resolve-mode.ts",
           "src/modes/index.ts",
           "src/modes/registry.ts",
           "src/modes/stochastic/analysis/statistics.ts",
@@ -16380,8 +16381,8 @@
       {
         "name": "Session",
         "files": [
-          "src/session/manager.ts",
           "src/session/SessionMetricsCalculator.ts",
+          "src/session/manager.ts",
           "src/session/storage/file-store.ts",
           "src/session/storage/interface.ts"
         ]
@@ -16529,7 +16530,7 @@
   "statistics": {
     "totalTypeScriptFiles": 243,
     "totalModules": 14,
-    "totalLinesOfCode": 111213,
+    "totalLinesOfCode": 111299,
     "totalExports": 1162,
     "totalClasses": 133,
     "totalInterfaces": 513,
