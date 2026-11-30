@@ -2794,6 +2794,14 @@ var init_MathematicsHandler = __esm({
           consistencyReport: inputAny.consistencyReport,
           gapAnalysis: inputAny.gapAnalysis,
           assumptionAnalysis: inputAny.assumptionAnalysis,
+          // Proof input of the tool schema, present only when the request sends it
+          ...inputAny.proofSteps !== void 0 && {
+            proofSteps: inputAny.proofSteps
+          },
+          ...inputAny.theorem !== void 0 && { theorem: inputAny.theorem },
+          ...inputAny.hypotheses !== void 0 && {
+            hypotheses: inputAny.hypotheses
+          },
           // Revision tracking
           isRevision: input.isRevision,
           revisesThought: input.revisesThought
@@ -54340,6 +54348,18 @@ function findProofContent(thought) {
         steps
       };
     }
+  }
+  const proofSteps = t.proofSteps;
+  if (Array.isArray(proofSteps) && proofSteps.length >= MIN_PROOF_STATEMENTS) {
+    return {
+      source: "proofSteps",
+      theorem: t.theorem,
+      steps: [...proofSteps].sort((a, b) => a.stepNumber - b.stepNumber).map((s) => ({
+        content: s.statement,
+        justification: s.justification,
+        latex: s.latex
+      }))
+    };
   }
   const strategySteps = t.proofStrategy?.steps;
   if (Array.isArray(strategySteps) && strategySteps.length >= MIN_PROOF_STATEMENTS) {

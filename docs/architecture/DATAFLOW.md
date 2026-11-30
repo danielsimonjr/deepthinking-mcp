@@ -835,8 +835,9 @@ Because Zod strips undeclared keys at the tool boundary, a client cannot supply 
 The handler copies them for programmatic
 callers only. The schema does declare `proofSteps`, `theorem`, `hypotheses`, `analysisDepth`,
 `includeConsistencyCheck` and `traceAssumptions`.
-Because `MathematicsHandler` copies none of those six fields onto the thought, nothing downstream reads them.
-No other handler code reads them.
+`MathematicsHandler` copies `proofSteps`, `theorem` and `hypotheses` onto the thought when the request sends them.
+The proof advisory reads `proofSteps` and `theorem` as proof content.
+The handler copies `analysisDepth`, `includeConsistencyCheck` and `traceAssumptions` nowhere, so nothing reads them.
 The `proofAnalysis` field is the proof feedback that a client receives.
 
 ### Verdict assembly
@@ -925,7 +926,7 @@ counts differ for that reason.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalTypeScriptFiles | 580 | repo-tools map (whole repository) |
+| totalTypeScriptFiles | 581 | repo-tools map (whole repository) |
 | entryRoots | 1 | repo-tools map (whole repository) |
 | reachableFiles | 235 | repo-tools map (whole repository) |
 | runtimeCircularDeps | 0 | repo-tools map (whole repository) |

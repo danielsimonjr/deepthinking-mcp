@@ -120,6 +120,15 @@ export class MathematicsHandler implements ModeHandler {
       gapAnalysis: inputAny.gapAnalysis,
       assumptionAnalysis: inputAny.assumptionAnalysis,
 
+      // Proof input of the tool schema, present only when the request sends it
+      ...(inputAny.proofSteps !== undefined && {
+        proofSteps: inputAny.proofSteps,
+      }),
+      ...(inputAny.theorem !== undefined && { theorem: inputAny.theorem }),
+      ...(inputAny.hypotheses !== undefined && {
+        hypotheses: inputAny.hypotheses,
+      }),
+
       // Revision tracking
       isRevision: input.isRevision,
       revisesThought: input.revisesThought,

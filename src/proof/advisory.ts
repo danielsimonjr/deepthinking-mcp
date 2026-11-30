@@ -24,6 +24,7 @@ import type {
 import type {
   GapAnalysis,
   Inconsistency,
+  MathematicsThought,
   ProofDecomposition,
   ProofStrategy,
   Theorem,
@@ -133,6 +134,8 @@ const defaultInconsistencyDetector = new InconsistencyDetector();
 interface ProofBearingView {
   thoughtType?: string;
   theorems?: Theorem[];
+  proofSteps?: MathematicsThought["proofSteps"];
+  theorem?: string;
   proofStrategy?: ProofStrategy;
   decomposition?: ProofDecomposition;
   gapAnalysis?: GapAnalysis;
@@ -208,6 +211,22 @@ function findProofContent(thought: Thought): ProofContent | undefined {
         steps,
       };
     }
+  }
+
+  // Structured proof steps of the tool schema, with their justification and LaTeX.
+  const proofSteps = t.proofSteps;
+  if (Array.isArray(proofSteps) && proofSteps.length >= MIN_PROOF_STATEMENTS) {
+    return {
+      source: "proofSteps",
+      theorem: t.theorem,
+      steps: [...proofSteps]
+        .sort((a, b) => a.stepNumber - b.stepNumber)
+        .map((s) => ({
+          content: s.statement,
+          justification: s.justification,
+          latex: s.latex,
+        })),
+    };
   }
 
   // A proof strategy carries its steps as an array already.
