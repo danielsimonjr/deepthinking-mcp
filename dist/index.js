@@ -12193,7 +12193,8 @@ var init_registry = __esm({
       "cryptanalytic" /* CRYPTANALYTIC */,
       "algorithmic" /* ALGORITHMIC */,
       "mathematics" /* MATHEMATICS */,
-      "inductive" /* INDUCTIVE */
+      "inductive" /* INDUCTIVE */,
+      "physics" /* PHYSICS */
     ]);
     ModeHandlerRegistry = class _ModeHandlerRegistry {
       static instance = null;
