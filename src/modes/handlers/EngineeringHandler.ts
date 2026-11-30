@@ -463,7 +463,10 @@ export class EngineeringHandler implements ModeHandler {
 
     // Check for missing scores
     const altIds = (tradeStudy.alternatives || []).map((a: any) => a.id);
-    const critIds = (tradeStudy.criteria || []).map((c: any) => c.id);
+    // A string criterion has no id, so no score can name it.
+    const critIds = (tradeStudy.criteria || [])
+      .map((c: any) => c?.id)
+      .filter((id: unknown) => id !== undefined);
     const scoreKeys = (tradeStudy.scores || []).map(
       (s: any) => `${s.alternativeId}-${s.criteriaId}`,
     );

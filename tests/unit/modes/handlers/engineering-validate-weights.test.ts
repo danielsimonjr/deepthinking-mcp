@@ -110,3 +110,53 @@ describe("the registry reports the validate() findings of engineering", () => {
     ).toHaveLength(1);
   });
 });
+
+describe("EngineeringHandler.validate() missing scores", () => {
+  const alternatives = [{ id: "a" }, { id: "b" }];
+
+  function scoreFindings(input: ThinkingToolInput): string[] {
+    return new EngineeringHandler()
+      .validate(input)
+      .warnings.filter((w) => w.field === "tradeStudy.scores")
+      .map((w) => w.message);
+  }
+
+  it("gives no missing-score finding for string criteria", () => {
+    expect(
+      scoreFindings(
+        inputFor({ tradeStudy: { alternatives, criteria: ["cost", "life"] } }),
+      ),
+    ).toEqual([]);
+  });
+
+  it("still counts the missing pairs of criteria that carry an id", () => {
+    expect(
+      scoreFindings(
+        inputFor({
+          tradeStudy: {
+            alternatives,
+            criteria: [
+              { id: "cost", weight: 0.5 },
+              { id: "life", weight: 0.5 },
+            ],
+            scores: [{ alternativeId: "a", criteriaId: "cost", score: 3 }],
+          },
+        }),
+      ),
+    ).toEqual(["3 score(s) missing"]);
+  });
+
+  it("counts only the id-carrying criteria of a mixed list", () => {
+    expect(
+      scoreFindings(
+        inputFor({
+          tradeStudy: {
+            alternatives,
+            criteria: ["cost", { id: "life", weight: 0.5 }],
+            scores: [],
+          },
+        }),
+      ),
+    ).toEqual(["2 score(s) missing"]);
+  });
+});

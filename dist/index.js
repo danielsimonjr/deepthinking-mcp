@@ -8623,7 +8623,7 @@ var init_EngineeringHandler = __esm({
           );
         }
         const altIds = (tradeStudy.alternatives || []).map((a) => a.id);
-        const critIds = (tradeStudy.criteria || []).map((c) => c.id);
+        const critIds = (tradeStudy.criteria || []).map((c) => c?.id).filter((id) => id !== void 0);
         const scoreKeys = (tradeStudy.scores || []).map(
           (s) => `${s.alternativeId}-${s.criteriaId}`
         );
