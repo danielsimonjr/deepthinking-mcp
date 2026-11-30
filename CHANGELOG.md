@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+- **evidential**: `add_thought` now reports the findings of `EvidentialHandler.validate()` in `inputWarnings`. Nothing is rejected. An entry of `evidence` that is text, the form the tool schema declares, is no longer reported as lacking a reliability score. `validate()` no longer throws on a null belief function or mass assignment.
 - **causal**: `add_thought` now reports the findings of `CausalHandler.validate()` in `inputWarnings`. Nothing is rejected. The stored intervention keeps its declared members `node`, `value` and `effect` and gains `nodeId`, `action` and `expectedEffects`, the names that `validate()` and the exporters read, so a valid intervention is no longer reported as targeting `undefined`. The tool schema declares `edges[].confidence` as an optional number from 0 to 1 (row 3433). `validate()` no longer throws on a null node, edge or intervention.
 - **counterfactual**: `add_thought` now reports the findings of `CounterfactualHandler.validate()` in `inputWarnings`. Nothing is rejected. `validate()` no longer throws on a null scenario, condition, outcome or causal chain. Every field the check reads is declared by the live schema.
 - **historical**: `add_thought` now reports the findings of `HistoricalHandler.validate()` in `inputWarnings`. Nothing is rejected. Every field the check reads is declared by the live schema.

@@ -119,11 +119,11 @@ export class EvidentialHandler implements ModeHandler {
     const inputAny = input as any;
 
     // Validate belief functions have valid mass assignments
-    if (inputAny.beliefFunctions) {
+    if (Array.isArray(inputAny.beliefFunctions)) {
       for (const bf of inputAny.beliefFunctions) {
-        if (bf.massAssignments) {
+        if (Array.isArray(bf?.massAssignments)) {
           const sum = bf.massAssignments.reduce(
-            (acc: number, ma: any) => acc + (ma.mass || 0),
+            (acc: number, ma: any) => acc + (ma?.mass || 0),
             0,
           );
           if (Math.abs(sum - 1) > 0.001) {
@@ -154,9 +154,12 @@ export class EvidentialHandler implements ModeHandler {
     }
 
     // Check for evidence without reliability scores
-    if (inputAny.evidence) {
+    // The tool schema declares evidence as a list of ids: a text entry has no
+    // reliability to check.
+    if (Array.isArray(inputAny.evidence)) {
       const unreliableEvidence = inputAny.evidence.filter(
-        (e: any) => e.reliability === undefined,
+        (e: any) =>
+          typeof e === "object" && e !== null && e.reliability === undefined,
       );
       if (unreliableEvidence.length > 0) {
         warnings.push(
