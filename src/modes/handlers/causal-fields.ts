@@ -8,7 +8,7 @@
 
 import { ThinkingMode } from "../../types/core.js";
 import type { CausalThought, ExtendedThoughtType } from "../../types/core.js";
-import type { CausalGraph } from "../../types/modes/causal.js";
+import type { CausalGraph, Intervention } from "../../types/modes/causal.js";
 import type { ThinkingToolInput } from "../../tools/thinking.js";
 import { toExtendedThoughtType } from "../../utils/type-guards.js";
 
@@ -41,6 +41,33 @@ export function readCausalGraph(input: ThinkingToolInput): CausalGraph {
 }
 
 /**
+ * Read the interventions of the input.
+ *
+ * The tool schema declares an intervention as `{ node, value, effect }`. The thought type, the
+ * exporters and `validate()` read `nodeId`, `action` and `expectedEffects`. An intervention
+ * that is an object keeps its own members, and gains `nodeId` (from `node`), `action` (from
+ * `value`) and `expectedEffects` (empty) when it has none. A list with no such object, and a
+ * value that is not a list, stay as they are, and the list is not copied.
+ */
+export function readInterventions(input: ThinkingToolInput): Intervention[] {
+  const list = input.interventions as unknown;
+  if (!Array.isArray(list)) return (list || []) as Intervention[];
+  const isObject = (entry: unknown): entry is Record<string, unknown> =>
+    typeof entry === "object" && entry !== null;
+  if (!list.some(isObject)) return list as Intervention[];
+  return list.map((entry) =>
+    isObject(entry)
+      ? ({
+          ...entry,
+          nodeId: entry.nodeId ?? entry.node,
+          action: entry.action ?? entry.value ?? "",
+          expectedEffects: entry.expectedEffects ?? [],
+        } as Intervention)
+      : entry,
+  ) as Intervention[];
+}
+
+/**
  * Build the six causal fields of a thought, in this order: `mode`, `thoughtType`, `causalGraph`,
  * `interventions`, `mechanisms` and `confounders`.
  *
@@ -53,7 +80,7 @@ export function createCausalFields(input: ThinkingToolInput): CausalFields {
     mode: ThinkingMode.CAUSAL,
     thoughtType: toExtendedThoughtType(input.thoughtType, "problem_definition"),
     causalGraph: readCausalGraph(input),
-    interventions: input.interventions || [],
+    interventions: readInterventions(input),
     mechanisms: input.mechanisms || [],
     confounders: input.confounders || [],
   } as CausalFields;

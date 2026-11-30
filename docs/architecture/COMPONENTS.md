@@ -1,4 +1,4 @@
-| totalExports | 2092 || totalLinesOfCode | 220141 || totalTypeScriptFiles | 570 |# DeepThinking MCP — Component Reference
+| totalExports | 2093 || totalLinesOfCode | 220368 || totalTypeScriptFiles | 571 |# DeepThinking MCP — Component Reference
 
 This is a signature-level reference. For per-file dependency detail (who imports whom, which
 exports are used where), see `DEPENDENCY_GRAPH.md` — this document does not repeat its per-file
@@ -2482,9 +2482,9 @@ counts differ for that reason.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalTypeScriptFiles | 570 | repo-tools map (whole repository) |
-| totalLinesOfCode | 220141 | repo-tools map (whole repository) |
-| totalExports | 2092 | repo-tools map (whole repository) |
+| totalTypeScriptFiles | 571 | repo-tools map (whole repository) |
+| totalLinesOfCode | 220368 | repo-tools map (whole repository) |
+| totalExports | 2093 | repo-tools map (whole repository) |
 | totalModules | 5 | repo-tools map (whole repository) |
 | reachableFiles | 235 | repo-tools map (whole repository) |
 | orphanedFiles | 12 | repo-tools map (whole repository) |
