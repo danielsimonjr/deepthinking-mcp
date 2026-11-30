@@ -184,6 +184,9 @@ export class BayesianHandler implements ModeHandler {
     if (inputAny.evidence && Array.isArray(inputAny.evidence)) {
       for (let i = 0; i < inputAny.evidence.length; i++) {
         const evidenceItem = inputAny.evidence[i];
+        // The tool schema declares evidence as a list of ids: a text entry has
+        // no likelihoods to check.
+        if (typeof evidenceItem === "string") continue;
         const evidenceValidation = this.validateEvidence(evidenceItem, i);
         if (!evidenceValidation.valid) {
           errors.push(...evidenceValidation.errors);
