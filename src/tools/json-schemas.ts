@@ -1218,8 +1218,37 @@ export const deepthinking_probabilistic_schema = {
       },
       evidence: {
         type: "array",
-        items: { type: "string" },
-        description: "Evidence considered",
+        items: {
+          anyOf: [
+            { type: "string" },
+            {
+              type: "object",
+              properties: {
+                id: { type: "string" },
+                description: { type: "string" },
+                source: { type: "string" },
+                likelihoodGivenHypothesis: {
+                  type: "number",
+                  minimum: 0,
+                  maximum: 1,
+                },
+                likelihoodGivenNotHypothesis: {
+                  type: "number",
+                  minimum: 0,
+                  maximum: 1,
+                },
+                reliability: { type: "number", minimum: 0, maximum: 1 },
+                timestamp: { anyOf: [{ type: "string" }, { type: "number" }] },
+                supports: { type: "array", items: { type: "string" } },
+                contradicts: { type: "array", items: { type: "string" } },
+              },
+              required: ["id"],
+              additionalProperties: false,
+            },
+          ],
+        },
+        description:
+          "Evidence considered: ids, or objects with likelihoods or reliability",
       },
       hypotheses: {
         type: "array",
