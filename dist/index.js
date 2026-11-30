@@ -1509,7 +1509,7 @@ var init_recommendations = __esm({
       /**
        * Get a simple mode recommendation based on a few key characteristics
        * Simplified version for quick recommendations
-       * Supports all 28 reasoning modes (v7.2.0)
+       * Maps problem-type keywords to a mode; it does not reach every mode
        */
       quickRecommend(problemType) {
         const typeMap = {
@@ -12442,13 +12442,13 @@ var init_ThoughtFactory = __esm({
         }
       }
       /**
-       * Register all 33 mode handlers (Phase 10 Sprint 3 v8.4.0)
+       * Register all 35 mode handlers (Phase 10 Sprint 3 v8.4.0)
        *
        * Uses the centralized registerAllHandlers() function from modes/index.ts
        * which registers handlers for all ThinkingModes:
        * - Core (5): Sequential, Shannon, Mathematics, Physics, Hybrid
        * - Fundamental Triad (3): Inductive, Deductive, Abductive
-       * - Causal/Probabilistic (6): Causal, Bayesian, Counterfactual, Temporal, GameTheory, Evidential
+       * - Causal/Probabilistic (7): Causal, Bayesian, Counterfactual, Temporal, Historical, GameTheory, Evidential
        * - Analogical/First Principles (2): Analogical, FirstPrinciples
        * - Systems/Scientific (3): SystemsThinking, ScientificMethod, FormalLogic
        * - Academic (4): Synthesis, Argumentation, Critique, Analysis
@@ -12464,7 +12464,7 @@ var init_ThoughtFactory = __esm({
           categories: [
             "Core (5)",
             "Fundamental Triad (3)",
-            "Causal/Probabilistic (6)",
+            "Causal/Probabilistic (7)",
             "Analogical/First Principles (2)",
             "Systems/Scientific (3)",
             "Academic (4)",
@@ -12563,7 +12563,7 @@ var init_ThoughtFactory = __esm({
           return this.registry.createThought(input, sessionId);
         }
         throw new Error(
-          `No handler available for mode "${mode}". This should never happen - all 33 modes have specialized handlers. Check registry initialization.`
+          `No handler available for mode "${mode}". This should never happen - all 34 reasoning modes and custom have specialized handlers. Check registry initialization.`
         );
       }
     };
@@ -59025,7 +59025,7 @@ var SuggestionEngine = class {
   }
   /**
    * Map thinking mode to reasoning type
-   * Supports all 29 reasoning modes (v7.3.0)
+   * Maps 29 of the 34 reasoning modes; historical, synthesis, argumentation, critique, analysis and `custom` return null
    */
   mapModeToType(mode) {
     const mapping = {

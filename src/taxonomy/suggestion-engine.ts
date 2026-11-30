@@ -1087,7 +1087,7 @@ export class SuggestionEngine {
 
   /**
    * Map thinking mode to reasoning type
-   * Supports all 29 reasoning modes (v7.3.0)
+   * Maps 29 of the 34 reasoning modes; historical, synthesis, argumentation, critique, analysis and `custom` return null
    */
   private mapModeToType(mode: string): string | null {
     const mapping: Record<string, string> = {
