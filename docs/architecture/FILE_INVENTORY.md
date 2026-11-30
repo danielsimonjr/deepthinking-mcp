@@ -29,7 +29,7 @@ Every tracked TypeScript file in the repository — **583 files** — not just t
 | docs | 2 | 1,828 |
 | src | 243 | 111,322 |
 | templates | 5 | 692 |
-| tests | 317 | 103,297 |
+| tests | 317 | 103,318 |
 | tools | 14 | 4,651 |
 
 ## All files
@@ -540,7 +540,7 @@ Every tracked TypeScript file in the repository — **583 files** — not just t
 | `tests/unit/proof/word-overlap.test.ts` | tests | 182 | test |
 | `tests/unit/recommendations.test.ts` | tests | 400 | test |
 | `tests/unit/sanitization.test.ts` | tests | 159 | test |
-| `tests/unit/scripts/update-verification-counts.test.ts` | tests | 36 | test |
+| `tests/unit/scripts/update-verification-counts.test.ts` | tests | 57 | test |
 | `tests/unit/services/ExportService.test.ts` | tests | 398 | test |
 | `tests/unit/services/ThoughtFactory.test.ts` | tests | 254 | test |
 | `tests/unit/services/causal-intervention-effect-export.test.ts` | tests | 76 | test |

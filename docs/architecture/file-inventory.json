@@ -16,7 +16,7 @@
       },
       "tests": {
         "files": 317,
-        "loc": 103297
+        "loc": 103318
       },
       "tools": {
         "files": 14,
@@ -3065,7 +3065,7 @@
     {
       "path": "tests/unit/scripts/update-verification-counts.test.ts",
       "area": "tests",
-      "loc": 36,
+      "loc": 57,
       "disposition": "test"
     },
     {
