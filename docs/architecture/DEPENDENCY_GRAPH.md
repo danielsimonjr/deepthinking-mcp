@@ -1205,6 +1205,7 @@ The codebase is organized into the following modules:
 | `../../types/core.js` | `ThinkingMode, AbductiveThought, Observation, Hypothesis, Evidence, EvaluationCriteria` | Import |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
 | `./ModeHandler.js` | `ModeHandler, ValidationResult, ValidationWarning, createThoughtBase, validationSuccess, createValidationWarning` | Import |
+| `./input-warnings.js` | `inputWarningsField, validationSentences` | Import |
 
 **Exports:**
 - Classes: `AbductiveHandler`
@@ -1632,8 +1633,13 @@ The codebase is organized into the following modules:
 
 ### `src/modes/handlers/input-warnings.ts` - Input warnings
 
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./ModeHandler.js` | `ValidationResult` | Import (type-only) |
+
 **Exports:**
-- Functions: `unrecognisedValueWarning`, `droppedValueWarning`, `ignoredMembersWarning`, `inputWarningsField`
+- Functions: `unrecognisedValueWarning`, `droppedValueWarning`, `ignoredMembersWarning`, `inputWarningsField`, `validationSentences`
 
 ---
 
@@ -4459,15 +4465,15 @@ graph TD
 |----------|-------|
 | Total TypeScript Files | 243 |
 | Total Modules | 14 |
-| Total Lines of Code | 110867 |
-| Total Exports | 1160 |
+| Total Lines of Code | 110892 |
+| Total Exports | 1161 |
 | Total Re-exports | 515 |
 | Total Classes | 133 |
 | Total Interfaces | 513 |
-| Total Functions | 385 |
+| Total Functions | 386 |
 | Total Type Guards | 52 |
 | Total Enums | 3 |
-| Type-only Imports | 336 |
+| Type-only Imports | 337 |
 | Runtime Circular Deps | 0 |
 | Type-only Circular Deps | 58 |
 

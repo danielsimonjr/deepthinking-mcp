@@ -1,4 +1,4 @@
-# DeepThinking MCP — Component Reference
+| totalExports | 2092 || totalLinesOfCode | 218098 || totalTypeScriptFiles | 556 |# DeepThinking MCP — Component Reference
 
 This is a signature-level reference. For per-file dependency detail (who imports whom, which
 exports are used where), see `DEPENDENCY_GRAPH.md` — this document does not repeat its per-file
@@ -1659,7 +1659,7 @@ renderer — a proof-tree-specific Mermaid emitter, separate from `MermaidGraphB
 ### BranchAnalyzer (`branch-analyzer.ts`)
 
 **Purpose**: Partitions a proof's steps into branches that could be verified or explored in
-parallel, and orders the branches into execution levels.
+parallel, and groups the steps into execution levels.
 
 ```typescript
 export interface BranchAnalyzerOptions {
@@ -1675,7 +1675,7 @@ export class BranchAnalyzer {
   buildDependencyGraph(steps: ProofStep[]): Map<number, DependencyNode>
   partitionIntoBranches(graph: Map<number, DependencyNode>, steps: ProofStep[]): ProofBranch[]
   markIndependentBranches(branches: ProofBranch[]): void
-  getExecutionOrder(branches: ProofBranch[]): ProofBranch[][]   // outer array = levels, inner = branches in one level
+  getExecutionLevels(graph: Map<number, DependencyNode>): ProofStep[][]   // outer array = levels, inner = steps in one level
   estimateComplexity(branch: ProofBranch): number
   getStatistics(result: BranchAnalysisResult): {
     totalBranches: number; independentBranches: number; maxParallelism: number;
@@ -1684,13 +1684,15 @@ export class BranchAnalyzer {
 }
 ```
 
-`getExecutionOrder()` returns a list of levels, not a flat order: branches within one inner array
-have no dependency on each other and could run concurrently, and the levels are ordered. The
-branches are mutually independent by construction. `partitionIntoBranches` builds each branch as a
-connected component of the step dependency graph, and the component search follows both
-`dependencies` and `dependents`, so no dependency edge leaves a branch. `resolveBranchDependencies`
-therefore records no cross-branch edge, `markIndependentBranches` marks every branch independent,
-and `getExecutionOrder` returns one level that holds all branches.
+`getExecutionLevels()` runs Kahn's algorithm over the step dependency graph. A step sits on the level
+after the deepest step it depends on, so the steps of one inner array depend only on earlier levels
+and could be checked concurrently. `BranchAnalysisResult.executionLevels` holds these levels. A
+chain of three dependent steps gives three levels. The branches are mutually independent by
+construction: `partitionIntoBranches` builds each branch as a connected component of the step
+dependency graph, and the component search follows both `dependencies` and `dependents`, so no
+dependency edge leaves a branch. `resolveBranchDependencies` therefore records no cross-branch edge
+and `markIndependentBranches` marks every branch independent. The levels are over steps, so one
+branch can span several levels.
 
 ### ProofVerifier (`verifier.ts`)
 
@@ -2481,7 +2483,7 @@ counts differ for that reason.
 | Claim | Value | Source |
 |---|---|---|
 | totalTypeScriptFiles | 556 | repo-tools map (whole repository) |
-| totalLinesOfCode | 218087 | repo-tools map (whole repository) |
+| totalLinesOfCode | 218098 | repo-tools map (whole repository) |
 | totalExports | 2092 | repo-tools map (whole repository) |
 | totalModules | 5 | repo-tools map (whole repository) |
 | reachableFiles | 235 | repo-tools map (whole repository) |

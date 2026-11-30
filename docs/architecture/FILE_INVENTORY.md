@@ -5,7 +5,7 @@
 
 # Complete File Inventory
 
-Every tracked TypeScript file in the repository — **551 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
+Every tracked TypeScript file in the repository — **552 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
 
 > **Disposition is not a deletion list.** `orphan` means no static import path was found from an entry root. A file reached only through a dynamic `import()` is invisible to a static parser and will read as `orphan` while being entirely live. Verify before deleting anything. This package also publishes to npm, so an export nothing uses in-repo may still be public API for an external caller.
 
@@ -18,7 +18,7 @@ Every tracked TypeScript file in the repository — **551 files** — not just t
 | other | 2 |
 | reachable | 231 |
 | template | 5 |
-| test | 285 |
+| test | 286 |
 | tool | 14 |
 
 ## Per-area counts
@@ -27,9 +27,9 @@ Every tracked TypeScript file in the repository — **551 files** — not just t
 |---|---|---|
 | config | 2 | 52 |
 | docs | 2 | 1,828 |
-| src | 243 | 110,867 |
+| src | 243 | 110,892 |
 | templates | 5 | 692 |
-| tests | 285 | 99,972 |
+| tests | 286 | 100,048 |
 | tools | 14 | 4,626 |
 
 ## All files
@@ -98,7 +98,7 @@ Every tracked TypeScript file in the repository — **551 files** — not just t
 | `src/modes/combinations/merger.ts` | src | 712 | reachable |
 | `src/modes/combinations/presets.ts` | src | 301 | reachable |
 | `src/modes/combinations/text-similarity.ts` | src | 18 | reachable |
-| `src/modes/handlers/AbductiveHandler.ts` | src | 271 | reachable |
+| `src/modes/handlers/AbductiveHandler.ts` | src | 273 | reachable |
 | `src/modes/handlers/AlgorithmicHandler.ts` | src | 951 | reachable |
 | `src/modes/handlers/AnalogicalHandler.ts` | src | 341 | reachable |
 | `src/modes/handlers/AnalysisHandler.ts` | src | 469 | reachable |
@@ -136,7 +136,7 @@ Every tracked TypeScript file in the repository — **551 files** — not just t
 | `src/modes/handlers/SystemsThinkingHandler.ts` | src | 381 | reachable |
 | `src/modes/handlers/TemporalHandler.ts` | src | 181 | reachable |
 | `src/modes/handlers/causal-fields.ts` | src | 61 | reachable |
-| `src/modes/handlers/input-warnings.ts` | src | 106 | reachable |
+| `src/modes/handlers/input-warnings.ts` | src | 127 | reachable |
 | `src/modes/handlers/resolve-mode.ts` | src | 53 | reachable |
 | `src/modes/index.ts` | src | 217 | reachable |
 | `src/modes/registry.ts` | src | 386 | reachable |
@@ -147,8 +147,8 @@ Every tracked TypeScript file in the repository — **551 files** — not just t
 | `src/modes/stochastic/types.ts` | src | 354 | reachable |
 | `src/proof/advisory.ts` | src | 365 | reachable |
 | `src/proof/assumption-tracker.ts` | src | 548 | reachable |
-| `src/proof/branch-analyzer.ts` | src | 521 | reachable |
-| `src/proof/branch-types.ts` | src | 400 | reachable |
+| `src/proof/branch-analyzer.ts` | src | 519 | reachable |
+| `src/proof/branch-types.ts` | src | 404 | reachable |
 | `src/proof/circular-detector.ts` | src | 485 | reachable |
 | `src/proof/decomposer.ts` | src | 780 | reachable |
 | `src/proof/dependency-graph.ts` | src | 526 | reachable |
@@ -435,6 +435,7 @@ Every tracked TypeScript file in the repository — **551 files** — not just t
 | `tests/unit/modes/combinations/presets.test.ts` | tests | 483 | test |
 | `tests/unit/modes/combinations/text-similarity.test.ts` | tests | 39 | test |
 | `tests/unit/modes/handler-registration-coverage.test.ts` | tests | 123 | test |
+| `tests/unit/modes/handler-validate-warnings.test.ts` | tests | 67 | test |
 | `tests/unit/modes/handlers/AbductiveHandler.test.ts` | tests | 450 | test |
 | `tests/unit/modes/handlers/AlgorithmicHandler.test.ts` | tests | 877 | test |
 | `tests/unit/modes/handlers/AnalogicalHandler.test.ts` | tests | 460 | test |
@@ -498,7 +499,7 @@ Every tracked TypeScript file in the repository — **551 files** — not just t
 | `tests/unit/modes/stochastic/statistics.test.ts` | tests | 405 | test |
 | `tests/unit/modes/vocabulary-warnings.test.ts` | tests | 198 | test |
 | `tests/unit/proof/advisory.test.ts` | tests | 381 | test |
-| `tests/unit/proof/branch-analyzer.test.ts` | tests | 432 | test |
+| `tests/unit/proof/branch-analyzer.test.ts` | tests | 441 | test |
 | `tests/unit/proof/circular-detector.test.ts` | tests | 294 | test |
 | `tests/unit/proof/dependency-graph.test.ts` | tests | 497 | test |
 | `tests/unit/proof/hierarchical-proof.test.ts` | tests | 596 | test |
