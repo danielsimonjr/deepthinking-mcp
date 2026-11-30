@@ -100,6 +100,10 @@ export class FormalLogicHandler implements ModeHandler {
       proof: inputAny.proof,
       truthTable: inputAny.truthTable,
       satisfiability: inputAny.satisfiability,
+      ...(inputAny.premises !== undefined && { premises: inputAny.premises }),
+      ...(inputAny.inference !== undefined && {
+        inference: inputAny.inference,
+      }),
     };
   }
 
