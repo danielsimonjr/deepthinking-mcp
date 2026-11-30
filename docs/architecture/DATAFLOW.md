@@ -68,20 +68,20 @@ try { ... } catch (error) {
 }
 ```
 
-The whole dispatch body (`index.ts:160`–`225`) runs inside one `try`/`catch`. Every error raised
-anywhere downstream — a Zod validation failure, a missing session, a thrown `DeepThinkingError`
-subclass, an unexpected exception — is caught at this single point, stringified, and returned as
-an MCP tool result with `isError: true`. There is no per-branch error handling; see
+The whole dispatch body (`index.ts:160`–`225`) runs inside one `try`/`catch`. The single `catch` handles every error raised
+anywhere downstream. The error kinds are a Zod validation failure, a missing session, a thrown
+`DeepThinkingError` subclass, and an unexpected exception. The `catch` block stringifies each error
+and returns that text as an MCP tool result with `isError: true`. There is no per-branch error handling; see
 [Error Flow](#10-error-flow) for what each failure class looks like at this boundary.
 
 ### Schema validation happens before any business logic runs
 
-`schema.parse(args)` at `index.ts:164` is a hard gate: it runs before `handleAddThought`,
-`handleSessionAction`, or `handleAnalyze` are ever called, so a structurally invalid request
-never reaches a handler function. Each of the 13 tools has its own Zod schema
-(`src/tools/schemas/`), and each mode-grouping tool's schema fixes `mode` to a closed enum of
-just the 2–4 modes that tool covers (for example `StandardSchema` at
-`src/tools/schemas/modes/core.ts` accepts only `"sequential" | "shannon" | "hybrid"`). A
+`schema.parse(args)` at `index.ts:164` is a hard gate.
+The gate runs before `handleAddThought`, `handleSessionAction`, or `handleAnalyze` are ever called.
+A structurally invalid request therefore never reaches a handler function. Each of the 13 tools has its own Zod schema
+(`src/tools/schemas/`). Each mode-grouping tool's schema fixes `mode` to a closed enum of
+just the 2–4 modes that the tool covers. For example, `StandardSchema` at
+`src/tools/schemas/modes/core.ts` accepts only `"sequential" | "shannon" | "hybrid"`. A
 caller cannot pass an arbitrary mode string to `deepthinking_core` and have it silently coerced —
 Zod rejects it before dispatch.
 
@@ -103,12 +103,12 @@ These caps come from `MAX_LENGTHS` in `src/utils/sanitization.ts` and are the si
 truth — the schema layer imports them rather than hardcoding separate numbers. Because Zod
 applies them at the tool boundary, a raw tool call cannot carry a multi-megabyte string or a
 very long array through validation. The legacy `deepthinking` tool's schema
-(`src/tools/thinking.ts`) imports the same `MAX_LENGTHS`, so a caller cannot bypass the caps of
+(`src/tools/thinking.ts`) imports the same `MAX_LENGTHS`. A caller therefore cannot bypass the caps of
 the focused tools by using the old tool name.
 
-The `deepthinking_analyze` schema adds its own numeric caps that don't come from `MAX_LENGTHS`:
-`customModes` accepts 2–10 entries from a closed list of 34 mode strings (`analyze.ts`),
-and `timeoutPerMode` is an integer from 1,000 to 120,000 (`analyze.ts`); Zod rejects a value outside
+The `deepthinking_analyze` schema adds its own numeric caps that don't come from `MAX_LENGTHS`.
+`customModes` accepts 2–10 entries from a closed list of 34 mode strings (`analyze.ts`).
+`timeoutPerMode` is an integer from 1,000 to 120,000 (`analyze.ts`). Zod rejects a value outside
 that range.
 
 ### What is not gated here
@@ -121,10 +121,10 @@ enforced at this boundary. They are enforced later, inside `SessionManager`; see
 
 ## 2. Thought Creation Flow
 
-This is the path used by the 11 mode-grouping tools and by the legacy `deepthinking` tool's
-`add_thought` action. The legacy tool is hidden from `tools/list`, so the 11 mode-grouping tools
-are 11 of the 13 listed tools (`deepthinking_session` and `deepthinking_analyze` do not create a
-single thought this way; see their own sections).
+The path below serves the 11 mode-grouping tools and the legacy `deepthinking` tool's
+`add_thought` action. The legacy tool is hidden from `tools/list`. The 11 mode-grouping tools are therefore
+11 of the 13 listed tools. `deepthinking_session` and `deepthinking_analyze` do not create a
+single thought this way; see their own sections.
 
 ```
 handleAddThought(input, toolName)                                    [index.ts:286]
@@ -179,9 +179,8 @@ No tool schema declares those fields, so through the 13 tools they are always ab
 ### Where mode-specific enrichment happens
 
 Enrichment (auto-computed Bayesian posteriors, Nash-equilibrium detection, and similar
-mode-specific logic) happens entirely inside the individual handler's
-`createThought()` implementation in `src/modes/handlers/`, before the thought object is ever
-returned to `ThoughtFactory`. There is no separate enrichment pass afterward. Concretely:
+mode-specific logic) happens entirely inside the `createThought()` implementation of each handler in `src/modes/handlers/`.
+The handler completes all enrichment before the thought object reaches `ThoughtFactory`. There is no separate enrichment pass afterward. Concretely:
 
 - `BayesianHandler.createThought()` computes the posterior from the supplied `priorProbability`
   and `likelihood` (each defaults to 0.5), unless the caller passes `posteriorProbability`.
@@ -197,26 +196,25 @@ computation; it all happens synchronously inside `createThought()`.
 
 `ModeHandlerRegistry.getHandler(mode)` (`modes/registry.ts`) is the only place this decision
 is made. `registerAllHandlers()` registers a specialized handler class for each of the 35
-`ThinkingMode` members (the 34 reasoning modes and `custom`), so every member gets its
-specialized handler. Only a mode string that is not a `ThinkingMode` member falls through to
+`ThinkingMode` members (the 34 reasoning modes and `custom`).
+Every member therefore gets its specialized handler. Only a mode string that is not a `ThinkingMode` member falls through to
 `GenericModeHandler`, which implements the same `ModeHandler` interface with mode-agnostic field
 handling. `hasSpecializedHandler(mode)` is a plain `Map.has()` check — it
 never throws and never blocks thought creation.
 
 ### The legacy `deepthinking` tool's `add_thought` action
 
-Routes through the identical `handleAddThought()` function (`index.ts:194`-`200`), with the tool
-name for routing purposes derived from `modeToToolMap[input.mode]` rather than the literal tool
-name the client called — the function body doesn't otherwise change behavior based on which of
-the two entry tools was used.
+Routes through the identical `handleAddThought()` function (`index.ts:194`-`200`).
+The tool name for routing purposes comes from `modeToToolMap[input.mode]`, not from the literal tool name that the client called.
+The function body does not otherwise change behavior based on which of the two entry tools was used.
 
 ---
 
 ## 3. Validation Flow
 
 Three validation mechanisms exist in this codebase. Two of them run on a live `add_thought`-style
-call: Zod at the tool boundary, which can reject the call, and an advisory pass inside
-`SessionManager.addThought()`, which only reports. The third, `ModeHandler.validate()`, runs only
+call. Zod runs at the tool boundary and can reject the call. An advisory pass inside
+`SessionManager.addThought()` only reports. The third, `ModeHandler.validate()`, runs only
 inside the multi-mode `analyze` path. This section states which is which — the most
 consequential fact for anyone extending validation in this codebase.
 
@@ -238,26 +236,26 @@ Every `ModeHandler` implementation carries its own `validate(input): ValidationR
 `createThought()` calls `this.validate()`, and `handleAddThought` never calls `.validate(`. A live
 `add_thought`-style tool call therefore never runs mode-specific business validation
 (required-field combinations, cross-field consistency, mode-specific numeric ranges) through this
-method. The one live caller is the combination analyzer: `runMode()` in
-`modes/combinations/analyzer.ts` builds a thought with `factory.createThought()`, calls
-`factory.validate(input)`, and folds the result into the insight for that mode. The result is
+method. The one live caller is the combination analyzer.
+`runMode()` in `modes/combinations/analyzer.ts` builds a thought with `factory.createThought()`.
+The same function calls `factory.validate(input)` and folds the result into the insight for that mode. The result is
 advisory there too: it never rejects a mode or fails the analysis. The
 `modeStatus.hasSpecializedHandler` field in the response (§2) is informational only and is not
 derived from calling `validate()`.
 
 ### 3c. What also runs, as feedback only: the `src/validation/` engine
 
-`src/validation/validator.ts` defines `ThoughtValidator`, a class that validates an already-typed
-`Thought` (not raw tool input) against a per-mode validator resolved through
-`src/validation/validators/index.ts` → `getValidatorForMode()`, with results cached in
-`ValidationCache` (`src/validation/cache.ts`, SHA-256-keyed LRU, sized by
-`MCP_VALIDATION_CACHE_SIZE`, gated by `MCP_ENABLE_VALIDATION_CACHE`). One path reaches it:
+`src/validation/validator.ts` defines `ThoughtValidator`.
+The class validates an already-typed `Thought` (not raw tool input) against a per-mode validator.
+The per-mode validator is resolved through `src/validation/validators/index.ts` → `getValidatorForMode()`.
+Results are cached in `ValidationCache`
+(`src/validation/cache.ts`, SHA-256-keyed LRU, sized by `MCP_VALIDATION_CACHE_SIZE`, gated by `MCP_ENABLE_VALIDATION_CACHE`). One path reaches it:
 `SessionManager.addThought()` calls `validateAdvisory()` from `src/validation/advisory.ts` after it
 sanitises the content and stamps the session id and the time. `validateAdvisory()` runs one shared
 `ThoughtValidator` and returns a bounded result that never throws. The result becomes
 `thought.validation` and the `validation` field of the `add_thought` response. The pass is gated per
-session by `SessionConfig.enableValidation`, which defaults to `true`. It is feedback only:
-`isValid: false` never rejects the thought, and a validator that throws degrades to
+session by `SessionConfig.enableValidation`, which defaults to `true`. The pass is feedback only.
+`isValid: false` never rejects the thought. A validator that throws degrades to
 `{ available: false, reason }`. `src/index.ts` imports nothing from `src/validation/`, and nothing in
 `src/` imports the `src/validation/index.ts` barrel.
 
@@ -267,21 +265,21 @@ Mode resolution inside the engine has two paths, worth documenting because they 
   34 modes each mapped to a `{ load, className }` pair. `ValidatorRegistry.getAsync(mode)` checks
   its cache, then calls `loadValidator()`. `loadValidator()` runs `await config.load()`, a literal
   `import()` of the mode file. It instantiates the validator class on first use and caches the
-  instance afterward. This is the path `ThoughtValidator.performValidation()` actually calls,
+  instance afterward. The lazy path is the one that `ThoughtValidator.performValidation()` actually calls,
   through `getValidatorForMode` (re-exported from the barrel).
 - **The static barrel** (`src/validation/validators/index.ts`) — re-exports 25 validator classes
   as direct named exports (`SequentialValidator`, `MathematicsValidator`, ..., `ModalValidator`,
-  `ConstraintValidator`, `StochasticValidator`, `RecursiveValidator`, `MetaValidator`), for any
-  code that wants to import and construct a validator directly rather than through the registry.
+  `ConstraintValidator`, `StochasticValidator`, `RecursiveValidator`, `MetaValidator`). The barrel serves any
+  code that wants to import and construct a validator directly, rather than through the registry.
 
-The two lists differ in one name and in ten. `MetaValidator` is exported by the barrel and has no
+The two lists differ in one name and in ten. The barrel exports `MetaValidator`, which has no
 entry in `VALIDATOR_REGISTRY`. `ThinkingMode` has no `meta` member (the real mode is
 `metareasoning`, which has its own entry), so no thought can reach `MetaValidator`. Ten modes in the
 registry (`engineering`, `firstprinciples`, `systemsthinking`, `scientificmethod`, `formallogic`,
 `algorithmic`, `synthesis`, `argumentation`, `critique`, `analysis`) have no corresponding static
-export in the barrel — they are reachable only through the registry's `load` functions.
-`ThinkingMode.CUSTOM` is in neither list, because a user-defined mode has no fixed shape for a mode
-validator; `performValidation()` adds a warning-severity issue for a mode without a validator.
+export in the barrel. The registry's `load` functions are the only way to reach them.
+`ThinkingMode.CUSTOM` is in neither list. A user-defined mode has no fixed shape for a mode
+validator, so `performValidation()` adds a warning-severity issue for a mode without a validator.
 Every other `ThinkingMode` member has a registry entry. The two "supported mode" lists in this
 subsystem are therefore not interchangeable.
 
@@ -291,8 +289,8 @@ A thought's `mode`, `thought` text, and structured mode-specific fields are chec
 size by Zod. That layer can reject the call. After it, `SessionManager.addThought()` grades the
 stored thought with its mode validator (§3c) and returns the result in the `validation` field of
 the response. The server stores the thought whatever that result says. Semantic correctness that
-no mode validator checks is not caught at creation time; it either surfaces later if a handler's
-enrichment logic trips on it, or not at all.
+no mode validator checks is not caught at creation time. Such an error appears later only when a handler's
+enrichment logic fails on that input. Otherwise, the error never appears.
 
 ---
 
@@ -301,9 +299,9 @@ enrichment logic trips on it, or not at all.
 ### Lazy initialization
 
 `SessionManager` is not constructed at module load. `getSessionManager()` (`index.ts:118`) is an
-async function every handler calls before touching sessions; it uses a cached-promise pattern
-(`_sessionManagerPromise`, `index.ts:112`) so concurrent first calls all await the same
-initialization rather than racing to construct two managers:
+async function that every handler calls before touching sessions. The function uses a cached-promise pattern
+(`_sessionManagerPromise`, `index.ts:112`). The cached promise lets concurrent first calls await the same
+initialization, so they do not race to construct two managers:
 
 ```
 getSessionManager()
@@ -325,7 +323,7 @@ getSessionManager()
 
 - If `storage` is configured and the session's `enableAutoSave` is true, the evicted session is
   saved to disk before being dropped from memory.
-- Otherwise, the session and every thought in it are gone. This is logged as a `warn`, not
+- Otherwise, the session and every thought in it are gone. The removal is logged as a `warn`, not
   silently dropped.
 
 ### File-based storage (`SESSION_DIR`)
@@ -337,8 +335,8 @@ multi-instance config example in the project's `CLAUDE.md`).
 
 Cross-process safety comes from `src/utils/file-lock.ts`, not a dedicated `locks/` directory —
 `withLock`/`withSharedLock` implement `.lock` sidecar files carrying PID, hostname, timestamp,
-and an instance ID, with exclusive locks for writes and shared locks for concurrent reads. Stale
-locks (older than `staleThreshold`, default 30s) are detected and cleaned up automatically; lock
+and an instance ID. Exclusive locks protect writes, and shared locks protect concurrent reads. Stale
+locks (older than `staleThreshold`, default 30s) are detected and cleaned up automatically. Lock
 acquisition retries for up to `timeout` (default 10s) at `retryInterval` (default 50ms) before
 giving up.
 
@@ -360,19 +358,18 @@ a thought to a session:
    session ID becomes part of a filesystem path under `SESSION_DIR`).
 2. Look up the live session; throw `SessionNotFoundError` if absent or expired.
 3. **Capacity check**: if `session.thoughts.length >= maxThoughtsInMemory`
-   (default 1,000), throw `ResourceLimitError` before any mutation happens — no push, no metrics
-   update, no auto-save attempt. The chosen behavior on hitting the cap is **rejection**, not eviction of the oldest
-   thought — dropping old thoughts was considered and rejected because downstream consumers
-   (metrics, exporters, proof-decomposition dependency IDs) assume every `thoughtNumber`/`id`
-   a later thought references (`revisesThought`, `dependencies`) stays resolvable; silently
-   deleting history could break those references without a full audit of every consumer.
+   (default 1,000), throw `ResourceLimitError` before any mutation happens.
+   No push, metrics update, or auto-save attempt happens. The chosen behavior on hitting the cap is **rejection**, not eviction of the oldest thought.
+   Dropping old thoughts was considered and rejected for one reason.
+   Downstream consumers (metrics, exporters, proof-decomposition dependency IDs) assume that every `thoughtNumber`/`id` that a later thought references (`revisesThought`, `dependencies`) stays resolvable.
+   Silently deleting history could break those references without a full audit of every consumer.
 4. Sanitize `thought.content` via `sanitizeThoughtContent()`.
 5. Stamp `sessionId` and a fresh `timestamp` onto the thought.
 6. Advisory validation: when `SessionConfig.enableValidation` is true (the default), set
-   `thought.validation` from `validateAdvisory()` (§3c). It is feedback only and never rejects.
+   `thought.validation` from `validateAdvisory()` (§3c). The validation pass is feedback only and never rejects.
 7. Advisory proof analysis: unless `SessionConfig.enableProofAnalysis` is `false`, set
-   `thought.proofAnalysis` from `analyzeProofAdvisory()`. It returns nothing when the thought
-   has no proof content. It is feedback only.
+   `thought.proofAnalysis` from `analyzeProofAdvisory()`. The function returns nothing when the thought
+   has no proof content. The proof analysis is feedback only.
 8. Push the thought, update `currentThoughtNumber` and `updatedAt`.
 9. Update metrics via `SessionMetricsCalculator`, and record the thought for meta-reasoning
    tracking (`recordMetaThought`).
@@ -390,9 +387,9 @@ background timer — deliberately, to avoid a process-lifetime interval handle. 
 (`session/manager.ts`) checks `isSessionExpired()` (comparing
 `Date.now() - session.updatedAt` against the timeout) every time a session is read, and evicts it
 on the spot if expired. `getSession()` re-checks expiry a second time after a storage reload
-(`session/manager.ts`) — necessary because reloading a persisted session doesn't change its
-`updatedAt`, so without the second check an expired file-backed session would be evicted and then
-immediately resurrected from disk on every subsequent read, making the timeout a no-op for
+(`session/manager.ts`). The second check is necessary because reloading a persisted session does not change its
+`updatedAt`. Without the second check, an expired file-backed session would be evicted and then
+immediately resurrected from disk on every subsequent read. The timeout would then be a no-op for
 `SESSION_DIR`-backed reads.
 
 ### Export, mode switch, deletion
@@ -405,8 +402,8 @@ Covered in [§6](#6-deepthinking_session-actions).
 
 A live `tools/list` handshake returns exactly these 13 tool names, in this order
 (`src/tools/definitions.ts`, backed by `src/tools/json-schemas.ts`). The first 11 are
-mode-grouping tools sharing the [thought-creation flow](#2-thought-creation-flow); each fixes
-`mode` to a closed enum in its own Zod schema (`src/tools/schemas/modes/*.ts`), so a client cannot
+mode-grouping tools sharing the [thought-creation flow](#2-thought-creation-flow). Each one fixes
+`mode` to a closed enum in its own Zod schema (`src/tools/schemas/modes/*.ts`). A client therefore cannot
 pass a mode belonging to a different tool's group.
 
 | Tool | Modes accessible via this tool's schema |
@@ -426,29 +423,29 @@ pass a mode belonging to a different tool's group.
 | `deepthinking_analyze` | multi-mode analysis — see [§7](#7-deepthinking_analyze--multi-mode-analysis) |
 
 This table is the full `modeToToolMap` in `src/tools/definitions.ts`, cross-checked
-against each tool's Zod schema (each of the ten schema files in `src/tools/schemas/modes/` has a
-`mode` field that is a closed enum). It accounts for all 34 reasoning modes, and each mode belongs to
+against each tool's Zod schema. Each of the ten schema files in `src/tools/schemas/modes/` has a
+`mode` field that is a closed enum. The table accounts for all 34 reasoning modes, and each mode belongs to
 exactly one tool. The `custom` mode has a registered handler but no entry in `modeToToolMap`, and
 no tool schema accepts it as a thought mode. The legacy `deepthinking` tool
-(`src/tools/thinking.ts`) is hidden from `tools/list`. Its `mode` field is a closed enum of 20
-modes: `sequential`, `shannon`, `mathematics`, `physics`, `hybrid`, `inductive`, `deductive`,
+(`src/tools/thinking.ts`) is hidden from `tools/list`. Its `mode` field is a closed enum of 20 modes.
+The modes are `sequential`, `shannon`, `mathematics`, `physics`, `hybrid`, `inductive`, `deductive`,
 `abductive`, `causal`, `bayesian`, `counterfactual`, `analogical`, `temporal`, `gametheory`,
 `evidential`, `firstprinciples`, `systemsthinking`, `scientificmethod`, `optimization` and
 `formallogic`. The other 14 reasoning modes and `custom` are not in it.
 
 ### Distinguishing step per tool
 
-Each mode-grouping tool's schema, beyond the shared `BaseThoughtSchema` fields (`sessionId`,
+The shared `BaseThoughtSchema` fields are `sessionId`,
 `thought`, `thoughtNumber`, `totalThoughts`, `nextThoughtNeeded`, revision/branch fields,
-`uncertainty`, `dependencies`, `assumptions` — `tools/schemas/base.ts`), adds the
-mode-specific structured fields that its handlers consume for enrichment (§2):
-`deepthinking_probabilistic` adds prior/likelihood fields the `BayesianHandler` uses to
-auto-compute a posterior; `deepthinking_strategic` adds a payoff-matrix shape the
-`GameTheoryHandler` searches for equilibria; `deepthinking_scientific` adds fields such as
+`uncertainty`, `dependencies` and `assumptions`. They are defined in `tools/schemas/base.ts`.
+Each mode-grouping tool's schema adds the mode-specific structured fields that its handlers consume for enrichment (§2), beyond those shared fields.
+For example, `deepthinking_probabilistic` adds prior/likelihood fields the `BayesianHandler` uses to
+auto-compute a posterior. `deepthinking_strategic` adds a payoff-matrix shape the
+`GameTheoryHandler` searches for equilibria. `deepthinking_scientific` adds fields such as
 `components` and `feedbackLoops`, which `SystemsThinkingHandler` copies onto the thought. Its `validate()`, which checks them, runs
-only in the analyze path (§3b). The routing logic itself — which tool maps
-to which handler — is identical across all 11; what differs is purely which structured fields
-each schema accepts and therefore which enrichment each handler can run.
+only in the analyze path (§3b). The routing logic itself, which maps each tool to its handler, is identical across all 11 tools.
+What differs is only which structured fields
+each schema accepts, and therefore which enrichment each handler can run.
 
 `deepthinking_session` and `deepthinking_analyze` are qualitatively different: they don't create
 a single mode-tagged thought from a fixed enum. `deepthinking_session` bundles 7 session-lifecycle
@@ -459,18 +456,19 @@ against one thought and merges the results. Both are covered below.
 
 ## 6. `deepthinking_session` Actions
 
-`handleSessionAction()` (`index.ts:368`) is a plain switch over `input.action`
-(`SessionActionEnum` — `summarize`, `export`, `export_all`, `get_session`, `switch_mode`,
-`recommend_mode`, `delete_session`, `tools/schemas/shared.ts`), dispatching to one
+`handleSessionAction()` (`index.ts:368`) is a plain switch over `input.action`.
+The `SessionActionEnum` in `tools/schemas/shared.ts` lists the actions: `summarize`, `export`, `export_all`, `get_session`, `switch_mode`,
+`recommend_mode` and `delete_session`. The switch dispatches to one
 handler function per action, all defined in `src/index.ts`.
 
 ### `summarize`
 
 `handleSummarize()` (`index.ts:394`) requires `sessionId`, calls
 `sessionManager.generateSummary(sessionId)` (`session/manager.ts`), and returns the result as
-plain text. The summary itself is deterministic string-building — title, mode, thought count,
-completion status, then each thought's number and the first 100 characters of its content — not a
-model-generated summary. For a session of two or more thoughts, `generateSummary()` appends a
+plain text. The summary itself is deterministic string-building.
+The summary contains the title, mode, thought count,
+completion status, then each thought's number and the first 100 characters of its content.
+The summary is not model-generated. For a session of two or more thoughts, `generateSummary()` appends a
 reasoning-flow report from `summarizeReasoningFlow()` (`taxonomy/flow-advisory.ts`), which runs
 `MultiModalAnalyzer` over the session. The report is advisory, is capped at 4,000 characters, and
 is left out when the analyser fails.
@@ -484,12 +482,12 @@ Covered in full in [§8](#8-export-flow); both actions require `sessionId` and r
 
 `handleSwitchMode()` (`index.ts:768`) requires `sessionId` and `newMode`, and calls
 `sessionManager.switchMode()` (`session/manager.ts`). `switchMode()` first checks `newMode`
-against the values of the `ThinkingMode` enum and throws `InvalidModeError` for any other string;
-the outer `catch` turns that into an `Error: ...` response (§10). It then reassigns
+against the values of the `ThinkingMode` enum. The check throws `InvalidModeError` for any other string.
+The outer `catch` turns that error into an `Error: ...` response (§10). It then reassigns
 `session.mode` and `session.config.modeConfig.mode`, updates `updatedAt`, and auto-saves if
 storage and auto-save are configured. Thoughts already in the session keep the mode they were
 created with. `session.mode` is the label that `get_session`, `summarize` and the exporters show.
-It does not choose a handler, because each `add_thought` call takes its mode from the `mode`
+The label does not choose a handler, because each `add_thought` call takes its mode from the `mode`
 field of its own input.
 
 ### `get_session`
@@ -505,23 +503,22 @@ is a `Map` internally and is converted with `Object.fromEntries()` before serial
 `problemCharacteristics`, `includeCombinations`, `includeReasoningTypes`) to
 `buildModeRecommendation()` (`services/RecommendationService.ts`), which builds the response text.
 The service lives outside `src/index.ts` so that a test can import it without starting the server.
-It has two independent branches, chosen by which optional input fields are present:
+`buildModeRecommendation()` has two independent branches, chosen by which optional input fields are present:
 
 - **`problemType` only** (a free-text string like `"probability"` or `"mathematical"`) →
-  `modeRecommender.quickRecommend(problemType)` (`types/modes/recommendations.ts`), a lookup into a
-  `Record<string, ThinkingMode>` table of more than 300 keywords (for example `"bayesian"` →
+  `modeRecommender.quickRecommend(problemType)` (`types/modes/recommendations.ts`). The call is a lookup into a
+  `Record<string, ThinkingMode>` table of more than 300 keywords. For example, `"bayesian"` →
   `BAYESIAN`, `"what-if"` → `COUNTERFACTUAL`, `"complex"`/`"philosophical"`/`"metaphysical"` →
-  `HYBRID`). The lowercased input is tried as an exact key first, then as a substring match
+  `HYBRID`. The lowercased input is tried as an exact key first, then as a substring match
   against a priority list of keywords, then against every key. With no match the result is
   `SEQUENTIAL`. The result is one mode and is not scored.
 - **`problemCharacteristics` present** (a structured object: `domain`, `complexity`,
   `uncertainty`, `timeDependent`, `multiAgent`, `requiresProof`, `requiresQuantification`,
   `hasIncompleteInfo`, `requiresExplanation`, `hasAlternatives`) →
   `modeRecommender.recommendModes(characteristics)`
-  (`types/modes/recommendations.ts`), which runs a large set of hand-written conditional
-  rules (over 900 lines) against the supplied characteristics, pushing a `ModeRecommendation`
-  (mode, 0–1 score, reasoning, strengths, limitations, examples) for every mode whose rule
-  matches. If no rule matches, the result is one `SEQUENTIAL` entry with score 0.7. The list is
+  (`types/modes/recommendations.ts`). The method runs a large set of hand-written conditional
+  rules (over 900 lines) against the supplied characteristics. For every mode whose rule matches, the method pushes a `ModeRecommendation`
+  (mode, 0–1 score, reasoning, strengths, limitations, examples). If no rule matches, the result is one `SEQUENTIAL` entry with score 0.7. The list is
   sorted by score, highest first. If `includeCombinations` is also set, `recommendCombinations()`
   (`recommendations.ts`) runs a parallel rule set producing multi-mode combination
   suggestions (parallel/sequential/hybrid sequencing, rationale, synergies).
@@ -538,15 +535,14 @@ produces an "unavailable" note, and the recommendation stays as built.
 
 ### `delete_session`
 
-`handleDeleteSession()` (`index.ts:859`) requires `sessionId`, then calls
-`sessionManager.getSession()` itself to confirm the session exists — `deleteSession()` has no
-existence check of its own, so the handler does it manually and throws a plain `Error` (not the
-`SessionNotFoundError` class other handlers use) if the session is missing — then calls
-`sessionManager.deleteSession()` (`session/manager.ts`), which removes the session from the
-in-memory LRU, clears its meta-monitoring history/strategy/mode-transition tracking maps
-unconditionally (so an explicitly deleted session leaves no meta-monitoring state behind),
-and deletes it from
-`storage` if file-backed persistence is configured.
+`handleDeleteSession()` (`index.ts:859`) requires `sessionId`. The handler then calls
+`sessionManager.getSession()` to confirm that the session exists. `deleteSession()` has no
+existence check of its own. The handler therefore does that check itself and throws when the session is missing.
+The thrown error is a plain `Error`, not the `SessionNotFoundError` class that other handlers use.
+Then the handler calls `sessionManager.deleteSession()` (`session/manager.ts`).
+`deleteSession()` removes the session from the in-memory LRU.
+`deleteSession()` clears the session's meta-monitoring history/strategy/mode-transition tracking maps unconditionally, so an explicitly deleted session leaves no meta-monitoring state behind.
+`deleteSession()` also deletes the session from `storage` if file-backed persistence is configured.
 
 ---
 
@@ -577,15 +573,15 @@ non-`union` strategies, a strategy-specific config:
 | `root_cause` | causal, systemsthinking, firstprinciples, abductive | hierarchical (causal primary; others supporting) |
 | `future_planning` | temporal, counterfactual, bayesian, optimization | dialectical (temporal thesis, counterfactual antithesis, bayesian synthesis) |
 
-The strategy column is the preset's own default. It applies only to a direct caller of
+The strategy column is the preset's own default. The default applies only to a direct caller of
 `MultiModeAnalyzer.analyze()` that omits `mergeStrategy`. Through `deepthinking_analyze`, the
 schema defaults `mergeStrategy` to `union` and `handleAnalyze()` passes `input.mergeStrategy ||
 "union"`, so a request carries a strategy every time. The caller must pass `weighted`,
 `hierarchical` or `dialectical` to get one of those strategies. The merger gives the preset's
 strategy config to only those three.
 
-A caller may instead supply `customModes` (2–10 modes from a fixed list of 34 modes
-in `analyze.ts`, which holds every reasoning mode but `custom`, consistent with §5).
+A caller may instead supply `customModes`, which takes 2–10 modes from a fixed list of 34 modes in `analyze.ts`.
+The list holds every reasoning mode but `custom`, consistent with §5.
 `customModes` replace the preset entirely: `resolveModes()` drops the preset's modes, strategy and
 config.
 
@@ -596,18 +592,18 @@ first, then the preset, then `comprehensive_analysis` as the default). `executeM
 modes in batches of at most `maxParallelModes` (default 5). `runMode()` is synchronous, so the
 modes in a batch run one after another.
 
-`runMode()` runs each mode through its real handler. It builds a minimal `ThinkingToolInput` from
-the problem statement (`context`, when present, is appended to the thought text, and
-`thoughtNumber` and `totalThoughts` are both 1), calls `ThoughtFactory.createThought()` (the
-same registry path as a single-mode tool call, §2), and then calls `ThoughtFactory.validate()` for
+`runMode()` runs each mode through its real handler. The function builds a minimal `ThinkingToolInput` from
+the problem statement. The `context` value, when present, is appended to the thought text.
+`thoughtNumber` and `totalThoughts` are both 1. The function calls `ThoughtFactory.createThought()` (the
+same registry path as a single-mode tool call, §2). The function then calls `ThoughtFactory.validate()` for
 the handler's own advisory warnings (§3b). `deriveInsight()` turns the result into one `Insight`
-per mode. The insight text names the mode-specific fields that the handler populated (at most 8)
-and quotes up to 3 of the handler's advisory suggestions, introduced by "To reason about this
+per mode. The insight text names the mode-specific fields that the handler populated (at most 8).
+The insight text also quotes up to 3 of the handler's advisory suggestions, introduced by "To reason about this
 problem it needs:". The text is capped at 600 characters.
 
 `deepthinking_analyze` supplies only the problem statement and no mode-specific field. A handler
 computes a confidence from mode data (a Bayesian posterior from a prior and a likelihood, for
-example), so no handler can compute one here. `deriveInsight()` therefore marks every insight
+example). Therefore, no handler can compute one here. `deriveInsight()` therefore marks every insight
 `confidenceBasis: "unavailable"`, gives it the neutral weight 0.5 (`UNSCORED_INSIGHT_WEIGHT`) and
 adds a `confidenceNote`. The response always carries `confidenceBasis` and `confidenceNote`. It
 carries `confidenceScore` and the per-insight `confidence` only when the basis is `derived`.
@@ -633,15 +629,16 @@ per-mode time limit applies.
 
 Before merging, `ConflictResolver.detectConflicts(insights)`
 (`modes/combinations/conflict-resolver.ts`) scans the collected insights for pairs that
-disagree, and `resolveAll()` resolves each detected conflict; the
-counts surface in the response as `conflictsDetected`/`conflictsResolved`.
+disagree.
+`resolveAll()` resolves each detected conflict.
+The counts surface in the response as `conflictsDetected`/`conflictsResolved`.
 
 ### Session creation after analysis
 
 Unlike the other 12 tools, `deepthinking_analyze` always creates a new session
-(in `handleAnalyze()`) — it never accepts an existing `sessionId` to append to — and adds one
-synthetic `HYBRID`-mode thought summarizing the merged conclusion and top insights,
-specifically so the result becomes exportable through the normal
+(in `handleAnalyze()`). The tool never accepts an existing `sessionId` to append to.
+The tool also adds one synthetic `HYBRID`-mode thought that summarizes the merged conclusion and top insights.
+The thought exists so that the result becomes exportable through the normal
 `deepthinking_session` `export`/`export_all` path (§8). The response includes an `exportHint`
 string telling the caller exactly how to do this.
 
@@ -706,7 +703,7 @@ ExportService.exportSession(session, format)                    [services/Export
 
 Without an `outputDir`, a single `export` call lets an export error propagate, and the client gets
 an `isError` response. With an `outputDir` (or with `MCP_EXPORT_PATH` set, which makes `outputDir`
-always set), `FileExporter` catches the error of every format, so even a single `export` returns
+always set), `FileExporter` catches the error of every format. Even a single `export` returns
 `success: false` and `error` in a normal response. `export_all` and the profile branch of `export`
 report a `success: false` entry for each failed format in both modes, so the other formats still
 complete.
@@ -717,21 +714,21 @@ complete.
 file-write export path, called from both `handleExport` and `handleExportAll` (`index.ts:437`-
 `439` and `index.ts:621`-`623`). Its model:
 
-- The sandbox root is `config.exportDir` (from `MCP_EXPORT_PATH`) if set; otherwise it defaults to
-  `~/.claude/deepthinking-exports/` (`DEFAULT_EXPORT_SANDBOX`, `file-exporter.ts:24`-`28`) — a
-  caller can never write to arbitrary filesystem locations even with no env var configured.
+- The sandbox root is `config.exportDir` (from `MCP_EXPORT_PATH`) if set.
+  Otherwise, the root defaults to `~/.claude/deepthinking-exports/` (`DEFAULT_EXPORT_SANDBOX`, `file-exporter.ts:24`-`28`).
+  A caller can never write to arbitrary filesystem locations, even with no env var configured.
 - A caller-supplied `outputDir` argument is resolved relative to the sandbox root (not the
-  process's cwd) if it's a relative path, then checked: if the resolved path is not the sandbox
-  root itself and does not start with the sandbox root plus a path separator, the call throws.
-- This exists specifically to block a prompt-injection vector: a compromised or manipulated model
-  convincing the caller to pass `outputDir: "C:/Windows/..."` or `"/etc/..."` to write outside the
+  process's cwd) if it is a relative path. The call then checks the resolved path.
+  The call throws if the resolved path is not the sandbox root itself and does not start with the sandbox root plus a path separator.
+- The sandbox check exists specifically to block a prompt-injection vector.
+  The vector is a compromised or manipulated model that convinces the caller to pass `outputDir: "C:/Windows/..."` or `"/etc/..."` to write outside the
   intended sandbox.
 
 ### PII redaction — not present
 
 No PII-redaction step exists anywhere in the export path. `resolveSandboxedOutputDir` and the
 `ExportService`/visual-exporter chain control *where* content is written and *how* it is
-formatted; neither redacts, masks, or filters thought content for personally identifiable
+formatted. Neither one redacts, masks, or filters thought content for personally identifiable
 information before writing or returning it. A thought's content, once written into a session, is
 exported without redaction in whichever format was requested. The exporters still transform it
 for the format: they escape HTML, Mermaid and LaTeX text, and the Mermaid builder truncates labels.
@@ -741,9 +738,9 @@ for the format: they escape HTML, Mermaid and LaTeX text, and the Mermaid builde
 Read into `config.exportOverwrite` and used as the default for the `overwrite` flag
 (`input.overwrite ?? config.exportOverwrite`) when a caller doesn't pass one explicitly. When
 `overwrite` is false and the target file already exists, `FileExporter.exportToFile()`
-(`file-exporter.ts`) returns a per-format failure result (`success: false, error: "File
-already exists and overwrite is disabled"`) rather than throwing — a batch `export_all` call still
-completes and reports which formats succeeded and which were skipped for this reason.
+(`file-exporter.ts`) returns a per-format failure result. The result has `success: false, error: "File
+already exists and overwrite is disabled"`. `FileExporter.exportToFile()` does not throw.
+A batch `export_all` call still completes and reports which formats succeeded and which were skipped for this reason.
 
 ---
 
@@ -761,21 +758,25 @@ reaches them through two wrappers, `proof/advisory.ts` (the base set) and
 ### The engines' own shape
 
 `ProofDecomposer.decompose(proof, theorem?)` (`proof/decomposer.ts`) takes either a raw proof
-string or an array of `ProofStep` objects and breaks it into `AtomicStatement`s (axiom,
-definition, hypothesis, lemma, derived, conclusion) using an ordered list of regular-expression
-patterns (`initializeStatementPatterns()`) — for example a line matching
-`/^(?:Axiom|Postulate)\s*(?:\d+)?[:.]?\s*(.+)$/i` is classified as an axiom statement. A second
-pattern list (`initializeDependencyPatterns()`) infers which earlier statements each derived
-statement depends on, by matching connective phrases like "By X, we have Y" or "Substituting X
-into Y". `DependencyGraphBuilder` (`proof/dependency-graph.ts`), which `ProofDecomposer` calls, turns those
+string or an array of `ProofStep` objects.
+The method breaks the proof into `AtomicStatement`s (axiom,
+definition, hypothesis, lemma, derived, conclusion).
+The method uses an ordered list of regular-expression
+patterns (`initializeStatementPatterns()`).
+For example, a line matching
+`/^(?:Axiom|Postulate)\s*(?:\d+)?[:.]?\s*(.+)$/i` is classified as an axiom statement.
+A second pattern list (`initializeDependencyPatterns()`) infers which earlier statements each derived statement depends on.
+The matching uses connective phrases, for example "By X, we have Y" or "Substituting X into Y". `DependencyGraphBuilder` (`proof/dependency-graph.ts`), which `ProofDecomposer` calls, turns those
 dependencies into a graph. `GapAnalyzer` flags statements with no supporting justification, and
 `InconsistencyDetector` and `CircularReasoningDetector` look for contradictions and circular
-support in the decomposition. In the extended set, `AssumptionTracker` traces implicit assumption
-chains, `ProofVerifier` checks the justification of each step, `BranchAnalyzer` finds independent
-branches that could be verified in parallel, `HierarchicalProofManager` manages nested proofs with
-lemmas and sub-theorems, and `StrategyRecommender` recommends proof strategies from the theorem
-statement. This is pattern-matching logic — not an LLM call — and it is deterministic given the
-same input text.
+support in the decomposition. In the extended set, `AssumptionTracker` traces implicit assumption chains.
+`ProofVerifier` checks the justification of each step.
+`BranchAnalyzer` finds independent branches that could be verified in parallel.
+`HierarchicalProofManager` manages nested proofs with lemmas and sub-theorems.
+`StrategyRecommender` recommends proof strategies from the theorem statement.
+The engines use pattern-matching logic.
+The engines do not call an LLM.
+The output is deterministic for the same input text.
 
 ### How the engines reach a thought
 
@@ -791,7 +792,7 @@ order, and at least two statements are needed:
 1. A `formallogic` thought with `proof.steps`.
 2. A `mathematics` or `formallogic` thought whose `theorems` list holds a theorem with proof text.
 3. A `mathematics` or `formallogic` thought with `proofStrategy.steps`.
-4. The thought text itself, for the proof-bearing thought types only: `proof_construction`,
+4. The thought text itself counts only for the proof-bearing thought types. The types are `proof_construction`,
    `proof_decomposition`, `lemma_derivation`, `corollary`, `dependency_analysis`,
    `consistency_check`, `gap_identification` and `assumption_trace` for `mathematics`, and
    `proof_construction` for `formallogic`.
@@ -801,15 +802,17 @@ decomposition and never overwrites it; a caller-supplied `gapAnalysis` is reused
 A thought with none of these gets no `proofAnalysis` field.
 
 Not every source is reachable through a tool. No tool schema declares a `proof` field, a `theorems`
-field, a `decomposition` field or a `gapAnalysis` field, and Zod strips a key that the schema does
-not declare. Through the 13 tools, only sources 3 and 4 can start the pass: `ProofStrategySchema`
-declares `proofStrategy.steps`, and the `thoughtType` field of the mathematics and scientific tools
-is a free string. Sources 1 and 2, and a caller-supplied `decomposition` or `gapAnalysis`, exist for
+field, a `decomposition` field or a `gapAnalysis` field.
+Zod strips a key that the schema does not declare.
+Through the 13 tools, only sources 3 and 4 can start the pass.
+`ProofStrategySchema` declares `proofStrategy.steps`.
+The `thoughtType` field of the mathematics and scientific tools is a free string. Sources 1 and 2, and a caller-supplied `decomposition` or `gapAnalysis`, exist for
 a direct caller of `SessionManager.addThought()`.
 
 The pass feeds the decomposer at most 200 steps (`MAX_PROOF_STEPS`). Every list in the result is
 bounded (at most 50 atoms, 20 gaps, 20 inconsistencies, 10 cycles, 10 implicit assumptions and 10
-notes), and the `totals` and `truncated` fields say when a list was cut. The extended set runs
+notes).
+The `totals` and `truncated` fields say when a list was cut. The extended set runs
 inside `analyzeProofExtended()`, each engine in its own `try`, so one failure costs only that
 engine's field.
 
@@ -817,13 +820,18 @@ engine's field.
 
 `MathematicsHandler.createThought()` (`modes/handlers/MathematicsHandler.ts`) copies
 `decomposition`, `consistencyReport`, `gapAnalysis` and `assumptionAnalysis` from the caller's
-input onto the thought (`inputAny.decomposition`, etc.); the handler's own comment marks them
+input onto the thought.
+The code takes them from `inputAny.decomposition`, etc.
+The handler's own comment marks them
 "populated by external engine". The mathematics tool schema (`tools/schemas/modes/mathematics.ts`)
-does not declare these four fields, and Zod strips undeclared keys at the tool boundary, so a
-client cannot supply them through any of the 13 tools. The handler copies them for programmatic
+does not declare these four fields.
+Because Zod strips undeclared keys at the tool boundary, a client cannot supply them through any of the 13 tools.
+The handler copies them for programmatic
 callers only. The schema does declare `proofSteps`, `theorem`, `hypotheses`, `analysisDepth`,
-`includeConsistencyCheck` and `traceAssumptions`, and `MathematicsHandler` copies none of those six
-fields onto the thought, so nothing downstream reads them. No other handler code reads them. The `proofAnalysis` field is the proof feedback that a client receives.
+`includeConsistencyCheck` and `traceAssumptions`.
+Because `MathematicsHandler` copies none of those six fields onto the thought, nothing downstream reads them.
+No other handler code reads them.
+The `proofAnalysis` field is the proof feedback that a client receives.
 
 ### Verdict assembly
 
@@ -839,8 +847,8 @@ holds `assumptions`, `verification`, `branches`, `structure`, `strategies` and `
 
 All 13 tools share the single `try`/`catch` around the `tools/call` handler
 (`index.ts:160`-`225`, shown in full in [§1](#1-general-request-flow)). There is no per-tool or
-per-action error handling above this point — every failure, regardless of where it originates,
-ends up here and is turned into the same MCP response shape:
+per-action error handling above this point.
+Every failure, regardless of where it originates, ends up at that point and becomes the same MCP response shape:
 
 ```json
 { "content": [{ "type": "text", "text": "Error: <message>" }], "isError": true }
@@ -848,52 +856,54 @@ ends up here and is turned into the same MCP response shape:
 
 ### A validation failure
 
-Zod's `schema.parse(args)` (§1, §3a) throws a `ZodError` on any structural mismatch — a required
-field missing, a string over its `MAX_LENGTHS` cap, a `mode` value outside the tool's closed enum,
-an array over its item cap. `ZodError.message` is a JSON-formatted list of per-field issues; that
-whole string becomes the `Error: ...` text the client sees. This is the validation failure that
+Zod's `schema.parse(args)` (§1, §3a) throws a `ZodError` on any structural mismatch.
+Examples of a mismatch are: a required field missing, or a string over its `MAX_LENGTHS` cap.
+Other examples are a `mode` value outside the tool's closed enum and an array over its item cap. `ZodError.message` is a JSON-formatted list of per-field issues; that
+whole string becomes the `Error: ...` text the client sees. The Zod validation failure is the one that
 rejects a live request. The mode-specific `ModeHandler.validate()` runs only inside `analyze`,
 and the `src/validation/` engine only reports; neither rejects a request (§3).
 
 ### An unknown mode
 
 A mode outside a mode-grouping tool's closed enum fails Zod validation (the case above) before
-any mode-resolution code runs, so that path has no separate error class. `switch_mode` is the
-action that takes a free mode string: `deepthinking_session` validates `newMode` only as a
-bounded string, and `SessionManager.switchMode()` checks it against the `ThinkingMode` values and
-throws `InvalidModeError` (`utils/errors.ts`). The registry itself does not throw for an unknown
-mode: a mode string that is not a `ThinkingMode` member and still reaches
+any mode-resolution code runs.
+Because Zod validation rejects such a mode first, that path has no separate error class.
+`switch_mode` is the action that takes a free mode string.
+`deepthinking_session` validates `newMode` only as a bounded string.
+`SessionManager.switchMode()` checks it against the `ThinkingMode` values and throws `InvalidModeError` (`utils/errors.ts`). The registry itself does not throw for an unknown mode.
+A mode string that is not a `ThinkingMode` member and still reaches
 `getHandler()` (`modes/registry.ts`) falls back to `GenericModeHandler`. Every `ThinkingMode`
 member has a registered specialized handler, so only such a string takes this path.
 `ErrorFactory.invalidMode()` is defined, and nothing in `src/` calls it.
 
 ### An oversized input
 
-Caught by the same Zod path as any other validation failure — a `.max()` violation on a
-`TextSchema`/`ThoughtTextSchema`/`boundedArray`/`boundedRecord` field produces a `too_big` Zod
-issue, surfaced the same way as any other schema mismatch, before the request reaches a handler
-or touches `SessionManager`.
+The same Zod path catches an oversized input, as it catches any other validation failure.
+A `.max()` violation on a `TextSchema`/`ThoughtTextSchema`/`boundedArray`/`boundedRecord` field produces a `too_big` Zod issue.
+The issue surfaces the same way as any other schema mismatch.
+The check happens before the request reaches a handler or touches `SessionManager`.
 
 ### Other named error classes and where they actually fire
 
-`src/utils/errors.ts` defines a `DeepThinkingError` base class, which carries a string `code`, a
-`context` record and a `timestamp`, and 15 named subclasses: `SessionError`, `SessionNotFoundError`, `SessionAlreadyExistsError`, `ValidationError`, `InputValidationError`,
+`src/utils/errors.ts` defines a `DeepThinkingError` base class.
+The base class carries a string `code`, a `context` record and a `timestamp`.
+The file also defines 15 named subclasses: `SessionError`, `SessionNotFoundError`, `SessionAlreadyExistsError`, `ValidationError`, `InputValidationError`,
 `ConfigurationError`, `InvalidModeError`, `ThoughtProcessingError`, `ExportError`,
 `ResourceLimitError`, `RateLimitError`, `SecurityError`, `PathTraversalError`, `StorageError`,
-`BackupError`. Four of these are thrown on a live path:
-`InvalidModeError` (`SessionManager.switchMode`, §6), `SessionNotFoundError`
-(`SessionManager.addThought`, `switchMode` and `generateSummary`, when the session is missing),
-`ResourceLimitError` (`SessionManager.addThought`, when the session already holds
-`maxThoughtsInMemory` thoughts, §4) and `StorageError` (`FileSessionStore.initialize()` on a
-filesystem failure). The handlers `handleExport`, `handleExportAll`, `handleGetSession` and
+`BackupError`.
+Four of these are thrown on a live path.
+`SessionManager.switchMode` throws `InvalidModeError` (§6).
+`SessionManager.addThought`, `switchMode` and `generateSummary` throw `SessionNotFoundError` when the session is missing.
+`SessionManager.addThought` throws `ResourceLimitError` when the session already holds `maxThoughtsInMemory` thoughts (§4).
+`FileSessionStore.initialize()` throws `StorageError` on a filesystem failure. The handlers `handleExport`, `handleExportAll`, `handleGetSession` and
 `handleDeleteSession` in `index.ts` throw a plain `Error` with a similar message instead of
 `SessionNotFoundError`. The client cannot tell the difference, because it sees only the message.
 Outside `errors.ts`, no file constructs the other eleven classes, and nothing calls any of the 5
-static methods of `ErrorFactory`. This is a stdio JSON-RPC server, and no error carries an HTTP
-status code; the error types carry the string `code` that `DeepThinkingError` defines.
+static methods of `ErrorFactory`. The server is a stdio JSON-RPC server. No error carries an HTTP
+status code. The error types carry the string `code` that `DeepThinkingError` defines.
 
-Every one of these errors, regardless of class, is caught by the single outer `try`/`catch` and
-flattened to the same `Error: <message>` text response — the client never sees a structured error
+The single outer `try`/`catch` catches every one of these errors, regardless of class, and flattens each to the same `Error: <message>` text response.
+The client never sees a structured error
 code or type discriminator, only the message string and `isError: true`.
 
 ---
@@ -915,6 +925,6 @@ counts differ for that reason.
 | runtimeCircularDeps | 0 | repo-tools map (whole repository) |
 | typeOnlyCircularDeps | 97 | repo-tools map (whole repository) |
 
-Every flow above was traced by reading the cited source. Tool names, action names, the
-mode-to-tool mapping, and which function calls which are confirmed by direct grep, with the file
-path given at each claim — not derived from a metric.
+Every flow above was traced by reading the cited source. A direct grep confirms the tool names, action names, the mode-to-tool mapping, and which function calls which.
+Each claim gives its file path.
+No claim is derived from a metric.
