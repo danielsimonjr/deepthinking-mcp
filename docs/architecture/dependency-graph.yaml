@@ -4,7 +4,7 @@ metadata:
   lastUpdated: '2026-11-30'
   totalFiles: 243
   totalModules: 14
-  totalExports: 1169
+  totalExports: 1161
 entryPoints:
   - file: src/index.ts
     type: main
@@ -2664,14 +2664,10 @@ modules:
         - createLinearGraphML
         - createTreeGraphML
         - createLayeredGraphML
-        - GraphMLBuilder
-      classes:
-        - GraphMLBuilder
       interfaces:
         - GraphMLNode
         - GraphMLEdge
         - GraphMLOptions
-        - GraphMLAttribute
       functions:
         - generateGraphMLHeader
         - generateGraphMLFooter
@@ -2699,12 +2695,8 @@ modules:
         - renderTable
         - renderSection
         - renderList
-        - HTMLDocBuilder
-      classes:
-        - HTMLDocBuilder
       interfaces:
         - HTMLThemeColors
-        - HTMLDocBuilderOptions
       functions:
         - getHTMLThemeColors
         - generateHTMLHeader
@@ -2800,16 +2792,11 @@ modules:
         - generateNetworkJson
         - generateBayesianJson
         - generateCausalJson
-        - JSONExportBuilder
-      classes:
-        - JSONExportBuilder
       interfaces:
         - JsonVisualNode
         - JsonVisualEdge
         - JsonVisualGraph
         - JsonVisualOptions
-        - JSONSectionDef
-        - JSONExportBuilderOptions
       functions:
         - createJsonGraph
         - addNode
@@ -2895,11 +2882,6 @@ modules:
         - graph
         - escapeMarkdown
         - truncate
-        - MarkdownBuilder
-      classes:
-        - MarkdownBuilder
-      interfaces:
-        - MarkdownBuilderOptions
       functions:
         - heading
         - bold
@@ -3004,18 +2986,10 @@ modules:
         - generateModelicaModel
         - generateLinearFlowModelica
         - generateHierarchyModelica
-        - ModelicaBuilder
-      classes:
-        - ModelicaBuilder
       interfaces:
         - ModelicaNode
         - ModelicaEdge
         - ModelicaOptions
-        - ModelicaParameterDef
-        - ModelicaVariableDef
-        - ModelicaEquationDef
-        - ModelicaConnectionDef
-        - ModelicaBuilderOptions
       functions:
         - sanitizeModelicaId
         - escapeModelicaString
@@ -3055,20 +3029,11 @@ modules:
         - layoutNodesInLayers
         - layoutNodesHorizontally
         - calculateSVGHeight
-        - SVGGroupBuilder
-        - SVGBuilder
-      classes:
-        - SVGGroupBuilder
-        - SVGBuilder
       interfaces:
         - SVGExportOptions
         - SVGNodePosition
         - SVGEdge
         - ColorPalette
-        - SVGShapeOptions
-        - SVGTextOptions
-        - SVGLineOptions
-        - SVGPathOptions
       functions:
         - getNodeColor
         - escapeSVGText
@@ -3115,16 +3080,10 @@ modules:
         - createLinearTikZ
         - createTreeTikZ
         - createLayeredTikZ
-        - TikZBuilder
-      classes:
-        - TikZBuilder
       interfaces:
         - TikZNode
         - TikZEdge
         - TikZOptions
-        - TikZNodeOptions
-        - TikZEdgeOptions
-        - TikZScopeOptions
       functions:
         - getTikZColor
         - generateTikZHeader
@@ -3156,18 +3115,10 @@ modules:
         - generateActivityDiagram
         - generateStateDiagram
         - generateUseCaseDiagram
-        - UMLBuilder
-      classes:
-        - UMLBuilder
       interfaces:
         - UmlNode
         - UmlEdge
         - UmlOptions
-        - UMLClassDef
-        - UMLInterfaceDef
-        - UMLRelationDef
-        - UMLNoteDef
-        - UMLBuilderOptions
       functions:
         - sanitizeUmlId
         - escapeUml
@@ -3679,6 +3630,10 @@ modules:
             - createThoughtBase
             - validationSuccess
             - createValidationWarning
+        - file: ./input-warnings.js
+          imports:
+            - inputWarningsField
+            - validationSentences
       exports:
         - AbductiveHandler
       classes:
@@ -4555,17 +4510,23 @@ modules:
       description: Input warnings
       externalDependencies: []
       nodeDependencies: []
-      internalDependencies: []
+      internalDependencies:
+        - file: ./ModeHandler.js
+          imports:
+            - ValidationResult
+          typeOnly: true
       exports:
         - unrecognisedValueWarning
         - droppedValueWarning
         - ignoredMembersWarning
         - inputWarningsField
+        - validationSentences
       functions:
         - unrecognisedValueWarning
         - droppedValueWarning
         - ignoredMembersWarning
         - inputWarningsField
+        - validationSentences
     src/modes/handlers/MathematicsHandler.ts:
       description: MathematicsHandler - Phase 10 Sprint 3 (v8.4.0)
       externalDependencies: []
@@ -11473,16 +11434,16 @@ dependencyGraph:
 statistics:
   totalTypeScriptFiles: 243
   totalModules: 14
-  totalLinesOfCode: 114073
-  totalExports: 1169
-  totalClasses: 142
-  totalInterfaces: 535
-  totalFunctions: 385
+  totalLinesOfCode: 110892
+  totalExports: 1161
+  totalClasses: 133
+  totalInterfaces: 513
+  totalFunctions: 386
   totalTypeGuards: 52
   totalEnums: 3
   totalConstants: 138
   totalReExports: 515
-  totalTypeOnlyImports: 336
+  totalTypeOnlyImports: 337
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 58
   unusedFilesCount: 12

@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 553,
+    "totalFiles": 552,
     "byArea": {
       "docs": {
         "files": 2,
@@ -8,15 +8,15 @@
       },
       "src": {
         "files": 243,
-        "loc": 114073
+        "loc": 110892
       },
       "templates": {
         "files": 5,
         "loc": 692
       },
       "tests": {
-        "files": 287,
-        "loc": 102841
+        "files": 286,
+        "loc": 100048
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 231,
       "orphan": 12,
       "template": 5,
-      "test": 287,
+      "test": 286,
       "tool": 14,
       "config": 2
     }
@@ -287,13 +287,13 @@
     {
       "path": "src/export/visual/utils/graphml.ts",
       "area": "src",
-      "loc": 677,
+      "loc": 299,
       "disposition": "reachable"
     },
     {
       "path": "src/export/visual/utils/html.ts",
       "area": "src",
-      "loc": 669,
+      "loc": 394,
       "disposition": "reachable"
     },
     {
@@ -305,7 +305,7 @@
     {
       "path": "src/export/visual/utils/json.ts",
       "area": "src",
-      "loc": 822,
+      "loc": 534,
       "disposition": "reachable"
     },
     {
@@ -317,7 +317,7 @@
     {
       "path": "src/export/visual/utils/markdown.ts",
       "area": "src",
-      "loc": 791,
+      "loc": 468,
       "disposition": "reachable"
     },
     {
@@ -329,25 +329,25 @@
     {
       "path": "src/export/visual/utils/modelica.ts",
       "area": "src",
-      "loc": 558,
+      "loc": 279,
       "disposition": "reachable"
     },
     {
       "path": "src/export/visual/utils/svg.ts",
       "area": "src",
-      "loc": 1195,
+      "loc": 554,
       "disposition": "reachable"
     },
     {
       "path": "src/export/visual/utils/tikz.ts",
       "area": "src",
-      "loc": 1025,
+      "loc": 500,
       "disposition": "reachable"
     },
     {
       "path": "src/export/visual/utils/uml.ts",
       "area": "src",
-      "loc": 926,
+      "loc": 431,
       "disposition": "reachable"
     },
     {
@@ -413,7 +413,7 @@
     {
       "path": "src/modes/handlers/AbductiveHandler.ts",
       "area": "src",
-      "loc": 271,
+      "loc": 273,
       "disposition": "reachable"
     },
     {
@@ -641,7 +641,7 @@
     {
       "path": "src/modes/handlers/input-warnings.ts",
       "area": "src",
-      "loc": 106,
+      "loc": 127,
       "disposition": "reachable"
     },
     {
@@ -1643,13 +1643,13 @@
     {
       "path": "tests/integration/export/visual/builders-integration.test.ts",
       "area": "tests",
-      "loc": 702,
+      "loc": 251,
       "disposition": "test"
     },
     {
       "path": "tests/integration/export/visual/mode-exporters-snapshot.test.ts",
       "area": "tests",
-      "loc": 359,
+      "loc": 125,
       "disposition": "test"
     },
     {
@@ -2249,7 +2249,7 @@
     {
       "path": "tests/unit/export/duplicate-implementations.test.ts",
       "area": "tests",
-      "loc": 137,
+      "loc": 121,
       "disposition": "test"
     },
     {
@@ -2337,12 +2337,6 @@
       "disposition": "test"
     },
     {
-      "path": "tests/unit/export/visual/utils/document-builders.test.ts",
-      "area": "tests",
-      "loc": 1127,
-      "disposition": "test"
-    },
-    {
       "path": "tests/unit/export/visual/utils/dot-output.test.ts",
       "area": "tests",
       "loc": 153,
@@ -2351,7 +2345,13 @@
     {
       "path": "tests/unit/export/visual/utils/graph-builders.test.ts",
       "area": "tests",
-      "loc": 680,
+      "loc": 469,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/export/visual/utils/removed-builders.test.ts",
+      "area": "tests",
+      "loc": 34,
       "disposition": "test"
     },
     {
@@ -2361,21 +2361,9 @@
       "disposition": "test"
     },
     {
-      "path": "tests/unit/export/visual/utils/svg-paint-attributes.test.ts",
-      "area": "tests",
-      "loc": 90,
-      "disposition": "test"
-    },
-    {
-      "path": "tests/unit/export/visual/utils/svg-shared-elements.test.ts",
-      "area": "tests",
-      "loc": 132,
-      "disposition": "test"
-    },
-    {
       "path": "tests/unit/export/visual/utils/visual-builders.test.ts",
       "area": "tests",
-      "loc": 955,
+      "loc": 322,
       "disposition": "test"
     },
     {
@@ -2442,6 +2430,12 @@
       "path": "tests/unit/modes/handler-registration-coverage.test.ts",
       "area": "tests",
       "loc": 123,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/modes/handler-validate-warnings.test.ts",
+      "area": "tests",
+      "loc": 67,
       "disposition": "test"
     },
     {

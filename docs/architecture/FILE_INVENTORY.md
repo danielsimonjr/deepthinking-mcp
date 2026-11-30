@@ -5,7 +5,7 @@
 
 # Complete File Inventory
 
-Every tracked TypeScript file in the repository — **553 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
+Every tracked TypeScript file in the repository — **552 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
 
 > **Disposition is not a deletion list.** `orphan` means no static import path was found from an entry root. A file reached only through a dynamic `import()` is invisible to a static parser and will read as `orphan` while being entirely live. Verify before deleting anything. This package also publishes to npm, so an export nothing uses in-repo may still be public API for an external caller.
 
@@ -18,7 +18,7 @@ Every tracked TypeScript file in the repository — **553 files** — not just t
 | other | 2 |
 | reachable | 231 |
 | template | 5 |
-| test | 287 |
+| test | 286 |
 | tool | 14 |
 
 ## Per-area counts
@@ -27,9 +27,9 @@ Every tracked TypeScript file in the repository — **553 files** — not just t
 |---|---|---|
 | config | 2 | 52 |
 | docs | 2 | 1,828 |
-| src | 243 | 114,073 |
+| src | 243 | 110,892 |
 | templates | 5 | 692 |
-| tests | 287 | 102,841 |
+| tests | 286 | 100,048 |
 | tools | 14 | 4,626 |
 
 ## All files
@@ -77,17 +77,17 @@ Every tracked TypeScript file in the repository — **553 files** — not just t
 | `src/export/visual/utils/ascii.ts` | src | 1184 | reachable |
 | `src/export/visual/utils/dispatch.ts` | src | 79 | reachable |
 | `src/export/visual/utils/dot.ts` | src | 894 | reachable |
-| `src/export/visual/utils/graphml.ts` | src | 677 | reachable |
-| `src/export/visual/utils/html.ts` | src | 669 | reachable |
+| `src/export/visual/utils/graphml.ts` | src | 299 | reachable |
+| `src/export/visual/utils/html.ts` | src | 394 | reachable |
 | `src/export/visual/utils/index.ts` | src | 21 | reachable |
-| `src/export/visual/utils/json.ts` | src | 822 | reachable |
+| `src/export/visual/utils/json.ts` | src | 534 | reachable |
 | `src/export/visual/utils/latex.ts` | src | 1447 | reachable |
-| `src/export/visual/utils/markdown.ts` | src | 791 | reachable |
+| `src/export/visual/utils/markdown.ts` | src | 468 | reachable |
 | `src/export/visual/utils/mermaid.ts` | src | 1357 | reachable |
-| `src/export/visual/utils/modelica.ts` | src | 558 | reachable |
-| `src/export/visual/utils/svg.ts` | src | 1195 | reachable |
-| `src/export/visual/utils/tikz.ts` | src | 1025 | reachable |
-| `src/export/visual/utils/uml.ts` | src | 926 | reachable |
+| `src/export/visual/utils/modelica.ts` | src | 279 | reachable |
+| `src/export/visual/utils/svg.ts` | src | 554 | reachable |
+| `src/export/visual/utils/tikz.ts` | src | 500 | reachable |
+| `src/export/visual/utils/uml.ts` | src | 431 | reachable |
 | `src/export/visual/visual-exporter.ts` | src | 230 | reachable |
 | `src/index.ts` | src | 1058 | reachable |
 | `src/interfaces/ILogger.ts` | src | 179 | reachable |
@@ -98,7 +98,7 @@ Every tracked TypeScript file in the repository — **553 files** — not just t
 | `src/modes/combinations/merger.ts` | src | 712 | reachable |
 | `src/modes/combinations/presets.ts` | src | 301 | reachable |
 | `src/modes/combinations/text-similarity.ts` | src | 18 | reachable |
-| `src/modes/handlers/AbductiveHandler.ts` | src | 271 | reachable |
+| `src/modes/handlers/AbductiveHandler.ts` | src | 273 | reachable |
 | `src/modes/handlers/AlgorithmicHandler.ts` | src | 951 | reachable |
 | `src/modes/handlers/AnalogicalHandler.ts` | src | 341 | reachable |
 | `src/modes/handlers/AnalysisHandler.ts` | src | 469 | reachable |
@@ -136,7 +136,7 @@ Every tracked TypeScript file in the repository — **553 files** — not just t
 | `src/modes/handlers/SystemsThinkingHandler.ts` | src | 381 | reachable |
 | `src/modes/handlers/TemporalHandler.ts` | src | 181 | reachable |
 | `src/modes/handlers/causal-fields.ts` | src | 61 | reachable |
-| `src/modes/handlers/input-warnings.ts` | src | 106 | reachable |
+| `src/modes/handlers/input-warnings.ts` | src | 127 | reachable |
 | `src/modes/handlers/resolve-mode.ts` | src | 53 | reachable |
 | `src/modes/index.ts` | src | 217 | reachable |
 | `src/modes/registry.ts` | src | 386 | reachable |
@@ -303,8 +303,8 @@ Every tracked TypeScript file in the repository — **553 files** — not just t
 | `tests/integration/engineering-contract.test.ts` | tests | 461 | test |
 | `tests/integration/error-handling.test.ts` | tests | 545 | test |
 | `tests/integration/export/batch-export.test.ts` | tests | 122 | test |
-| `tests/integration/export/visual/builders-integration.test.ts` | tests | 702 | test |
-| `tests/integration/export/visual/mode-exporters-snapshot.test.ts` | tests | 359 | test |
+| `tests/integration/export/visual/builders-integration.test.ts` | tests | 251 | test |
+| `tests/integration/export/visual/mode-exporters-snapshot.test.ts` | tests | 125 | test |
 | `tests/integration/exports/ascii.test.ts` | tests | 237 | test |
 | `tests/integration/exports/dot.test.ts` | tests | 251 | test |
 | `tests/integration/exports/html.test.ts` | tests | 243 | test |
@@ -404,7 +404,7 @@ Every tracked TypeScript file in the repository — **553 files** — not just t
 | `tests/unit/docs/claude-md-metrics.test.ts` | tests | 62 | test |
 | `tests/unit/errors.test.ts` | tests | 137 | test |
 | `tests/unit/evidential.test.ts` | tests | 646 | test |
-| `tests/unit/export/duplicate-implementations.test.ts` | tests | 137 | test |
+| `tests/unit/export/duplicate-implementations.test.ts` | tests | 121 | test |
 | `tests/unit/export/file-exporter.test.ts` | tests | 501 | test |
 | `tests/unit/export/latex-export.test.ts` | tests | 243 | test |
 | `tests/unit/export/latex-item-lists.test.ts` | tests | 168 | test |
@@ -419,13 +419,11 @@ Every tracked TypeScript file in the repository — **553 files** — not just t
 | `tests/unit/export/visual/modes/snapshot-baseline.test.ts` | tests | 1041 | test |
 | `tests/unit/export/visual/modes/temporal-event-order.test.ts` | tests | 178 | test |
 | `tests/unit/export/visual/utils/dispatch.test.ts` | tests | 151 | test |
-| `tests/unit/export/visual/utils/document-builders.test.ts` | tests | 1127 | test |
 | `tests/unit/export/visual/utils/dot-output.test.ts` | tests | 153 | test |
-| `tests/unit/export/visual/utils/graph-builders.test.ts` | tests | 680 | test |
+| `tests/unit/export/visual/utils/graph-builders.test.ts` | tests | 469 | test |
+| `tests/unit/export/visual/utils/removed-builders.test.ts` | tests | 34 | test |
 | `tests/unit/export/visual/utils/svg-node-renderers.test.ts` | tests | 61 | test |
-| `tests/unit/export/visual/utils/svg-paint-attributes.test.ts` | tests | 90 | test |
-| `tests/unit/export/visual/utils/svg-shared-elements.test.ts` | tests | 132 | test |
-| `tests/unit/export/visual/utils/visual-builders.test.ts` | tests | 955 | test |
+| `tests/unit/export/visual/utils/visual-builders.test.ts` | tests | 322 | test |
 | `tests/unit/file-lock.test.ts` | tests | 378 | test |
 | `tests/unit/file-store-storage-error.test.ts` | tests | 83 | test |
 | `tests/unit/file-store.test.ts` | tests | 542 | test |
@@ -437,6 +435,7 @@ Every tracked TypeScript file in the repository — **553 files** — not just t
 | `tests/unit/modes/combinations/presets.test.ts` | tests | 483 | test |
 | `tests/unit/modes/combinations/text-similarity.test.ts` | tests | 39 | test |
 | `tests/unit/modes/handler-registration-coverage.test.ts` | tests | 123 | test |
+| `tests/unit/modes/handler-validate-warnings.test.ts` | tests | 67 | test |
 | `tests/unit/modes/handlers/AbductiveHandler.test.ts` | tests | 450 | test |
 | `tests/unit/modes/handlers/AlgorithmicHandler.test.ts` | tests | 877 | test |
 | `tests/unit/modes/handlers/AnalogicalHandler.test.ts` | tests | 460 | test |

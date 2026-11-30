@@ -67,7 +67,7 @@ export interface SessionConfig {
   /**
    * Run advisory proof analysis on thoughts that carry proof content.
    *
-   * Defaults to `true`. It costs nothing for the 32 modes that cannot carry a
+   * Defaults to `true`. It costs nothing for the modes that cannot carry a
    * proof, and only a proof-bearing mathematics or formal-logic thought pays
    * for it. Set `false` to opt out entirely — see `src/proof/advisory.ts`.
    */

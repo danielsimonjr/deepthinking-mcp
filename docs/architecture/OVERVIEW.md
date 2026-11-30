@@ -1,4 +1,4 @@
-# DeepThinking MCP — Codebase Overview
+| totalExports | 2092 || totalLinesOfCode | 218098 || totalTypeScriptFiles | 556 |# DeepThinking MCP — Codebase Overview
 
 ## Project Summary
 
