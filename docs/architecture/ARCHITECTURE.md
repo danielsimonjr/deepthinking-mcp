@@ -22,9 +22,10 @@
   (src/modes/)
 ```
 
-A tool call validates against a Zod schema (`src/tools/schemas/`), is turned into a typed thought
-by `ThoughtFactory`, is handled by the mode's specialized handler (or a generic fallback), and
-is stored by `SessionManager`. Export follows a parallel path from `ExportService` into
+The server validates a tool call against a Zod schema (`src/tools/schemas/`). `ThoughtFactory`
+turns the call into a typed thought. The mode's specialized handler, or a generic fallback,
+handles the thought. `SessionManager` stores the thought. Export follows a parallel path from
+`ExportService` into
 format-specific exporters. See `DATAFLOW.md` for the full sequence.
 
 ## Core Layers
@@ -54,9 +55,10 @@ format-specific exporters. See `DATAFLOW.md` for the full sequence.
 
 ## Circular Dependencies — the honest story
 
-`src/` has **97 circular dependencies, all type-only, and 0 runtime cycles**. That is safe —
-type-only edges erase at compile time — but the claim rests on how the edges were classified,
-so it is worth knowing the shape before relying on it.
+`src/` has **97 circular dependencies, all type-only, and 0 runtime cycles**. The 97 type-only
+circular dependencies are safe, because type-only edges erase at compile time. However, the claim
+rests on the type-only classification of each edge. Know the shape of the cycles before
+you rely on the claim.
 
 **The shape.** `repo-tools query cycles` lists 97 simple cycles. They fall into three groups:
 
@@ -89,12 +91,11 @@ two-file cycles directly found:
     a type position (`mode: ThinkingMode.SEQUENTIAL;` as a property type, `sequential.ts:9`) —
     a **false negative**. The import erases at compile time; the flag says it doesn't.
 
-**Why "0 runtime cycles" still holds.** Every one of the 32 two-file cycles breaks at compile
-time regardless of the reverse edge's flag, because `core.ts`'s outbound half of the pair is
-always genuinely type-only. Every one of the 59 validator cycles breaks at the `import type` in
-the mode validator. The safety conclusion is correct. The per-edge `typeOnly` flag is not
-proof of that conclusion on its own — it is evidence of whether an author wrote the `type`
-keyword, which is a weaker claim than "this import is never used as a value." Do not cite a
+**Why "0 runtime cycles" still holds.** Every one of the 32 two-file cycles breaks at compile time, regardless of the reverse edge's flag.
+The reason is that `core.ts`'s outbound half of the pair is always genuinely type-only. Every one of the 59 validator cycles breaks at the `import type` in
+the mode validator. The safety conclusion is correct. The per-edge `typeOnly` flag is not proof of that conclusion on its own. The flag is evidence of
+whether an author wrote the `type` keyword. That evidence is a weaker claim than the claim that
+this import is never used as a value. Do not cite a
 single edge's `typeOnly: false` as evidence of a real runtime cycle without reading the file.
 
 ## Key Findings for Maintainers
@@ -113,20 +114,20 @@ requires the `analysisType` and `designChallenge` fields. The public barrel `src
 (`export * from "./core.js"`) re-exports 12 of the 32 guards by name straight from the mode
 file instead of from `core.ts` (e.g. `isEngineeringThought` from `./modes/engineering.js`),
 so those 12 guards' public behavior comes from the mode file while the other 20 come from
-`core.ts`. This is a real drift risk: editing one copy of a guard without the other changes
-behavior invisibly, and which copy actually wins depends on export order, not on which file a
+`core.ts`. The guard split is a real drift risk. Editing one copy of a guard without the other
+changes behavior invisibly. Which copy actually wins depends on export order, not on which file a
 reader expects.
 
 **2. `escapeLatex` has one implementation.** `src/utils/sanitization.ts` holds a single-pass
 escape, and the TikZ (`tikz.ts`) and LaTeX (`latex.ts`) export paths both import it. The escape
-must be single-pass: chained `.replace()` calls re-escape the braces that `\textbackslash{}`
-inserts, so a backslash in a node label, edge label, title or metric typesets as `\{}`. Keep one
+must be single-pass. Chained `.replace()` calls re-escape the braces that `\textbackslash{}`
+inserts. So a backslash in a node label, edge label, title or metric typesets as `\{}`. Keep one
 implementation. A second copy can be wrong with no test that compares the two outputs.
 
 **3. `HandlerValidationError` and `ValidationError` name different things.** The plain data
 interface in `ModeHandler.ts` is `HandlerValidationError`. The throwable class in
 `utils/errors.ts` keeps the conventional name `ValidationError`. TypeScript keeps types and values
-in separate namespaces, so one shared name would compile and `import { ValidationError }` would
+in separate namespaces. So one shared name would compile, and `import { ValidationError }` would
 not show which of the two a module meant. (`ValidationIssue` is not available as a name:
 `src/types/session.ts:530` defines it for a third shape.)
 
@@ -136,13 +137,13 @@ not show which of the two a module meant. (`ValidationIssue` is not available as
 `tests/` imports any of them. `OVERVIEW.md` lists them, and explains why the other files that
 lack a static importer are nonetheless live.
 
-`repo-tools map` lists 64 names (`duplicateCount`) that two or more files of `src/` export, and
-its classified lists hold 65: 32 runtime names and 33 type names. The 65th name is
-`HybridThought`: `modes/handlers/HybridHandler.ts` declares an interface of that name that
-extends the one in `types/modes/hybrid.ts`, and the tool leaves it out of the 64. The 32
-runtime names are the `isXThought` guard pairs of finding 1. Four type declarations are
-identical in both files, when
-comments and whitespace are removed: `CustomThought` (`modes/handlers/CustomHandler.ts` and
+`repo-tools map` lists 64 names (`duplicateCount`) that two or more files of `src/` export.
+The classified lists of `repo-tools map` hold 65 names: 32 runtime names and 33 type names.
+The 65th name is `HybridThought`. `modes/handlers/HybridHandler.ts` declares an interface of that
+name that extends the interface in `types/modes/hybrid.ts`. The tool leaves `HybridThought` out of
+the 64. The 32
+runtime names are the `isXThought` guard pairs of finding 1. Four type declarations are identical in both files when comments and whitespace are removed.
+The four declarations are `CustomThought` (`modes/handlers/CustomHandler.ts` and
 `types/modes/custom.ts`), and `MathematicalModel`, `PhysicalInterpretation` and
 `TensorProperties` (`types/modes/hybrid.ts` and the mathematics or physics type file). The other
 type names are different declarations. Some name the same concept twice with different fields

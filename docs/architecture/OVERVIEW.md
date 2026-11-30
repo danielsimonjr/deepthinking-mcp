@@ -7,15 +7,15 @@ DeepThinking MCP is a TypeScript Model Context Protocol (MCP) server. It gives a
 records, validation, session tracking, and multi-format export (Markdown, JSON, Mermaid, DOT,
 SVG, and more).
 
-The server runs as an ESM Node process (Node >=20) over stdio. It has one entry point:
-`src/index.ts`. It has zero runtime circular dependencies. It publishes to npm as
+The server runs as an ESM Node process (Node >=20) over stdio. The server has one entry point:
+`src/index.ts`. DeepThinking MCP has zero runtime circular dependencies. It publishes to npm as
 `deepthinking-mcp`.
 
 ## Key Metrics
 
 Numbers below are given at two scopes, because the repository is much larger than the shipped
 package. **Whole repo** counts every source file in the repository (`src/`, `tests/`, `tools/`,
-`templates/`, `cli/`, `scripts/`, `docs/` and the root configuration files); **`src/` only**
+`templates/`, `cli/`, `scripts/`, `docs/` and the root configuration files). **`src/` only**
 counts what ships. A metric quoted at the wrong scope looks like a contradiction, so each row
 names its scope and its origin.
 
