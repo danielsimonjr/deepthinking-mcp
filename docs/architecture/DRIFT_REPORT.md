@@ -1,4 +1,5 @@
 <!-- repo-map:no-verification -->
+<!-- ste:historical-record -->
 <!-- Historical record of the 2026-08-05 refresh. Numbers below describe the OLD
      docs' stale claims, not the current codebase; checking them against a fresh
      parse would be a category error. Current-state claims live in the sibling

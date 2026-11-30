@@ -132,16 +132,19 @@ handleAddThought(input, toolName)                                    [index.ts:2
   ├─ sessionManager = await getSessionManager()                      [index.ts:119, lazy cached promise]
   │
   ├─ sessionId = input.sessionId
-  │    └─ if absent: sessionManager.createSession({ mode, title })   [creates a new session first]
   │
-  ├─ mode = input.mode || ThinkingMode.HYBRID
+  ├─ mode = input.mode || ThinkingMode.HYBRID                        [index.ts:296]
+  │
+  ├─ if sessionId is absent:
+  │    sessionManager.createSession({ mode, title })                 [creates a new session with that mode]
   │
   ├─ thought = thoughtFactory.createThought(input, sessionId)        [services/ThoughtFactory.ts]
   │    │
   │    │   ThoughtFactory is a module-level singleton constructed once at
   │    │   module load (index.ts:108), with autoRegisterHandlers=true —
-  │    │   its constructor calls registerAllHandlers() (modes/index.ts),
-  │    │   which populates the ModeHandlerRegistry singleton with all 35
+  │    │   its constructor calls the private registerAllModeHandlers(),
+  │    │   which calls registerAllHandlers() (modes/index.ts) and populates
+  │    │   the ModeHandlerRegistry singleton with all 35
   │    │   handlers before the first request ever arrives.
   │    │
   │    └─ this.registry.createThought(input, sessionId)               [modes/registry.ts]
@@ -447,8 +450,9 @@ The shared `BaseThoughtSchema` fields are `sessionId`,
 Each mode-grouping tool's schema adds the mode-specific structured fields that its handlers consume for enrichment (§2), beyond those shared fields.
 For example, `deepthinking_probabilistic` adds prior/likelihood fields the `BayesianHandler` uses to
 auto-compute a posterior. `deepthinking_strategic` adds a payoff-matrix shape the
-`GameTheoryHandler` searches for equilibria. `deepthinking_scientific` adds fields such as
-`components` and `feedbackLoops`, which `SystemsThinkingHandler` copies onto the thought. Its `validate()`, which checks them, runs
+`GameTheoryHandler` searches for equilibria. `deepthinking_scientific` declares `systemComponents`, `interactions` and `feedbackLoops` for the
+`systemsthinking` mode. `SystemsThinkingHandler` reads `components` and `feedbackLoops` from the input. The schema has no
+`components` field, so a client's `systemComponents` never reaches the thought. Its `validate()`, which checks them, runs
 only in the analyze path (§3b). The routing logic itself, which maps each tool to its handler, is identical across all 11 tools.
 What differs is only which structured fields
 each schema accepts, and therefore which enrichment each handler can run.
@@ -611,7 +615,7 @@ problem it needs:". The text is capped at 600 characters.
 computes a confidence from mode data (a Bayesian posterior from a prior and a likelihood, for
 example). Therefore, no handler can compute one here. `deriveInsight()` therefore marks every insight
 `confidenceBasis: "unavailable"`, gives it the neutral weight 0.5 (`UNSCORED_INSIGHT_WEIGHT`) and
-adds a `confidenceNote`. The response always carries `confidenceBasis` and `confidenceNote`. It
+adds a `confidenceNote`. The response always carries `confidenceBasis`. It carries `confidenceNote` only when the basis is `unavailable`. It
 carries `confidenceScore` and the per-insight `confidence` only when the basis is `derived`.
 
 A mode that throws is recorded in `errors` (`{ mode, message, recoverable }`). `handleAnalyze()`
@@ -642,7 +646,8 @@ The counts surface in the response as `conflictsDetected`/`conflictsResolved`.
 ### Session creation after analysis
 
 Unlike the other 12 tools, `deepthinking_analyze` always creates a new session
-(in `handleAnalyze()`). The tool never accepts an existing `sessionId` to append to.
+(in `handleAnalyze()`). The schema declares an optional `sessionId`, and the handler passes it to the analyzer.
+The handler still creates a new session and never appends to the one that the `sessionId` names.
 The tool also adds one synthetic `HYBRID`-mode thought that summarizes the merged conclusion and top insights.
 The thought exists so that the result becomes exportable through the normal
 `deepthinking_session` `export`/`export_all` path (§8). The response includes an `exportHint`
@@ -795,10 +800,12 @@ The pass is selective, because decomposition costs time that grows with the size
 It runs only when the thought carries proof content. `findProofContent()` looks for it in this
 order, and at least two statements are needed:
 
-1. A `formallogic` thought with `proof.steps`.
+1. A `formallogic` thought with `proof.steps`, with at least two statements.
 2. A `mathematics` or `formallogic` thought whose `theorems` list holds a theorem with proof text.
-3. A `mathematics` or `formallogic` thought with `proofStrategy.steps`.
-4. The thought text itself counts only for the proof-bearing thought types. The types are `proof_construction`,
+3. A `mathematics` or `formallogic` thought with `proofSteps`, sorted by `stepNumber`.
+   The theorem for the pass is the thought's `theorem` field.
+4. A `mathematics` or `formallogic` thought with `proofStrategy.steps`.
+5. The thought text itself counts only for the proof-bearing thought types. The types are `proof_construction`,
    `proof_decomposition`, `lemma_derivation`, `corollary`, `dependency_analysis`,
    `consistency_check`, `gap_identification` and `assumption_trace` for `mathematics`, and
    `proof_construction` for `formallogic`.
@@ -807,12 +814,16 @@ A caller-supplied `decomposition` on the thought also starts the pass. The pass 
 decomposition and never overwrites it; a caller-supplied `gapAnalysis` is reused in the same way.
 A thought with none of these gets no `proofAnalysis` field.
 
-Not every source is reachable through a tool. No tool schema declares a `proof` field, a `theorems`
-field, a `decomposition` field or a `gapAnalysis` field.
+Not every source is reachable through a tool. No tool schema declares a `decomposition` field or a
+`gapAnalysis` field.
 Zod strips a key that the schema does not declare.
-Through the 13 tools, only sources 3 and 4 can start the pass.
-`ProofStrategySchema` declares `proofStrategy.steps`.
-The `thoughtType` field of the mathematics and scientific tools is a free string. Sources 1 and 2, and a caller-supplied `decomposition` or `gapAnalysis`, exist for
+The scientific schema declares `proof` with its `steps`, and `FormalLogicHandler` copies it, so source 1 is reachable
+through `deepthinking_scientific` in the `formallogic` mode.
+The mathematics schema declares `theorems` (with a `proof` text for each), `proofSteps` and `proofStrategy.steps`,
+and `MathematicsHandler` copies them. Sources 2, 3 and 4 are reachable through `deepthinking_mathematics` in the `mathematics` mode.
+Source 5 is reachable in both modes.
+The `thoughtType` field of the mathematics and scientific tools is a free string.
+A caller-supplied `decomposition` or `gapAnalysis` exists for
 a direct caller of `SessionManager.addThought()`.
 
 The pass feeds the decomposer at most 200 steps (`MAX_PROOF_STEPS`). Every list in the result is
