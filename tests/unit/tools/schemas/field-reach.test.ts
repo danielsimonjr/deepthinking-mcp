@@ -85,11 +85,9 @@ const KNOWN_UNREACHED: Record<string, string[]> = {
   deepthinking_mathematics: [],
   deepthinking_probabilistic: [],
   deepthinking_scientific: [
-    "inference",
     "interactions[].from",
     "interactions[].to",
     "interactions[].type",
-    "premises[]",
     "systemComponents[].id",
     "systemComponents[].name",
     "systemComponents[].role",

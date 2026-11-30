@@ -22,6 +22,10 @@ export interface FormalLogicThought extends BaseThought {
   proof?: LogicalProof;
   truthTable?: TruthTable;
   satisfiability?: SatisfiabilityResult;
+  /** Premise ids, as the request sends them. */
+  premises?: string[];
+  /** The inference rule as one sentence, as the request sends it. */
+  inference?: string;
 }
 
 /**

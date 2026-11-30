@@ -6877,7 +6877,11 @@ var init_FormalLogicHandler = __esm({
           logicalInferences: inputAny.logicalInferences || [],
           proof: inputAny.proof,
           truthTable: inputAny.truthTable,
-          satisfiability: inputAny.satisfiability
+          satisfiability: inputAny.satisfiability,
+          ...inputAny.premises !== void 0 && { premises: inputAny.premises },
+          ...inputAny.inference !== void 0 && {
+            inference: inputAny.inference
+          }
         };
       }
       /**

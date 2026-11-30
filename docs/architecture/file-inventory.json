@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 580,
+    "totalFiles": 581,
     "byArea": {
       "docs": {
         "files": 2,
@@ -8,15 +8,15 @@
       },
       "src": {
         "files": 243,
-        "loc": 111314
+        "loc": 111322
       },
       "templates": {
         "files": 5,
         "loc": 692
       },
       "tests": {
-        "files": 314,
-        "loc": 103184
+        "files": 315,
+        "loc": 103218
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 231,
       "orphan": 12,
       "template": 5,
-      "test": 314,
+      "test": 315,
       "tool": 14,
       "config": 2
     }
@@ -515,7 +515,7 @@
     {
       "path": "src/modes/handlers/FormalLogicHandler.ts",
       "area": "src",
-      "loc": 173,
+      "loc": 177,
       "disposition": "reachable"
     },
     {
@@ -1097,7 +1097,7 @@
     {
       "path": "src/types/modes/formallogic.ts",
       "area": "src",
-      "loc": 235,
+      "loc": 239,
       "disposition": "reachable"
     },
     {
@@ -2745,6 +2745,12 @@
       "disposition": "test"
     },
     {
+      "path": "tests/unit/modes/handlers/formallogic-simple-fields.test.ts",
+      "area": "tests",
+      "loc": 36,
+      "disposition": "test"
+    },
+    {
       "path": "tests/unit/modes/handlers/gametheory-validate-warnings.test.ts",
       "area": "tests",
       "loc": 160,
@@ -3215,7 +3221,7 @@
     {
       "path": "tests/unit/tools/schemas/field-reach.test.ts",
       "area": "tests",
-      "loc": 471,
+      "loc": 469,
       "disposition": "test"
     },
     {
