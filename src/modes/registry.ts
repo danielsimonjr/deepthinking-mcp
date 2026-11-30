@@ -117,10 +117,10 @@ function withThoughtTypeWarning(
  *
  * The add_thought flow calls `createThought` and never `validate`. For a mode
  * in this set the registry records each `validate()` finding as an
- * `inputWarnings` sentence. Only handlers whose `validate()` cannot return an
- * error are listed, and nothing is rejected in any case. `GenericModeHandler`
- * is a fallback that no mode reaches, so it stays out. The abductive
- * handler records its own findings in `createThought`.
+ * `inputWarnings` sentence. An error of `validate()` is reported the same way:
+ * nothing is rejected in any case. `GenericModeHandler` is a fallback that no
+ * mode reaches, so it stays out. The abductive handler records its own findings
+ * in `createThought`.
  */
 const VALIDATE_WARNING_MODES: ReadonlySet<ThinkingMode> = new Set([
   ThinkingMode.ANALOGICAL,
@@ -139,6 +139,7 @@ const VALIDATE_WARNING_MODES: ReadonlySet<ThinkingMode> = new Set([
   ThinkingMode.RECURSIVE,
   ThinkingMode.STOCHASTIC,
   ThinkingMode.CRYPTANALYTIC,
+  ThinkingMode.ALGORITHMIC,
 ]);
 
 /**

@@ -114,20 +114,17 @@ export function inputWarningsField(
  *
  * @param result - The result of the handler's `validate()` for the request
  * @param existing - The sentences the thought already carries. A finding with the same
- *   text is skipped, and so is a `thoughtType` finding when the thought already says
- *   that the `thoughtType` is unknown.
+ *   text is skipped, and so is a finding about a field when the thought already says
+ *   that the value of that field is unknown (an `Unknown <field> ` sentence).
  * @returns One sentence for each new error and each new warning, in that order
  */
 export function validationSentences(
   result: ValidationResult,
   existing: readonly string[] = [],
 ): string[] {
-  const knownThoughtType = existing.some((s) =>
-    s.startsWith("Unknown thoughtType "),
-  );
   const sentences: string[] = [];
   const add = (field: string, text: string): void => {
-    if (field === "thoughtType" && knownThoughtType) return;
+    if (existing.some((s) => s.startsWith(`Unknown ${field} `))) return;
     if (existing.includes(text) || sentences.includes(text)) return;
     sentences.push(text);
   };
