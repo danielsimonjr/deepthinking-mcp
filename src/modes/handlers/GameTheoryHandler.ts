@@ -155,9 +155,19 @@ export class GameTheoryHandler implements ModeHandler {
     if (basicFailure) return basicFailure;
 
     // Validate players
-    const players: Player[] = inputAny.players || [];
-    const strategies: Strategy[] = inputAny.strategies || [];
-    const payoffMatrix: PayoffMatrix | undefined = inputAny.payoffMatrix;
+    // Null entries and a malformed matrix are skipped: the tool schema never
+    // lets them through, and a check must not throw on them.
+    const players: Player[] = (
+      Array.isArray(inputAny.players) ? inputAny.players : []
+    ).filter(Boolean);
+    const strategies: Strategy[] = (
+      Array.isArray(inputAny.strategies) ? inputAny.strategies : []
+    ).filter(Boolean);
+    const payoffMatrix: PayoffMatrix | undefined = isPayoffMatrix(
+      inputAny.payoffMatrix,
+    )
+      ? inputAny.payoffMatrix
+      : undefined;
 
     if (players.length > 0) {
       const playerValidation = this.validatePlayers(players, strategies);
@@ -691,4 +701,26 @@ export class GameTheoryHandler implements ModeHandler {
 
     return dominates;
   }
+}
+
+/**
+ * Whether a value has the members that the payoff matrix check reads.
+ *
+ * @param value - The value of `payoffMatrix`
+ * @returns True when the lists and every entry are present
+ */
+function isPayoffMatrix(value: unknown): value is PayoffMatrix {
+  const matrix = value as PayoffMatrix | null | undefined;
+  return (
+    !!matrix &&
+    Array.isArray(matrix.players) &&
+    Array.isArray(matrix.dimensions) &&
+    Array.isArray(matrix.payoffs) &&
+    matrix.payoffs.every(
+      (entry) =>
+        !!entry &&
+        Array.isArray(entry.strategyProfile) &&
+        Array.isArray(entry.payoffs),
+    )
+  );
 }
