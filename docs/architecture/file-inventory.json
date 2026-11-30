@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 578,
+    "totalFiles": 579,
     "byArea": {
       "docs": {
         "files": 2,
@@ -8,15 +8,15 @@
       },
       "src": {
         "files": 243,
-        "loc": 111255
+        "loc": 111299
       },
       "templates": {
         "files": 5,
         "loc": 692
       },
       "tests": {
-        "files": 312,
-        "loc": 103015
+        "files": 313,
+        "loc": 103143
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 231,
       "orphan": 12,
       "template": 5,
-      "test": 312,
+      "test": 313,
       "tool": 14,
       "config": 2
     }
@@ -551,7 +551,7 @@
     {
       "path": "src/modes/handlers/MathematicsHandler.ts",
       "area": "src",
-      "loc": 337,
+      "loc": 347,
       "disposition": "reachable"
     },
     {
@@ -695,7 +695,7 @@
     {
       "path": "src/proof/advisory.ts",
       "area": "src",
-      "loc": 384,
+      "loc": 404,
       "disposition": "reachable"
     },
     {
@@ -737,7 +737,7 @@
     {
       "path": "src/proof/extended-advisory.ts",
       "area": "src",
-      "loc": 438,
+      "loc": 444,
       "disposition": "reachable"
     },
     {
@@ -1121,7 +1121,7 @@
     {
       "path": "src/types/modes/mathematics.ts",
       "area": "src",
-      "loc": 355,
+      "loc": 361,
       "disposition": "reachable"
     },
     {
@@ -1205,7 +1205,7 @@
     {
       "path": "src/types/session.ts",
       "area": "src",
-      "loc": 552,
+      "loc": 554,
       "disposition": "reachable"
     },
     {
@@ -2961,6 +2961,12 @@
       "disposition": "test"
     },
     {
+      "path": "tests/unit/proof/advisory-flags.test.ts",
+      "area": "tests",
+      "loc": 132,
+      "disposition": "test"
+    },
+    {
       "path": "tests/unit/proof/advisory.test.ts",
       "area": "tests",
       "loc": 381,
@@ -3203,7 +3209,7 @@
     {
       "path": "tests/unit/tools/schemas/field-reach.test.ts",
       "area": "tests",
-      "loc": 480,
+      "loc": 476,
       "disposition": "test"
     },
     {

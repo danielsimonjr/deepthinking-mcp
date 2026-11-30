@@ -237,8 +237,8 @@ export interface ProofAnalysisTruncation {
   input: boolean;
   atoms: boolean;
   gaps: boolean;
-  implicitAssumptions: boolean;
-  inconsistencies: boolean;
+  implicitAssumptions?: boolean;
+  inconsistencies?: boolean;
   cycles: boolean;
   suggestions: boolean;
   unjustifiedSteps: boolean;
@@ -252,8 +252,8 @@ export interface ProofAnalysisTotals {
   steps: number;
   atoms: number;
   gaps: number;
-  implicitAssumptions: number;
-  inconsistencies: number;
+  implicitAssumptions?: number;
+  inconsistencies?: number;
   cycles: number;
   suggestions: number;
   unjustifiedSteps: number;
@@ -301,7 +301,8 @@ export interface ProofAnalysisResult {
 
   atoms: AtomicStatement[];
   gaps: ProofGap[];
-  implicitAssumptions: ImplicitAssumption[];
+  /** Absent when the request sets `traceAssumptions` to false. */
+  implicitAssumptions?: ImplicitAssumption[];
   suggestions: string[];
   unjustifiedSteps: string[];
 
@@ -309,7 +310,8 @@ export interface ProofAnalysisResult {
   circularSummary: string;
   cycles: CircularPath[];
 
-  inconsistencies: Inconsistency[];
+  /** Absent when the request sets `includeConsistencyCheck` to false. */
+  inconsistencies?: Inconsistency[];
 
   totals: ProofAnalysisTotals;
   truncated: ProofAnalysisTruncation;

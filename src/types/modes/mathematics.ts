@@ -348,6 +348,12 @@ export interface MathematicsThought extends BaseThought {
   theorem?: string;
   /** Starting hypotheses of the proof (tool field hypotheses). */
   hypotheses?: string[];
+  /** "shallow" leaves out the extended proof engines (tool field analysisDepth). */
+  analysisDepth?: "shallow" | "standard" | "deep";
+  /** false leaves out the inconsistency check (tool field includeConsistencyCheck). */
+  includeConsistencyCheck?: boolean;
+  /** false leaves out the assumption analysis (tool field traceAssumptions). */
+  traceAssumptions?: boolean;
 }
 
 /** Re-exported from core.ts, which holds the one definition. */

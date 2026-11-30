@@ -2799,6 +2799,16 @@ var init_MathematicsHandler = __esm({
             proofSteps: inputAny.proofSteps
           },
           ...inputAny.theorem !== void 0 && { theorem: inputAny.theorem },
+          // Proof analysis flags: an absent flag keeps the full analysis
+          ...inputAny.analysisDepth !== void 0 && {
+            analysisDepth: inputAny.analysisDepth
+          },
+          ...inputAny.includeConsistencyCheck !== void 0 && {
+            includeConsistencyCheck: inputAny.includeConsistencyCheck
+          },
+          ...inputAny.traceAssumptions !== void 0 && {
+            traceAssumptions: inputAny.traceAssumptions
+          },
           ...inputAny.hypotheses !== void 0 && {
             hypotheses: inputAny.hypotheses
           },
@@ -54263,10 +54273,13 @@ function analyzeProofExtended(decomposition, steps, theorem, deps = {}) {
   }
   const result = {
     stepsAnalyzed: budgeted.length,
-    assumptions: attempt(
-      "assumptions",
-      () => analyzeAssumptions(decomposition, deps)
-    ),
+    // `traceAssumptions: false` leaves the assumption analysis out.
+    ...deps.traceAssumptions !== false && {
+      assumptions: attempt(
+        "assumptions",
+        () => analyzeAssumptions(decomposition, deps)
+      )
+    },
     verification: attempt("verification", () => verifyProof(budgeted, deps)),
     branches: attempt("branches", () => analyzeBranches(budgeted, deps)),
     structure: attempt(
@@ -54389,7 +54402,11 @@ function analyzeProofAdvisory(thought, deps = {}) {
     const suppliedGaps = proofFields(thought).gapAnalysis;
     const gapAnalysis = suppliedGaps ?? gapAnalyzer.analyzeGaps(decomposition);
     const circular = circularDetector.detectCircularReasoning(decomposition);
-    const inconsistencies = inconsistencyDetector.analyze(decomposition);
+    const flags = proofFields(thought);
+    const withInconsistencies = flags.includeConsistencyCheck !== false;
+    const withAssumptions = flags.traceAssumptions !== false;
+    const withExtended = deps.runExtended !== false && flags.analysisDepth !== "shallow";
+    const inconsistencies = withInconsistencies ? inconsistencyDetector.analyze(decomposition) : [];
     const atoms = decomposition.atoms ?? [];
     const gaps = gapAnalysis.gaps ?? [];
     const assumptions = gapAnalysis.implicitAssumptions ?? [];
@@ -54400,8 +54417,12 @@ function analyzeProofAdvisory(thought, deps = {}) {
       input: allSteps.length > analysedSteps.length,
       atoms: atoms.length > MAX_PROOF_ATOMS,
       gaps: gaps.length > MAX_PROOF_GAPS,
-      implicitAssumptions: assumptions.length > MAX_PROOF_ASSUMPTIONS,
-      inconsistencies: inconsistencies.length > MAX_PROOF_INCONSISTENCIES,
+      ...withAssumptions && {
+        implicitAssumptions: assumptions.length > MAX_PROOF_ASSUMPTIONS
+      },
+      ...withInconsistencies && {
+        inconsistencies: inconsistencies.length > MAX_PROOF_INCONSISTENCIES
+      },
       cycles: cycles.length > MAX_PROOF_CYCLES,
       suggestions: suggestions.length > MAX_PROOF_NOTES,
       unjustifiedSteps: unjustified.length > MAX_PROOF_NOTES,
@@ -54413,12 +54434,12 @@ function analyzeProofAdvisory(thought, deps = {}) {
       justification: a.justification,
       latex: a.latex
     }));
-    const extended = deps.runExtended === false ? void 0 : analyzeProofExtended(
+    const extended = withExtended ? analyzeProofExtended(
       decomposition,
       extendedSteps,
       decomposition.theorem ?? content?.theorem,
-      deps.extended
-    );
+      { ...deps.extended, traceAssumptions: flags.traceAssumptions }
+    ) : void 0;
     return {
       available: true,
       source: supplied ? "caller.decomposition" : content.source,
@@ -54431,19 +54452,25 @@ function analyzeProofAdvisory(thought, deps = {}) {
       stepsAnalyzed: supplied ? atoms.length : analysedSteps.length,
       atoms: atoms.slice(0, MAX_PROOF_ATOMS),
       gaps: gaps.slice(0, MAX_PROOF_GAPS),
-      implicitAssumptions: assumptions.slice(0, MAX_PROOF_ASSUMPTIONS),
+      ...withAssumptions && {
+        implicitAssumptions: assumptions.slice(0, MAX_PROOF_ASSUMPTIONS)
+      },
       suggestions: suggestions.slice(0, MAX_PROOF_NOTES),
       unjustifiedSteps: unjustified.slice(0, MAX_PROOF_NOTES),
       hasCircularReasoning: circular.hasCircularReasoning,
       circularSummary: circular.summary,
       cycles: cycles.slice(0, MAX_PROOF_CYCLES),
-      inconsistencies: inconsistencies.slice(0, MAX_PROOF_INCONSISTENCIES),
+      ...withInconsistencies && {
+        inconsistencies: inconsistencies.slice(0, MAX_PROOF_INCONSISTENCIES)
+      },
       totals: {
         steps: supplied ? atoms.length : allSteps.length,
         atoms: atoms.length,
         gaps: gaps.length,
-        implicitAssumptions: assumptions.length,
-        inconsistencies: inconsistencies.length,
+        ...withAssumptions && { implicitAssumptions: assumptions.length },
+        ...withInconsistencies && {
+          inconsistencies: inconsistencies.length
+        },
         cycles: cycles.length,
         suggestions: suggestions.length,
         unjustifiedSteps: unjustified.length
