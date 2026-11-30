@@ -2,10 +2,10 @@
   "metadata": {
     "name": "deepthinking-mcp",
     "version": "10.0.2",
-    "lastUpdated": "2026-11-29",
+    "lastUpdated": "2026-11-30",
     "totalFiles": 243,
     "totalModules": 14,
-    "totalExports": 1169
+    "totalExports": 1160
   },
   "entryPoints": [
     {
@@ -3979,17 +3979,12 @@
           "generateGraphML",
           "createLinearGraphML",
           "createTreeGraphML",
-          "createLayeredGraphML",
-          "GraphMLBuilder"
-        ],
-        "classes": [
-          "GraphMLBuilder"
+          "createLayeredGraphML"
         ],
         "interfaces": [
           "GraphMLNode",
           "GraphMLEdge",
-          "GraphMLOptions",
-          "GraphMLAttribute"
+          "GraphMLOptions"
         ],
         "functions": [
           "generateGraphMLHeader",
@@ -4020,15 +4015,10 @@
           "renderBadge",
           "renderTable",
           "renderSection",
-          "renderList",
-          "HTMLDocBuilder"
-        ],
-        "classes": [
-          "HTMLDocBuilder"
+          "renderList"
         ],
         "interfaces": [
-          "HTMLThemeColors",
-          "HTMLDocBuilderOptions"
+          "HTMLThemeColors"
         ],
         "functions": [
           "getHTMLThemeColors",
@@ -4165,19 +4155,13 @@
           "generateHierarchyJson",
           "generateNetworkJson",
           "generateBayesianJson",
-          "generateCausalJson",
-          "JSONExportBuilder"
-        ],
-        "classes": [
-          "JSONExportBuilder"
+          "generateCausalJson"
         ],
         "interfaces": [
           "JsonVisualNode",
           "JsonVisualEdge",
           "JsonVisualGraph",
-          "JsonVisualOptions",
-          "JSONSectionDef",
-          "JSONExportBuilderOptions"
+          "JsonVisualOptions"
         ],
         "functions": [
           "createJsonGraph",
@@ -4286,14 +4270,7 @@
           "graphEdge",
           "graph",
           "escapeMarkdown",
-          "truncate",
-          "MarkdownBuilder"
-        ],
-        "classes": [
-          "MarkdownBuilder"
-        ],
-        "interfaces": [
-          "MarkdownBuilderOptions"
+          "truncate"
         ],
         "functions": [
           "heading",
@@ -4410,21 +4387,12 @@
           "generateModelicaRecord",
           "generateModelicaModel",
           "generateLinearFlowModelica",
-          "generateHierarchyModelica",
-          "ModelicaBuilder"
-        ],
-        "classes": [
-          "ModelicaBuilder"
+          "generateHierarchyModelica"
         ],
         "interfaces": [
           "ModelicaNode",
           "ModelicaEdge",
-          "ModelicaOptions",
-          "ModelicaParameterDef",
-          "ModelicaVariableDef",
-          "ModelicaEquationDef",
-          "ModelicaConnectionDef",
-          "ModelicaBuilderOptions"
+          "ModelicaOptions"
         ],
         "functions": [
           "sanitizeModelicaId",
@@ -4470,23 +4438,13 @@
           "renderLegend",
           "layoutNodesInLayers",
           "layoutNodesHorizontally",
-          "calculateSVGHeight",
-          "SVGGroupBuilder",
-          "SVGBuilder"
-        ],
-        "classes": [
-          "SVGGroupBuilder",
-          "SVGBuilder"
+          "calculateSVGHeight"
         ],
         "interfaces": [
           "SVGExportOptions",
           "SVGNodePosition",
           "SVGEdge",
-          "ColorPalette",
-          "SVGShapeOptions",
-          "SVGTextOptions",
-          "SVGLineOptions",
-          "SVGPathOptions"
+          "ColorPalette"
         ],
         "functions": [
           "getNodeColor",
@@ -4540,19 +4498,12 @@
           "generateTikZ",
           "createLinearTikZ",
           "createTreeTikZ",
-          "createLayeredTikZ",
-          "TikZBuilder"
-        ],
-        "classes": [
-          "TikZBuilder"
+          "createLayeredTikZ"
         ],
         "interfaces": [
           "TikZNode",
           "TikZEdge",
-          "TikZOptions",
-          "TikZNodeOptions",
-          "TikZEdgeOptions",
-          "TikZScopeOptions"
+          "TikZOptions"
         ],
         "functions": [
           "getTikZColor",
@@ -4587,21 +4538,12 @@
           "generateUmlDiagram",
           "generateActivityDiagram",
           "generateStateDiagram",
-          "generateUseCaseDiagram",
-          "UMLBuilder"
-        ],
-        "classes": [
-          "UMLBuilder"
+          "generateUseCaseDiagram"
         ],
         "interfaces": [
           "UmlNode",
           "UmlEdge",
-          "UmlOptions",
-          "UMLClassDef",
-          "UMLInterfaceDef",
-          "UMLRelationDef",
-          "UMLNoteDef",
-          "UMLBuilderOptions"
+          "UmlOptions"
         ],
         "functions": [
           "sanitizeUmlId",
@@ -16565,10 +16507,10 @@
   "statistics": {
     "totalTypeScriptFiles": 243,
     "totalModules": 14,
-    "totalLinesOfCode": 114088,
-    "totalExports": 1169,
-    "totalClasses": 142,
-    "totalInterfaces": 535,
+    "totalLinesOfCode": 110884,
+    "totalExports": 1160,
+    "totalClasses": 133,
+    "totalInterfaces": 513,
     "totalFunctions": 385,
     "totalTypeGuards": 52,
     "totalEnums": 3,
