@@ -19,7 +19,7 @@ export interface Condition {
  */
 export interface Outcome {
   description: string;
-  impact: "positive" | "negative" | "neutral";
+  impact?: "positive" | "negative" | "neutral"; // absent when the client sent none
   magnitude?: number; // 0-1
 }
 

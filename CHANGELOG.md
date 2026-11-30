@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+- **counterfactual**: the outcome that the simple form `counterfactual.consequence` maps to no longer carries an `impact` of `neutral`, a value the client never sent. `Outcome.impact` is optional in the type, as it is in the tool schema, and the exporters already show `-` for a missing impact. `tests/unit/modes/handlers/counterfactual-simple-form.test.ts` asserts that `impact` and `magnitude` are absent.
+
 - **counterfactual**: the handler now maps the simple form `counterfactual: { actual, hypothetical, consequence }` of `deepthinking_causal` into the scenario shape it stores. `actual` becomes the description of the actual scenario. `hypothetical` and `consequence` become one `counterfactuals[]` entry: `hypothetical` is its description and one intervention condition, and `consequence` is one neutral outcome. An explicit `actual` scenario or `counterfactuals` list wins over the simple form. No schema change. `tests/unit/modes/handlers/counterfactual-simple-form.test.ts` pins the mapping and both controls, and the `field-reach` ledger for `deepthinking_causal` is now empty.
 
 - **causal**: the handler now stores `observations` and `explanations`, which `deepthinking_causal` declares and the handler dropped. Each key is present on the thought only when the request sends it. `CausalThought` gains the two optional members. No schema change. `tests/unit/modes/handlers/causal-observations-explanations.test.ts` pins both fields and the absent case, and the `field-reach` ledger for `deepthinking_causal` loses three entries.
