@@ -1,6 +1,6 @@
 | totalExports | 2093 || totalLinesOfCode | 220963 || totalTypeScriptFiles | 576 |# DeepThinking MCP — Component Reference
 
-This is a signature-level reference. For per-file dependency detail (who imports whom, which
+This document is a signature-level reference. For per-file dependency detail (who imports whom, which
 exports are used where), see `DEPENDENCY_GRAPH.md` — this document does not repeat its per-file
 listings. For request-flow sequencing, see `DATAFLOW.md`. For the full 13-tool MCP surface, see
 `OVERVIEW.md`.
@@ -109,18 +109,16 @@ export class ExportService {
 }
 ```
 
-`exportSession` is the entire public surface. Internally it branches on `format`: the eleven
-visual formats (`mermaid`, `dot`, `ascii`, `svg`, `graphml`, `tikz`, `modelica`, `html`, `uml`,
-`visual-json` and `visual-markdown`) delegate to a private `exportVisual()`. `exportVisual()` throws
+`exportSession` is the entire public surface. `exportSession` branches on `format`. The eleven visual formats delegate to a private `exportVisual()`: `mermaid`, `dot`, `ascii`, `svg`, `graphml`, `tikz`, `modelica`, `html`, `uml`, `visual-json` and `visual-markdown`. `exportVisual()` throws
 when the session has no thoughts. For a session with one thought, it calls the mode-specific method
 of the `VisualExporter` that the constructor created (the exporters are in
 `src/export/visual/modes/`). For a session with more than one thought, it renders the whole session
 as one graph. `json`, `markdown`, `latex`, and `jupyter` are handled by private `exportTo*` methods
 inside this file. `html` is a visual format here, not a private method. The session-graph renderer
 builds it in `toHTML()` (`src/export/visual/graph-render.ts`) with the helper functions of
-`src/export/visual/utils/html.ts`. `visual-json` and
-`visual-markdown` are aliases that map onto the `json`/`markdown` members of `VisualFormat`, kept
-distinct from the plain `json`/`markdown` document formats so callers can request either the flat
+`src/export/visual/utils/html.ts`. `visual-json` maps onto the `json` member of `VisualFormat`, and
+`visual-markdown` maps onto the `markdown` member of `VisualFormat`. Each alias stays
+distinct from the plain `json` or `markdown` document format. This distinction lets callers request either the flat
 document or the graph-structured visual rendering of the same format name.
 
 ---
@@ -128,7 +126,7 @@ document or the graph-structured visual rendering of the same format name.
 ## Session
 
 `src/session/` owns session lifecycle, meta-monitoring (strategy tracking across a session), and
-the persistence abstraction. `SessionManager` keeps sessions in an in-memory LRU cache, and it can
+the persistence abstraction. `SessionManager` keeps sessions in an in-memory LRU cache. `SessionManager` can
 also write them through one optional `SessionStorage` backend. `FileSessionStore` is the only
 backend. Cross-process file locking lives in `src/utils/file-lock.ts`; `src/session/` has no
 `locks/` subdirectory.
@@ -184,21 +182,21 @@ Behaviour notes:
   saves the evicted session to `storage` when a storage backend exists and the session's
   `enableAutoSave` is true. In every other case it discards the thoughts and logs a warning. In both
   cases it clears the meta-monitoring state of the session.
-- **Expiry.** `getSession()` checks expiry twice — once against the in-memory copy
-  (`isSessionExpired` inside `getLiveSession`), and again after a storage reload, because a
-  persisted session's `updatedAt` does not change on reload; without the second check an expired
-  file-backed session would be resurrected on every read.
+- **Expiry.** `getSession()` checks expiry twice. The first check uses the in-memory copy
+  (`isSessionExpired` inside `getLiveSession`). The second check runs after a storage reload, because a
+  persisted session's `updatedAt` does not change on reload. Without the second check, every read would resurrect an expired
+  file-backed session.
 - **Capacity.** `addThought()` rejects (throws `ResourceLimitError`) once
   `session.config.maxThoughtsInMemory` is reached, before any mutation — no partial state, no
   auto-save attempt on a rejected write.
 - **`switchMode`** changes `session.mode` and `session.config.modeConfig.mode` together and
-  re-persists if auto-save is enabled; it does not validate that the new mode is compatible with
+  re-persists the session if auto-save is enabled. `switchMode` does not validate that the new mode is compatible with
   thoughts already recorded.
 - **`evaluateStrategy`** scores the tracked strategy of a session from its progress indicators,
-  thoughts spent, elapsed time and issue count. It returns a baseline (0.5 for every score except
+  thoughts spent, elapsed time and issue count. `evaluateStrategy` returns a baseline (0.5 for every score except
   `progressRate`, which is 0) when no strategy is tracked. **`calculateQualityMetrics`** scores the
   session history from its length, average uncertainty, mode diversity and the strategy's issue and
-  progress counts. It returns 0.5 for every metric when the session has no history. Neither method
+  progress counts. `calculateQualityMetrics` returns 0.5 for every metric when the session has no history. Neither method
   uses the mode handlers. No code under `src/` outside `manager.ts` calls the public meta-monitoring
   methods (`evaluateStrategy`, `suggestAlternatives`, `calculateQualityMetrics`,
   `updateStrategyProgress`, `recordStrategyIssue`, `getMetaSessionContext`). Only the private
@@ -219,9 +217,9 @@ export class SessionMetricsCalculator {
 ```
 
 `updateMetrics` updates the basic counters itself: thought count, thoughts by type, revision
-count, time spent, average uncertainty and dependency depth. It then calls a private
-`updateModeSpecificMetrics()`, which records custom metrics for temporal, game-theory and
-evidential thoughts, and a private `updateCacheStats()`, which copies the statistics of the global
+count, time spent, average uncertainty and dependency depth. `updateMetrics` then calls a private
+`updateModeSpecificMetrics()`. `updateModeSpecificMetrics()` records custom metrics for temporal, game-theory and
+evidential thoughts. `updateMetrics` also calls a private `updateCacheStats()`, which copies the statistics of the global
 validation cache. `updateMetrics` is the only entry point callers need.
 
 ### Storage — `src/session/storage/`
@@ -250,8 +248,8 @@ with a `DEFAULT_STORAGE_CONFIG` constant.
 
 ### FileSessionStore (`src/session/storage/file-store.ts`)
 
-**Purpose**: The only shipped `SessionStorage` implementation — one JSON file per session under a
-base directory, plus a metadata index file for fast `listSessions()` without reading every session
+**Purpose**: The only shipped `SessionStorage` implementation. `FileSessionStore` stores one JSON file per session under a
+base directory. `FileSessionStore` also keeps a metadata index file for fast `listSessions()` calls, so `listSessions()` does not read every session
 file.
 
 ```typescript
@@ -271,16 +269,16 @@ export class FileSessionStore implements SessionStorage {
 ```
 
 Private helpers handle the metadata-index round trip (`updateMetadata`, `loadMetadataIndex`,
-`saveMetadataIndex`), lazy initialization guarding (`ensureInitialized`), path construction from a
-session ID (`getSessionPath`), and `Date`/complex-field round-tripping through JSON
-(`prepareForSerialization` / `restoreFromSerialization`). This is the backend `SessionManager`
-uses whenever `SESSION_DIR` is set — see `DATAFLOW.md` for the multi-instance sharing sequence
-and the cross-process locking it relies on.
+`saveMetadataIndex`). Other private helpers guard lazy initialization (`ensureInitialized`) and build paths from a
+session ID (`getSessionPath`). `prepareForSerialization` and `restoreFromSerialization` round-trip `Date` and complex fields through JSON.
+`FileSessionStore` is the backend that `SessionManager`
+uses whenever `SESSION_DIR` is set. See `DATAFLOW.md` for the multi-instance sharing sequence
+and the cross-process locking that `FileSessionStore` relies on.
 
 ### File locking — `src/utils/file-lock.ts`
 
-Not a class: a small set of exported async functions layered on advisory lock files (`.lock`
-sidecars), used by `FileSessionStore` so multiple `deepthinking-mcp` instances can share one
+The file exports a small set of async functions, not a class. The functions layer on advisory lock files (`.lock`
+sidecars). `FileSessionStore` uses these functions so that multiple `deepthinking-mcp` instances can share one
 `SESSION_DIR` safely.
 
 ```typescript
@@ -327,8 +325,8 @@ field of the thought. `unrecognisedValueWarning` is for a value that the handler
 (`modalLogicType`, `modalDomain`) and `ConstraintHandler` (`solutionStatus`, and the `type` and
 `priority` of each constraint) use them. `ModeHandlerRegistry.createThought` adds one sentence when
 the stored `thoughtType` differs from the `thoughtType` of the request and the handler keeps a
-`supportedThoughtTypes` list. It adds none when the handler already recorded a `thoughtType`
-sentence, and none when the handler does not store a thought type.
+`supportedThoughtTypes` list. `ModeHandlerRegistry.createThought` adds none when the handler already recorded a `thoughtType`
+sentence. `ModeHandlerRegistry.createThought` also adds none when the handler does not store a thought type.
 
 `resolve-mode.ts` exports `resolveMode(name)`. `CustomHandler` and `HybridHandler` use it to turn a mode
 name from `basedOnModes` or `activeModes` into a `ThinkingMode`. `resolveMode` ignores case and returns
@@ -419,20 +417,20 @@ its own fields in its own order.
 list. The uncertainty defaults to 0.5, and an uncertainty of 0 stays 0. `ThoughtTail` is the type of
 that result. 3 handlers spread the result where their own five lines stood: `AlgorithmicHandler`,
 `ComputabilityHandler` and `CryptanalyticHandler`. `MathematicsHandler`, `PhysicsHandler` and
-`ShannonHandler` also write these five fields, but they keep their own lines, because a spread
+`ShannonHandler` also write these five fields. Those handlers keep their own lines, because a spread
 would change the order of the keys of their thought. `GenericModeHandler` keeps its own lines for
 a different reason: it uses `||` for the uncertainty, so an uncertainty of 0 becomes 0.5.
 
-`resolveThoughtType` returns the `thoughtType` of the input when it is in the list `supported`,
-and `fallback` for any other value, including a missing or empty one. The match is exact, so the
-case matters. 20 handlers call it in `createThought`: `AlgorithmicHandler`, `AnalysisHandler`, `ArgumentationHandler`, `ComputabilityHandler`, `ConstraintHandler`, `CritiqueHandler`, `CryptanalyticHandler`, `EvidentialHandler`, `FormalLogicHandler`, `GameTheoryHandler`, `HistoricalHandler`, `MathematicsHandler`, `ModalHandler`, `OptimizationHandler`, `PhysicsHandler`, `ScientificMethodHandler`, `StochasticHandler`, `SynthesisHandler`, `SystemsThinkingHandler` and `TemporalHandler`.
+`resolveThoughtType` returns the input's `thoughtType` when the `thoughtType` is in the list `supported`.
+For any other value, including a missing or empty one, `resolveThoughtType` returns `fallback`. The match is exact, so the
+case matters. 20 handlers call `resolveThoughtType` in `createThought`. The handlers are `AlgorithmicHandler`, `AnalysisHandler`, `ArgumentationHandler`, `ComputabilityHandler`, `ConstraintHandler`, `CritiqueHandler`, `CryptanalyticHandler`, `EvidentialHandler`, `FormalLogicHandler`, `GameTheoryHandler`, `HistoricalHandler`, `MathematicsHandler`, `ModalHandler`, `OptimizationHandler`, `PhysicsHandler`, `ScientificMethodHandler`, `StochasticHandler`, `SynthesisHandler`, `SystemsThinkingHandler` and `TemporalHandler`.
 `RecursiveHandler` keeps its own private method, because that method tests the value with a type
 guard.
 
 `supportsThoughtType` is optional on the interface. All handlers except `AbductiveHandler`, `AnalogicalHandler` and
 `GenericModeHandler` implement `supportsThoughtType`.
 
-`HandlerValidationError` is plain data inside a `ValidationResult`. It is never thrown. The
+`HandlerValidationError` is plain data inside a `ValidationResult`. No code throws `HandlerValidationError`. The
 throwable `ValidationError` class is a different type, in `src/utils/errors.ts`.
 
 ### ModeHandlerRegistry (`src/modes/registry.ts`)
@@ -475,8 +473,8 @@ export function createThought(input: ThinkingToolInput, sessionId: string): Thou
 
 `register()` throws if a handler is already registered for that mode — `registerAllHandlers()`
 therefore calls `replace()`, not `register()`, so re-initializing the registry (e.g. in tests) never
-throws. `validate()` runs one universal check first (`thought` must be non-empty) before delegating
-to the mode's handler; an empty `thought` field fails validation regardless of mode, before any
+throws. `validate()` runs one universal check first. The check requires `thought` to be non-empty. `validate()` then delegates
+to the mode's handler. An empty `thought` field fails validation regardless of mode, before any
 handler-specific logic runs.
 
 `createThought()` returns the thought that the handler built, after one more step. A handler builds
@@ -490,8 +488,8 @@ none of the six gets the thought unchanged.
 
 Every row below is a `class X implements ModeHandler` in `src/modes/handlers/`, registered in
 `registerAllHandlers()` unless noted. The description column repeats each handler's own `description`
-field, with two exceptions: the `GenericModeHandler` row is a summary (the handler computes its
-`description` from the mode in its constructor), and the Bayesian row adds a closing clause.
+field. Two exceptions apply. The `GenericModeHandler` row is a summary, because the handler computes its
+`description` from the mode in its constructor. The Bayesian row adds a closing clause.
 
 | Handler | File | Mode | What it adds |
 |---|---|---|---|
@@ -591,10 +589,10 @@ export class GameTheoryHandler implements ModeHandler {
 }
 ```
 
-Pure-strategy Nash equilibrium detection is exhaustive, not iterative: it walks every payoff-matrix
-entry and keeps those where no single player can improve by unilaterally deviating
-(`isNashEquilibrium`), currently limited to two-player games (`matrix.players.length !== 2` short
-circuits to an empty result). `findDominantStrategies` classifies each strategy as
+Pure-strategy Nash equilibrium detection is exhaustive, not iterative. The detection walks every payoff-matrix
+entry and keeps each entry where no single player can improve by unilaterally deviating
+(`isNashEquilibrium`). The detection supports two-player games only. When `matrix.players.length !== 2`, the
+detection returns an empty result. `findDominantStrategies` classifies each strategy as
 `strictly_dominant` (dominates every alternative) or `weakly_dominant` (dominates some) by pairwise
 payoff comparison via `checkDominance`.
 
@@ -628,10 +626,10 @@ export class HistoricalHandler implements ModeHandler {
 ```
 
 `calculateAggregateReliability` weights each source by type before averaging its declared
-`reliability` — primary sources ×2, secondary ×1.5, other ×1 — then adds a small corroboration
-bonus (up to +0.1) proportional to the fraction of sources with a non-empty `corroboratedBy` list,
-clamped to `[0, 1]`. This is a source-evaluation heuristic, not a citation-graph algorithm: it
-never inspects what a source corroborates, only whether the field is populated.
+`reliability`. The weights are primary sources ×2, secondary ×1.5 and other ×1. `calculateAggregateReliability` then adds a small corroboration
+bonus (up to +0.1) proportional to the fraction of sources with a non-empty `corroboratedBy` list.
+`calculateAggregateReliability` clamps the result to `[0, 1]`. The method is a source-evaluation heuristic, not a citation-graph algorithm. The method
+never inspects what a source corroborates. The method checks only whether the `corroboratedBy` field is populated.
 
 #### AlgorithmicHandler — CLRS-style formulation coverage
 
@@ -653,22 +651,20 @@ export class AlgorithmicHandler implements ModeHandler {
 }
 ```
 
-Not one algorithm but three formal-formulation shapes lifted from *Introduction to Algorithms*
-(Cormen/Leiserson/Rivest/Stein): a `CorrectnessProof` (precondition/postcondition/invariant plus a
-termination argument with a decreasing quantity and lower bound), a `DPFormulation` (optimal
-substructure characterization, recursive definition, computation order, reconstruction method,
-complexity), and a `GreedyProof` (greedy-choice property plus optimal-substructure proof, with an
-optional exchange argument or matroid justification). `Sent<K>` is the type that the Zod schema of
+`AlgorithmicHandler` covers three formal-formulation shapes, not one algorithm. The shapes come from *Introduction to Algorithms*
+(Cormen/Leiserson/Rivest/Stein). A `CorrectnessProof` contains a precondition, a postcondition, an invariant and a termination argument. The termination argument uses a decreasing quantity and a lower bound.
+A `DPFormulation` contains an optimal substructure characterization, a recursive definition, a computation order, a reconstruction method and a complexity.
+A `GreedyProof` contains a greedy-choice property and an optimal-substructure proof. The `GreedyProof` can also include an optional exchange argument or matroid justification. `Sent<K>` is the type that the Zod schema of
 `deepthinking_engineering` gives to the request field `K`. Each normaliser reads a typed request,
 and none reads `any`. `createThought()` calls the `normalize*` methods. A caller can leave out a
-member that the thought type requires. The method then gives it an empty string, an empty list,
-`false` or a generated identifier. It writes no complexity case that the caller did not send. A member with a fixed vocabulary stays absent when the caller sends none. Two members,
+member that the thought type requires. The method then gives the member an empty string, an empty list,
+`false` or a generated identifier. The method writes no complexity case that the caller did not send. A member with a fixed vocabulary stays absent when the caller sends none. Two members,
 `correctnessProof.method` and `dpFormulation.computationOrder.direction`, take the first value of
 their list. An unrecognised value is kept as sent. A design pattern in the hyphen spelling is read as the
 underscore value. An unknown design pattern is not stored. Each replacement and each ignored value
 adds one sentence to the `inputWarnings` field of the thought. `validate()` calls
 `validateDPFormulation` and `validateCorrectnessProof` on the raw caller input, not on the
-normalized structure. They return field-level warnings.
+normalized structure. These two methods return field-level warnings.
 
 #### MetaReasoningHandler — strategy recommendation
 
@@ -688,12 +684,16 @@ export class MetaReasoningHandler implements ModeHandler {
 ```
 
 `generateRecommendation` is a decision table over the current strategy's evaluated
-`effectiveness`/`efficiency`: `CONTINUE` when both exceed threshold (0.7 / 0.5); `SWITCH` to the
-best-scoring `AlternativeStrategy` when it beats current effectiveness by more than 0.2; `REFINE`
-when effectiveness is below 0.5 with no clearly better alternative; `CONTINUE` (low confidence) as
-the fallback when nothing else applies. `createThought` calls `generateRecommendation` only when the caller
-supplies no `recommendation`. It does not call `SessionManager`: its decision table is independent
-of `SessionManager.evaluateStrategy` and `SessionManager.suggestAlternatives`.
+`effectiveness`/`efficiency`:
+
+- `CONTINUE` when both exceed threshold (0.7 / 0.5).
+- `SWITCH` to the best-scoring `AlternativeStrategy` when that alternative beats current effectiveness by more than 0.2.
+- `REFINE` when effectiveness is below 0.5 with no clearly better alternative.
+- `CONTINUE` (low confidence) as the fallback when nothing else applies.
+
+`createThought` calls `generateRecommendation` only when the caller supplies no `recommendation`.
+`generateRecommendation` does not call `SessionManager`. Its decision table is independent of
+`SessionManager.evaluateStrategy` and `SessionManager.suggestAlternatives`.
 
 #### GenericModeHandler — the fallback (`GenericModeHandler.ts`)
 
@@ -718,10 +718,10 @@ export class GenericModeHandler implements ModeHandler {
 
 `createModeSpecificThought` is a `switch (mode)` with cases for eight modes (sequential, shannon,
 mathematics, physics, inductive, deductive, abductive and causal). Every other mode, including
-hybrid, gets a hybrid-shaped thought from `createHybridThought()`. It is designed to be
-subclassed (`protected` members, constructor takes the mode as a parameter) but the registry never
-instantiates a subclass — only the base `GenericModeHandler(mode)` — so the extension point is
-unused in practice.
+hybrid, gets a hybrid-shaped thought from `createHybridThought()`. `GenericModeHandler` is designed to
+be subclassed (`protected` members, constructor takes the mode as a parameter). The registry never
+instantiates a subclass. The registry instantiates only the base `GenericModeHandler(mode)`. So the
+extension point is unused in practice.
 
 #### CustomHandler — user-defined mode (`CustomHandler.ts`)
 
@@ -742,21 +742,25 @@ export class CustomHandler implements ModeHandler {
 
 `CustomThought` carries user-defined `customFields: CustomField[]` (typed `string | number |
 boolean | array | object`), optional ordered `stages`, and optional `validationRules`.
-`evaluateRule` is a small deliberately-restricted rule language — `required`, `min:`/`max:`,
-`minLength:`/`maxLength:`, `pattern:` (regex), `in:` (enum membership), `positive`, `negative`,
-`integer` — evaluated by string prefix match rather than `eval`, so a malformed or unrecognized
-rule fails open (returns `true`, i.e. does not block the value) instead of throwing.
+`evaluateRule` is a small deliberately-restricted rule language. The language supports `required`,
+`min:`/`max:`, `minLength:`/`maxLength:`, `pattern:` (regex), `in:` (enum membership), `positive`,
+`negative` and `integer`. The language evaluates each rule by string prefix match rather than `eval`.
+A malformed or unrecognized rule fails open. `evaluateRule` returns `true` for such a rule, so the value is not blocked. `evaluateRule` does not throw.
 
 ---
 
 ## Validation
 
-`src/validation/` holds 37 exported classes across 44 files: the top-level engine (`validator.ts`,
-`cache.ts`), the advisory wrapper (`advisory.ts`), the lazy-loading registry and static barrel that
-both feed it validators (`validators/registry.ts`, `validators/index.ts`), a shared interface
-(`validators/base.ts`), shared helper functions (`validators/validation-utils.ts`), shared
-constants (`constants.ts`), 35 per-mode validator classes under `validators/modes/`, and a
-top-level barrel (`index.ts`) that nothing in `src/` imports.
+`src/validation/` holds 37 exported classes across 44 files:
+
+- the top-level engine (`validator.ts`, `cache.ts`)
+- the advisory wrapper (`advisory.ts`)
+- the lazy-loading registry and the static barrel, which both feed validators to the engine (`validators/registry.ts`, `validators/index.ts`)
+- a shared interface (`validators/base.ts`)
+- shared helper functions (`validators/validation-utils.ts`)
+- shared constants (`constants.ts`)
+- 35 per-mode validator classes under `validators/modes/`
+- a top-level barrel (`index.ts`) that nothing in `src/` imports.
 
 > ### This engine runs advisorily on every thought
 >
@@ -801,17 +805,17 @@ export interface ValidationContext {
 `validate()` uses `validationCache` when `MCP_ENABLE_VALIDATION_CACHE` is on and the context has no
 `existingThoughts`. A call with `existingThoughts` skips the cache. The cache key comes from
 `cacheKeySource()`: a stable copy of the thought without `id`, `sessionId`, `timestamp` and
-`validation`, plus `strictMode`. On a miss, `validate()` calls `performValidation()`, which fetches
-the mode's validator via `getValidatorForMode(thought.mode)` (async, lazy-loaded — see registry
-below) and folds its `ValidationIssue[]` into a result:
-`confidence` starts at 1.0 and loses 0.3 per error / 0.1 per warning / 0.05 per info, then is
-further scaled by the thought's own `uncertainty` field when present.
+`validation`, plus `strictMode`. On a miss, `validate()` calls `performValidation()`. `performValidation()` fetches the mode's validator
+via `getValidatorForMode(thought.mode)` (async, lazy-loaded; see registry below) and folds its
+`ValidationIssue[]` into a result. `confidence` starts at 1.0. `confidence` loses 0.3 per error, 0.1 per
+warning and 0.05 per info. `calculateConfidence()` then multiplies `confidence` by `1 - uncertainty` when the thought has a numeric
+`uncertainty` field.
 
 ### ValidationCache (`src/validation/cache.ts`)
 
-**Purpose**: LRU cache of `ValidationResult`s keyed by a SHA-256 hash of the content value that
-the caller passes (`ThoughtValidator` passes the stable copy from `cacheKeySource()`), so
-re-validating unchanged content is free.
+**Purpose**: LRU cache of `ValidationResult`s keyed by a SHA-256 hash of the content value that the
+caller passes. `ThoughtValidator` passes the stable copy from `cacheKeySource()`, so re-validating
+unchanged content is free.
 
 ```typescript
 export interface ValidationCacheEntry {
@@ -852,10 +856,10 @@ export interface ModeValidator<T extends Thought = Thought> {
 export { ModeValidator as BaseValidator };
 ```
 
-Every per-mode validator (below) implements this interface directly using free functions from
+Every per-mode validator (below) implements this interface directly. Each validator composes free functions from
 `validation-utils.ts` (`validateCommon`, `validateDependencies`, `validateUncertainty`,
 `validateNumberRange`, `validateProbability`, `validateConfidence`, `validateRequired`,
-`validateNonEmptyArray`) for composition instead of subclassing. There is no abstract base class:
+`validateNonEmptyArray`) instead of subclassing. There is no abstract base class:
 `BaseValidator` is only a deprecated type alias for `ModeValidator`.
 
 ### Two loading paths — the one thing to know about this directory
@@ -877,12 +881,13 @@ export function getSupportedModes(): string[]
 export async function preloadValidators(modes: string[]): Promise<void>
 ```
 
-`getValidatorForMode()` — the function `ThoughtValidator.performValidation()` actually calls — first
+`getValidatorForMode()` is the function that `ThoughtValidator.performValidation()` actually calls.
+`getValidatorForMode()` first
 checks the registry's in-memory cache, then `VALIDATOR_REGISTRY[mode]`, then `await
 config.load()` and instantiates `mod[config.className]`, caching the instance for
-subsequent calls. Ten of the 34 entries (`algorithmic`, `analysis`, `argumentation`, `critique`,
-`engineering`, `firstprinciples`, `formallogic`, `scientificmethod`, `synthesis`, `systemsthinking`)
-are reached only through the `load` functions — no static `import` statement anywhere in `src/`
+subsequent calls. The `load` functions alone reach ten of the 34 entries. The ten entries are `algorithmic`, `analysis`, `argumentation`, `critique`,
+`engineering`, `firstprinciples`, `formallogic`, `scientificmethod`, `synthesis` and `systemsthinking`.
+No static `import` statement anywhere in `src/`
 references those ten files.
 
 The specifier in each `load` function is a literal. A bundler resolves a literal specifier at build
@@ -894,11 +899,11 @@ starts the built `dist/index.js` and sends one thought for each mode, because no
 `src/` can see this failure.
 
 **Static path — `validators/index.ts`.** A hand-written barrel that re-exports 25 validator
-classes, the eight utility functions, the `ModeValidator` type and the registry API. It has no
+classes, the eight utility functions, the `ModeValidator` type and the registry API. The barrel has no
 `import` statements and exports no constants. 24 of the 25 are also registry entries. The 25th, `MetaValidator`, is not. The ten modes that only the registry
 names (listed above) have no static export.
 
-**`MetaValidator` can never be reached by a thought.** `ThinkingMode` has no `META` member. Its
+**No thought can reach `MetaValidator`.** `ThinkingMode` has no `META` member. Its
 real mode is `METAREASONING`, which `MetaReasoningValidator` serves and the registry lists. A
 comment at the end of `VALIDATOR_REGISTRY` records the same fact. `ThinkingMode.CUSTOM` is also
 absent from the registry, because a user-defined mode has no fixed shape that a mode validator
@@ -908,8 +913,8 @@ through `getValidatorForMode()`.
 
 ### Per-mode validators (`src/validation/validators/modes/`)
 
-All 35 implement `ModeValidator<T>` the same way: a `getMode()` returning the mode's string key, and
-a `validate(thought, context)` that opens with `validateCommon(thought)` (checks shared structural
+All 35 validators implement `ModeValidator<T>` the same way. Each validator has a `getMode()` method that returns the mode's string key.
+Each validator also has a `validate(thought, context)` method. The `validate` method opens with `validateCommon(thought)` (checks shared structural
 fields) and layers mode-specific checks on top via the same `validation-utils.ts` helpers.
 `validateCommon` also reports each `inputWarnings` sentence of the thought as a warning. Example
 (`BayesianValidator`, `validators/modes/bayesian.ts`):
@@ -963,21 +968,23 @@ advisory wrapper (`validateAdvisory`, `MAX_ADVISORY_ISSUES`, `MAX_ADVISORY_SUGGE
 
 ## Export
 
-`src/export/` splits into two families: flat document exporters (`ExportService`'s private
-`exportTo*` methods, covered under Services above, plus `FileExporter` for writing them to disk)
-and `src/export/visual/` for diagram formats. Visual export has three layers: 23 mode-specific
-exporter functions (`visual/modes/`), 6 classes in `visual/utils/` (5 fluent builder classes plus
-`LaTeXExporter`), and `VisualExporter`, a thin per-mode dispatch
-facade. `visual/` holds 7 classes. With `FileExporter`, `src/export/` holds 8 classes.
+`src/export/` splits into two families. The flat document exporters are `ExportService`'s private
+`exportTo*` methods, covered under Services above, and `FileExporter`, which writes them to disk. The
+second family is `src/export/visual/` for diagram formats. Visual export has three layers. The first
+layer holds 23 mode-specific exporter functions (`visual/modes/`). The second layer holds 6 classes in
+`visual/utils/` (5 fluent builder classes plus `LaTeXExporter`). The third layer is `VisualExporter`, a
+thin per-mode dispatch facade. `visual/` holds 7 classes. With `FileExporter`, `src/export/` holds 8
+classes.
 
 The mode exporters build `mermaid`, `dot` and `ascii` output with three builder classes. They
 build the other eight formats with helper functions from `visual/utils/*.ts`.
 
 ### FileExporter (`src/export/file-exporter.ts`)
 
-**Purpose**: Writes the output of an export callback to disk. One session can go to one format, to
-a list of formats, to all 8 file formats, or to the formats of a named export profile. The class
-does not check the output path. Callers resolve it first with `resolveSandboxedOutputDir`.
+**Purpose**: Writes the output of an export callback to disk. A session can go to one format, to a list
+of formats, or to all 8 file formats. A session can also go to the formats of a named export profile.
+The class does not check the output path. Callers resolve the path first with
+`resolveSandboxedOutputDir`.
 
 ```typescript
 export function resolveSandboxedOutputDir(requestedDir: string | undefined, sandboxRoot: string | undefined): string
@@ -1027,10 +1034,10 @@ export function createFileExporter(
 `ascii`. `exportAll()` exports exactly these 8. `exportWithProfile()` with an unknown profile ID
 returns a batch with `failureCount: 1` and no results.
 
-`resolveSandboxedOutputDir` is the security-relevant piece, and it is a separate function: it
-resolves a caller-requested output directory against a sandbox root (`MCP_EXPORT_PATH`, or
-`~/.claude/deepthinking-exports` when the root is unset or empty) and throws for any path that
-escapes the root. `src/index.ts` calls it, passes the result as `outputDir` to
+`resolveSandboxedOutputDir` is the security-relevant piece. `resolveSandboxedOutputDir` is a separate
+function. `resolveSandboxedOutputDir` resolves a caller-requested output directory against a sandbox
+root (`MCP_EXPORT_PATH`, or `~/.claude/deepthinking-exports` when the root is unset or empty).
+`resolveSandboxedOutputDir` throws for any path that escapes the root. `src/index.ts` calls it, passes the result as `outputDir` to
 `createFileExporter`, and passes `(s, f) => exportService.exportSession(s, f)` as the export
 callback. `FileExporter` writes to `config.outputDir` (default `./exports`) with no containment
 check. Private helpers handle the output directory (`resolveOutputDir`), filename generation
@@ -1038,10 +1045,11 @@ check. Private helpers handle the output directory (`resolveOutputDir`), filenam
 
 ### Export profiles (`src/export/profiles.ts`)
 
-Not a class — a static catalog. `EXPORT_PROFILES: Record<ExportProfileId, ExportProfile>` bundles a
-named set of formats and options under five IDs: `academic` (latex, markdown, json),
-`presentation` (mermaid, markdown), `documentation` (markdown, mermaid, ascii), `archive` (json,
-markdown, latex, jupyter) and `minimal` (json, markdown). `src/index.ts` looks a profile up by ID
+The file is a static catalog, not a class. `EXPORT_PROFILES: Record<ExportProfileId, ExportProfile>`
+bundles a named set of formats and options under five IDs. The five IDs are `academic` (latex,
+markdown, json), `presentation` (mermaid, markdown), `documentation` (markdown, mermaid, ascii),
+`archive` (json, markdown, latex, jupyter) and `minimal` (json, markdown). `src/index.ts` looks a
+profile up by ID
 with `getExportProfile()` and passes `profile.formats` to `FileExporter.exportToFiles()`.
 `FileExporter.exportWithProfile()` does the same lookup inside the class. `ExportService` does not
 use profiles.
@@ -1291,8 +1299,9 @@ export class ASCIIDocBuilder {
 ### LaTeX support class (`visual/utils/latex.ts`)
 
 One more class brings `visual/utils/` to 6 classes. With `VisualExporter` and `FileExporter`,
-`src/export/` holds 8 classes. It is separate from `ExportService`'s own `exportToLatex` (a
-private, simpler LaTeX path) because it produces a fuller document with embedded diagrams.
+`src/export/` holds 8 classes. `LaTeXExporter` is separate from `ExportService`'s own `exportToLatex`
+(a private, simpler LaTeX path), because `LaTeXExporter` produces a fuller document with embedded
+diagrams.
 
 ```typescript
 export class LaTeXExporter {
@@ -1304,12 +1313,12 @@ export class LaTeXExporter {
 }
 ```
 
-`LaTeXExporter.export()` is the full-document entry point; its private per-mode formatters
+`LaTeXExporter.export()` is the full-document entry point. Its private per-mode formatters
 (`formatMathematicsThought`, `formatPhysicsThought` and seven more, plus `formatGenericThought` for
-every other mode) follow the same shape as `ExportService`'s private markdown/HTML formatters — a
-duplicated shape, not shared code. `LaTeXExporter` imports the canonical `escapeLatex()` from
-`src/utils/sanitization.ts`, as `ExportService` does; its private `escapeLatex`
-method only calls that function.
+every other mode) follow the same shape as `ExportService`'s private markdown/HTML formatters. The two
+sets of formatters have a duplicated shape, not shared code. `LaTeXExporter` imports the canonical
+`escapeLatex()` from `src/utils/sanitization.ts`, as `ExportService` does. The private `escapeLatex`
+method of `LaTeXExporter` only calls that function.
 
 `LaTeXExporter` is only re-exported by `src/export/index.ts`, which nothing in `src/` imports.
 Tests are its only callers.
@@ -1352,27 +1361,27 @@ format outside the list above.
 ## Proof
 
 `src/proof/` (16 files, 10 classes) implements proof decomposition, gap analysis, assumption
-tracking, inconsistency detection, circular-reasoning detection, and strategy recommendation for
-the Mathematics and Formal Logic modes. Its `index.ts` barrel is unused: no file under `src/`
+tracking, inconsistency detection, circular-reasoning detection and strategy recommendation. The
+directory serves the Mathematics and Formal Logic modes. Its `index.ts` barrel is unused: no file under `src/`
 imports it. `SessionManager.addThought()` reaches the proof classes through `advisory.ts` and
 `extended-advisory.ts`, which between them reach every other module of the directory. Tests import
 the concrete modules directly. The classes share the types `ProofDecomposition`,
 `AtomicStatement` and `DependencyGraph` from `src/types/modes/mathematics.ts`. `decomposer.ts`
 defines `ProofStep`.
 
-`advisory.ts` exports `analyzeProofAdvisory(thought, deps?)`. It finds proof content in a
-mathematics or formal-logic thought, runs the decomposer, gap analyzer, circular-reasoning
-detector and inconsistency detector, and returns an `AdvisoryProofAnalysis`, or `undefined` when
-the thought carries no proof content. `extended-advisory.ts` adds the assumption tracker, verifier,
+`advisory.ts` exports `analyzeProofAdvisory(thought, deps?)`. `analyzeProofAdvisory` finds proof content
+in a mathematics or formal-logic thought. `analyzeProofAdvisory` runs the decomposer, gap analyzer,
+circular-reasoning detector and inconsistency detector. `analyzeProofAdvisory` returns an
+`AdvisoryProofAnalysis`, or `undefined` when the thought carries no proof content. `extended-advisory.ts` adds the assumption tracker, verifier,
 branch analyzer, hierarchical proof manager, strategy recommender and fallacy patterns.
 
-`word-overlap.ts` exports `wordOverlap(a, b, options)`. It returns the share of the words that two
-texts have in common, from 0 to 1. A word counts when it has more characters than
-`options.longerThan`. `options.denominator` says whether the shared words are divided by the words
-of the smaller text or of the larger text. The result is 0 when either text has no word that counts.
+`word-overlap.ts` exports `wordOverlap(a, b, options)`. `wordOverlap` returns the share of the words that
+two texts have in common, from 0 to 1. A word counts when the word has more characters than
+`options.longerThan`. `options.denominator` selects whether the smaller text or the larger text supplies
+the word count that divides the shared words. The result is 0 when either text has no word that counts.
 `ProofDecomposer.hasSignificantOverlap`, `GapAnalyzer.computeWordOverlap` and
-`CircularReasoningDetector.statementsEquivalent` call it. Each caller keeps its own word limit,
-denominator, lowercasing and threshold.
+`CircularReasoningDetector.statementsEquivalent` call `wordOverlap`. Each caller keeps its own word
+limit, denominator, lowercasing and threshold.
 
 ### ProofDecomposer (`decomposer.ts`)
 
@@ -1397,15 +1406,17 @@ export class ProofDecomposer {
 }
 ```
 
-`decompose()` is the orchestrator: parse (`parseProofText` if given a raw string) → classify each
-step (`extractStatements` calls `classifyStatement`; the type is an axiom, definition, hypothesis,
-lemma, derived statement or conclusion, chosen with regex `StatementPattern`s initialized in the
-constructor) → infer dependencies (`inferDependencies`: pattern-based reference detection, not
-NLP) → build the dependency graph (`buildDependencyGraph`) → trace assumption chains back to axioms
-(`traceAssumptionChains`) → detect gaps (`detectBasicGaps`, `findImplicitAssumptions`) → score
-completeness and rigor (`computeCompleteness`, `assessRigorLevel`). Statement classification and
-dependency inference are both regex-pattern-driven, not a formal parser — `hasSignificantOverlap`
-uses word-overlap heuristics to decide whether two statements likely reference each other.
+`decompose()` is the orchestrator and runs these steps in order:
+
+- parse (`parseProofText` if given a raw string)
+- classify each step (`extractStatements` calls `classifyStatement`)
+- infer dependencies (`inferDependencies`: pattern-based reference detection, not NLP)
+- build the dependency graph (`buildDependencyGraph`)
+- trace assumption chains back to axioms (`traceAssumptionChains`)
+- detect gaps (`detectBasicGaps`, `findImplicitAssumptions`)
+- score completeness and rigor (`computeCompleteness`, `assessRigorLevel`)
+
+The classified type is an axiom, definition, hypothesis, lemma, derived statement or conclusion. Regex `StatementPattern`s, which the constructor initializes, choose the type. Statement classification and dependency inference are both regex-pattern-driven, not a formal parser — `hasSignificantOverlap` uses word-overlap heuristics to decide whether two statements likely reference each other.
 
 ### GapAnalyzer (`gap-analyzer.ts`)
 
@@ -1443,16 +1454,18 @@ export class GapAnalyzer {
 }
 ```
 
-`isValidTransition` takes any two statements. It is always valid when `to` is an axiom,
-definition or hypothesis. When `to.derivedFrom` includes `from.id`, it checks the inference rule
-(`verifyInferenceRule`) if `to.usedInferenceRule` is set and `verifyInferenceRules` is on.
-Otherwise it looks for an implied semantic connection (`checkImpliedConnection`). Only
-`findMissingSteps` calls it. `findUnjustifiedLeaps` does not call it. It flags a derived statement,
-lemma or conclusion that has no `derivedFrom` entry. Unless `strictness` is `lenient`, it also
-flags a statement whose `computeLeapDistance` is larger than `maxLeapDistance`.
-`findUndefinedTerms` looks for the phrase "by (the) definition of X". It flags X when no definition
-statement defines X and X is not in the hardcoded list of standard math vocabulary
-(`isStandardMathTerm`). The set of defined terms comes from all definition statements in the proof.
+`isValidTransition` takes any two statements. `isValidTransition` returns `{ isValid: true }` when `to` is an
+axiom, definition or hypothesis. When `to.derivedFrom` includes `from.id`, `isValidTransition` checks
+the inference rule (`verifyInferenceRule`) if `to.usedInferenceRule` is set and
+`verifyInferenceRules` is on. Otherwise, `isValidTransition` looks for an implied semantic connection
+(`checkImpliedConnection`). Only `findMissingSteps` calls `isValidTransition`.
+`findUnjustifiedLeaps` does not call `isValidTransition`. `findUnjustifiedLeaps` flags a derived
+statement, lemma or conclusion that has no `derivedFrom` entry. Unless `strictness` is `lenient`,
+`findUnjustifiedLeaps` also flags a statement whose `computeLeapDistance` is larger than
+`maxLeapDistance`. `findUndefinedTerms` looks for the phrase "by (the) definition of X".
+`findUndefinedTerms` flags X when no definition statement defines X and X is not in the hardcoded list
+of standard math vocabulary (`isStandardMathTerm`). The set of defined terms comes from all definition
+statements in the proof.
 
 ### AssumptionTracker (`assumption-tracker.ts`)
 
@@ -1479,13 +1492,13 @@ export class AssumptionTracker {
 
 `traceToAssumptions` collects the assumptions that one conclusion depends on, with a depth-first
 walk back to axiom, definition and hypothesis statements. `findMinimalAssumptions` takes those
-assumptions for each conclusion. `computeMinimalSet` removes one assumption at a time and keeps the
-removal when `isReachable` shows that the conclusion still follows from the smaller set
-(`isReachable` propagates forward from the assumptions). The result is a greedy, approximate
-minimal set. `findUnusedAssumptions` is a different check: it lists axioms, definitions and
+assumptions for each conclusion. `computeMinimalSet` removes one assumption at a time.
+`computeMinimalSet` keeps the removal when `isReachable` shows that the conclusion follows from the
+smaller set. `isReachable` propagates forward from the assumptions. The result is a greedy, approximate
+minimal set. `findUnusedAssumptions` is a different check. `findUnusedAssumptions` lists axioms, definitions and
 hypotheses that no statement and no edge uses. `getAssumptionImpact` runs a breadth-first search
 over `derivedFrom` and returns every statement that depends on the assumption, directly or through
-other statements. It does not test whether a dependent has other support.
+other statements. `getAssumptionImpact` does not test whether a dependent has other support.
 
 ### InconsistencyDetector (`inconsistency-detector.ts`)
 
@@ -1519,11 +1532,12 @@ export class InconsistencyDetector {
 `analyze()` runs the six `detect*` passes and assigns each finding an ID of the form `inc-N`. The
 type, domain and quantifier passes run only when `strictTyping`, `checkDomains` and
 `checkQuantifiers` are true (the default). Contradiction detection (`detectContradictions`) is
-syntactic (`isSyntacticNegation` — pattern-matches negation forms like "not X" against "X"), not
-semantic — it will not catch a contradiction expressed in different words. Only
+syntactic, not semantic. `isSyntacticNegation` pattern-matches negation forms like "not X" against
+"X". `detectContradictions` does not catch a contradiction expressed in different words. Only
 `detectContradictions` uses the fixed table of nine `ContradictionPattern` entries built in the
-constructor (`initializePatterns`). It compares statements in pairs, and `maxPairwiseComparisons`
-limits the pairs: the loop covers the first `sqrt(maxPairwiseComparisons)` statements, which is 32
+constructor (`initializePatterns`). `detectContradictions` compares statements in pairs, and
+`maxPairwiseComparisons` limits the pairs: the loop covers the first `sqrt(maxPairwiseComparisons)`
+statements, which is 32
 with the default. A proof with more statements is not fully checked for direct contradictions.
 `getSummary().isConsistent` is true when there is no critical and no error finding.
 
@@ -1648,9 +1662,9 @@ export class HierarchicalProofManager {
 `createProof()` and `createElement()` extract lemmas from the step list (private
 `extractSubProofs`, `findLemmas`) when `autoExtractLemmas` is true, and they set `isComplete` on each
 element (`checkCompleteness` / `checkStepCompleteness`). `createProof()` makes a theorem;
-`createElement()` makes a lemma, corollary, claim or proposition. `addLemma()` and `addCorollary()`
-create an element from the input and return a new proof with that element added to `subProofs`;
-they do not change the original proof. `buildTree()` walks the existing sub-proofs down to
+`createElement()` makes a lemma, corollary, claim or proposition. `addLemma()` and `addCorollary()` create an element from the input.
+Each of these methods returns a new proof with that element added to `subProofs`.
+The methods do not change the original proof. `buildTree()` walks the existing sub-proofs down to
 `maxDepth`, then computes the dependency order (`computeDependencyOrder`) and the statistics
 (`calculateStatistics`). `toMermaid()` is this class's own diagram
 renderer — a proof-tree-specific Mermaid emitter, separate from `MermaidGraphBuilder` in
@@ -1684,20 +1698,21 @@ export class BranchAnalyzer {
 }
 ```
 
-`getExecutionLevels()` runs Kahn's algorithm over the step dependency graph. A step sits on the level
-after the deepest step it depends on, so the steps of one inner array depend only on earlier levels
-and could be checked concurrently. `BranchAnalysisResult.executionLevels` holds these levels. A
-chain of three dependent steps gives three levels. The branches are mutually independent by
-construction: `partitionIntoBranches` builds each branch as a connected component of the step
-dependency graph, and the component search follows both `dependencies` and `dependents`, so no
-dependency edge leaves a branch. `resolveBranchDependencies` therefore records no cross-branch edge
-and `markIndependentBranches` marks every branch independent. The levels are over steps, so one
-branch can span several levels.
+`getExecutionLevels()` runs Kahn's algorithm over the step dependency graph. Each step sits on the level
+after the deepest step that the step depends on. The steps of one inner array therefore depend only on
+earlier levels and could be checked concurrently. `BranchAnalysisResult.executionLevels` holds these
+levels. A chain of three dependent steps gives three levels. The branches are mutually independent by
+construction. `partitionIntoBranches` builds each branch as a connected component of the step
+dependency graph. The component search follows both `dependencies` and `dependents`, so no dependency
+edge leaves a branch. `resolveBranchDependencies` therefore records no cross-branch edge and
+`markIndependentBranches` marks every branch independent. The levels are over steps, so one branch can
+span several levels.
 
 ### ProofVerifier (`verifier.ts`)
 
-**Purpose**: Checks each proof step's justification against a known set of inference rules and
-flags structural problems (circular references, undefined terms) across the whole step sequence.
+**Purpose**: Checks each proof step's justification against a known set of inference rules.
+`ProofVerifier` also flags structural problems (circular references, undefined terms) across the whole
+step sequence.
 
 ```typescript
 export interface ProofVerifierConfig {
@@ -1718,11 +1733,11 @@ export class ProofVerifier {
 }
 ```
 
-`verify()` parses every step (`parseStep` → extracts justification, references, and
-introduced/used terms), then runs two whole-sequence checks that a single-step `verifyStep()` call
-cannot: `checkCircularReferences` (a step that, transitively, justifies itself) and
-`checkUndefinedTerms` (a term used before any step introduces it); each runs only when its config
-flag is true. The constructor builds a fixed set of 31 known rule names, and `customRules` adds to
+`verify()` parses every step with `parseStep`. `parseStep` extracts justification, references, and
+introduced/used terms. `verify()` then runs two whole-sequence checks that a single-step `verifyStep()`
+call cannot. The two checks are `checkCircularReferences` (a step that, transitively, justifies itself)
+and `checkUndefinedTerms` (a term used before any step introduces that term). Each check runs only when
+its config flag is true. The constructor builds a fixed set of 31 known rule names, and `customRules` adds to
 it. `addCustomRule()` extends the
 known-rule set at runtime — `isValidJustification()` checks against whatever rules are currently
 registered, including custom ones added earlier in the same instance's lifetime.
@@ -1749,23 +1764,25 @@ export class StrategyRecommender {
 }
 ```
 
-`recommend()` extracts features from the theorem text (`extractFeatures` — domain type via
-`detectDomainType`, plus `detectAdditionalFeatures`, which returns tags such as `parity`,
-`uniqueness`, `constructive` and `impossibility`), scores all 12 strategies against a fixed weight
-table (`initializeStrategyWeights`, `matchStrategies`) with domain and feature bonuses layered on
-(`applyDomainBonus`, `applyAdditionalFeatureBonus`), keeps the scores of at least `minConfidence`,
-and returns the top `maxRecommendations`, sorted by score. Each result carries reasoning text
-(`generateReasoning`) and the static `ProofTemplate` of its strategy (`initializeTemplates` builds a
-per-strategy template map at construction; `getDefaultTemplate` is the fallback for a strategy with
-no custom template). Nothing fills a template with content from the theorem. The weights and bonuses
-are fixed tables in the code; the config cannot change them.
+`recommend()` extracts features from the theorem text with `extractFeatures`. `extractFeatures` gets the
+domain type with `detectDomainType`. `extractFeatures` also calls `detectAdditionalFeatures`, which
+returns tags such as `parity`, `uniqueness`, `constructive` and `impossibility`. `recommend()` scores
+all 12 strategies against a fixed weight table (`initializeStrategyWeights`, `matchStrategies`).
+Domain and feature bonuses are layered on with `applyDomainBonus` and `applyAdditionalFeatureBonus`.
+`recommend()` keeps the scores of at least `minConfidence`, and returns the top `maxRecommendations`,
+sorted by score. Each result carries reasoning text (`generateReasoning`) and the static
+`ProofTemplate` of its strategy. `initializeTemplates` builds a per-strategy template map at
+construction. `getDefaultTemplate` is the fallback for a strategy with no custom template. Nothing
+fills a template with content from the theorem. The weights and bonuses are fixed tables in the code.
+The config cannot change the weights or the bonuses.
 
 ### Warning patterns (`patterns/warnings.ts`)
 
-Not a class — a static catalog of 12 named `WarningPattern` constants (division by hidden zero,
-assuming the conclusion, affirming the consequent, denying the antecedent, hasty generalization,
-ambiguous middle, illegal cancellation, infinity arithmetic, necessary/sufficient confusion,
-existential instantiation error, √ sign error, limit exchange error). `ALL_WARNING_PATTERNS` holds
+The file is not a class. The file holds a static catalog of 12 named `WarningPattern` constants.
+The `WarningPattern` constants cover division by hidden zero, assuming the conclusion, affirming the
+consequent, denying the antecedent, hasty generalization and ambiguous middle. The constants also cover
+illegal cancellation, infinity arithmetic, necessary/sufficient confusion, existential instantiation
+error, √ sign error and limit exchange error. `ALL_WARNING_PATTERNS` holds
 11 of them. `AMBIGUOUS_MIDDLE` stays exported but is not scanned, because its regex fails in both
 directions. The file also has four functions:
 
@@ -1776,9 +1793,9 @@ export function checkStatement(statement: string): { pattern: WarningPattern; ma
 export function checkProof(statements: string[]): Map<number, { pattern: WarningPattern; match: RegExpMatchArray }[]>
 ```
 
-`checkStatement` is called by `findFallacies` in `extended-advisory.ts`, which flags a known
-logical-fallacy pattern by name rather than re-deriving it structurally — a complementary,
-name-the-fallacy layer alongside `InconsistencyDetector`'s structural contradiction detection.
+`findFallacies` in `extended-advisory.ts` calls `checkStatement`. `findFallacies` flags a known
+logical-fallacy pattern by name rather than re-deriving the pattern structurally. The name-the-fallacy
+layer complements `InconsistencyDetector`'s structural contradiction detection.
 `checkProof`, `getPatternsByCategory` and `getPatternsBySeverity` are exported from
 `src/proof/index.ts`. No other code in `src/` calls them.
 
@@ -1856,10 +1873,10 @@ export class TaxonomyClassifier {
 
 The constructor builds a keyword index (`buildKeywordIndex`) over every taxonomy entry's
 `keywords` and `aliases` once, up front. The index also holds the tokens of each type's `name` that
-are longer than 3 characters. `classifyThought` passes the thought's content to `classifyText`,
-which tokenizes the text (`tokenize`), scores each candidate type by keyword overlap
-(`calculateKeywordScore`) plus a context bonus for surrounding sentence structure
-(`calculateContextScore`), and returns the best-scoring type with at most 3 secondary types.
+are longer than 3 characters. `classifyThought` passes the thought's content to `classifyText`.
+`classifyText` tokenizes the text (`tokenize`). `classifyText` scores each candidate type by keyword
+overlap (`calculateKeywordScore`) plus a context bonus for surrounding sentence structure
+(`calculateContextScore`). `classifyText` returns the best-scoring type with at most 3 secondary types.
 `confidence` is `min(1, score / 10)`. When no token matches, `classifyText` returns the type
 `practical_common_sense` with confidence 0.3 and no secondary types. `taxonomy/advisory.ts` constructs one `TaxonomyClassifier`
 and calls `classifyText()` on the `problemType` and domain text of a `recommend_mode` request.
@@ -1914,16 +1931,16 @@ export class TaxonomyNavigator {
 
 `explore()` sets `learningPath` with `computeLearningPath`, a depth-first walk over
 `ReasoningType.prerequisites` that returns the prerequisite chain leading up to the requested type.
-It sets `dependencies` with the private `buildDependencyGraph`, which walks `prerequisites` and
+`explore()` sets `dependencies` with the private `buildDependencyGraph`, which walks `prerequisites` and
 `relatedTypes` to depth 2.
 `SuggestionEngine` constructs a `TaxonomyNavigator` and calls its `recommend()` and `query()`
 methods, so `recommend_mode` reaches it through `suggestForProblem()`.
 
 ### SuggestionEngine (`suggestion-engine.ts`)
 
-**Purpose**: The largest taxonomy file that holds logic (`reasoning-types.ts` is larger, and is
-data) — recommends a reasoning type for a described problem, and retrospectively analyzes a
-completed session for quality and bottlenecks.
+**Purpose**: `suggestion-engine.ts` is the largest taxonomy file that holds logic. `reasoning-types.ts`
+is larger, but is a data file. `suggestion-engine.ts` recommends a reasoning type for a described
+problem, and retrospectively analyzes a completed session for quality and bottlenecks.
 
 ```typescript
 export type CognitiveLoad = "minimal" | "low" | "moderate" | "high" | "very_high";
@@ -1960,18 +1977,18 @@ export class SuggestionEngine {
 }
 ```
 
-`suggestForProblem` maps problem complexity to a difficulty tier (`mapComplexityToDifficulty`),
-then builds per-suggestion rationale (`buildRationale`), warnings (`buildWarnings`), an effort
-estimate (`estimateEffort`), and a success-probability estimate (`estimateSuccessProbability`) — all
-heuristic scoring functions, not learned from historical outcomes. It sorts the result by
-`successProbability` and keeps at most 10 items. `analyzeSession` maps each thought's
-`ThinkingMode` to a taxonomy type with `mapModeToType` (29 mode names; a mode with no mapping, such
-as `historical`, `synthesis`, `argumentation`, `critique`, `analysis` or `custom`, is skipped),
-averages the quality metrics, and counts the cognitive load. `identifyBottlenecks` has one rule
-(more than half of the thoughts have `very_high` load). `suggestImprovements` has three rules, on
-the average rigor, creativity and efficiency. `taxonomy/advisory.ts`
-constructs one `SuggestionEngine` and calls `suggestForProblem()`. No code under `src/` calls
-`analyzeSession()`.
+`suggestForProblem` maps problem complexity to a difficulty tier (`mapComplexityToDifficulty`).
+`suggestForProblem` then builds per-suggestion rationale (`buildRationale`), warnings
+(`buildWarnings`), an effort estimate (`estimateEffort`), and a success-probability estimate
+(`estimateSuccessProbability`). All of these functions are heuristic scoring functions. No function
+learns from historical outcomes. `suggestForProblem` sorts the result by `successProbability` and
+keeps at most 10 items. `analyzeSession` maps each thought's `ThinkingMode` to a taxonomy type with
+`mapModeToType`. `mapModeToType` has 29 mode names. A mode with no mapping, such as `historical`,
+`synthesis`, `argumentation`, `critique`, `analysis` or `custom`, is skipped. `analyzeSession` averages
+the quality metrics and counts the cognitive load. `identifyBottlenecks` has one rule (more than half
+of the thoughts have `very_high` load). `suggestImprovements` has three rules, on the average rigor,
+creativity and efficiency. `taxonomy/advisory.ts` constructs one `SuggestionEngine` and calls
+`suggestForProblem()`. No code under `src/` calls `analyzeSession()`.
 
 ### MultiModalAnalyzer (`multi-modal-analyzer.ts`)
 
@@ -2013,13 +2030,15 @@ export class MultiModalAnalyzer {
 }
 ```
 
-`analyzeFlow` scores each mode-to-mode transition (`estimateTransitionEffectiveness`), counts mode
-combinations (`detectCombinations` slides a window of 3 consecutive thoughts over the session,
-keys each window by its mode sequence and sorts by frequency; `calculateCombinationSynergy` scores
-a window as the mean `synergyScore` of its known consecutive mode pairs, or 0.5 when it knows
-none), and rolls those up into flow-level `calculateFlowComplexity`, `calculateCoherence`, and
-`calculateAdaptability` scores. `calculateAdaptability` divides the number of unique modes by the
-constant 14, although `ThinkingMode` has 35 members, so the value can exceed 1. `taxonomy/flow-advisory.ts` calls `analyzeFlow()` and
+`analyzeFlow` scores each mode-to-mode transition with `estimateTransitionEffectiveness`.
+`analyzeFlow` counts mode combinations with `detectCombinations`. `detectCombinations` slides a window
+of 3 consecutive thoughts over the session. `detectCombinations` keys each window by its mode sequence
+and sorts the windows by frequency. `calculateCombinationSynergy` scores a window as the mean
+`synergyScore` of the window's known consecutive mode pairs. `calculateCombinationSynergy` scores a
+window 0.5 when the function knows none of the window's mode pairs. `analyzeFlow` rolls these results
+up into flow-level `calculateFlowComplexity`, `calculateCoherence`, and `calculateAdaptability` scores.
+`calculateAdaptability` divides the number of unique modes by the constant 14, although `ThinkingMode`
+has 35 members, so the value can exceed 1. `taxonomy/flow-advisory.ts` calls `analyzeFlow()` and
 `generateFlowReport()` for the `summarize` action. No code under `src/` calls `recommendPatterns()`
 or `findSynergy()`.
 
@@ -2028,12 +2047,12 @@ or `findSynergy()`.
 ## Cache
 
 `src/cache/` implements one cache strategy: LRU (`lru.ts`). The `CacheStrategy` type in `types.ts`
-also names `"lfu"` and `"fifo"`, and the doc comment of `CacheEntry.accessCount` says "(for LFU)",
-but no class implements either strategy and no factory selects between strategies. The module
-barrel `cache/index.ts` exports `LRUCache` and the types. Nothing under `src/` imports the barrel:
+also names `"lfu"` and `"fifo"`. The doc comment of `CacheEntry.accessCount` says "(for LFU)".
+No class implements either strategy, and no factory selects between strategies. The module barrel
+`cache/index.ts` exports `LRUCache` and the types. Nothing under `src/` imports the barrel:
 `SessionManager` imports `lru.ts` and `types.ts` directly and holds its `activeSessions` in an
 `LRUCache`. `ValidationCache` keeps its own internal `Map` with its own LRU logic and does not use
-this class (see Validation, above).
+`LRUCache` (see Validation, above).
 
 ```typescript
 export type CacheStrategy = "lru" | "lfu" | "fifo";   // only "lru" has an implementing class
@@ -2100,10 +2119,10 @@ awareness; eviction behavior beyond LRU ordering is entirely the caller's callba
 
 ## Utils
 
-`src/utils/` holds 18 classes (in `errors.ts` the base class `DeepThinkingError`, 15 subclasses and
-`ErrorFactory`, plus `Logger` in `logger.ts`) and four modules without classes: `sanitization.ts`,
-`type-guards.ts`, `logger-types.ts`, and `file-lock.ts` (documented under Session, above, since its
-only consumer is `FileSessionStore`).
+`src/utils/` holds 18 classes. `errors.ts` holds the base class `DeepThinkingError`, 15 subclasses and
+`ErrorFactory`. `logger.ts` holds `Logger`. The directory also holds four modules without classes:
+`sanitization.ts`, `type-guards.ts`, `logger-types.ts` and `file-lock.ts`. The `file-lock.ts` module is
+documented under Session, above, because `FileSessionStore` is the only consumer of `file-lock.ts`.
 
 ### Errors (`errors.ts`)
 
@@ -2174,8 +2193,9 @@ export class ErrorFactory {
 }
 ```
 
-`InputValidationError`'s constructor replaces a `value` whose `typeof` is `"object"` (arrays and
-`null` too) with the string `"[object]"` in its `context`, and stores any other value unchanged.
+The constructor of `InputValidationError` replaces a `value` whose `typeof` is `"object"` with the
+string `"[object]"` in the `context` property. The constructor also replaces arrays and `null`. The
+constructor stores any other value unchanged.
 The context also holds `fieldName` and `reason`. `ErrorFactory` builds 5 of the 15 subclasses with
 static convenience constructors; code creates the other 10 with `new`.
 
@@ -2243,10 +2263,10 @@ export function escapeLatex(text: string): string
 These functions throw a plain `Error`, not an `InputValidationError`, on invalid input (an empty
 string, a string over the limit, a null byte). `sanitizeTitle` returns `"Untitled Session"` for an
 empty title. `validateSessionId` is the path-traversal guard `SessionManager` and
-`FileSessionStore` both call before touching disk with a caller-supplied session ID. This `escapeLatex` is the single
-implementation. `ExportService` and `LaTeXExporter` both use it. The private
-`escapeLatex()` method of `LaTeXExporter` in `src/export/visual/utils/latex.ts` only delegates to
-it (see Export, above).
+`FileSessionStore` both call before touching disk with a caller-supplied session ID. The
+`escapeLatex` function is the single implementation. `ExportService` and `LaTeXExporter` both use the
+function. The private `escapeLatex()` method of `LaTeXExporter` in `src/export/visual/utils/latex.ts`
+only delegates to the function (see Export, above).
 
 ### Type guards (`type-guards.ts`)
 
@@ -2262,21 +2282,22 @@ export function isPlainObject(value: unknown): value is Record<string, unknown>
 export function safeCast<T>(value: unknown, guard: (value: unknown) => value is T, errorMessage: string): T
 ```
 
-`isExtendedThoughtType` checks against a fixed 33-entry `VALID_THOUGHT_TYPES` array (general
-thought-type strings like `"model"`, `"proof"`, plus the five Phase-8 proof-decomposition types) —
-this is a separate, smaller vocabulary from the 69-entry taxonomy in `src/taxonomy/`, scoped to the
-`ExtendedThoughtType` field on thoughts, not to reasoning-type classification.
+`isExtendedThoughtType` checks against a fixed 33-entry `VALID_THOUGHT_TYPES` array. The array holds
+general thought-type strings, like `"model"` and `"proof"`, plus the five Phase-8 proof-decomposition
+types. The vocabulary is separate from, and smaller than, the 69-entry taxonomy in `src/taxonomy/`.
+The vocabulary is scoped to the `ExtendedThoughtType` field on thoughts, not to reasoning-type
+classification.
 
 ---
 
 ## Types
 
-`src/types/` splits into `core.ts` (the enum, the union, the fundamental-triad types, and every
-type guard) and `types/modes/` (32 files, one per mode with a dedicated `Thought` subtype, plus one
-shared support file). `index.ts` is a barrel that 68 files under `src/` import; 50 files import
-`core.ts` directly, among them every file in `src/modes/handlers/`. `handlers.ts` and
-`session.ts` hold MCP-response and session-lifecycle types respectively, outside the `Thought`
-hierarchy.
+`src/types/` splits into `core.ts` and `types/modes/`. The `core.ts` file holds the enum, the union,
+the fundamental-triad types and every type guard. The `types/modes/` directory holds 32 files, one per
+mode with a dedicated `Thought` subtype, plus one shared support file. `index.ts` is a barrel. 68 files
+under `src/` import the barrel. 50 files import `core.ts` directly, among them every file in
+`src/modes/handlers/`. `handlers.ts` and `session.ts` hold MCP-response and session-lifecycle types
+respectively, outside the `Thought` hierarchy.
 
 ### `ThinkingMode` enum and `Thought` union (`core.ts`)
 
@@ -2369,34 +2390,35 @@ export function isAbductiveThought(thought: Thought): thought is AbductiveThough
 ### The `core.ts` ↔ `types/modes/*.ts` relationship
 
 `core.ts` **imports** every mode-specific `Thought` interface as a `type`-only import from its own
-file under `types/modes/`, folds all of them into the `Thought` union, and **defines its own
-`isXThought` guard for every member** — including the 32 modes whose type it only imported. Each of
-those 32 `types/modes/<mode>.ts` files **also** defines its own `is<Mode>Thought` guard. The
-`core.ts` copy takes a `Thought` and checks `thought.mode === ThinkingMode.<MODE>`. The
-mode-file copy takes a `BaseThought` and checks the same enum member or, in many files, the
-string literal of the mode. `isEngineeringThought` in `types/modes/engineering.ts` is stricter
-than its `core.ts` copy: it takes `unknown` and also requires the `analysisType` and
-`designChallenge` fields. This is a real, verified duplication, not a naming coincidence: 32
-guard functions exist in two places each, and nothing enforces that the two copies stay
-behaviorally equal if one is edited without the other — a genuine drift risk if a mode's
-discriminant check ever needs to change. `types/modes/recommendations.ts` is
-the one file in that directory that is not a per-mode thought-type file. It holds the interfaces
-`ProblemCharacteristics`, `ModeRecommendation` and `CombinationRecommendation`, and the
-`ModeRecommender` class (about 2,100 lines of recommendation logic). `types/index.ts` re-exports it
-directly rather than through `core.ts`'s `Thought` union.
+file under `types/modes/`. The `core.ts` file folds all of the imported interfaces into the `Thought`
+union. The same file **defines its own `isXThought` guard for every member**, including the 32 modes
+whose `Thought` interface `core.ts` only imports. Each of those 32 `types/modes/<mode>.ts` files
+**also** defines its own `is<Mode>Thought` guard. The `core.ts` copy takes a `Thought` and checks
+`thought.mode === ThinkingMode.<MODE>`. The mode-file copy takes a `BaseThought` and checks the same
+enum member or, in many files, the string literal of the mode. `isEngineeringThought` in
+`types/modes/engineering.ts` is stricter than its `core.ts` copy. `isEngineeringThought` takes
+`unknown` and also requires the `analysisType` and `designChallenge` fields. The guard duplication is
+real and verified, not a naming coincidence. 32 guard functions exist in two places each. Nothing
+enforces that the two copies stay behaviorally equal if a developer edits only one of them. The drift
+risk is genuine if a mode's discriminant check ever needs to change. `types/modes/recommendations.ts`
+is the one file in that directory that is not a per-mode thought-type file. The file holds the
+interfaces `ProblemCharacteristics`, `ModeRecommendation` and `CombinationRecommendation`, and the
+`ModeRecommender` class (about 2,100 lines of recommendation logic). The barrel `types/index.ts`
+re-exports `types/modes/recommendations.ts` directly, not through `core.ts`'s `Thought` union.
 
-`repo-tools map` lists 64 names (`duplicateCount`) that two or more files under `src/` export, and
-its classified lists hold 65: 32 runtime names, which are the `isXThought` guard pairs above, and
-33 type names. The 65th name is `HybridThought`: `modes/handlers/HybridHandler.ts` declares an
-interface of that name that extends the one in `types/modes/hybrid.ts`, and the tool leaves it out
-of the 64. Four of the type declarations have an identical body in both files, when comments and whitespace are removed: `CustomThought`
-(`modes/handlers/CustomHandler.ts` and `types/modes/custom.ts`), and `MathematicalModel`,
-`PhysicalInterpretation` and `TensorProperties` (`types/modes/hybrid.ts` and the mathematics or
-physics type file). The remaining type names are different declarations. Some name the same concept
-twice with different fields (for example `ModeStatus`, `RecommendModeInput` and
+`repo-tools map` lists 64 names (`duplicateCount`) that two or more files under `src/` export. The
+classified lists of `repo-tools map` hold 65 names: 32 runtime names and 33 type names. The 32
+runtime names are the `isXThought` guard pairs above. The 65th name is `HybridThought`.
+`modes/handlers/HybridHandler.ts` declares an interface of the same name that extends the one in
+`types/modes/hybrid.ts`. The tool leaves the `HybridThought` name out of the 64. Ignoring comments and
+whitespace, four of the type declarations have an identical body in both files. The four declarations
+are `CustomThought` (`modes/handlers/CustomHandler.ts` and `types/modes/custom.ts`), and
+`MathematicalModel`, `PhysicalInterpretation` and `TensorProperties` (`types/modes/hybrid.ts` and the
+mathematics or physics type file). The remaining type names are different declarations. Some name the
+same concept twice with different fields (for example `ModeStatus`, `RecommendModeInput` and
 `ProblemCharacteristics`). Some name unrelated concepts that share a word (for example `Constraint`
 in `src/modes/stochastic/types.ts` and in `types/modes/optimization.ts`). The hand-curated
-`types/index.ts` barrel disambiguates the names that it re-exports.
+`types/index.ts` barrel disambiguates the names that the barrel re-exports.
 
 ### Session and validation-result types (`session.ts`)
 
@@ -2438,13 +2460,14 @@ export interface ValidationIssue {
 }
 ```
 
-There are two distinct `ValidationResult` shapes in this codebase: this session-level one (what
-`ThoughtValidator.validate()` returns — confidence-scored, with strength metrics) and the
-per-handler one in `src/modes/handlers/ModeHandler.ts` (`{ valid, errors, warnings }` — what
-`ModeHandler.validate()` and `ModeHandlerRegistry.validate()` return). They serve different layers
-of the same word and are not interchangeable. The name `ValidationResult` from the barrel
-`types/index.ts` is the handler shape, because the barrel's explicit `ModeHandler` re-export wins
-over `export * from "./session.js"`. Import the session shape from `types/session.js`.
+There are two distinct `ValidationResult` shapes in this codebase. `ThoughtValidator.validate()`
+returns the session-level shape, which is confidence-scored and has strength metrics. The per-handler
+shape `{ valid, errors, warnings }` is in `src/modes/handlers/ModeHandler.ts`.
+`ModeHandler.validate()` and `ModeHandlerRegistry.validate()` return the per-handler shape. The two
+shapes serve different layers of the same word and are not interchangeable. The name
+`ValidationResult` from the barrel `types/index.ts` is the handler shape, because the barrel's
+explicit `ModeHandler` re-export wins over `export * from "./session.js"`. Import the session shape
+from `types/session.js`.
 
 ### Handler I/O types (`handlers.ts`) and the barrel (`index.ts`)
 
@@ -2458,16 +2481,18 @@ export interface AddThoughtInput { /* mode: string (not ThinkingMode) for Zod-sc
 // + one refined input interface per MCP handler function
 ```
 
-`types/index.ts` is a barrel. 68 files under `src/` import it, and 50 files, among them every file
-in `src/modes/handlers/`, import `core.ts` directly. It re-exports `core.ts` and `session.ts`
-wholesale (`export *`), then the `ModeHandler` interface family by name (this explicit export is
-what makes `ValidationResult` the handler shape; `ModeStatus` from `handlers.ts` is exported as
-`HandlerModeStatus` because the `ModeHandler` family already exports a `ModeStatus`),
-`types/modes/recommendations.ts` wholesale, and named lists of sub-interfaces and guards from 13
-mode files (engineering, computability, gametheory, cryptanalytic, synthesis, argumentation,
-critique, analysis, recursive, modal, stochastic, constraint, custom) that are not part of
-`core.ts`'s `Thought` union surface. It also re-exports the handler I/O types of `handlers.ts`
-(`MCPTextContent`, `MCPResponse`, `AddThoughtInput`, `isAddThoughtInput` and others).
+`types/index.ts` is a barrel. 68 files under `src/` import the barrel, and 50 files, among them every
+file in `src/modes/handlers/`, import `core.ts` directly. The barrel re-exports `core.ts` and
+`session.ts` wholesale (`export *`). The barrel also re-exports the `ModeHandler` interface family by
+name. The explicit export of the `ModeHandler` family makes `ValidationResult` the handler shape.
+The barrel exports `ModeStatus` from `handlers.ts` as `HandlerModeStatus`, because the `ModeHandler`
+family already exports a `ModeStatus`. The barrel also re-exports `types/modes/recommendations.ts`
+wholesale. The barrel also re-exports named lists of sub-interfaces and guards from 13 mode files.
+The 13 files are: engineering, computability, gametheory, cryptanalytic, synthesis, argumentation,
+critique, analysis, recursive, modal, stochastic, constraint and custom. The named lists cover items
+that are not part of `core.ts`'s `Thought` union surface. The barrel also re-exports the handler I/O
+types of `handlers.ts` (`MCPTextContent`, `MCPResponse`, `AddThoughtInput`, `isAddThoughtInput` and
+others).
 
 ---
 
