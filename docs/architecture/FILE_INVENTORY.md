@@ -5,7 +5,7 @@
 
 # Complete File Inventory
 
-Every tracked TypeScript file in the repository — **550 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
+Every tracked TypeScript file in the repository — **551 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
 
 > **Disposition is not a deletion list.** `orphan` means no static import path was found from an entry root. A file reached only through a dynamic `import()` is invisible to a static parser and will read as `orphan` while being entirely live. Verify before deleting anything. This package also publishes to npm, so an export nothing uses in-repo may still be public API for an external caller.
 
@@ -18,7 +18,7 @@ Every tracked TypeScript file in the repository — **550 files** — not just t
 | other | 2 |
 | reachable | 231 |
 | template | 5 |
-| test | 284 |
+| test | 285 |
 | tool | 14 |
 
 ## Per-area counts
@@ -29,7 +29,7 @@ Every tracked TypeScript file in the repository — **550 files** — not just t
 | docs | 2 | 1,828 |
 | src | 243 | 110,884 |
 | templates | 5 | 692 |
-| tests | 284 | 99,961 |
+| tests | 285 | 99,995 |
 | tools | 14 | 4,626 |
 
 ## All files
@@ -421,6 +421,7 @@ Every tracked TypeScript file in the repository — **550 files** — not just t
 | `tests/unit/export/visual/utils/dispatch.test.ts` | tests | 151 | test |
 | `tests/unit/export/visual/utils/dot-output.test.ts` | tests | 153 | test |
 | `tests/unit/export/visual/utils/graph-builders.test.ts` | tests | 469 | test |
+| `tests/unit/export/visual/utils/removed-builders.test.ts` | tests | 34 | test |
 | `tests/unit/export/visual/utils/svg-node-renderers.test.ts` | tests | 61 | test |
 | `tests/unit/export/visual/utils/visual-builders.test.ts` | tests | 322 | test |
 | `tests/unit/file-lock.test.ts` | tests | 378 | test |

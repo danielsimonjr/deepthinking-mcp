@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 550,
+    "totalFiles": 551,
     "byArea": {
       "docs": {
         "files": 2,
@@ -15,8 +15,8 @@
         "loc": 692
       },
       "tests": {
-        "files": 284,
-        "loc": 99961
+        "files": 285,
+        "loc": 99995
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 231,
       "orphan": 12,
       "template": 5,
-      "test": 284,
+      "test": 285,
       "tool": 14,
       "config": 2
     }
@@ -2346,6 +2346,12 @@
       "path": "tests/unit/export/visual/utils/graph-builders.test.ts",
       "area": "tests",
       "loc": 469,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/export/visual/utils/removed-builders.test.ts",
+      "area": "tests",
+      "loc": 34,
       "disposition": "test"
     },
     {
