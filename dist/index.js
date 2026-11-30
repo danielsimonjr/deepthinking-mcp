@@ -3218,6 +3218,13 @@ function inputWarningsField(sentences) {
   const kept = sentences.filter((s) => s !== void 0);
   return kept.length > 0 ? { inputWarnings: kept } : {};
 }
+function validationSentences(result) {
+  const errors = result.errors.map((e) => `${e.field}: ${e.message}.`);
+  const warnings = result.warnings.map(
+    (w) => w.suggestion === void 0 ? `${w.field}: ${w.message}.` : `${w.field}: ${w.message}. ${w.suggestion}.`
+  );
+  return [...errors, ...warnings];
+}
 var MAX_ECHO;
 var init_input_warnings = __esm({
   "src/modes/handlers/input-warnings.ts"() {
@@ -3885,6 +3892,7 @@ var init_AbductiveHandler = __esm({
   "src/modes/handlers/AbductiveHandler.ts"() {
     init_esm_shims();
     init_ModeHandler();
+    init_input_warnings();
     AbductiveHandler = class {
       mode = "abductive" /* ABDUCTIVE */;
       modeName = "Abductive Reasoning";
@@ -3912,7 +3920,8 @@ var init_AbductiveHandler = __esm({
           currentHypothesis: hypotheses[0],
           evaluationCriteria,
           evidence,
-          bestExplanation
+          bestExplanation,
+          ...inputWarningsField(validationSentences(this.validate(input)))
         };
       }
       /**
