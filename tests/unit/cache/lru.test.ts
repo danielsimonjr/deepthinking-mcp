@@ -344,32 +344,9 @@ describe('LRUCache', () => {
       }
     });
 
-    it('cleanExpired removes only expired entries and returns the count', () => {
-      vi.useFakeTimers();
-      try {
-        const cache = new LRUCache<number>({ maxSize: 5 });
-        cache.set('a', 1, 500);
-        cache.set('b', 2, 500);
-        cache.set('c', 3, 5000);
-        cache.set('d', 4); // no TTL
-
-        vi.advanceTimersByTime(1000);
-        const cleaned = cache.cleanExpired();
-
-        expect(cleaned).toBe(2);
-        expect(cache.keys()).toEqual(['c', 'd']);
-      } finally {
-        vi.useRealTimers();
-      }
-    });
-
-    it('cleanExpired returns 0 when nothing has expired', () => {
+    it('has no unused cleanExpired sweep: expiry is checked on access', () => {
       const cache = new LRUCache<number>({ maxSize: 5 });
-      cache.set('a', 1);
-      cache.set('b', 2);
-
-      expect(cache.cleanExpired()).toBe(0);
-      expect(cache.size()).toBe(2);
+      expect('cleanExpired' in cache).toBe(false);
     });
   });
 

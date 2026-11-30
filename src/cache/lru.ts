@@ -265,21 +265,4 @@ export class LRUCache<T> implements Cache<T> {
       return DEFAULT_SIZE;
     }
   }
-
-  /**
-   * Clean expired entries
-   */
-  cleanExpired(): number {
-    let cleaned = 0;
-    const now = new Date();
-
-    for (const [key, entry] of this.cache) {
-      if (entry.expiresAt && entry.expiresAt < now) {
-        this.delete(key);
-        cleaned++;
-      }
-    }
-
-    return cleaned;
-  }
 }
