@@ -12191,7 +12191,8 @@ var init_registry = __esm({
       "recursive" /* RECURSIVE */,
       "stochastic" /* STOCHASTIC */,
       "cryptanalytic" /* CRYPTANALYTIC */,
-      "algorithmic" /* ALGORITHMIC */
+      "algorithmic" /* ALGORITHMIC */,
+      "mathematics" /* MATHEMATICS */
     ]);
     ModeHandlerRegistry = class _ModeHandlerRegistry {
       static instance = null;
@@ -60548,7 +60549,10 @@ var deepthinking_mathematics_schema = {
             type: "array",
             items: { type: "string" },
             description: "Proof steps"
-          }
+          },
+          baseCase: { type: "string", description: "Base case" },
+          inductiveStep: { type: "string", description: "Inductive step" },
+          completeness: { type: "number", minimum: 0, maximum: 1 }
         },
         required: ["type", "steps"],
         additionalProperties: false,
@@ -64480,7 +64484,10 @@ init_shared();
 init_sanitization();
 var ProofStrategySchema = z.object({
   type: ProofTypeEnum,
-  steps: IdArraySchema
+  steps: IdArraySchema,
+  baseCase: TextSchema.optional(),
+  inductiveStep: TextSchema.optional(),
+  completeness: z.number().min(0).max(1).optional()
 });
 var MathematicalModelSchema = z.object({
   latex: TextSchema,
