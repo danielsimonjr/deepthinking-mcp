@@ -108,6 +108,23 @@ const SimulationResultSchema = z.object({
 });
 
 /**
+ * One evidence entry. The text form is an evidence id. The object form carries
+ * the members that BayesianHandler (likelihoods) and EvidentialHandler
+ * (reliability, supports) read.
+ */
+const EvidenceObjectSchema = z.object({
+  id: IdSchema,
+  description: TextSchema.optional(),
+  source: IdSchema.optional(),
+  likelihoodGivenHypothesis: ConfidenceSchema.optional(),
+  likelihoodGivenNotHypothesis: ConfidenceSchema.optional(),
+  reliability: ConfidenceSchema.optional(),
+  timestamp: z.union([IdSchema, z.number()]).optional(),
+  supports: IdArraySchema.optional(),
+  contradicts: IdArraySchema.optional(),
+});
+
+/**
  * Probabilistic reasoning schema (Bayesian + Evidential + Stochastic)
  */
 /**
@@ -143,7 +160,10 @@ export const ProbabilisticSchema = BaseThoughtSchema.extend({
   priorProbability: ConfidenceSchema.optional(),
   likelihood: ConfidenceSchema.optional(),
   posteriorProbability: ConfidenceSchema.optional(),
-  evidence: IdArraySchema.optional(),
+  evidence: z
+    .array(z.union([IdSchema, EvidenceObjectSchema]))
+    .max(MAX_LENGTHS.ARRAY_ITEMS)
+    .optional(),
 
   // Evidential (Dempster-Shafer) reasoning
   frameOfDiscernment: IdArraySchema.optional(),
