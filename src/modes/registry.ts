@@ -146,7 +146,8 @@ const VALIDATE_WARNING_MODES: ReadonlySet<ThinkingMode> = new Set([
  * @param thought - The thought the handler built
  * @param input - The request the handler read
  * @param handler - The handler of the mode
- * @returns The thought, with one more sentence for each finding it does not already carry
+ * @returns The thought, with one more sentence for each finding it does not already carry,
+ *   or one sentence when `validate()` throws. The call never throws.
  */
 function withValidateWarnings(
   thought: Thought,
@@ -155,7 +156,15 @@ function withValidateWarnings(
 ): Thought {
   if (!VALIDATE_WARNING_MODES.has(handler.mode)) return thought;
   const existing = thought.inputWarnings ?? [];
-  const added = validationSentences(handler.validate(input), existing);
+  let added: string[];
+  try {
+    added = validationSentences(handler.validate(input), existing);
+  } catch (error) {
+    // validate() reads the request without a shape check, so an odd-shaped value
+    // can make it throw where createThought succeeds. The thought is kept.
+    const reason = error instanceof Error ? error.message : String(error);
+    added = [`validate() failed: ${reason}. Its findings are not reported.`];
+  }
   return added.length === 0
     ? thought
     : ({ ...thought, inputWarnings: [...existing, ...added] } as Thought);

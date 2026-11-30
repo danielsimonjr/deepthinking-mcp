@@ -12149,7 +12149,13 @@ function withThoughtTypeWarning(thought, input, supported) {
 function withValidateWarnings(thought, input, handler) {
   if (!VALIDATE_WARNING_MODES.has(handler.mode)) return thought;
   const existing = thought.inputWarnings ?? [];
-  const added = validationSentences(handler.validate(input), existing);
+  let added;
+  try {
+    added = validationSentences(handler.validate(input), existing);
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    added = [`validate() failed: ${reason}. Its findings are not reported.`];
+  }
   return added.length === 0 ? thought : { ...thought, inputWarnings: [...existing, ...added] };
 }
 function getRegistry() {
