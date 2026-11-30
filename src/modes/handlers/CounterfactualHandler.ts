@@ -79,17 +79,46 @@ export class CounterfactualHandler implements ModeHandler {
   ): CounterfactualThought {
     const inputAny = input as any;
 
+    // The simple form `counterfactual: { actual, hypothetical, consequence }` of the tool schema
+    const simple = (inputAny.counterfactual ?? {}) as {
+      actual?: string;
+      hypothetical?: string;
+      consequence?: string;
+    };
+
     // Build actual scenario (matching core.ts Scenario type)
     const actual: Scenario = inputAny.actual || {
       id: randomUUID().slice(0, 8),
       name: "Actual Scenario",
-      description: "",
+      description: simple.actual ?? "",
       conditions: inputAny.actualConditions || [],
       outcomes: inputAny.actualOutcomes || [],
     };
 
-    // Build counterfactual scenarios
-    const counterfactuals: Scenario[] = inputAny.counterfactuals || [];
+    // Build counterfactual scenarios. An explicit list wins over the simple form.
+    const counterfactuals: Scenario[] =
+      inputAny.counterfactuals ||
+      (simple.hypothetical || simple.consequence
+        ? [
+            {
+              id: randomUUID().slice(0, 8),
+              name: "Counterfactual Scenario",
+              description: simple.hypothetical ?? "",
+              conditions: simple.hypothetical
+                ? [
+                    {
+                      factor: simple.hypothetical,
+                      value: "",
+                      isIntervention: true,
+                    },
+                  ]
+                : [],
+              outcomes: simple.consequence
+                ? [{ description: simple.consequence, impact: "neutral" }]
+                : [],
+            },
+          ]
+        : []);
 
     // Build comparison
     const comparison: CounterfactualComparison = inputAny.comparison || {

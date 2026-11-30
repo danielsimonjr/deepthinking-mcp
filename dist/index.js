@@ -4742,14 +4742,29 @@ var init_CounterfactualHandler = __esm({
        */
       createThought(input, sessionId) {
         const inputAny = input;
+        const simple = inputAny.counterfactual ?? {};
         const actual = inputAny.actual || {
           id: randomUUID().slice(0, 8),
           name: "Actual Scenario",
-          description: "",
+          description: simple.actual ?? "",
           conditions: inputAny.actualConditions || [],
           outcomes: inputAny.actualOutcomes || []
         };
-        const counterfactuals = inputAny.counterfactuals || [];
+        const counterfactuals = inputAny.counterfactuals || (simple.hypothetical || simple.consequence ? [
+          {
+            id: randomUUID().slice(0, 8),
+            name: "Counterfactual Scenario",
+            description: simple.hypothetical ?? "",
+            conditions: simple.hypothetical ? [
+              {
+                factor: simple.hypothetical,
+                value: "",
+                isIntervention: true
+              }
+            ] : [],
+            outcomes: simple.consequence ? [{ description: simple.consequence, impact: "neutral" }] : []
+          }
+        ] : []);
         const comparison = inputAny.comparison || {
           differences: [],
           insights: [],
