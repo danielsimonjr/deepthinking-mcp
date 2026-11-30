@@ -14,7 +14,8 @@ export function getAllTsFiles(dir: string, files: string[] = []): string[] {
     return files;
   }
 
-  const entries = readdirSync(dir);
+  // readdirSync returns the file system order, which differs between platforms. Sort for a stable report.
+  const entries = readdirSync(dir).sort();
 
   for (const entry of entries) {
     const fullPath = join(dir, entry);

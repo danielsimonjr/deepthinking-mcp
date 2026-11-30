@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 577,
+    "totalFiles": 578,
     "byArea": {
       "docs": {
         "files": 2,
@@ -15,12 +15,12 @@
         "loc": 692
       },
       "tests": {
-        "files": 311,
-        "loc": 102972
+        "files": 312,
+        "loc": 103015
       },
       "tools": {
         "files": 14,
-        "loc": 4626
+        "loc": 4627
       },
       "config": {
         "files": 2,
@@ -32,7 +32,7 @@
       "reachable": 231,
       "orphan": 12,
       "template": 5,
-      "test": 311,
+      "test": 312,
       "tool": 14,
       "config": 2
     }
@@ -2229,6 +2229,12 @@
       "disposition": "test"
     },
     {
+      "path": "tests/unit/dependency-graph/scan-order.test.ts",
+      "area": "tests",
+      "loc": 43,
+      "disposition": "test"
+    },
+    {
       "path": "tests/unit/docs/claude-md-metrics.test.ts",
       "area": "tests",
       "loc": 62,
@@ -3479,7 +3485,7 @@
     {
       "path": "tools/create-dependency-graph/src/scanner.ts",
       "area": "tools",
-      "loc": 267,
+      "loc": 268,
       "disposition": "tool"
     },
     {
