@@ -120,18 +120,17 @@ On failure, the server returns:
 }
 ```
 
-`isError: true` is set on every caught exception — Zod validation failures, unknown tool names, and
-runtime errors all take this path (`src/index.ts`, the `tools/call` handler's `catch`
-block). There is no structured error code; the message is the only detail. A client should treat
+The server sets `isError: true` on every caught exception. Zod validation failures, unknown tool names, and runtime errors all take that path (`src/index.ts`, the `tools/call` handler's `catch` block). There is no structured error code; the message is the only detail. A client should treat
 any response with `isError: true` as a failure regardless of what `content[0].text` says.
 
 ---
 
 ## Shared thought fields
 
-Every "add a thought" tool (all tools in this document except `deepthinking_session` and
-`deepthinking_analyze`) extends the same base schema (`BaseThoughtSchema` in
-`src/tools/schemas/base.ts`, mirrored as `baseThoughtProperties` in `src/tools/json-schemas.ts`).
+Every "add a thought" tool extends the same base schema. The add-thought tools are all tools in this
+document except `deepthinking_session` and `deepthinking_analyze`. The base schema is
+`BaseThoughtSchema` in `src/tools/schemas/base.ts`. `baseThoughtProperties` in
+`src/tools/json-schemas.ts` mirrors the base schema.
 These fields are documented once here; each per-tool section below states only its
 **mode-specific** fields on top of this base.
 
@@ -152,20 +151,20 @@ These fields are documented once here; each per-tool section below states only i
 | `assumptions` | string[] | No | Key assumptions made in this thought. Array of `IdSchema`, ≤ 1,000 items. |
 
 `thoughtNumber`, `totalThoughts`, and `nextThoughtNeeded` together let a client stream a multi-step
-reasoning chain: call the tool repeatedly with the same `sessionId`, incrementing `thoughtNumber`
-each time, until `nextThoughtNeeded` is `false`.
+reasoning chain. Call the tool repeatedly with the same `sessionId`. Increment `thoughtNumber` each
+time. Stop when `nextThoughtNeeded` is `false`.
 
 The server stores `isRevision`, `revisesThought`, `revisionReason`, `branchFrom`, `branchId`,
 `uncertainty`, `dependencies` and `assumptions` on the thought in every mode. A mode handler builds
 its thought by hand and can leave one of the last six unset. `ModeHandlerRegistry.createThought`
 then copies the value from the input. A value that the handler computed itself is kept. The server
-runs no branch logic and no revision logic: it does not create a branch and does not replace the
-revised thought. The stored values are labels that the exporters and the client read. The field
+runs no branch logic and no revision logic. The server does not create a branch. The server does
+not replace the revised thought. The stored values are labels that the exporters and the client read. The field
 `sessionId` selects the session that stores the thought and is not part of the thought.
 
-Every "add a thought" tool also requires a `mode` field, whose enum values differ per tool
-(documented per section below), and adds tool-specific fields on top of the base set. Both the Zod
-schema and the advertised JSON Schema require `mode`.
+Every "add a thought" tool requires a `mode` field. The enum values of `mode` differ per tool. Each
+section below documents the enum values. Every "add a thought" tool also adds tool-specific fields
+on top of the base set. Both the Zod schema and the advertised JSON Schema require `mode`.
 
 The tables in this document list the fields that the server accepts. A mode handler can ignore an
 accepted field. The rows for `deepthinking_mathematics` and `deepthinking_engineering` mark two
@@ -203,39 +202,42 @@ returns the same response shape, parsed from `content[0].text`:
 ```
 
 `sessionId` is either the ID you passed in, or a freshly created session ID when you omitted it.
-`totalThoughts` is the number of thoughts now stored in the session. It does not echo the
-`totalThoughts` estimate of the request. `sessionComplete` is `true` once the session has stored a
+`totalThoughts` is the number of thoughts now stored in the session. The response does not echo
+the `totalThoughts` estimate of the request. `sessionComplete` is `true` once the session has stored a
 thought with `nextThoughtNeeded` set to `false`.
 `validation` is feedback from the mode validator on the stored thought. It never rejects the call.
-When the validator ran, the object holds `available: true`, `isValid`, `confidence`, `issues` (at
-most 20, errors first, then warnings, then information), `totalIssues`, `issuesTruncated`,
-`strengthMetrics` and `suggestions` (at most 10, without duplicates). A mode handler can replace
+When the validator ran, the object holds `available: true`, `isValid`, `confidence`, `issues`,
+`totalIssues`, `issuesTruncated`, `strengthMetrics` and `suggestions`. The `issues` list holds at
+most 20 entries, errors first, then warnings, then information. The `suggestions` list holds at
+most 10 entries, without duplicates. A mode handler can replace
 or ignore a value of the request. The handler records one sentence about the value in the
 `inputWarnings` field of the stored thought. Each sentence appears in `issues` as a warning. The
 field exists only on a thought that has a sentence. When no validator loads for
 the mode, `issues` holds one warning, `No validator registered for thinking mode: <mode>`, and
 `suggestions` lists the modes that have a validator. When the validator threw, the
 object is `{ "available": false, "reason": "…" }`. The field is absent when the session sets
-`enableValidation` to `false`. `proofAnalysis` is feedback on proof content. It is present only when the thought holds proof
-content: a `mathematics` thought whose `proofStrategy.steps` has at least two entries, or a
-`mathematics` or `formallogic` thought whose `thoughtType` is a proof-bearing type
-(`proof_construction` for `formallogic`) and whose `thought` text holds at least two statements. When the analysis ran, the object holds `available: true`, `source`,
-`decompositionSource`, `theorem` (when known), `completeness`, `rigorLevel`, `maxDependencyDepth`,
-`gapCompleteness`, `stepsAnalyzed`, `hasCircularReasoning`, `circularSummary`, bounded lists
+`enableValidation` to `false`. `proofAnalysis` is feedback on proof content. The `proofAnalysis` key is present only when the thought
+holds proof content. The first case is a `mathematics` thought whose `proofStrategy.steps` has at
+least two entries. The second case is a `mathematics` or `formallogic` thought. Its `thoughtType` is
+a proof-bearing type (`proof_construction` for `formallogic`), and its `thought` text holds at least
+two statements. When the analysis ran, the object holds `available: true`, `source`, `decompositionSource`,
+`theorem` (when known), `completeness`, `rigorLevel`, `maxDependencyDepth`, `gapCompleteness`,
+`stepsAnalyzed`, `hasCircularReasoning`, `circularSummary`. The object also holds bounded lists
 (`atoms`, `gaps`, `implicitAssumptions`, `suggestions`, `unjustifiedSteps`, `cycles`,
-`inconsistencies`), `totals` with the counts before truncation, `truncated` with a flag for each
-list that was capped, and `extended` (the extended analysis, when it ran). When an analyser threw,
+`inconsistencies`). The object also holds `totals` with the counts before truncation, and
+`truncated`, with a flag for each capped list. The object also holds `extended` when the extended
+analysis ran. When an analyser threw,
 the object is `{ "available": false, "reason": "…" }`.
-`modeStatus.note` explains when a mode is experimental or falls back to the generic handler; it is
-absent when the mode is fully implemented with a specialized handler. `decomposition`,
+`modeStatus.note` explains when a mode is experimental or falls back to the generic handler. The
+`modeStatus.note` key is absent when the mode is fully implemented with a specialized handler. `decomposition`,
 `consistencyReport`, and `gapAnalysis` come from input fields that no tool schema declares, and
 Zod strips undeclared keys. Through the 13 tools these three fields are therefore always absent:
 they are `undefined`, which `JSON.stringify` drops from the output. They hold a value only for a
 direct caller of the library.
 
-Per-tool sections below only describe deviations from this shape (there are none among the 11
-add-thought tools — the shape is identical across all of them; only the `mode` value and which
-optional fields populate differ).
+Per-tool sections below describe only deviations from this shape. There are none among the 11
+add-thought tools. The shape is identical across all 11 add-thought tools. Only the `mode` value and
+the optional fields that populate differ.
 
 ---
 
@@ -411,17 +413,16 @@ The advertised JSON Schema sets `additionalProperties` to `false`. The server ig
 outside this list and returns no error.
 
 In `computability` mode the tool has no mode-specific input field. The server accepts the shared
-fields and `thoughtType`, and the computability handler reads other fields (for example `machines`
-and `decidabilityProof`) that no tool schema declares, so Zod strips them. The `physics` handler
+fields and `thoughtType`. The computability handler reads other fields, for example `machines` and
+`decidabilityProof`. No tool schema declares those fields, so Zod strips them. The `physics` handler
 reads `fieldTheoryContext`, which no tool schema declares either.
 
 ### Returns
 
 The [standard add-thought response](#response-shape-for-add-thought-tools). The proof analysis
-comes from the thought itself, not from the six proof input fields above. When `mode` is
-`mathematics` and the thought carries proof content (a `proofStrategy` with at least two `steps`,
-or a proof-type `thoughtType` whose `thought` text holds at least two statements), the response
-includes `proofAnalysis`. The fields `decomposition`, `consistencyReport` and `gapAnalysis` stay
+comes from the thought itself, not from the six proof input fields above. When `mode` is `mathematics`, the response includes `proofAnalysis` if the thought carries proof
+content. Proof content means either a `proofStrategy` with at least two `steps`, or a proof-type
+`thoughtType` whose `thought` text holds at least two statements. The fields `decomposition`, `consistencyReport` and `gapAnalysis` stay
 absent.
 
 ### Example — proof decomposition
@@ -518,8 +519,8 @@ Timelines, Allen's interval algebra, event sequencing, and historical analysis. 
 ### Input schema
 
 Carries all [shared thought fields](#shared-thought-fields) plus a `mode` field and two
-mode-specific groups of fields. All top-level object arrays below are bounded at 500 items
-(`NESTED_ARRAY_ITEMS`); scalar string fields inside them use `IdSchema` (≤ 1,000 chars),
+mode-specific groups of fields. All top-level object arrays below are bounded at 500 items (`NESTED_ARRAY_ITEMS`).
+Scalar string fields inside those arrays use `IdSchema` (≤ 1,000 chars),
 `NameSchema` (≤ 500 chars), or `TextSchema` (≤ 10,000 chars) as noted.
 
 | Field | Type | Required | Description |
@@ -1338,9 +1339,10 @@ if given. Returns a summary by default:
 ```
 
 A `results` entry holds `error` only when that format failed. Set `includeContent: true` to also get every export's full content inline, added as an `exports`
-object keyed by format name. Set `outputDir` to write files instead — the response then reports
-`outputDir`, `successCount`, `failureCount`, `totalSize`, `exportedAt`, and a `files[]` array of
-per-format write results, the same shape used by `export`'s file mode.
+object keyed by format name. Set `outputDir` to write files instead. With `outputDir` set, the response
+reports `outputDir`, `successCount`, `failureCount`, `totalSize`, `exportedAt`, and a `files[]` array
+of per-format write results. The per-format write results have the same shape that `export`'s file
+mode uses.
 
 #### `get_session`
 
@@ -1367,10 +1369,10 @@ Requires `sessionId` and `newMode`. Returns a plain-text confirmation as `conten
 Requires either `problemType` (fast path) or `problemCharacteristics` (comprehensive path); neither
 requires `sessionId`. When both are present, `problemCharacteristics` takes priority. When neither
 is present, the call fails. Returns Markdown-formatted text (not JSON) as `content[0].text`. The
-fast path returns a short block with one recommended mode. The comprehensive path returns a
-`# Mode Recommendations` heading and a `## Individual Modes` section with a `### <mode> (Score: n)`
-block for each candidate mode (reasoning, strengths, limitations, examples), plus a `## Recommended
-Mode Combinations` section when `includeCombinations: true`. Both paths end with a
+fast path returns a short block with one recommended mode. The comprehensive path returns a `# Mode Recommendations` heading. The comprehensive path also
+returns a `## Individual Modes` section. That section has a `### <mode> (Score: n)` block for each
+candidate mode (reasoning, strengths, limitations, examples). The comprehensive path also returns a
+`## Recommended Mode Combinations` section when `includeCombinations: true`. Both paths end with a
 `## Reasoning Types (advisory)` section, unless `includeReasoningTypes` is `false`.
 
 #### `delete_session`
@@ -1419,11 +1421,11 @@ confirmation as `content[0].text`, e.g. `"Session a1b2c3d4-... deleted successfu
 
 ## deepthinking_analyze
 
-Multi-mode reasoning analysis: runs several reasoning modes on the same thought, one after the
-other (in batches of up to 5), merges their insights with a chosen strategy, and returns a
+`deepthinking_analyze` runs several reasoning modes on the same thought, one after the other (in
+batches of up to 5). The analysis merges the insights with a chosen strategy and returns a
 synthesized conclusion. A `customModes` list holds 2 to 10 modes. A preset holds 4 or 5 modes. Unlike the other
-add-thought tools, it does not accept `thoughtNumber` / `totalThoughts` / `nextThoughtNeeded` — one
-call runs a complete analysis.
+add-thought tools, `deepthinking_analyze` does not accept `thoughtNumber` / `totalThoughts` /
+`nextThoughtNeeded`. One call runs a complete analysis.
 
 ### Input schema
 
@@ -1447,14 +1449,14 @@ omitted, the analyzer runs the mode set of the `comprehensive_analysis` preset.
 `causal`, `bayesian`, `counterfactual`, `temporal`, `gametheory`, `evidential`, `analogical`,
 `firstprinciples`, `systemsthinking`, `scientificmethod`, `formallogic`, `historical`, `stochastic`,
 `constraint`, `modal`, `recursive`, `optimization`, `engineering`, `computability`, `cryptanalytic`,
-`algorithmic`, `synthesis`, `argumentation`, `critique`, `analysis`, `metareasoning`. This is every
+`algorithmic`, `synthesis`, `argumentation`, `critique`, `analysis`, `metareasoning`. The list contains every
 reasoning mode except `custom`.
 
 ### Presets
 
-Preset mode lists and merge strategies live in `PRESETS` (the analyzer's preset table), not
-in the tool schema itself — a client cannot introspect them via `tools/list`; they are reproduced
-here from source.
+Preset mode lists and merge strategies live in `PRESETS`, the analyzer's preset table. The tool
+schema itself does not contain the presets, so a client cannot introspect the presets via
+`tools/list`. This document reproduces the presets here from source.
 
 | Preset | Modes run (in order) | Strategy stored in `PRESETS` (not used by the tool) | Purpose |
 |---|---|---|---|
@@ -1507,8 +1509,9 @@ The key `errors` (`{ mode, message, recoverable }[]`) appears only when a mode f
 `unavailable`, `statistics.averageConfidence` is `0`.
 
 `deepthinking_analyze` always creates a new session (mode `hybrid`) to hold a single summarizing
-thought, even when `sessionId` is supplied — the returned `sessionId` is this new session,
-exportable via `deepthinking_session`'s `export` action as `exportHint` states.
+thought. `deepthinking_analyze` creates that session even when `sessionId` is supplied. The returned
+`sessionId` identifies the new session. The session is exportable via `deepthinking_session`'s
+`export` action, as `exportHint` states.
 
 ### Example
 
@@ -1537,9 +1540,9 @@ once.
 `markdown`, `latex`, `json`, `html`, `jupyter`, `mermaid`, `dot`, `ascii`.
 
 By default a single-format export returns content inline as `content[0].text` (a plain string in
-that format, not further JSON-wrapped). Set `outputDir` on the request to write the export to a
-file instead — the response then reports `{ mode: "file", format, path, success, size }`
-rather than the raw content, and adds `error` when the write fails. When `MCP_EXPORT_PATH` is set,
+that format, not further JSON-wrapped). Set `outputDir` on the request to write the export to a file instead. With `outputDir` set, the
+response reports `{ mode: "file", format, path, success, size }` rather than the raw content. The
+response adds `error` when the write fails. When `MCP_EXPORT_PATH` is set,
 the server writes a file even if the request has no `outputDir`.
 
 ### Export profiles (`exportProfile`)
@@ -1581,10 +1584,10 @@ returns `{ mode: "file", profile, outputDir, successCount, failureCount, totalSi
 
 ## The legacy `deepthinking` tool
 
-`deepthinking` is a single tool for all modes. The server keeps it for old clients. It is **hidden from
-`tools/list`** — a client that only discovers tools by listing will never see it — but its
-`CallToolRequest` handler is still registered, so a client that already hardcodes the tool name
-continues to work.
+`deepthinking` is a single tool for all modes. The server keeps it for old clients. The server
+**hides `deepthinking` from `tools/list`**. A client that only discovers tools by listing never sees
+`deepthinking`. The server registers a `CallToolRequest` handler for `deepthinking`, so a
+client that already hardcodes the tool name continues to work.
 
 A successful call through the legacy tool prepends a deprecation warning to the response text. A
 failed call returns the error text without the warning:
@@ -1596,10 +1599,10 @@ deepthinking_causal, deepthinking_strategic, deepthinking_analytical, deepthinki
 deepthinking_session. See docs/migration/v4.0-tool-splitting.md for details.
 ```
 
-(the warning's own list of tool names is incomplete — it omits `deepthinking_standard`,
-`deepthinking_engineering`, `deepthinking_academic`, and `deepthinking_analyze`; migrate to
-whichever of the mode-grouping tools matches your mode per `modeToToolMap` below, not just the
-tools the warning happens to name.)
+(The warning's own list of tool names is incomplete. The warning omits `deepthinking_standard`,
+`deepthinking_engineering`, `deepthinking_academic`, and `deepthinking_analyze`. Migrate to the
+mode-grouping tool that matches your mode per `modeToToolMap` below. Do not migrate only to the
+tools that the warning names.)
 
 ### Input shape
 
@@ -1609,15 +1612,14 @@ The legacy tool takes an `action` field and a `mode` field (one of 20 reasoning 
 dispatches six of them: `add_thought`, `summarize`, `export`, `switch_mode`, `get_session` and
 `recommend_mode`. `export_all` and `delete_session` pass the schema and then return the error
 `Unknown action`. Every legacy action needs `thought`, `thoughtNumber`, `totalThoughts` and
-`nextThoughtNeeded`, because the schema requires them. The schema is bounded, but with wider limits
-than the focused tools: strings up to 10,000 characters and object arrays up to 1,000 items
-(see [Input limits](#input-limits)). The three numeric arrays `payoffMatrix.payoffs[].payoffs`,
+`nextThoughtNeeded`, because the schema requires them. The schema is bounded. Its limits are wider than those of the focused tools. Strings go up to 10,000
+characters, and object arrays go up to 1,000 items (see [Input limits](#input-limits)). The three numeric arrays `payoffMatrix.payoffs[].payoffs`,
 `gameTree.nodes[].payoffs` and `logicalProof.steps[].referencesSteps` hold at most 1,000 items.
 
 ### Migrating off the legacy tool
 
 For `action: "add_thought"`, the server looks up `modeToToolMap[mode]` to name the mode-grouping tool
-that owns that mode — the same mapping documented in each tool's mode list above
+that owns that mode. Each tool's mode list above documents the same mapping
 (`deepthinking_core` owns inductive/deductive/abductive, `deepthinking_mathematics` owns
 mathematics/physics/computability, and so on). `handleAddThought` receives that name as the
 unused parameter `_toolName`, so the name does not change how the thought is handled. Call the
@@ -1653,9 +1655,9 @@ entries) unless a schema passes a different cap explicitly. No schema in `src/to
 currently passes a non-default cap to `boundedRecord()` (verified by grep) — every bounded record in
 this document is capped at 1,000 entries.
 
-A request that exceeds any of these bounds fails Zod validation before any handler logic runs, and
-the call returns the [standard error shape](#error-shape) with a Zod-generated message describing
-which field and limit were violated.
+A request that exceeds any of the bounds fails Zod validation before any handler logic runs. The
+call then returns the [standard error shape](#error-shape) with a message that Zod generates. The
+message describes which field and limit the request violated.
 
 ---
 
@@ -1664,25 +1666,24 @@ which field and limit were violated.
 The published package is `deepthinking-mcp`. Its `package.json` declares `"main": "./dist/index.js"`
 and no `exports` map — Node resolves any `import`/`require` of the package to that single file.
 
-`dist/index.js` is the compiled form of `src/index.ts`. It starts the MCP server over stdio
-(`main()` calls `serveStdio` with a factory that returns `buildServer()`) only when the module is
-the process entry point (`isProcessEntryPoint()`). Importing the module starts no server.
+`dist/index.js` is the compiled form of `src/index.ts`. `dist/index.js` starts the MCP server over stdio only when the module is the process entry point
+(`isProcessEntryPoint()`). `main()` calls `serveStdio` with a factory that returns `buildServer()`. Importing the module starts no server.
 `bin.deepthinking-mcp` points at the same file.
 
 The module exports `server` (one ready instance), `buildServer`, `main` and
 `MCP_PROTOCOL_VERSION`. They exist so that a test can drive the real dispatch path over an
-in-memory transport. **They are not a library API.** `npm install deepthinking-mcp` gets you a
-package whose only meaningful use is running it as a server process (directly with `node`, or via
-`npx deepthinking-mcp`), not importing individual pieces of it into another Node program.
+in-memory transport. **They are not a library API.** `npm install deepthinking-mcp` gets you a package whose only meaningful use is to start the server
+process. You can start the server directly with `node`, or with `npx deepthinking-mcp`. The package
+is not for importing its individual pieces into another Node program.
 
 A consumer who wants programmatic access to a specific reasoning capability (a mode handler, an
 exporter, a builder class) cannot get it from the package. The build bundles the source into the
-single file `dist/index.js` (`tsup`, with `splitting: false`), so the package holds no internal
-module paths to import, and `package.json` declares no `exports` map for subpaths.
+single file `dist/index.js` (`tsup`, with `splitting: false`). The package therefore holds no
+internal module paths to import. `package.json` declares no `exports` map for subpaths.
 
-The one genuinely public surface is the **MCP tool protocol itself** — the 13 tools documented
-above, reachable by any MCP client that spawns the package's binary and speaks the protocol over
-stdio. That is the API this document describes.
+The one genuinely public surface is the **MCP tool protocol itself**. Any MCP client that spawns the
+package's binary and speaks the protocol over stdio can reach the 13 tools documented above. The MCP
+tool protocol is the API that this document describes.
 
 ---
 
