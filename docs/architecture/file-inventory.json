@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 581,
+    "totalFiles": 582,
     "byArea": {
       "docs": {
         "files": 2,
@@ -15,12 +15,12 @@
         "loc": 692
       },
       "tests": {
-        "files": 315,
-        "loc": 103218
+        "files": 316,
+        "loc": 103261
       },
       "tools": {
         "files": 14,
-        "loc": 4627
+        "loc": 4646
       },
       "config": {
         "files": 2,
@@ -32,7 +32,7 @@
       "reachable": 231,
       "orphan": 12,
       "template": 5,
-      "test": 315,
+      "test": 316,
       "tool": 14,
       "config": 2
     }
@@ -2223,6 +2223,12 @@
       "disposition": "test"
     },
     {
+      "path": "tests/unit/dependency-graph/export-list.test.ts",
+      "area": "tests",
+      "loc": 43,
+      "disposition": "test"
+    },
+    {
       "path": "tests/unit/dependency-graph/extract-description.test.ts",
       "area": "tests",
       "loc": 31,
@@ -3491,7 +3497,7 @@
     {
       "path": "tools/create-dependency-graph/src/reporters/markdown-report.ts",
       "area": "tools",
-      "loc": 303,
+      "loc": 322,
       "disposition": "tool"
     },
     {

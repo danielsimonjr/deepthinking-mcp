@@ -26,8 +26,8 @@ export function generateFileInventoryMarkdown(inventory: FileInventory): string 
   lines.push("");
   lines.push(
     `Every tracked TypeScript file in the repository — **${summary.totalFiles} files** — not just ` +
-      "the ones under `src/`. Built by walking the repo rather than an enumerated list of " +
-      "directories, so a file in a directory nobody thought of still appears (tagged `other`) " +
+      "the ones under `src/`. The generator walks the repo and uses no enumerated list of " +
+      "directories. A file in a directory nobody thought of still appears (tagged `other`) " +
       "instead of silently vanishing.",
   );
   lines.push("");
