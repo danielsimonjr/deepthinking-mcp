@@ -118,7 +118,7 @@ of the `VisualExporter` that the constructor created (the exporters are in
 as one graph. `json`, `markdown`, `latex`, and `jupyter` are handled by private `exportTo*` methods
 inside this file. `html` is a visual format here, not a private method. The session-graph renderer
 builds it in `toHTML()` (`src/export/visual/graph-render.ts`) with the helper functions of
-`src/export/visual/utils/html.ts`; no code under `src/` constructs `HTMLDocBuilder`. `visual-json` and
+`src/export/visual/utils/html.ts`. `visual-json` and
 `visual-markdown` are aliases that map onto the `json`/`markdown` members of `VisualFormat`, kept
 distinct from the plain `json`/`markdown` document formats so callers can request either the flat
 document or the graph-structured visual rendering of the same format name.
@@ -966,9 +966,9 @@ advisory wrapper (`validateAdvisory`, `MAX_ADVISORY_ISSUES`, `MAX_ADVISORY_SUGGE
 `src/export/` splits into two families: flat document exporters (`ExportService`'s private
 `exportTo*` methods, covered under Services above, plus `FileExporter` for writing them to disk)
 and `src/export/visual/` for diagram formats. Visual export has three layers: 23 mode-specific
-exporter functions (`visual/modes/`), 15 classes in `visual/utils/` (14 fluent builder classes plus
+exporter functions (`visual/modes/`), 6 classes in `visual/utils/` (5 fluent builder classes plus
 `LaTeXExporter`), and `VisualExporter`, a thin per-mode dispatch
-facade. `visual/` holds 16 classes. With `FileExporter`, `src/export/` holds 17 classes.
+facade. `visual/` holds 7 classes. With `FileExporter`, `src/export/` holds 8 classes.
 
 The mode exporters build `mermaid`, `dot` and `ascii` output with three builder classes. They
 build the other eight formats with helper functions from `visual/utils/*.ts`.
@@ -1154,15 +1154,14 @@ mode-specific diagram. A one-thought session in one of these modes uses
 `ExportService.exportGenericThoughtSequence`. A session with more than one thought uses the
 session-level visualization in every mode.
 
-### The 14 fluent builder classes (`src/export/visual/utils/`)
+### The 5 fluent builder classes (`src/export/visual/utils/`)
 
-All 14 share one shape: `set*`/`add*` methods return `this` for chaining, and a terminal `render()`
+All 5 share one shape: `set*`/`add*` methods return `this` for chaining, and a terminal `render()`
 returns the finished string. These classes are the internal authoring API of the export layer. The
 package entry point (`src/index.ts`) does not export them. The mode exporters use
 `DOTGraphBuilder`, `MermaidGraphBuilder` and `ASCIIDocBuilder`, plus the Gantt and state-diagram
-builders in three exporters. The other nine builder classes (`GraphMLBuilder`, `SVGBuilder`,
-`SVGGroupBuilder`, `TikZBuilder`, `UMLBuilder`, `HTMLDocBuilder`, `MarkdownBuilder`,
-`ModelicaBuilder`, `JSONExportBuilder`) have no caller in `src/`; only tests use them.
+builders in three exporters. The other format files in `src/export/visual/utils/` hold helper
+functions only; they have no builder class.
 
 #### DOTGraphBuilder (`dot.ts`) — GraphViz DOT
 
@@ -1249,31 +1248,6 @@ export class MermaidStateDiagramBuilder {
 }
 ```
 
-#### GraphMLBuilder (`graphml.ts`) — GraphML
-
-```typescript
-export class GraphMLBuilder {
-  addNode(id: string, label: string, attributes?: { type?: string; metadata?: Record<string, unknown> }): this
-  addNodeDef(node: GraphMLNode): this
-  addNodes(nodes: GraphMLNode[]): this
-  addEdge(source: string, target: string, attributes?: { label?: string; metadata?: Record<string, unknown> }): this
-  addEdgeDef(edge: GraphMLEdge): this
-  addEdges(edges: GraphMLEdge[]): this
-  defineNodeAttribute(name: string, type: "string" | "double" | "int" | "boolean", defaultValue?: string): this
-  defineEdgeAttribute(name: string, type: "string" | "double" | "int" | "boolean", defaultValue?: string): this
-  setOptions(options: GraphMLOptions): this
-  setGraphId(id: string): this
-  setGraphName(name: string): this
-  setDirected(directed: boolean): this
-  setIncludeMetadata(include: boolean): this
-  setIncludeLabels(include: boolean): this
-  clear(): this
-  resetOptions(): this
-  render(): string
-  static from(nodes?: GraphMLNode[], edges?: GraphMLEdge[], options?: GraphMLOptions): GraphMLBuilder
-}
-```
-
 #### ASCIIDocBuilder (`ascii.ts`) — plain-text/ASCII documents
 
 ```typescript
@@ -1314,225 +1288,10 @@ export class ASCIIDocBuilder {
 }
 ```
 
-#### SVGBuilder, SVGGroupBuilder (`svg.ts`) — native SVG
-
-```typescript
-export class SVGGroupBuilder extends SVGElementBuilder {
-  constructor(id?: string)
-  setTransform(transform: string): this
-  setClassName(className: string): this
-  addRect(x: number, y: number, width: number, height: number, options?: SVGShapeOptions): this
-  addCircle(cx: number, cy: number, r: number, options?: SVGShapeOptions): this
-  addText(x: number, y: number, text: string, options?: SVGTextOptions): this
-  addLine(x1: number, y1: number, x2: number, y2: number, options?: SVGLineOptions): this
-  addRaw(svg: string): this
-  render(): string
-}
-
-export class SVGBuilder extends SVGElementBuilder {
-  setDimensions(width: number, height: number): this
-  setWidth(width: number): this
-  setHeight(height: number): this
-  setTitle(title: string): this
-  setBackground(color: string): this
-  setIncludeDefaultDefs(include: boolean): this
-  setIncludeDefaultStyles(include: boolean): this
-  addDef(def: string): this
-  addStyle(style: string): this
-  addRect(x: number, y: number, width: number, height: number, options?: SVGShapeOptions): this
-  addCircle(cx: number, cy: number, r: number, options?: SVGShapeOptions): this
-  addEllipse(cx: number, cy: number, rx: number, ry: number, options?: SVGShapeOptions): this
-  addLine(x1: number, y1: number, x2: number, y2: number, options?: SVGLineOptions): this
-  addPolyline(points: Array<[number, number]>, options?: SVGLineOptions): this
-  addPolygon(points: Array<[number, number]>, options?: SVGShapeOptions): this
-  addPath(d: string, options?: SVGPathOptions): this
-  addText(x: number, y: number, text: string, options?: SVGTextOptions): this
-  addGroup(id?: string): SVGGroupBuilder                 // returns a nested group builder, not `this`
-  addRenderedGroup(group: SVGGroupBuilder): this
-  addComment(comment: string): this
-  addRaw(svg: string): this
-  clear(): this
-  reset(): this
-  render(): string
-  static withDimensions(width: number, height: number): SVGBuilder
-}
-```
-
-`addGroup()` is the one method on this list that breaks the `this`-chaining convention by design —
-it returns a child `SVGGroupBuilder` so nested-group content can be composed independently, then
-folded back in via `addRenderedGroup()`.
-
-Both classes extend `SVGElementBuilder`, which `svg.ts` does not export. It holds the element list and
-the methods `addRect`, `addCircle`, `addText` and `addLine`. Each subclass sets `indent`, the spaces
-before each element line: four in a group and two in a document.
-
-#### TikZBuilder (`tikz.ts`) — LaTeX TikZ
-
-```typescript
-export class TikZBuilder {
-  setOptions(options: TikZOptions): this
-  setStandalone(standalone: boolean): this
-  setTitle(title: string): this
-  setScale(scale: number): this
-  setColorScheme(scheme: "default" | "pastel" | "monochrome"): this
-  setNodeDistance(distance: string): this
-  setLevelDistance(distance: string): this
-  addStyle(name: string, style: string): this
-  addNode(id: string, label: string, nodeOptions?: TikZNodeOptions): this
-  addNodes(nodes: Array<{ id: string; label: string; options?: TikZNodeOptions }>): this
-  addEdge(source: string, target: string, edgeOptions?: TikZEdgeOptions): this
-  addEdges(edges: Array<{ source: string; target: string; options?: TikZEdgeOptions }>): this
-  beginScope(scopeOptions?: TikZScopeOptions): this
-  endScope(): this
-  addRaw(content: string): this
-  addComment(comment: string): this
-  addCoordinate(name: string, x: number, y: number): this
-  addBackground(x1: number, y1: number, x2: number, y2: number, fill?: string): this   // fill defaults to "gray!10"
-  addMetrics(x: number, y: number, metrics: Array<{ label: string; value: string | number }>): this
-  addLegend(
-    x: number, y: number,
-    items: Array<{ label: string; color: { fill: string; stroke: string }; shape?: string }>,
-  ): this
-  clear(): this
-  resetOptions(): this
-  render(): string
-  static withOptions(options: TikZOptions): TikZBuilder
-  static standalone(): TikZBuilder
-}
-```
-
-#### UMLBuilder (`uml.ts`) — UML (PlantUML syntax)
-
-```typescript
-export class UMLBuilder {
-  setOptions(options: UMLBuilderOptions): this
-  setTitle(title: string): this
-  setTheme(theme: UMLBuilderOptions["theme"]): this        // "default" | "sketchy" | "blueprint" | "plain" | "cerulean" | "reddress"
-  setDirection(direction: "left to right" | "top to bottom"): this
-  setScale(scale: number): this
-  addSkinparam(param: string, value: string): this
-  addClass(classDef: UMLClassDef): this
-  addClasses(classes: UMLClassDef[]): this
-  addInterface(interfaceDef: UMLInterfaceDef): this
-  addInterfaces(interfaces: UMLInterfaceDef[]): this
-  addRelation(relation: UMLRelationDef): this
-  addRelations(relations: UMLRelationDef[]): this
-  addNote(note: UMLNoteDef): this
-  beginPackage(name: string): this
-  endPackage(): this
-  addRaw(line: string | string[]): this
-  reset(): this
-  render(): string
-}
-```
-
-#### HTMLDocBuilder (`html.ts`) — standalone HTML documents
-
-```typescript
-export class HTMLDocBuilder {
-  setOptions(options: HTMLDocBuilderOptions): this
-  setTitle(title: string): this
-  setTheme(theme: "light" | "dark" | "auto"): this
-  setStandalone(standalone: boolean): this
-  addStyle(css: string): this
-  addHeading(level: 1 | 2 | 3 | 4 | 5 | 6, text: string): this
-  addParagraph(text: string, className?: string): this
-  addRaw(html: string): this
-  addList(items: string[], ordered?: boolean): this
-  addTable(headers: string[], rows: (string | number)[][], caption?: string): this
-  addDiv(content: string, className?: string): this
-  addSection(title: string, content: string, icon?: string): this
-  addMetricCard(label: string, value: string | number, color?: string): this
-  addProgressBar(percent: number, color?: string): this
-  addBadge(text: string, type?: "primary" | "success" | "warning" | "danger" | "info" | "secondary"): this   // type defaults to "primary"
-  beginMetricsGrid(): this
-  endMetricsGrid(): this
-  addCard(header: string, content: string): this
-  reset(): this
-  render(): string
-}
-```
-
-#### MarkdownBuilder (`markdown.ts`) — Markdown documents
-
-```typescript
-export class MarkdownBuilder {
-  setOptions(options: MarkdownBuilderOptions): this
-  setTitle(title: string): this
-  enableFrontmatter(metadata?: Record<string, string | number | boolean | string[]>): this
-  enableTableOfContents(): this
-  addHeading(level: HeadingLevel, text: string): this      // HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6
-  addParagraph(text: string): this
-  addBulletList(items: string[]): this
-  addNumberedList(items: string[]): this
-  addTaskList(items: Array<{ text: string; completed: boolean }>): this
-  addCodeBlock(code: string, language?: string): this
-  addTable(headers: string[], rows: string[][], alignments?: TableAlignment[]): this
-  addBlockquote(text: string): this
-  addHorizontalRule(): this
-  addLink(text: string, url: string, title?: string): this
-  addImage(alt: string, url: string, title?: string): this
-  addMermaidDiagram(diagram: string): this
-  addCollapsible(summary: string, detailContent: string): this
-  addKeyValueSection(items: Record<string, string | number | boolean>): this
-  addRaw(markdown: string): this
-  addSection(title: string, sectionContent: string, level?: HeadingLevel): this   // level defaults to 2
-  addBadge(label: string, value: string, color?: string): this
-  addProgressBar(value: number, max?: number, width?: number): this
-  reset(): this
-  render(): string
-}
-```
-
-#### ModelicaBuilder (`modelica.ts`) — Modelica models
-
-```typescript
-export class ModelicaBuilder {
-  setOptions(options: ModelicaBuilderOptions): this
-  beginPackage(name: string, description: string): this
-  endPackage(): this
-  beginModel(name: string, description: string): this
-  addParameter(param: ModelicaParameterDef): this
-  addVariable(variable: ModelicaVariableDef): this
-  addEquation(eq: ModelicaEquationDef): this
-  addConnection(conn: ModelicaConnectionDef): this
-  endModel(): this
-  addRaw(code: string): this
-  reset(): this
-  render(): string
-}
-```
-
-#### JSONExportBuilder (`json.ts`) — structured JSON graphs/documents
-
-```typescript
-export class JSONExportBuilder {
-  setOptions(options: JSONExportBuilderOptions): this
-  setFormatting(formatting: { prettyPrint?: boolean; indent?: number }): this
-  setMetadata(metadata: Record<string, unknown>): this
-  addSection(key: string, value: unknown): this
-  addArraySection(key: string, items: unknown[]): this
-  addObjectSection(key: string, object: Record<string, unknown>): this
-  addSections(sections: JSONSectionDef[]): this
-  setPath(path: string, value: unknown): this
-  addGraph(nodes: JsonVisualNode[], edges: JsonVisualEdge[]): this
-  addLayout(layout: { type: "hierarchical" | "force" | "circular" | "tree" | "linear"; direction?: "TB" | "BT" | "LR" | "RL" }): this
-  addMetrics(metrics: Record<string, unknown>): this
-  addLegend(legend: Array<{ label: string; color: string; shape?: string }>): this
-  removeSection(key: string): this
-  reset(): this
-  getData(): Record<string, unknown>
-  render(): string
-
-  private removeNulls(obj: Record<string, unknown>): Record<string, unknown>
-  private sortKeysRecursive(obj: unknown): unknown
-}
-```
-
 ### LaTeX support class (`visual/utils/latex.ts`)
 
-One more class brings `visual/utils/` to 15 classes. With `VisualExporter` and `FileExporter`,
-`src/export/` holds 17 classes. It is separate from `ExportService`'s own `exportToLatex` (a
+One more class brings `visual/utils/` to 6 classes. With `VisualExporter` and `FileExporter`,
+`src/export/` holds 8 classes. It is separate from `ExportService`'s own `exportToLatex` (a
 private, simpler LaTeX path) because it produces a fuller document with embedded diagrams.
 
 ```typescript
@@ -1549,7 +1308,7 @@ export class LaTeXExporter {
 (`formatMathematicsThought`, `formatPhysicsThought` and seven more, plus `formatGenericThought` for
 every other mode) follow the same shape as `ExportService`'s private markdown/HTML formatters — a
 duplicated shape, not shared code. `LaTeXExporter` imports the canonical `escapeLatex()` from
-`src/utils/sanitization.ts`, as `TikZBuilder` and `ExportService` do; its private `escapeLatex`
+`src/utils/sanitization.ts`, as `ExportService` does; its private `escapeLatex`
 method only calls that function.
 
 `LaTeXExporter` is only re-exported by `src/export/index.ts`, which nothing in `src/` imports.
@@ -2483,7 +2242,7 @@ These functions throw a plain `Error`, not an `InputValidationError`, on invalid
 string, a string over the limit, a null byte). `sanitizeTitle` returns `"Untitled Session"` for an
 empty title. `validateSessionId` is the path-traversal guard `SessionManager` and
 `FileSessionStore` both call before touching disk with a caller-supplied session ID. This `escapeLatex` is the single
-implementation. `ExportService`, `TikZBuilder` and `LaTeXExporter` all use it. The private
+implementation. `ExportService` and `LaTeXExporter` both use it. The private
 `escapeLatex()` method of `LaTeXExporter` in `src/export/visual/utils/latex.ts` only delegates to
 it (see Export, above).
 
@@ -2721,9 +2480,9 @@ counts differ for that reason.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalTypeScriptFiles | 558 | repo-tools map (whole repository) |
-| totalLinesOfCode | 224149 | repo-tools map (whole repository) |
-| totalExports | 2124 | repo-tools map (whole repository) |
+| totalTypeScriptFiles | 556 | repo-tools map (whole repository) |
+| totalLinesOfCode | 218087 | repo-tools map (whole repository) |
+| totalExports | 2092 | repo-tools map (whole repository) |
 | totalModules | 5 | repo-tools map (whole repository) |
 | reachableFiles | 235 | repo-tools map (whole repository) |
 | orphanedFiles | 12 | repo-tools map (whole repository) |

@@ -697,8 +697,8 @@ ExportService.exportSession(session, format)                    [services/Export
   │                   when the last thought carries mode-specific graph data (causalGraph,
   │                   timeline, ...), else a generic fallback
   │              routes into `src/export/visual/modes/<mode>.ts` (23 mode-specific files) using
-  │              shared builder classes in `src/export/visual/utils/` (14 fluent builders — DOT,
-  │              Mermaid, GraphML, ASCII, SVG, TikZ, UML, HTML, Markdown, Modelica, JSON, ...)
+  │              shared builder classes in `src/export/visual/utils/` (5 fluent builders — DOT,
+  │              Mermaid graph, Mermaid Gantt, Mermaid state, ASCII)
   │
   └─ else → document format switch: json / markdown / latex / jupyter
              (any other format throws `Unsupported export format`, in ExportService.ts)
@@ -909,7 +909,7 @@ counts differ for that reason.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalTypeScriptFiles | 558 | repo-tools map (whole repository) |
+| totalTypeScriptFiles | 556 | repo-tools map (whole repository) |
 | entryRoots | 1 | repo-tools map (whole repository) |
 | reachableFiles | 235 | repo-tools map (whole repository) |
 | runtimeCircularDeps | 0 | repo-tools map (whole repository) |

@@ -867,8 +867,7 @@ The codebase is organized into the following modules:
 ### `src/export/visual/utils/graphml.ts` - GraphML Export Utilities (v8.5.0)
 
 **Exports:**
-- Classes: `GraphMLBuilder`
-- Interfaces: `GraphMLNode`, `GraphMLEdge`, `GraphMLOptions`, `GraphMLAttribute`
+- Interfaces: `GraphMLNode`, `GraphMLEdge`, `GraphMLOptions`
 - Functions: `generateGraphMLHeader`, `generateGraphMLFooter`, `renderGraphMLNode`, `renderGraphMLEdge`, `generateGraphML`, `createLinearGraphML`, `createTreeGraphML`, `createLayeredGraphML`
 - Constants: `DEFAULT_GRAPHML_OPTIONS`
 
@@ -877,8 +876,7 @@ The codebase is organized into the following modules:
 ### `src/export/visual/utils/html.ts` - HTML Export Utilities (v8.5.0)
 
 **Exports:**
-- Classes: `HTMLDocBuilder`
-- Interfaces: `HTMLThemeColors`, `HTMLDocBuilderOptions`
+- Interfaces: `HTMLThemeColors`
 - Functions: `getHTMLThemeColors`, `generateHTMLHeader`, `generateHTMLFooter`, `escapeHTML`, `renderMetricCard`, `renderProgressBar`, `renderBadge`, `renderTable`, `renderSection`, `renderList`
 
 ---
@@ -909,8 +907,7 @@ The codebase is organized into the following modules:
 ### `src/export/visual/utils/json.ts` - JSON Visual Export Utilities (v8.5.0)
 
 **Exports:**
-- Classes: `JSONExportBuilder`
-- Interfaces: `JsonVisualNode`, `JsonVisualEdge`, `JsonVisualGraph`, `JsonVisualOptions`, `JSONSectionDef`, `JSONExportBuilderOptions`
+- Interfaces: `JsonVisualNode`, `JsonVisualEdge`, `JsonVisualGraph`, `JsonVisualOptions`
 - Functions: `createJsonGraph`, `addNode`, `addEdge`, `addMetric`, `addLegendItem`, `serializeGraph`, `generateLinearFlowJson`, `generateHierarchyJson`, `generateNetworkJson`, `generateBayesianJson`, `generateCausalJson`
 
 ---
@@ -939,8 +936,6 @@ The codebase is organized into the following modules:
 | `../utils.js` | `truncateWithSuffix` | Import |
 
 **Exports:**
-- Classes: `MarkdownBuilder`
-- Interfaces: `MarkdownBuilderOptions`
 - Functions: `heading`, `bold`, `italic`, `strikethrough`, `inlineCode`, `codeBlock`, `blockquote`, `horizontalRule`, `link`, `image`, `listItem`, `list`, `nestedList`, `table`, `definitionList`, `taskList`, `collapsible`, `badge`, `progressBar`, `metric`, `keyValueSection`, `mermaidBlock`, `section`, `frontmatter`, `document`, `graphNode`, `graphEdge`, `graph`, `escapeMarkdown`, `truncate`
 
 ---
@@ -963,8 +958,7 @@ The codebase is organized into the following modules:
 ### `src/export/visual/utils/modelica.ts` - Modelica Export Utilities (v8.5.0)
 
 **Exports:**
-- Classes: `ModelicaBuilder`
-- Interfaces: `ModelicaNode`, `ModelicaEdge`, `ModelicaOptions`, `ModelicaParameterDef`, `ModelicaVariableDef`, `ModelicaEquationDef`, `ModelicaConnectionDef`, `ModelicaBuilderOptions`
+- Interfaces: `ModelicaNode`, `ModelicaEdge`, `ModelicaOptions`
 - Functions: `sanitizeModelicaId`, `escapeModelicaString`, `generateModelicaPackageHeader`, `generateModelicaPackageFooter`, `generateModelicaRecord`, `generateModelicaModel`, `generateLinearFlowModelica`, `generateHierarchyModelica`
 
 ---
@@ -977,8 +971,7 @@ The codebase is organized into the following modules:
 | `../utils.js` | `truncateWithSuffix` | Import |
 
 **Exports:**
-- Classes: `SVGGroupBuilder`, `SVGBuilder`
-- Interfaces: `SVGExportOptions`, `SVGNodePosition`, `SVGEdge`, `ColorPalette`, `SVGShapeOptions`, `SVGTextOptions`, `SVGLineOptions`, `SVGPathOptions`
+- Interfaces: `SVGExportOptions`, `SVGNodePosition`, `SVGEdge`, `ColorPalette`
 - Functions: `getNodeColor`, `escapeSVGText`, `truncateText`, `generateSVGHeader`, `generateSVGFooter`, `renderRectNode`, `renderStadiumNode`, `renderDiamondNode`, `renderHexagonNode`, `renderEllipseNode`, `renderParallelogramNode`, `renderSubroutineNode`, `renderEdge`, `renderHorizontalEdge`, `renderMetricsPanel`, `renderLegend`, `layoutNodesInLayers`, `layoutNodesHorizontally`, `calculateSVGHeight`
 - Constants: `DEFAULT_SVG_OPTIONS`, `COLOR_PALETTES`
 
@@ -992,8 +985,7 @@ The codebase is organized into the following modules:
 | `../../../utils/sanitization.js` | `escapeLatex` | Import |
 
 **Exports:**
-- Classes: `TikZBuilder`
-- Interfaces: `TikZNode`, `TikZEdge`, `TikZOptions`, `TikZNodeOptions`, `TikZEdgeOptions`, `TikZScopeOptions`
+- Interfaces: `TikZNode`, `TikZEdge`, `TikZOptions`
 - Functions: `getTikZColor`, `generateTikZHeader`, `generateTikZFooter`, `renderTikZNode`, `renderTikZNodeRelative`, `renderTikZEdge`, `renderTikZMetrics`, `renderTikZLegend`, `generateTikZ`, `createLinearTikZ`, `createTreeTikZ`, `createLayeredTikZ`
 - Constants: `DEFAULT_TIKZ_OPTIONS`
 
@@ -1002,8 +994,7 @@ The codebase is organized into the following modules:
 ### `src/export/visual/utils/uml.ts` - UML/PlantUML Export Utilities (v8.5.0)
 
 **Exports:**
-- Classes: `UMLBuilder`
-- Interfaces: `UmlNode`, `UmlEdge`, `UmlOptions`, `UMLClassDef`, `UMLInterfaceDef`, `UMLRelationDef`, `UMLNoteDef`, `UMLBuilderOptions`
+- Interfaces: `UmlNode`, `UmlEdge`, `UmlOptions`
 - Functions: `sanitizeUmlId`, `escapeUml`, `generateUmlHeader`, `generateUmlFooter`, `renderUmlNode`, `renderUmlEdge`, `generateUmlDiagram`, `generateActivityDiagram`, `generateStateDiagram`, `generateUseCaseDiagram`
 
 ---
@@ -4468,11 +4459,11 @@ graph TD
 |----------|-------|
 | Total TypeScript Files | 243 |
 | Total Modules | 14 |
-| Total Lines of Code | 114071 |
-| Total Exports | 1169 |
+| Total Lines of Code | 110867 |
+| Total Exports | 1160 |
 | Total Re-exports | 515 |
-| Total Classes | 142 |
-| Total Interfaces | 535 |
+| Total Classes | 133 |
+| Total Interfaces | 513 |
 | Total Functions | 385 |
 | Total Type Guards | 52 |
 | Total Enums | 3 |
