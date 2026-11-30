@@ -5,7 +5,7 @@
     "lastUpdated": "2026-11-30",
     "totalFiles": 243,
     "totalModules": 14,
-    "totalExports": 1160
+    "totalExports": 1161
   },
   "entryPoints": [
     {
@@ -5276,6 +5276,13 @@
               "validationSuccess",
               "createValidationWarning"
             ]
+          },
+          {
+            "file": "./input-warnings.js",
+            "imports": [
+              "inputWarningsField",
+              "validationSentences"
+            ]
           }
         ],
         "exports": [
@@ -6602,18 +6609,28 @@
         "description": "Input warnings",
         "externalDependencies": [],
         "nodeDependencies": [],
-        "internalDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./ModeHandler.js",
+            "imports": [
+              "ValidationResult"
+            ],
+            "typeOnly": true
+          }
+        ],
         "exports": [
           "unrecognisedValueWarning",
           "droppedValueWarning",
           "ignoredMembersWarning",
-          "inputWarningsField"
+          "inputWarningsField",
+          "validationSentences"
         ],
         "functions": [
           "unrecognisedValueWarning",
           "droppedValueWarning",
           "ignoredMembersWarning",
-          "inputWarningsField"
+          "inputWarningsField",
+          "validationSentences"
         ]
       },
       "src/modes/handlers/MathematicsHandler.ts": {
@@ -16507,16 +16524,16 @@
   "statistics": {
     "totalTypeScriptFiles": 243,
     "totalModules": 14,
-    "totalLinesOfCode": 110867,
-    "totalExports": 1160,
+    "totalLinesOfCode": 110892,
+    "totalExports": 1161,
     "totalClasses": 133,
     "totalInterfaces": 513,
-    "totalFunctions": 385,
+    "totalFunctions": 386,
     "totalTypeGuards": 52,
     "totalEnums": 3,
     "totalConstants": 138,
     "totalReExports": 515,
-    "totalTypeOnlyImports": 336,
+    "totalTypeOnlyImports": 337,
     "runtimeCircularDeps": 0,
     "typeOnlyCircularDeps": 58,
     "unusedFilesCount": 12,

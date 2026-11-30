@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 551,
+    "totalFiles": 552,
     "byArea": {
       "docs": {
         "files": 2,
@@ -8,15 +8,15 @@
       },
       "src": {
         "files": 243,
-        "loc": 110867
+        "loc": 110892
       },
       "templates": {
         "files": 5,
         "loc": 692
       },
       "tests": {
-        "files": 285,
-        "loc": 99972
+        "files": 286,
+        "loc": 100048
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 231,
       "orphan": 12,
       "template": 5,
-      "test": 285,
+      "test": 286,
       "tool": 14,
       "config": 2
     }
@@ -413,7 +413,7 @@
     {
       "path": "src/modes/handlers/AbductiveHandler.ts",
       "area": "src",
-      "loc": 271,
+      "loc": 273,
       "disposition": "reachable"
     },
     {
@@ -641,7 +641,7 @@
     {
       "path": "src/modes/handlers/input-warnings.ts",
       "area": "src",
-      "loc": 106,
+      "loc": 127,
       "disposition": "reachable"
     },
     {
@@ -707,13 +707,13 @@
     {
       "path": "src/proof/branch-analyzer.ts",
       "area": "src",
-      "loc": 521,
+      "loc": 519,
       "disposition": "reachable"
     },
     {
       "path": "src/proof/branch-types.ts",
       "area": "src",
-      "loc": 400,
+      "loc": 404,
       "disposition": "reachable"
     },
     {
@@ -2433,6 +2433,12 @@
       "disposition": "test"
     },
     {
+      "path": "tests/unit/modes/handler-validate-warnings.test.ts",
+      "area": "tests",
+      "loc": 67,
+      "disposition": "test"
+    },
+    {
       "path": "tests/unit/modes/handlers/AbductiveHandler.test.ts",
       "area": "tests",
       "loc": 450,
@@ -2813,7 +2819,7 @@
     {
       "path": "tests/unit/proof/branch-analyzer.test.ts",
       "area": "tests",
-      "loc": 432,
+      "loc": 441,
       "disposition": "test"
     },
     {

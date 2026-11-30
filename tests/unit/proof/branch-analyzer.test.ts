@@ -231,11 +231,24 @@ describe('BranchAnalyzer', () => {
     });
   });
 
-  describe('getExecutionOrder', () => {
-    it('should return topological levels for parallel execution', () => {
+  describe('executionLevels', () => {
+    it('puts a chain of three dependent steps on three levels', () => {
       const steps: ProofStep[] = [
-        { stepNumber: 1, content: 'Axiom A', justification: 'axiom' },
-        { stepNumber: 2, content: 'Axiom B', justification: 'axiom' },
+        { stepNumber: 1, content: 'Axiom P', justification: 'axiom' },
+        { stepNumber: 2, content: 'Q by step 1', justification: 'by step 1' },
+        { stepNumber: 3, content: 'R by step 2', justification: 'by step 2' },
+      ];
+
+      const result = analyzer.analyze(steps);
+
+      expect(result.executionLevels).toHaveLength(3);
+      expect(result.executionLevels.map((l) => l.map((s) => s.stepNumber))).toEqual([[1], [2], [3]]);
+    });
+
+    it('groups steps that can run in parallel on one level', () => {
+      const steps: ProofStep[] = [
+        { stepNumber: 1, content: 'Assume A', justification: 'assumption' },
+        { stepNumber: 2, content: 'Assume B', justification: 'assumption' },
         { stepNumber: 3, content: 'C by step 1', justification: 'by step 1' },
         { stepNumber: 4, content: 'D by step 2', justification: 'by step 2' },
         { stepNumber: 5, content: 'E by steps 3 and 4', justification: 'by step 3 and step 4' },
@@ -243,18 +256,14 @@ describe('BranchAnalyzer', () => {
 
       const result = analyzer.analyze(steps);
 
-      expect(result.executionLevels.length).toBeGreaterThan(0);
+      expect(result.executionLevels.map((l) => l.map((s) => s.stepNumber))).toEqual([[1, 2], [3, 4], [5]]);
+      expect(result.canParallelize).toBe(true);
     });
 
-    it('should handle single branch gracefully', () => {
-      const steps: ProofStep[] = [
-        { stepNumber: 1, content: 'P', justification: 'axiom' },
-        { stepNumber: 2, content: 'Q by step 1', justification: 'by step 1' },
-      ];
+    it('puts a single step on one level', () => {
+      const result = analyzer.analyze([{ stepNumber: 1, content: 'P', justification: 'axiom' }]);
 
-      const result = analyzer.analyze(steps);
-
-      expect(result.executionLevels.length).toBeGreaterThan(0);
+      expect(result.executionLevels).toHaveLength(1);
     });
   });
 
