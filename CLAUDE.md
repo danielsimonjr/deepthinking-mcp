@@ -24,13 +24,13 @@ These design facts are kept because tests compare them with the source
 
 ## Build & Development Commands
 
-Build uses **tsup** (ESM output, tree-shaking enabled, sourcemaps, single-file bundle to `dist/`). Only runtime dependencies are `@modelcontextprotocol/sdk` and `zod` v4.
+Build uses **tsup** (ESM output, tree-shaking enabled, sourcemaps, single-file bundle to `dist/`). Runtime dependencies are `@modelcontextprotocol/server`, `@modelcontextprotocol/client`, `@modelcontextprotocol/core` (all v2) and `zod` v4.
 
 ```bash
-npm run build        # Compile with tsup → dist/
+npm run build        # tsup bundle to dist/, then tsc emits the .d.ts files
 npm run dev          # Watch mode compilation
 npm run typecheck    # Type check without emitting
-npm run lint         # ESLint checks on src/
+npm run lint         # oxlint on src/ (max 356 warnings)
 npm run format       # Prettier auto-format
 npm run format:check # Check formatting
 npm run docs:deps    # Generate dependency graph documentation
@@ -60,7 +60,7 @@ Test framework: Vitest with V8 coverage provider. Tests are organized as `tests/
 ## Environment Variables
 
 14 of these 15 are read in `src/config/index.ts` (`SESSION_DIR` is read separately, in
-`src/session/`). The "Not enforced" rows are parsed and validated on startup but not currently
+`getSessionManager()` in `src/index.ts`). The "Not enforced" rows are parsed and validated on startup but not currently
 consumed anywhere else in `src/` (verified by grep, 2026-08-03) — setting them changes nothing yet.
 Don't rely on them; either wait for them to be wired up or treat the default as fixed.
 
@@ -69,7 +69,7 @@ Don't rely on them; either wait for them to be wired up or treat the default as 
 | `SESSION_DIR` | Shared session storage for multi-instance | `` (in-memory) | Live |
 | `MCP_EXPORT_PATH` | Default directory for file exports | `` (returns content) | Live |
 | `MCP_EXPORT_OVERWRITE` | Overwrite existing files | `false` | Live |
-| `MCP_LOG_LEVEL` | Log level (debug/info/warn/error) | `info` | Live |
+| `MCP_LOG_LEVEL` | Log level (debug/info/warn/error) | `info` | **Not enforced** — not read outside `src/config/` |
 | `MCP_MAX_SESSIONS` | Maximum active sessions | `100` | Live |
 | `MCP_SESSION_TIMEOUT_MS` | Session timeout (0 = none) | `0` | Live |
 | `MCP_ENABLE_VALIDATION_CACHE` | Enable validation-result caching | `true` | Live (`src/validation/validator.ts`) |
@@ -116,7 +116,7 @@ The Strategy Pattern-based ModeHandler system in `src/modes/handlers/` provides 
 - `hasSpecializedHandler(mode)` - Check implementation status
 - `getHandler(mode)` - Get handler (specialized or generic fallback)
 - `createThought(input, sessionId)` - Delegate to appropriate handler
-- `registerAllHandlers()` - Initialize all handlers at startup
+- `registerAllHandlers()` (a function in `src/modes/index.ts`) - Initialize all handlers at startup
 
 ### Request Flow (Big Picture)
 
@@ -167,8 +167,8 @@ src/
 │   ├── registry.ts    # Handler registry
 │   └── index.ts
 ├── tools/             # MCP tool definitions and schemas
-│   └── schemas/       # Tool schemas (JSON)
-├── validation/        # Zod schemas and validators for input validation
+│   └── schemas/       # Zod tool schemas (the hand-written JSON schemas are in tools/json-schemas.ts)
+├── validation/        # ThoughtValidator, advisory validation, validation cache, per-mode validators
 │   ├── validators/    # Per-mode and cross-mode validators
 │   └── index.ts
 ├── interfaces/        # TypeScript interfaces
@@ -183,10 +183,10 @@ All 34 reasoning modes defined in `src/types/core.ts`:
 - `ThinkingMode` enum - Mode identifiers
 - `Thought` union type - Discriminated union of all thought types
 - `FULLY_IMPLEMENTED_MODES` - Modes with complete runtime logic
-- `EXPERIMENTAL_MODES` - Modes with validators but limited runtime
+- `EXPERIMENTAL_MODES` - Currently empty
 - Type guards: `isSequentialThought()`, `isAlgorithmicThought()`, `isSynthesisThought()`, etc.
 
-Mode-specific types in `src/types/modes/` (one file per mode).
+Mode-specific types in `src/types/modes/` (one file per mode, except inductive, deductive and abductive, which live in `core.ts`; plus `custom.ts` and `recommendations.ts`).
 
 ### Path Aliases
 
@@ -221,7 +221,7 @@ the old tool name.
 | `deepthinking_scientific` | scientificmethod, systemsthinking, formallogic, modal |
 | `deepthinking_engineering` | engineering, algorithmic, recursive |
 | `deepthinking_academic` | synthesis, argumentation, critique, analysis |
-| `deepthinking_session` | Session management (create, list, delete, export, get_session, switch_mode, recommend_mode) |
+| `deepthinking_session` | Session management (summarize, export, export_all, get_session, switch_mode, recommend_mode, delete_session) |
 | `deepthinking_analyze` | Multi-mode analysis with presets and merge strategies |
 
 All 34 modes in `FULLY_IMPLEMENTED_MODES` are selectable through the table above; the guard that
@@ -234,7 +234,7 @@ bounded by `MAX_LENGTHS`.
 > `tests/unit/tools/schemas/analyze-custom-modes.test.ts` pins both forms of it. A new mode must be
 > added to that enum as well as to a focused tool. `MultiModeAnalyzer.runMode()` runs the mode's
 > real handler through `ThoughtFactory`, so a mode in the enum with no specialized handler would
-> run through the generic `hybrid` fallback and report no error. `timeoutPerMode` is accepted and
+> run through `GenericModeHandler`, which builds a hybrid-shaped thought for a mode it has no case for, and report no error. `timeoutPerMode` is accepted and
 > ignored: every mode runs synchronously and no time limit applies.
 
 ## Adding New Features
@@ -245,10 +245,10 @@ bounded by `MAX_LENGTHS`.
 2. Add to `ThinkingMode` enum in `src/types/core.ts`
 3. Add to `Thought` union type and appropriate mode array
 4. Create handler: `src/modes/handlers/NewModeHandler.ts`
-5. Register in `src/modes/registry.ts`
-6. Update `ThoughtFactory` to handle the mode
+5. Register in `registerAllHandlers()` in `src/modes/index.ts`
+6. Add the mode to `modeToToolMap` and a focused tool schema (`src/tools/definitions.ts`, `src/tools/schemas/modes/`), to `customModes` in `src/tools/schemas/analyze.ts` and to `VALIDATOR_REGISTRY` in `src/validation/validators/registry.ts` (`ThoughtFactory` only delegates to the registry)
 7. Add Zod validator in `src/validation/validators/modes/`
-8. Create visual exporter in `src/export/visual/`
+8. Create visual exporter in `src/export/visual/modes/`
 
 ### New Export Format
 
@@ -454,7 +454,7 @@ git diff --cached
 
 1. **No mode logic in index.ts** → Use handlers in `src/modes/handlers/`
 2. **Use ModeHandlerRegistry** → For all mode-specific operations
-3. **Lazy service initialization** → Use getter functions in `src/index.ts`
+3. **Lazy service initialization** → `SessionManager` is lazy (`getSessionManager()` in `src/index.ts`); `ThoughtFactory` and `ExportService` are module-level instances
 4. **Sync schemas** → Update both hand-written JSON and Zod schemas in `src/tools/`
 5. **Type safety first** → Run `typecheck` before building
 
@@ -544,6 +544,6 @@ tools/create-dependency-graph/create-dependency-graph.exe C:\path\to\project
 const dot = new DOTGraphBuilder()
   .setRankDir('TB')
   .addNode({ id: 'n1', label: 'Node 1' })
-  .addEdge({ from: 'n1', to: 'n2' })
+  .addEdge({ source: 'n1', target: 'n2' })
   .render();
 ```
