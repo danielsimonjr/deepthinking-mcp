@@ -31,6 +31,14 @@ interface DependencyNode {
   dependents: Set<number>;
 }
 
+/** A justification that only names the step's own kind, such as "axiom". */
+const ROOT_JUSTIFICATION =
+  /^(?:an?\s+|the\s+)?(?:axiom|definition|assumption|premise|given|hypothesis|postulate|assumed)\s*[.:]?$/;
+
+/** Step content that opens with a root-statement keyword. */
+const ROOT_CONTENT_PREFIX =
+  /^(?:axiom|definition|assum(?:e|ption)|suppose|given|let|premise|hypothesis|postulate)\b/;
+
 /**
  * BranchAnalyzer - Identifies independent proof branches
  */
@@ -185,6 +193,15 @@ export class BranchAnalyzer {
       }
     }
 
+    // A root step (axiom, definition, assumption, premise, given) is
+    // independent: only an explicit citation above may give it an edge.
+    const isRoot =
+      ROOT_JUSTIFICATION.test(justification.trim()) ||
+      ROOT_CONTENT_PREFIX.test(content.trim());
+    if (isRoot) {
+      return [...new Set(deps)];
+    }
+
     // Check for "by definition of" or "by axiom" patterns
     if (
       justification.includes("definition") ||
@@ -205,17 +222,7 @@ export class BranchAnalyzer {
 
     // If no dependencies found and not a root statement, assume previous step
     if (deps.length === 0 && currentIdx > 0) {
-      const contentLower = step.content.toLowerCase();
-      if (
-        !contentLower.startsWith("axiom") &&
-        !contentLower.startsWith("definition") &&
-        !contentLower.startsWith("assume") &&
-        !contentLower.startsWith("suppose") &&
-        !contentLower.startsWith("given") &&
-        !contentLower.startsWith("let")
-      ) {
-        deps.push(currentIdx - 1);
-      }
+      deps.push(currentIdx - 1);
     }
 
     return [...new Set(deps)];
