@@ -267,6 +267,76 @@ describe('BranchAnalyzer', () => {
     });
   });
 
+  describe('independent root steps get no false edges', () => {
+    const levels = (steps: ProofStep[]) =>
+      analyzer.analyze(steps).executionLevels.map((l) => l.map((s) => s.stepNumber));
+
+    it('puts 3 independent axioms (content starts with "Axiom") on one level', () => {
+      const steps: ProofStep[] = [
+        { stepNumber: 1, content: 'Axiom A: x = x', justification: 'axiom' },
+        { stepNumber: 2, content: 'Axiom B: y = y', justification: 'axiom' },
+        { stepNumber: 3, content: 'Axiom C: z = z', justification: 'axiom' },
+      ];
+      expect(levels(steps)).toEqual([[1, 2, 3]]);
+    });
+
+    it('puts 3 independent axioms (marked only by justification) on one level', () => {
+      const steps: ProofStep[] = [
+        { stepNumber: 1, content: 'P holds', justification: 'axiom' },
+        { stepNumber: 2, content: 'Q holds', justification: 'axiom' },
+        { stepNumber: 3, content: 'R holds', justification: 'axiom' },
+      ];
+      expect(levels(steps)).toEqual([[1, 2, 3]]);
+    });
+
+    it('keeps edges from a derived step that cites two axioms by step number', () => {
+      const steps: ProofStep[] = [
+        { stepNumber: 1, content: 'Axiom A: P', justification: 'axiom' },
+        { stepNumber: 2, content: 'Axiom B: Q', justification: 'axiom' },
+        { stepNumber: 3, content: 'P and Q', justification: 'by step 1 and step 2' },
+      ];
+      const graph = analyzer.buildDependencyGraph(steps);
+      expect([...graph.get(2)!.dependencies].sort()).toEqual([0, 1]);
+      expect(levels(steps)).toEqual([[1, 2], [3]]);
+    });
+
+    it('keeps edges from a derived step that cites axioms by label', () => {
+      const steps: ProofStep[] = [
+        { stepNumber: 1, content: 'Axiom 1: P', justification: 'axiom' },
+        { stepNumber: 2, content: 'Axiom 2: Q', justification: 'axiom' },
+        { stepNumber: 3, content: 'P and Q', justification: 'by axiom 1 and axiom 2' },
+      ];
+      const graph = analyzer.buildDependencyGraph(steps);
+      expect([...graph.get(2)!.dependencies].sort()).toEqual([0, 1]);
+    });
+
+    it.each([
+      ['definition', 'Definition D1: a set', 'definition'],
+      ['assumption', 'Assumption: x > 0', 'assumption'],
+      ['premise', 'Premise: all men are mortal', 'premise'],
+      ['given', 'Given: n is even', 'given'],
+    ])('puts 3 independent %s steps on one level', (_name, content, justification) => {
+      const steps: ProofStep[] = [1, 2, 3].map((n) => ({
+        stepNumber: n,
+        content: `${content} ${n}`,
+        justification,
+      }));
+      expect(levels(steps)).toEqual([[1, 2, 3]]);
+    });
+
+    it.each([['definition'], ['assumption'], ['premise'], ['given']])(
+      'puts 3 %s steps marked only by justification on one level',
+      (justification) => {
+        const steps: ProofStep[] = ['P', 'Q', 'R'].map((c, i) => ({
+          stepNumber: i + 1,
+          content: `${c} holds`,
+          justification,
+        }));
+        expect(levels(steps)).toEqual([[1, 2, 3]]);
+      },
+    );
+  });
+
   describe('estimateComplexity', () => {
     it('should assign higher complexity to induction proofs', () => {
       const analyzer = new BranchAnalyzer({ estimateComplexity: true });
