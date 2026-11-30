@@ -4783,10 +4783,13 @@ var init_CounterfactualHandler = __esm({
         if (inputAny.counterfactuals && Array.isArray(inputAny.counterfactuals)) {
           for (let i = 0; i < inputAny.counterfactuals.length; i++) {
             const cf = inputAny.counterfactuals[i];
-            const cfValidation = this.validateScenario(cf, `counterfactuals[${i}]`);
+            const cfValidation = this.validateScenario(
+              cf ?? {},
+              `counterfactuals[${i}]`
+            );
             errors.push(...cfValidation.errors);
             warnings.push(...cfValidation.warnings);
-            if (cf.conditions && Array.isArray(cf.conditions)) {
+            if (cf?.conditions && Array.isArray(cf.conditions)) {
               const hasIntervention = cf.conditions.some(
                 (c) => c.isIntervention === true
               );
@@ -4821,7 +4824,7 @@ var init_CounterfactualHandler = __esm({
         if (inputAny.causalChains && Array.isArray(inputAny.causalChains)) {
           for (let i = 0; i < inputAny.causalChains.length; i++) {
             const chain = inputAny.causalChains[i];
-            const chainValidation = this.validateCausalChain(chain, i);
+            const chainValidation = this.validateCausalChain(chain ?? {}, i);
             errors.push(...chainValidation.errors);
             warnings.push(...chainValidation.warnings);
           }
@@ -4861,7 +4864,7 @@ var init_CounterfactualHandler = __esm({
         if (scenario.conditions && Array.isArray(scenario.conditions)) {
           for (let i = 0; i < scenario.conditions.length; i++) {
             const condition = scenario.conditions[i];
-            if (!condition.factor || condition.factor.trim().length === 0) {
+            if (!condition?.factor || condition.factor.trim().length === 0) {
               warnings.push(
                 createValidationWarning(
                   `${path5}.conditions[${i}].factor`,
@@ -4875,7 +4878,7 @@ var init_CounterfactualHandler = __esm({
         if (scenario.outcomes && scenario.outcomes.length > 0) {
           for (let i = 0; i < scenario.outcomes.length; i++) {
             const outcome = scenario.outcomes[i];
-            if (outcome.magnitude !== void 0) {
+            if (outcome?.magnitude !== void 0) {
               const magnitude = outcome.magnitude;
               if (magnitude < 0 || magnitude > 1) {
                 warnings.push(
@@ -12216,7 +12219,8 @@ var init_registry = __esm({
       "physics" /* PHYSICS */,
       "historical" /* HISTORICAL */,
       "temporal" /* TEMPORAL */,
-      "causal" /* CAUSAL */
+      "causal" /* CAUSAL */,
+      "counterfactual" /* COUNTERFACTUAL */
     ]);
     ModeHandlerRegistry = class _ModeHandlerRegistry {
       static instance = null;
