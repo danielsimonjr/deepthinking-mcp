@@ -3219,12 +3219,9 @@ function inputWarningsField(sentences) {
   return kept.length > 0 ? { inputWarnings: kept } : {};
 }
 function validationSentences(result, existing = []) {
-  const knownThoughtType = existing.some(
-    (s) => s.startsWith("Unknown thoughtType ")
-  );
   const sentences = [];
   const add = (field, text2) => {
-    if (field === "thoughtType" && knownThoughtType) return;
+    if (existing.some((s) => s.startsWith(`Unknown ${field} `))) return;
     if (existing.includes(text2) || sentences.includes(text2)) return;
     sentences.push(text2);
   };
@@ -12192,7 +12189,8 @@ var init_registry = __esm({
       "modal" /* MODAL */,
       "optimization" /* OPTIMIZATION */,
       "recursive" /* RECURSIVE */,
-      "stochastic" /* STOCHASTIC */
+      "stochastic" /* STOCHASTIC */,
+      "algorithmic" /* ALGORITHMIC */
     ]);
     ModeHandlerRegistry = class _ModeHandlerRegistry {
       static instance = null;
