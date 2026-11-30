@@ -2084,14 +2084,11 @@ export class LRUCache<T> implements Cache<T> {
   keys(): string[]
   values(): T[]
   entries(): Array<[string, T]>
-  cleanExpired(): number
 }
 ```
 
 `set()` evicts the least-recently-used entry (private `evictLRU`) once `config.maxSize` is reached.
-`cleanExpired()` is a separate maintenance sweep for TTL-expired entries — `get()`/`has()` check
-expiry lazily on access, so the sweep only reclaims memory from entries that nothing reads after
-they expire. No code in `src/` calls `cleanExpired()`. `SessionManager` constructs one with an
+`get()` and `has()` check expiry on access, so an entry that nothing reads after it expires stays in the cache until LRU eviction removes it. There is no separate sweep. `SessionManager` constructs one with an
 `onEvict` callback (see Session, above). The callback saves the evicted session when storage exists
 and `session.config.enableAutoSave` is true. Otherwise it logs a warning that the thoughts are
 discarded. `LRUCache` calls the callback without awaiting it. The cache itself has no storage
@@ -2484,7 +2481,7 @@ counts differ for that reason.
 | Claim | Value | Source |
 |---|---|---|
 | totalTypeScriptFiles | 555 | repo-tools map (whole repository) |
-| totalLinesOfCode | 218038 | repo-tools map (whole repository) |
+| totalLinesOfCode | 217998 | repo-tools map (whole repository) |
 | totalExports | 2091 | repo-tools map (whole repository) |
 | totalModules | 5 | repo-tools map (whole repository) |
 | reachableFiles | 235 | repo-tools map (whole repository) |

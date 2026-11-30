@@ -8,7 +8,7 @@
       },
       "src": {
         "files": 243,
-        "loc": 110884
+        "loc": 110867
       },
       "templates": {
         "files": 5,
@@ -16,7 +16,7 @@
       },
       "tests": {
         "files": 285,
-        "loc": 99995
+        "loc": 99972
       },
       "tools": {
         "files": 14,
@@ -59,7 +59,7 @@
     {
       "path": "src/cache/lru.ts",
       "area": "src",
-      "loc": 286,
+      "loc": 269,
       "disposition": "reachable"
     },
     {
@@ -2201,7 +2201,7 @@
     {
       "path": "tests/unit/cache/lru.test.ts",
       "area": "tests",
-      "loc": 537,
+      "loc": 514,
       "disposition": "test"
     },
     {

@@ -27,9 +27,9 @@ Every tracked TypeScript file in the repository — **551 files** — not just t
 |---|---|---|
 | config | 2 | 52 |
 | docs | 2 | 1,828 |
-| src | 243 | 110,884 |
+| src | 243 | 110,867 |
 | templates | 5 | 692 |
-| tests | 285 | 99,995 |
+| tests | 285 | 99,972 |
 | tools | 14 | 4,626 |
 
 ## All files
@@ -39,7 +39,7 @@ Every tracked TypeScript file in the repository — **551 files** — not just t
 | `docs/integrations/shannon-enhanced-starter.ts` | docs | 700 | other |
 | `docs/planning/archive/Improvement/framework-aligned-implementation.ts` | docs | 1128 | other |
 | `src/cache/index.ts` | src | 24 | reachable |
-| `src/cache/lru.ts` | src | 286 | reachable |
+| `src/cache/lru.ts` | src | 269 | reachable |
 | `src/cache/types.ts` | src | 198 | reachable |
 | `src/config/index.ts` | src | 182 | reachable |
 | `src/export/file-exporter.ts` | src | 492 | reachable |
@@ -396,7 +396,7 @@ Every tracked TypeScript file in the repository — **551 files** — not just t
 | `tests/unit/benchmarks/metrics-performance.test.ts` | tests | 126 | test |
 | `tests/unit/benchmarks/validation-performance.test.ts` | tests | 296 | test |
 | `tests/unit/cache/lru-contract.test.ts` | tests | 44 | test |
-| `tests/unit/cache/lru.test.ts` | tests | 537 | test |
+| `tests/unit/cache/lru.test.ts` | tests | 514 | test |
 | `tests/unit/causal.test.ts` | tests | 353 | test |
 | `tests/unit/config-index.test.ts` | tests | 49 | test |
 | `tests/unit/counterfactual.test.ts` | tests | 390 | test |
