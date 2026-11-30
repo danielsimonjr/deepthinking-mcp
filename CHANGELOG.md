@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+- **causal**: the effect text of an intervention (`{ node, value, effect }`) now reaches the exporters. `Intervention` gains the optional `effect` member, the markdown export of `ExportService` and `LaTeXExporter` show it, and no confidence is invented for it. `confidence` of an expected effect is optional in the type, and `LaTeXExporter` omits the confidence text when none is set (it printed `NaN%`).
+
 ## [10.1.0] - 2026-11-30
 
 - **gametheory**: `add_thought` now reports the findings of `GameTheoryHandler.validate()` in `inputWarnings`. Nothing is rejected. `validate()` no longer throws on a null player or strategy or a malformed payoff matrix. Every field the check reads is declared by the live schema.

@@ -862,6 +862,12 @@ ${content}
         `  \\item \\textbf{Action on ${this.escapeLatex(intervention.nodeId)}:} ${this.escapeLatex(intervention.action)}`,
       );
 
+      if (intervention.effect) {
+        sections.push(
+          `        \\\\\\textit{Effect:} ${this.escapeLatex(intervention.effect)}`,
+        );
+      }
+
       if (
         intervention.expectedEffects &&
         intervention.expectedEffects.length > 0
@@ -870,7 +876,7 @@ ${content}
         sections.push("        \\begin{itemize}");
         intervention.expectedEffects.forEach((effect: any) => {
           sections.push(
-            `          \\item ${this.escapeLatex(effect.nodeId)}: ${this.escapeLatex(effect.expectedChange)} (confidence: ${(effect.confidence * 100).toFixed(0)}\\%)`,
+            `          \\item ${this.escapeLatex(effect.nodeId)}: ${this.escapeLatex(effect.expectedChange)}${typeof effect.confidence === "number" ? ` (confidence: ${(effect.confidence * 100).toFixed(0)}\\%)` : ""}`,
           );
         });
         sections.push("        \\end{itemize}");
