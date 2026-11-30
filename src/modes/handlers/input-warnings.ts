@@ -113,14 +113,32 @@ export function inputWarningsField(
  * error is reported as a sentence too and nothing is rejected.
  *
  * @param result - The result of the handler's `validate()` for the request
- * @returns One sentence for each error and each warning, in that order
+ * @param existing - The sentences the thought already carries. A finding with the same
+ *   text is skipped, and so is a `thoughtType` finding when the thought already says
+ *   that the `thoughtType` is unknown.
+ * @returns One sentence for each new error and each new warning, in that order
  */
-export function validationSentences(result: ValidationResult): string[] {
-  const errors = result.errors.map((e) => `${e.field}: ${e.message}.`);
-  const warnings = result.warnings.map((w) =>
-    w.suggestion === undefined
-      ? `${w.field}: ${w.message}.`
-      : `${w.field}: ${w.message}. ${w.suggestion}.`,
+export function validationSentences(
+  result: ValidationResult,
+  existing: readonly string[] = [],
+): string[] {
+  const knownThoughtType = existing.some((s) =>
+    s.startsWith("Unknown thoughtType "),
   );
-  return [...errors, ...warnings];
+  const sentences: string[] = [];
+  const add = (field: string, text: string): void => {
+    if (field === "thoughtType" && knownThoughtType) return;
+    if (existing.includes(text) || sentences.includes(text)) return;
+    sentences.push(text);
+  };
+  for (const e of result.errors) add(e.field, `${e.field}: ${e.message}.`);
+  for (const w of result.warnings) {
+    add(
+      w.field,
+      w.suggestion === undefined
+        ? `${w.field}: ${w.message}.`
+        : `${w.field}: ${w.message}. ${w.suggestion}.`,
+    );
+  }
+  return sentences;
 }

@@ -101,10 +101,13 @@ describe("registry carries the base thought fields", () => {
       ) as unknown as Record<string, unknown>;
       // toEqual ignores a key whose value is undefined, so compare the key sets:
       // a carried `uncertainty: undefined` would still change what a spread or an
-      // `in` check sees.
-      expect(Object.keys(viaRegistry).sort()).toEqual(
-        Object.keys(viaHandler).sort(),
-      );
+      // `in` check sees. `inputWarnings` is left out: the registry adds the
+      // validate() findings of some handlers there (validate-warnings-batch.test.ts).
+      const keysOf = (t: Record<string, unknown>): string[] =>
+        Object.keys(t)
+          .filter((k) => k !== "inputWarnings")
+          .sort();
+      expect(keysOf(viaRegistry)).toEqual(keysOf(viaHandler));
       for (const key of Object.keys(BASE_FIELDS)) {
         expect(viaRegistry[key]).toEqual(viaHandler[key]);
       }

@@ -3218,12 +3218,24 @@ function inputWarningsField(sentences) {
   const kept = sentences.filter((s) => s !== void 0);
   return kept.length > 0 ? { inputWarnings: kept } : {};
 }
-function validationSentences(result) {
-  const errors = result.errors.map((e) => `${e.field}: ${e.message}.`);
-  const warnings = result.warnings.map(
-    (w) => w.suggestion === void 0 ? `${w.field}: ${w.message}.` : `${w.field}: ${w.message}. ${w.suggestion}.`
+function validationSentences(result, existing = []) {
+  const knownThoughtType = existing.some(
+    (s) => s.startsWith("Unknown thoughtType ")
   );
-  return [...errors, ...warnings];
+  const sentences = [];
+  const add = (field, text2) => {
+    if (field === "thoughtType" && knownThoughtType) return;
+    if (existing.includes(text2) || sentences.includes(text2)) return;
+    sentences.push(text2);
+  };
+  for (const e of result.errors) add(e.field, `${e.field}: ${e.message}.`);
+  for (const w of result.warnings) {
+    add(
+      w.field,
+      w.suggestion === void 0 ? `${w.field}: ${w.message}.` : `${w.field}: ${w.message}. ${w.suggestion}.`
+    );
+  }
+  return sentences;
 }
 var MAX_ECHO;
 var init_input_warnings = __esm({
@@ -12134,10 +12146,16 @@ function withThoughtTypeWarning(thought, input, supported) {
   );
   return sentence === void 0 ? thought : { ...thought, inputWarnings: [...existing, sentence] };
 }
+function withValidateWarnings(thought, input, handler) {
+  if (!VALIDATE_WARNING_MODES.has(handler.mode)) return thought;
+  const existing = thought.inputWarnings ?? [];
+  const added = validationSentences(handler.validate(input), existing);
+  return added.length === 0 ? thought : { ...thought, inputWarnings: [...existing, ...added] };
+}
 function getRegistry() {
   return ModeHandlerRegistry.getInstance();
 }
-var CARRIED_BASE_FIELDS, ModeHandlerRegistry;
+var CARRIED_BASE_FIELDS, VALIDATE_WARNING_MODES, ModeHandlerRegistry;
 var init_registry = __esm({
   "src/modes/registry.ts"() {
     init_esm_shims();
@@ -12153,6 +12171,22 @@ var init_registry = __esm({
       "dependencies",
       "assumptions"
     ];
+    VALIDATE_WARNING_MODES = /* @__PURE__ */ new Set([
+      "analogical" /* ANALOGICAL */,
+      "firstprinciples" /* FIRSTPRINCIPLES */,
+      "formallogic" /* FORMALLOGIC */,
+      "scientificmethod" /* SCIENTIFICMETHOD */,
+      "sequential" /* SEQUENTIAL */,
+      "constraint" /* CONSTRAINT */,
+      "custom" /* CUSTOM */,
+      "deductive" /* DEDUCTIVE */,
+      "hybrid" /* HYBRID */,
+      "metareasoning" /* METAREASONING */,
+      "modal" /* MODAL */,
+      "optimization" /* OPTIMIZATION */,
+      "recursive" /* RECURSIVE */,
+      "stochastic" /* STOCHASTIC */
+    ]);
     ModeHandlerRegistry = class _ModeHandlerRegistry {
       static instance = null;
       handlers = /* @__PURE__ */ new Map();
@@ -12251,10 +12285,10 @@ var init_registry = __esm({
           handler.createThought(input, sessionId),
           input
         );
-        return withThoughtTypeWarning(
-          thought,
+        return withValidateWarnings(
+          withThoughtTypeWarning(thought, input, handler.supportedThoughtTypes),
           input,
-          handler.supportedThoughtTypes
+          handler
         );
       }
       /**
