@@ -82,7 +82,7 @@ A structurally invalid request therefore never reaches a handler function. Each 
 (`src/tools/schemas/`). Each mode-grouping tool's schema fixes `mode` to a closed enum of
 just the 2–4 modes that the tool covers. For example, `StandardSchema` at
 `src/tools/schemas/modes/core.ts` accepts only `"sequential" | "shannon" | "hybrid"`. A
-caller cannot pass an arbitrary mode string to `deepthinking_core` and have it silently coerced —
+caller cannot pass an arbitrary mode string to `deepthinking_standard` and have it silently coerced —
 Zod rejects it before dispatch.
 
 ### Input-size caps are enforced in the schema layer, not downstream
