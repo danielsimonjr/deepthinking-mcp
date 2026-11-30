@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 552,
+    "totalFiles": 576,
     "byArea": {
       "docs": {
         "files": 2,
@@ -8,15 +8,15 @@
       },
       "src": {
         "files": 243,
-        "loc": 110892
+        "loc": 111213
       },
       "templates": {
         "files": 5,
         "loc": 692
       },
       "tests": {
-        "files": 286,
-        "loc": 100048
+        "files": 310,
+        "loc": 102893
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 231,
       "orphan": 12,
       "template": 5,
-      "test": 286,
+      "test": 310,
       "tool": 14,
       "config": 2
     }
@@ -311,7 +311,7 @@
     {
       "path": "src/export/visual/utils/latex.ts",
       "area": "src",
-      "loc": 1447,
+      "loc": 1453,
       "disposition": "reachable"
     },
     {
@@ -443,13 +443,13 @@
     {
       "path": "src/modes/handlers/BayesianHandler.ts",
       "area": "src",
-      "loc": 476,
+      "loc": 479,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/CausalHandler.ts",
       "area": "src",
-      "loc": 348,
+      "loc": 355,
       "disposition": "reachable"
     },
     {
@@ -467,7 +467,7 @@
     {
       "path": "src/modes/handlers/CounterfactualHandler.ts",
       "area": "src",
-      "loc": 416,
+      "loc": 448,
       "disposition": "reachable"
     },
     {
@@ -497,19 +497,19 @@
     {
       "path": "src/modes/handlers/EngineeringHandler.ts",
       "area": "src",
-      "loc": 536,
+      "loc": 545,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/EvidentialHandler.ts",
       "area": "src",
-      "loc": 184,
+      "loc": 189,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/FirstPrinciplesHandler.ts",
       "area": "src",
-      "loc": 134,
+      "loc": 136,
       "disposition": "reachable"
     },
     {
@@ -521,7 +521,7 @@
     {
       "path": "src/modes/handlers/GameTheoryHandler.ts",
       "area": "src",
-      "loc": 695,
+      "loc": 727,
       "disposition": "reachable"
     },
     {
@@ -575,7 +575,7 @@
     {
       "path": "src/modes/handlers/OptimizationHandler.ts",
       "area": "src",
-      "loc": 416,
+      "loc": 428,
       "disposition": "reachable"
     },
     {
@@ -629,19 +629,19 @@
     {
       "path": "src/modes/handlers/TemporalHandler.ts",
       "area": "src",
-      "loc": 181,
+      "loc": 182,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/causal-fields.ts",
       "area": "src",
-      "loc": 61,
+      "loc": 101,
       "disposition": "reachable"
     },
     {
       "path": "src/modes/handlers/input-warnings.ts",
       "area": "src",
-      "loc": 127,
+      "loc": 142,
       "disposition": "reachable"
     },
     {
@@ -659,7 +659,7 @@
     {
       "path": "src/modes/registry.ts",
       "area": "src",
-      "loc": 386,
+      "loc": 460,
       "disposition": "reachable"
     },
     {
@@ -707,7 +707,7 @@
     {
       "path": "src/proof/branch-analyzer.ts",
       "area": "src",
-      "loc": 519,
+      "loc": 526,
       "disposition": "reachable"
     },
     {
@@ -791,7 +791,7 @@
     {
       "path": "src/services/ExportService.ts",
       "area": "src",
-      "loc": 1619,
+      "loc": 1622,
       "disposition": "reachable"
     },
     {
@@ -881,7 +881,7 @@
     {
       "path": "src/tools/json-schemas.ts",
       "area": "src",
-      "loc": 4435,
+      "loc": 4469,
       "disposition": "reachable"
     },
     {
@@ -923,7 +923,7 @@
     {
       "path": "src/tools/schemas/modes/causal.ts",
       "area": "src",
-      "loc": 203,
+      "loc": 204,
       "disposition": "reachable"
     },
     {
@@ -947,13 +947,13 @@
     {
       "path": "src/tools/schemas/modes/mathematics.ts",
       "area": "src",
-      "loc": 131,
+      "loc": 134,
       "disposition": "reachable"
     },
     {
       "path": "src/tools/schemas/modes/probabilistic.ts",
       "area": "src",
-      "loc": 246,
+      "loc": 266,
       "disposition": "reachable"
     },
     {
@@ -1037,7 +1037,7 @@
     {
       "path": "src/types/modes/causal.ts",
       "area": "src",
-      "loc": 93,
+      "loc": 99,
       "disposition": "reachable"
     },
     {
@@ -1085,13 +1085,13 @@
     {
       "path": "src/types/modes/evidential.ts",
       "area": "src",
-      "loc": 122,
+      "loc": 126,
       "disposition": "reachable"
     },
     {
       "path": "src/types/modes/firstprinciples.ts",
       "area": "src",
-      "loc": 68,
+      "loc": 72,
       "disposition": "reachable"
     },
     {
@@ -1139,7 +1139,7 @@
     {
       "path": "src/types/modes/optimization.ts",
       "area": "src",
-      "loc": 210,
+      "loc": 211,
       "disposition": "reachable"
     },
     {
@@ -2667,9 +2667,81 @@
       "disposition": "test"
     },
     {
+      "path": "tests/unit/modes/handlers/algorithmic-validate-warnings.test.ts",
+      "area": "tests",
+      "loc": 120,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/modes/handlers/bayesian-validate-warnings.test.ts",
+      "area": "tests",
+      "loc": 139,
+      "disposition": "test"
+    },
+    {
       "path": "tests/unit/modes/handlers/causal-fields.test.ts",
       "area": "tests",
       "loc": 310,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/modes/handlers/causal-observations-explanations.test.ts",
+      "area": "tests",
+      "loc": 44,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/modes/handlers/causal-validate-warnings.test.ts",
+      "area": "tests",
+      "loc": 190,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/modes/handlers/counterfactual-simple-form.test.ts",
+      "area": "tests",
+      "loc": 75,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/modes/handlers/counterfactual-validate-warnings.test.ts",
+      "area": "tests",
+      "loc": 176,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/modes/handlers/cryptanalytic-validate-warnings.test.ts",
+      "area": "tests",
+      "loc": 120,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/modes/handlers/engineering-validate-weights.test.ts",
+      "area": "tests",
+      "loc": 223,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/modes/handlers/evidential-belief-plausibility.test.ts",
+      "area": "tests",
+      "loc": 40,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/modes/handlers/evidential-validate-warnings.test.ts",
+      "area": "tests",
+      "loc": 122,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/modes/handlers/firstprinciples-fundamentals-insights.test.ts",
+      "area": "tests",
+      "loc": 42,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/modes/handlers/gametheory-validate-warnings.test.ts",
+      "area": "tests",
+      "loc": 160,
       "disposition": "test"
     },
     {
@@ -2679,15 +2751,39 @@
       "disposition": "test"
     },
     {
+      "path": "tests/unit/modes/handlers/historical-validate-warnings.test.ts",
+      "area": "tests",
+      "loc": 147,
+      "disposition": "test"
+    },
+    {
       "path": "tests/unit/modes/handlers/hybrid-thought-types.test.ts",
       "area": "tests",
       "loc": 58,
       "disposition": "test"
     },
     {
+      "path": "tests/unit/modes/handlers/inductive-validate-warnings.test.ts",
+      "area": "tests",
+      "loc": 126,
+      "disposition": "test"
+    },
+    {
       "path": "tests/unit/modes/handlers/input-warnings.test.ts",
       "area": "tests",
       "loc": 123,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/modes/handlers/mathematics-proof-strategy-fields.test.ts",
+      "area": "tests",
+      "loc": 58,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/modes/handlers/mathematics-validate-warnings.test.ts",
+      "area": "tests",
+      "loc": 119,
       "disposition": "test"
     },
     {
@@ -2709,6 +2805,24 @@
       "disposition": "test"
     },
     {
+      "path": "tests/unit/modes/handlers/optimization-schema-fields.test.ts",
+      "area": "tests",
+      "loc": 67,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/modes/handlers/physics-validate-warnings.test.ts",
+      "area": "tests",
+      "loc": 168,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/modes/handlers/probabilistic-evidence-object-form.test.ts",
+      "area": "tests",
+      "loc": 99,
+      "disposition": "test"
+    },
+    {
       "path": "tests/unit/modes/handlers/registry.test.ts",
       "area": "tests",
       "loc": 298,
@@ -2721,6 +2835,12 @@
       "disposition": "test"
     },
     {
+      "path": "tests/unit/modes/handlers/shannon-validate-warnings.test.ts",
+      "area": "tests",
+      "loc": 113,
+      "disposition": "test"
+    },
+    {
       "path": "tests/unit/modes/handlers/stochastic-engine-wiring.test.ts",
       "area": "tests",
       "loc": 205,
@@ -2730,6 +2850,12 @@
       "path": "tests/unit/modes/handlers/synthesis-source-coverage.test.ts",
       "area": "tests",
       "loc": 64,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/modes/handlers/temporal-validate-warnings.test.ts",
+      "area": "tests",
+      "loc": 105,
       "disposition": "test"
     },
     {
@@ -2753,7 +2879,7 @@
     {
       "path": "tests/unit/modes/registry-base-fields.test.ts",
       "area": "tests",
-      "loc": 114,
+      "loc": 117,
       "disposition": "test"
     },
     {
@@ -2805,9 +2931,21 @@
       "disposition": "test"
     },
     {
+      "path": "tests/unit/modes/validate-throw-guard.test.ts",
+      "area": "tests",
+      "loc": 95,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/modes/validate-warnings-batch.test.ts",
+      "area": "tests",
+      "loc": 159,
+      "disposition": "test"
+    },
+    {
       "path": "tests/unit/modes/vocabulary-warnings.test.ts",
       "area": "tests",
-      "loc": 198,
+      "loc": 199,
       "disposition": "test"
     },
     {
@@ -2819,7 +2957,7 @@
     {
       "path": "tests/unit/proof/branch-analyzer.test.ts",
       "area": "tests",
-      "loc": 441,
+      "loc": 511,
       "disposition": "test"
     },
     {
@@ -2898,6 +3036,12 @@
       "path": "tests/unit/services/ThoughtFactory.test.ts",
       "area": "tests",
       "loc": 254,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/services/causal-intervention-effect-export.test.ts",
+      "area": "tests",
+      "loc": 76,
       "disposition": "test"
     },
     {
@@ -3047,7 +3191,7 @@
     {
       "path": "tests/unit/tools/schemas/field-reach.test.ts",
       "area": "tests",
-      "loc": 499,
+      "loc": 487,
       "disposition": "test"
     },
     {

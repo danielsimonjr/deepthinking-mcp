@@ -5,7 +5,7 @@
 
 # deepthinking-mcp - Dependency Graph
 
-**Version**: 10.0.2 | **Last Updated**: 2026-11-30
+**Version**: 10.1.0 | **Last Updated**: 2026-11-30
 
 This document provides a comprehensive dependency graph of all files, components, imports, functions, and variables in the codebase.
 
@@ -1316,12 +1316,12 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../../types/core.js` | `ThinkingMode` | Import |
 | `../../types/core.js` | `CausalThought, ExtendedThoughtType` | Import (type-only) |
-| `../../types/modes/causal.js` | `CausalGraph` | Import (type-only) |
+| `../../types/modes/causal.js` | `CausalGraph, Intervention` | Import (type-only) |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
 | `../../utils/type-guards.js` | `toExtendedThoughtType` | Import |
 
 **Exports:**
-- Functions: `readCausalGraph`, `createCausalFields`
+- Functions: `readCausalGraph`, `readInterventions`, `createCausalFields`
 
 ---
 
@@ -1334,7 +1334,7 @@ The codebase is organized into the following modules:
 | `../../types/modes/causal.js` | `CausalGraph, Intervention` | Import (type-only) |
 | `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
 | `./ModeHandler.js` | `ModeHandler, ValidationResult, checkThoughtBasics, createThoughtBase, validationSuccess, validationFailure, createValidationError, createValidationWarning` | Import |
-| `./causal-fields.js` | `createCausalFields, readCausalGraph` | Import |
+| `./causal-fields.js` | `createCausalFields, readCausalGraph, readInterventions` | Import |
 
 **Exports:**
 - Classes: `CausalHandler`
@@ -1992,7 +1992,7 @@ The codebase is organized into the following modules:
 | `../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
 | `./handlers/ModeHandler.js` | `ModeHandler, ModeStatus, ValidationResult, validationFailure, createValidationError` | Import |
 | `./handlers/GenericModeHandler.js` | `GenericModeHandler` | Import |
-| `./handlers/input-warnings.js` | `unrecognisedValueWarning` | Import |
+| `./handlers/input-warnings.js` | `unrecognisedValueWarning, validationSentences` | Import |
 
 **Exports:**
 - Classes: `ModeHandlerRegistry`
@@ -4465,12 +4465,12 @@ graph TD
 |----------|-------|
 | Total TypeScript Files | 243 |
 | Total Modules | 14 |
-| Total Lines of Code | 110892 |
-| Total Exports | 1161 |
+| Total Lines of Code | 111213 |
+| Total Exports | 1162 |
 | Total Re-exports | 515 |
 | Total Classes | 133 |
 | Total Interfaces | 513 |
-| Total Functions | 386 |
+| Total Functions | 387 |
 | Total Type Guards | 52 |
 | Total Enums | 3 |
 | Type-only Imports | 337 |
@@ -4480,4 +4480,4 @@ graph TD
 ---
 
 *Last Updated*: 2026-11-30
-*Version*: 10.0.2
+*Version*: 10.1.0

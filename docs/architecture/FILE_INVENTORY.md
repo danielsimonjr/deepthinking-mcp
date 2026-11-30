@@ -5,7 +5,7 @@
 
 # Complete File Inventory
 
-Every tracked TypeScript file in the repository — **552 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
+Every tracked TypeScript file in the repository — **576 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
 
 > **Disposition is not a deletion list.** `orphan` means no static import path was found from an entry root. A file reached only through a dynamic `import()` is invisible to a static parser and will read as `orphan` while being entirely live. Verify before deleting anything. This package also publishes to npm, so an export nothing uses in-repo may still be public API for an external caller.
 
@@ -18,7 +18,7 @@ Every tracked TypeScript file in the repository — **552 files** — not just t
 | other | 2 |
 | reachable | 231 |
 | template | 5 |
-| test | 286 |
+| test | 310 |
 | tool | 14 |
 
 ## Per-area counts
@@ -27,9 +27,9 @@ Every tracked TypeScript file in the repository — **552 files** — not just t
 |---|---|---|
 | config | 2 | 52 |
 | docs | 2 | 1,828 |
-| src | 243 | 110,892 |
+| src | 243 | 111,213 |
 | templates | 5 | 692 |
-| tests | 286 | 100,048 |
+| tests | 310 | 102,893 |
 | tools | 14 | 4,626 |
 
 ## All files
@@ -81,7 +81,7 @@ Every tracked TypeScript file in the repository — **552 files** — not just t
 | `src/export/visual/utils/html.ts` | src | 394 | reachable |
 | `src/export/visual/utils/index.ts` | src | 21 | reachable |
 | `src/export/visual/utils/json.ts` | src | 534 | reachable |
-| `src/export/visual/utils/latex.ts` | src | 1447 | reachable |
+| `src/export/visual/utils/latex.ts` | src | 1453 | reachable |
 | `src/export/visual/utils/markdown.ts` | src | 468 | reachable |
 | `src/export/visual/utils/mermaid.ts` | src | 1357 | reachable |
 | `src/export/visual/utils/modelica.ts` | src | 279 | reachable |
@@ -103,20 +103,20 @@ Every tracked TypeScript file in the repository — **552 files** — not just t
 | `src/modes/handlers/AnalogicalHandler.ts` | src | 341 | reachable |
 | `src/modes/handlers/AnalysisHandler.ts` | src | 469 | reachable |
 | `src/modes/handlers/ArgumentationHandler.ts` | src | 538 | reachable |
-| `src/modes/handlers/BayesianHandler.ts` | src | 476 | reachable |
-| `src/modes/handlers/CausalHandler.ts` | src | 348 | reachable |
+| `src/modes/handlers/BayesianHandler.ts` | src | 479 | reachable |
+| `src/modes/handlers/CausalHandler.ts` | src | 355 | reachable |
 | `src/modes/handlers/ComputabilityHandler.ts` | src | 415 | reachable |
 | `src/modes/handlers/ConstraintHandler.ts` | src | 503 | reachable |
-| `src/modes/handlers/CounterfactualHandler.ts` | src | 416 | reachable |
+| `src/modes/handlers/CounterfactualHandler.ts` | src | 448 | reachable |
 | `src/modes/handlers/CritiqueHandler.ts` | src | 429 | reachable |
 | `src/modes/handlers/CryptanalyticHandler.ts` | src | 391 | reachable |
 | `src/modes/handlers/CustomHandler.ts` | src | 353 | reachable |
 | `src/modes/handlers/DeductiveHandler.ts` | src | 227 | reachable |
-| `src/modes/handlers/EngineeringHandler.ts` | src | 536 | reachable |
-| `src/modes/handlers/EvidentialHandler.ts` | src | 184 | reachable |
-| `src/modes/handlers/FirstPrinciplesHandler.ts` | src | 134 | reachable |
+| `src/modes/handlers/EngineeringHandler.ts` | src | 545 | reachable |
+| `src/modes/handlers/EvidentialHandler.ts` | src | 189 | reachable |
+| `src/modes/handlers/FirstPrinciplesHandler.ts` | src | 136 | reachable |
 | `src/modes/handlers/FormalLogicHandler.ts` | src | 173 | reachable |
-| `src/modes/handlers/GameTheoryHandler.ts` | src | 695 | reachable |
+| `src/modes/handlers/GameTheoryHandler.ts` | src | 727 | reachable |
 | `src/modes/handlers/GenericModeHandler.ts` | src | 284 | reachable |
 | `src/modes/handlers/HistoricalHandler.ts` | src | 370 | reachable |
 | `src/modes/handlers/HybridHandler.ts` | src | 543 | reachable |
@@ -125,7 +125,7 @@ Every tracked TypeScript file in the repository — **552 files** — not just t
 | `src/modes/handlers/MetaReasoningHandler.ts` | src | 402 | reachable |
 | `src/modes/handlers/ModalHandler.ts` | src | 406 | reachable |
 | `src/modes/handlers/ModeHandler.ts` | src | 361 | reachable |
-| `src/modes/handlers/OptimizationHandler.ts` | src | 416 | reachable |
+| `src/modes/handlers/OptimizationHandler.ts` | src | 428 | reachable |
 | `src/modes/handlers/PhysicsHandler.ts` | src | 368 | reachable |
 | `src/modes/handlers/RecursiveHandler.ts` | src | 416 | reachable |
 | `src/modes/handlers/ScientificMethodHandler.ts` | src | 200 | reachable |
@@ -134,12 +134,12 @@ Every tracked TypeScript file in the repository — **552 files** — not just t
 | `src/modes/handlers/StochasticHandler.ts` | src | 639 | reachable |
 | `src/modes/handlers/SynthesisHandler.ts` | src | 491 | reachable |
 | `src/modes/handlers/SystemsThinkingHandler.ts` | src | 381 | reachable |
-| `src/modes/handlers/TemporalHandler.ts` | src | 181 | reachable |
-| `src/modes/handlers/causal-fields.ts` | src | 61 | reachable |
-| `src/modes/handlers/input-warnings.ts` | src | 127 | reachable |
+| `src/modes/handlers/TemporalHandler.ts` | src | 182 | reachable |
+| `src/modes/handlers/causal-fields.ts` | src | 101 | reachable |
+| `src/modes/handlers/input-warnings.ts` | src | 142 | reachable |
 | `src/modes/handlers/resolve-mode.ts` | src | 53 | reachable |
 | `src/modes/index.ts` | src | 217 | reachable |
-| `src/modes/registry.ts` | src | 386 | reachable |
+| `src/modes/registry.ts` | src | 460 | reachable |
 | `src/modes/stochastic/analysis/statistics.ts` | src | 567 | reachable |
 | `src/modes/stochastic/models/distribution.ts` | src | 642 | orphan |
 | `src/modes/stochastic/models/moments.ts` | src | 171 | reachable |
@@ -147,7 +147,7 @@ Every tracked TypeScript file in the repository — **552 files** — not just t
 | `src/modes/stochastic/types.ts` | src | 354 | reachable |
 | `src/proof/advisory.ts` | src | 365 | reachable |
 | `src/proof/assumption-tracker.ts` | src | 548 | reachable |
-| `src/proof/branch-analyzer.ts` | src | 519 | reachable |
+| `src/proof/branch-analyzer.ts` | src | 526 | reachable |
 | `src/proof/branch-types.ts` | src | 404 | reachable |
 | `src/proof/circular-detector.ts` | src | 485 | reachable |
 | `src/proof/decomposer.ts` | src | 780 | reachable |
@@ -161,7 +161,7 @@ Every tracked TypeScript file in the repository — **552 files** — not just t
 | `src/proof/strategy-recommender.ts` | src | 967 | reachable |
 | `src/proof/verifier.ts` | src | 684 | reachable |
 | `src/proof/word-overlap.ts` | src | 49 | reachable |
-| `src/services/ExportService.ts` | src | 1619 | reachable |
+| `src/services/ExportService.ts` | src | 1622 | reachable |
 | `src/services/RecommendationService.ts` | src | 122 | reachable |
 | `src/services/ThoughtFactory.ts` | src | 233 | reachable |
 | `src/session/SessionMetricsCalculator.ts` | src | 281 | reachable |
@@ -176,19 +176,19 @@ Every tracked TypeScript file in the repository — **552 files** — not just t
 | `src/taxonomy/reasoning-types.ts` | src | 1457 | reachable |
 | `src/taxonomy/suggestion-engine.ts` | src | 1177 | reachable |
 | `src/tools/definitions.ts` | src | 190 | reachable |
-| `src/tools/json-schemas.ts` | src | 4435 | reachable |
+| `src/tools/json-schemas.ts` | src | 4469 | reachable |
 | `src/tools/schema-bounds.ts` | src | 118 | reachable |
 | `src/tools/schemas/analyze.ts` | src | 259 | reachable |
 | `src/tools/schemas/base.ts` | src | 83 | reachable |
 | `src/tools/schemas/index.ts` | src | 27 | reachable |
 | `src/tools/schemas/modes/academic.ts` | src | 265 | reachable |
 | `src/tools/schemas/modes/analytical.ts` | src | 424 | reachable |
-| `src/tools/schemas/modes/causal.ts` | src | 203 | reachable |
+| `src/tools/schemas/modes/causal.ts` | src | 204 | reachable |
 | `src/tools/schemas/modes/core.ts` | src | 173 | reachable |
 | `src/tools/schemas/modes/engineering.ts` | src | 722 | reachable |
 | `src/tools/schemas/modes/index.ts` | src | 20 | reachable |
-| `src/tools/schemas/modes/mathematics.ts` | src | 131 | reachable |
-| `src/tools/schemas/modes/probabilistic.ts` | src | 246 | reachable |
+| `src/tools/schemas/modes/mathematics.ts` | src | 134 | reachable |
+| `src/tools/schemas/modes/probabilistic.ts` | src | 266 | reachable |
 | `src/tools/schemas/modes/scientific.ts` | src | 437 | reachable |
 | `src/tools/schemas/modes/strategic.ts` | src | 367 | reachable |
 | `src/tools/schemas/modes/temporal.ts` | src | 321 | reachable |
@@ -202,7 +202,7 @@ Every tracked TypeScript file in the repository — **552 files** — not just t
 | `src/types/modes/analysis.ts` | src | 361 | reachable |
 | `src/types/modes/argumentation.ts` | src | 281 | reachable |
 | `src/types/modes/bayesian.ts` | src | 78 | reachable |
-| `src/types/modes/causal.ts` | src | 93 | reachable |
+| `src/types/modes/causal.ts` | src | 99 | reachable |
 | `src/types/modes/computability.ts` | src | 376 | reachable |
 | `src/types/modes/constraint.ts` | src | 167 | reachable |
 | `src/types/modes/counterfactual.ts` | src | 91 | reachable |
@@ -210,8 +210,8 @@ Every tracked TypeScript file in the repository — **552 files** — not just t
 | `src/types/modes/cryptanalytic.ts` | src | 432 | reachable |
 | `src/types/modes/custom.ts` | src | 79 | reachable |
 | `src/types/modes/engineering.ts` | src | 386 | reachable |
-| `src/types/modes/evidential.ts` | src | 122 | reachable |
-| `src/types/modes/firstprinciples.ts` | src | 68 | reachable |
+| `src/types/modes/evidential.ts` | src | 126 | reachable |
+| `src/types/modes/firstprinciples.ts` | src | 72 | reachable |
 | `src/types/modes/formallogic.ts` | src | 235 | reachable |
 | `src/types/modes/gametheory.ts` | src | 480 | reachable |
 | `src/types/modes/historical.ts` | src | 266 | reachable |
@@ -219,7 +219,7 @@ Every tracked TypeScript file in the repository — **552 files** — not just t
 | `src/types/modes/mathematics.ts` | src | 342 | reachable |
 | `src/types/modes/metareasoning.ts` | src | 114 | reachable |
 | `src/types/modes/modal.ts` | src | 163 | reachable |
-| `src/types/modes/optimization.ts` | src | 210 | reachable |
+| `src/types/modes/optimization.ts` | src | 211 | reachable |
 | `src/types/modes/physics.ts` | src | 74 | reachable |
 | `src/types/modes/recommendations.ts` | src | 2153 | reachable |
 | `src/types/modes/recursive.ts` | src | 126 | reachable |
@@ -474,21 +474,42 @@ Every tracked TypeScript file in the repository — **552 files** — not just t
 | `tests/unit/modes/handlers/SynthesisHandler.test.ts` | tests | 321 | test |
 | `tests/unit/modes/handlers/SystemsThinkingHandler.test.ts` | tests | 334 | test |
 | `tests/unit/modes/handlers/TemporalHandler.test.ts` | tests | 491 | test |
+| `tests/unit/modes/handlers/algorithmic-validate-warnings.test.ts` | tests | 120 | test |
+| `tests/unit/modes/handlers/bayesian-validate-warnings.test.ts` | tests | 139 | test |
 | `tests/unit/modes/handlers/causal-fields.test.ts` | tests | 310 | test |
+| `tests/unit/modes/handlers/causal-observations-explanations.test.ts` | tests | 44 | test |
+| `tests/unit/modes/handlers/causal-validate-warnings.test.ts` | tests | 190 | test |
+| `tests/unit/modes/handlers/counterfactual-simple-form.test.ts` | tests | 75 | test |
+| `tests/unit/modes/handlers/counterfactual-validate-warnings.test.ts` | tests | 176 | test |
+| `tests/unit/modes/handlers/cryptanalytic-validate-warnings.test.ts` | tests | 120 | test |
+| `tests/unit/modes/handlers/engineering-validate-weights.test.ts` | tests | 223 | test |
+| `tests/unit/modes/handlers/evidential-belief-plausibility.test.ts` | tests | 40 | test |
+| `tests/unit/modes/handlers/evidential-validate-warnings.test.ts` | tests | 122 | test |
+| `tests/unit/modes/handlers/firstprinciples-fundamentals-insights.test.ts` | tests | 42 | test |
+| `tests/unit/modes/handlers/gametheory-validate-warnings.test.ts` | tests | 160 | test |
 | `tests/unit/modes/handlers/generic-handler-names.test.ts` | tests | 31 | test |
+| `tests/unit/modes/handlers/historical-validate-warnings.test.ts` | tests | 147 | test |
 | `tests/unit/modes/handlers/hybrid-thought-types.test.ts` | tests | 58 | test |
+| `tests/unit/modes/handlers/inductive-validate-warnings.test.ts` | tests | 126 | test |
 | `tests/unit/modes/handlers/input-warnings.test.ts` | tests | 123 | test |
+| `tests/unit/modes/handlers/mathematics-proof-strategy-fields.test.ts` | tests | 58 | test |
+| `tests/unit/modes/handlers/mathematics-validate-warnings.test.ts` | tests | 119 | test |
 | `tests/unit/modes/handlers/mode-name-resolution.test.ts` | tests | 85 | test |
 | `tests/unit/modes/handlers/mode-name-warning.test.ts` | tests | 151 | test |
 | `tests/unit/modes/handlers/no-dead-enhancements.test.ts` | tests | 47 | test |
+| `tests/unit/modes/handlers/optimization-schema-fields.test.ts` | tests | 67 | test |
+| `tests/unit/modes/handlers/physics-validate-warnings.test.ts` | tests | 168 | test |
+| `tests/unit/modes/handlers/probabilistic-evidence-object-form.test.ts` | tests | 99 | test |
 | `tests/unit/modes/handlers/registry.test.ts` | tests | 298 | test |
 | `tests/unit/modes/handlers/resolve-thought-type.test.ts` | tests | 211 | test |
+| `tests/unit/modes/handlers/shannon-validate-warnings.test.ts` | tests | 113 | test |
 | `tests/unit/modes/handlers/stochastic-engine-wiring.test.ts` | tests | 205 | test |
 | `tests/unit/modes/handlers/synthesis-source-coverage.test.ts` | tests | 64 | test |
+| `tests/unit/modes/handlers/temporal-validate-warnings.test.ts` | tests | 105 | test |
 | `tests/unit/modes/handlers/thought-tail.test.ts` | tests | 171 | test |
 | `tests/unit/modes/handlers/validate-checks-wiring.test.ts` | tests | 137 | test |
 | `tests/unit/modes/no-unreached-causal-graph.test.ts` | tests | 37 | test |
-| `tests/unit/modes/registry-base-fields.test.ts` | tests | 114 | test |
+| `tests/unit/modes/registry-base-fields.test.ts` | tests | 117 | test |
 | `tests/unit/modes/registry-supported-thought-types.test.ts` | tests | 46 | test |
 | `tests/unit/modes/stochastic/distribution.test.ts` | tests | 398 | test |
 | `tests/unit/modes/stochastic/gamma-variates.test.ts` | tests | 50 | test |
@@ -497,9 +518,11 @@ Every tracked TypeScript file in the repository — **552 files** — not just t
 | `tests/unit/modes/stochastic/rng.test.ts` | tests | 366 | test |
 | `tests/unit/modes/stochastic/statistics-matrices.test.ts` | tests | 150 | test |
 | `tests/unit/modes/stochastic/statistics.test.ts` | tests | 405 | test |
-| `tests/unit/modes/vocabulary-warnings.test.ts` | tests | 198 | test |
+| `tests/unit/modes/validate-throw-guard.test.ts` | tests | 95 | test |
+| `tests/unit/modes/validate-warnings-batch.test.ts` | tests | 159 | test |
+| `tests/unit/modes/vocabulary-warnings.test.ts` | tests | 199 | test |
 | `tests/unit/proof/advisory.test.ts` | tests | 381 | test |
-| `tests/unit/proof/branch-analyzer.test.ts` | tests | 441 | test |
+| `tests/unit/proof/branch-analyzer.test.ts` | tests | 511 | test |
 | `tests/unit/proof/circular-detector.test.ts` | tests | 294 | test |
 | `tests/unit/proof/dependency-graph.test.ts` | tests | 497 | test |
 | `tests/unit/proof/hierarchical-proof.test.ts` | tests | 596 | test |
@@ -513,6 +536,7 @@ Every tracked TypeScript file in the repository — **552 files** — not just t
 | `tests/unit/sanitization.test.ts` | tests | 159 | test |
 | `tests/unit/services/ExportService.test.ts` | tests | 398 | test |
 | `tests/unit/services/ThoughtFactory.test.ts` | tests | 254 | test |
+| `tests/unit/services/causal-intervention-effect-export.test.ts` | tests | 76 | test |
 | `tests/unit/session-manager-remediation.test.ts` | tests | 362 | test |
 | `tests/unit/session-manager.test.ts` | tests | 286 | test |
 | `tests/unit/session/SessionMetricsCalculator.test.ts` | tests | 114 | test |
@@ -537,7 +561,7 @@ Every tracked TypeScript file in the repository — **552 files** — not just t
 | `tests/unit/tools/schemas/analyze-custom-modes.test.ts` | tests | 65 | test |
 | `tests/unit/tools/schemas/bounded-inputs.test.ts` | tests | 115 | test |
 | `tests/unit/tools/schemas/bounds.test.ts` | tests | 539 | test |
-| `tests/unit/tools/schemas/field-reach.test.ts` | tests | 499 | test |
+| `tests/unit/tools/schemas/field-reach.test.ts` | tests | 487 | test |
 | `tests/unit/tools/schemas/schema-contract.test.ts` | tests | 423 | test |
 | `tests/unit/tools/schemas/schema-validation.test.ts` | tests | 233 | test |
 | `tests/unit/tools/schemas/tool-definitions.test.ts` | tests | 325 | test |
