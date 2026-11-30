@@ -24,6 +24,10 @@ export interface EvidentialThought extends BaseThought {
   beliefFunctions?: BeliefFunction[];
   combinedBelief?: BeliefFunction;
   plausibility?: PlausibilityFunction;
+  /** Belief by hypothesis, as the client sent it (tool field beliefFunction). */
+  beliefFunction?: Record<string, number>;
+  /** Plausibility by hypothesis, as the client sent it (tool field plausibilityFunction). */
+  plausibilityFunction?: Record<string, number>;
   decisions?: Decision[];
 }
 
