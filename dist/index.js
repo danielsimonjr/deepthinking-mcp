@@ -55044,20 +55044,6 @@ var LRUCache = class {
       return DEFAULT_SIZE;
     }
   }
-  /**
-   * Clean expired entries
-   */
-  cleanExpired() {
-    let cleaned = 0;
-    const now = /* @__PURE__ */ new Date();
-    for (const [key, entry] of this.cache) {
-      if (entry.expiresAt && entry.expiresAt < now) {
-        this.delete(key);
-        cleaned++;
-      }
-    }
-    return cleaned;
-  }
 };
 
 // src/session/SessionMetricsCalculator.ts
