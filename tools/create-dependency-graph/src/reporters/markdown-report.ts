@@ -12,6 +12,25 @@ import type {
   Statistics,
 } from '../types.js';
 
+/** Most names on one line of an export list, so each line stays within the STE sentence limit. */
+export const EXPORT_LIST_CHUNK = 20;
+
+/**
+ * Lines for one export list of a module.
+ *
+ * A long list is one markdown item and one sentence for the STE check. The function splits it into
+ * items of at most `EXPORT_LIST_CHUNK` names. Every item after the first carries "(more)" in its label.
+ */
+export function exportListLines(label: string, names: string[]): string[] {
+  const lines: string[] = [];
+  for (let i = 0; i < names.length; i += EXPORT_LIST_CHUNK) {
+    const head = i === 0 ? label : `${label} (more)`;
+    const chunk = names.slice(i, i + EXPORT_LIST_CHUNK);
+    lines.push(`- ${head}: \`${chunk.join('`, `')}\``);
+  }
+  return lines;
+}
+
 /**
  * Generate a dynamic Mermaid diagram from actual dependencies
  */
@@ -175,22 +194,22 @@ export function generateMarkdown(files: ParsedFile[], modules: ModuleMap, stats:
       if (file.exports.named.length > 0 || file.exports.default || file.exports.reExported.length > 0) {
         lines.push('**Exports:**');
         if (file.exports.classes.length > 0) {
-          lines.push(`- Classes: \`${file.exports.classes.join('`, `')}\``);
+          lines.push(...exportListLines('Classes', file.exports.classes));
         }
         if (file.exports.interfaces.length > 0) {
-          lines.push(`- Interfaces: \`${file.exports.interfaces.join('`, `')}\``);
+          lines.push(...exportListLines('Interfaces', file.exports.interfaces));
         }
         if (file.exports.enums.length > 0) {
-          lines.push(`- Enums: \`${file.exports.enums.join('`, `')}\``);
+          lines.push(...exportListLines('Enums', file.exports.enums));
         }
         if (file.exports.functions.length > 0) {
-          lines.push(`- Functions: \`${file.exports.functions.join('`, `')}\``);
+          lines.push(...exportListLines('Functions', file.exports.functions));
         }
         if (file.exports.constants.length > 0) {
-          lines.push(`- Constants: \`${file.exports.constants.join('`, `')}\``);
+          lines.push(...exportListLines('Constants', file.exports.constants));
         }
         if (file.exports.reExported.length > 0) {
-          lines.push(`- Re-exports: \`${file.exports.reExported.join('`, `')}\``);
+          lines.push(...exportListLines('Re-exports', file.exports.reExported));
         }
         if (file.exports.default) {
           lines.push(`- Default: \`${file.exports.default}\``);
