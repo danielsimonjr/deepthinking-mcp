@@ -5042,9 +5042,10 @@ var init_TemporalHandler = __esm({
         const errors = [];
         const warnings = [];
         const inputAny = input;
-        if (inputAny.relations && inputAny.events) {
-          const eventIds = new Set((inputAny.events || []).map((e) => e.id));
+        if (Array.isArray(inputAny.relations) && Array.isArray(inputAny.events)) {
+          const eventIds = new Set(inputAny.events.map((e) => e?.id));
           for (const rel of inputAny.relations) {
+            if (!rel) continue;
             if (!eventIds.has(rel.from)) {
               errors.push(
                 createValidationError(
@@ -5066,7 +5067,7 @@ var init_TemporalHandler = __esm({
           }
         }
         const inconsistencies = this.detectInconsistencies(
-          inputAny.relations || []
+          Array.isArray(inputAny.relations) ? inputAny.relations : []
         );
         for (const inc of inconsistencies) {
           warnings.push(
@@ -5077,7 +5078,7 @@ var init_TemporalHandler = __esm({
             )
           );
         }
-        if (!inputAny.events || inputAny.events.length === 0) {
+        if (!Array.isArray(inputAny.events) || inputAny.events.length === 0) {
           warnings.push(
             createValidationWarning(
               "events",
@@ -5103,7 +5104,7 @@ var init_TemporalHandler = __esm({
         const inconsistencies = [];
         const beforeSet = /* @__PURE__ */ new Map();
         for (const r of relations) {
-          if (r.relationType === "precedes" || r.relationType === "causes") {
+          if (r?.relationType === "precedes" || r?.relationType === "causes") {
             if (!beforeSet.has(r.from)) beforeSet.set(r.from, /* @__PURE__ */ new Set());
             beforeSet.get(r.from).add(r.to);
           }
@@ -12194,7 +12195,8 @@ var init_registry = __esm({
       "algorithmic" /* ALGORITHMIC */,
       "mathematics" /* MATHEMATICS */,
       "inductive" /* INDUCTIVE */,
-      "physics" /* PHYSICS */
+      "physics" /* PHYSICS */,
+      "temporal" /* TEMPORAL */
     ]);
     ModeHandlerRegistry = class _ModeHandlerRegistry {
       static instance = null;
