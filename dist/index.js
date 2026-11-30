@@ -12200,6 +12200,7 @@ var init_registry = __esm({
       "inductive" /* INDUCTIVE */,
       "shannon" /* SHANNON */,
       "physics" /* PHYSICS */,
+      "historical" /* HISTORICAL */,
       "temporal" /* TEMPORAL */,
       "counterfactual" /* COUNTERFACTUAL */
     ]);
