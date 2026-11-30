@@ -5,7 +5,7 @@
 
 # Complete File Inventory
 
-Every tracked TypeScript file in the repository — **576 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
+Every tracked TypeScript file in the repository — **577 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
 
 > **Disposition is not a deletion list.** `orphan` means no static import path was found from an entry root. A file reached only through a dynamic `import()` is invisible to a static parser and will read as `orphan` while being entirely live. Verify before deleting anything. This package also publishes to npm, so an export nothing uses in-repo may still be public API for an external caller.
 
@@ -18,7 +18,7 @@ Every tracked TypeScript file in the repository — **576 files** — not just t
 | other | 2 |
 | reachable | 231 |
 | template | 5 |
-| test | 310 |
+| test | 311 |
 | tool | 14 |
 
 ## Per-area counts
@@ -27,9 +27,9 @@ Every tracked TypeScript file in the repository — **576 files** — not just t
 |---|---|---|
 | config | 2 | 52 |
 | docs | 2 | 1,828 |
-| src | 243 | 111,213 |
+| src | 243 | 111,255 |
 | templates | 5 | 692 |
-| tests | 310 | 102,893 |
+| tests | 311 | 102,972 |
 | tools | 14 | 4,626 |
 
 ## All files
@@ -121,7 +121,7 @@ Every tracked TypeScript file in the repository — **576 files** — not just t
 | `src/modes/handlers/HistoricalHandler.ts` | src | 370 | reachable |
 | `src/modes/handlers/HybridHandler.ts` | src | 543 | reachable |
 | `src/modes/handlers/InductiveHandler.ts` | src | 200 | reachable |
-| `src/modes/handlers/MathematicsHandler.ts` | src | 328 | reachable |
+| `src/modes/handlers/MathematicsHandler.ts` | src | 337 | reachable |
 | `src/modes/handlers/MetaReasoningHandler.ts` | src | 402 | reachable |
 | `src/modes/handlers/ModalHandler.ts` | src | 406 | reachable |
 | `src/modes/handlers/ModeHandler.ts` | src | 361 | reachable |
@@ -145,7 +145,7 @@ Every tracked TypeScript file in the repository — **576 files** — not just t
 | `src/modes/stochastic/models/moments.ts` | src | 171 | reachable |
 | `src/modes/stochastic/sampling/rng.ts` | src | 324 | orphan |
 | `src/modes/stochastic/types.ts` | src | 354 | reachable |
-| `src/proof/advisory.ts` | src | 365 | reachable |
+| `src/proof/advisory.ts` | src | 384 | reachable |
 | `src/proof/assumption-tracker.ts` | src | 548 | reachable |
 | `src/proof/branch-analyzer.ts` | src | 526 | reachable |
 | `src/proof/branch-types.ts` | src | 404 | reachable |
@@ -216,7 +216,7 @@ Every tracked TypeScript file in the repository — **576 files** — not just t
 | `src/types/modes/gametheory.ts` | src | 480 | reachable |
 | `src/types/modes/historical.ts` | src | 266 | reachable |
 | `src/types/modes/hybrid.ts` | src | 40 | reachable |
-| `src/types/modes/mathematics.ts` | src | 342 | reachable |
+| `src/types/modes/mathematics.ts` | src | 355 | reachable |
 | `src/types/modes/metareasoning.ts` | src | 114 | reachable |
 | `src/types/modes/modal.ts` | src | 163 | reachable |
 | `src/types/modes/optimization.ts` | src | 211 | reachable |
@@ -230,7 +230,7 @@ Every tracked TypeScript file in the repository — **576 files** — not just t
 | `src/types/modes/synthesis.ts` | src | 279 | reachable |
 | `src/types/modes/systemsthinking.ts` | src | 150 | reachable |
 | `src/types/modes/temporal.ts` | src | 106 | reachable |
-| `src/types/session.ts` | src | 551 | reachable |
+| `src/types/session.ts` | src | 552 | reachable |
 | `src/utils/errors.ts` | src | 265 | reachable |
 | `src/utils/file-lock.ts` | src | 671 | reachable |
 | `src/utils/logger-types.ts` | src | 37 | reachable |
@@ -492,6 +492,7 @@ Every tracked TypeScript file in the repository — **576 files** — not just t
 | `tests/unit/modes/handlers/hybrid-thought-types.test.ts` | tests | 58 | test |
 | `tests/unit/modes/handlers/inductive-validate-warnings.test.ts` | tests | 126 | test |
 | `tests/unit/modes/handlers/input-warnings.test.ts` | tests | 123 | test |
+| `tests/unit/modes/handlers/mathematics-proof-input.test.ts` | tests | 86 | test |
 | `tests/unit/modes/handlers/mathematics-proof-strategy-fields.test.ts` | tests | 58 | test |
 | `tests/unit/modes/handlers/mathematics-validate-warnings.test.ts` | tests | 119 | test |
 | `tests/unit/modes/handlers/mode-name-resolution.test.ts` | tests | 85 | test |
@@ -561,7 +562,7 @@ Every tracked TypeScript file in the repository — **576 files** — not just t
 | `tests/unit/tools/schemas/analyze-custom-modes.test.ts` | tests | 65 | test |
 | `tests/unit/tools/schemas/bounded-inputs.test.ts` | tests | 115 | test |
 | `tests/unit/tools/schemas/bounds.test.ts` | tests | 539 | test |
-| `tests/unit/tools/schemas/field-reach.test.ts` | tests | 487 | test |
+| `tests/unit/tools/schemas/field-reach.test.ts` | tests | 480 | test |
 | `tests/unit/tools/schemas/schema-contract.test.ts` | tests | 423 | test |
 | `tests/unit/tools/schemas/schema-validation.test.ts` | tests | 233 | test |
 | `tests/unit/tools/schemas/tool-definitions.test.ts` | tests | 325 | test |

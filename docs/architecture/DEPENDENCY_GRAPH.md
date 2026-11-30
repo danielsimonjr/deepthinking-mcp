@@ -2062,7 +2062,7 @@ The codebase is organized into the following modules:
 |------|---------|------|
 | `../types/core.js` | `Thought` | Import (type-only) |
 | `../types/session.js` | `AdvisoryProofAnalysis, ProofAnalysisSource` | Import (type-only) |
-| `../types/modes/mathematics.js` | `GapAnalysis, Inconsistency, ProofDecomposition, ProofStrategy, Theorem` | Import (type-only) |
+| `../types/modes/mathematics.js` | `GapAnalysis, Inconsistency, MathematicsThought, ProofDecomposition, ProofStrategy, Theorem` | Import (type-only) |
 | `../types/modes/formallogic.js` | `LogicalProof` | Import (type-only) |
 | `../types/core.js` | `ThinkingMode` | Import |
 | `./decomposer.js` | `ProofDecomposer, ProofStep` | Import |
@@ -4465,7 +4465,7 @@ graph TD
 |----------|-------|
 | Total TypeScript Files | 243 |
 | Total Modules | 14 |
-| Total Lines of Code | 111213 |
+| Total Lines of Code | 111255 |
 | Total Exports | 1162 |
 | Total Re-exports | 515 |
 | Total Classes | 133 |

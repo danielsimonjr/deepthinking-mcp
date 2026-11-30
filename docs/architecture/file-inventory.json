@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 576,
+    "totalFiles": 577,
     "byArea": {
       "docs": {
         "files": 2,
@@ -8,15 +8,15 @@
       },
       "src": {
         "files": 243,
-        "loc": 111213
+        "loc": 111255
       },
       "templates": {
         "files": 5,
         "loc": 692
       },
       "tests": {
-        "files": 310,
-        "loc": 102893
+        "files": 311,
+        "loc": 102972
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 231,
       "orphan": 12,
       "template": 5,
-      "test": 310,
+      "test": 311,
       "tool": 14,
       "config": 2
     }
@@ -551,7 +551,7 @@
     {
       "path": "src/modes/handlers/MathematicsHandler.ts",
       "area": "src",
-      "loc": 328,
+      "loc": 337,
       "disposition": "reachable"
     },
     {
@@ -695,7 +695,7 @@
     {
       "path": "src/proof/advisory.ts",
       "area": "src",
-      "loc": 365,
+      "loc": 384,
       "disposition": "reachable"
     },
     {
@@ -1121,7 +1121,7 @@
     {
       "path": "src/types/modes/mathematics.ts",
       "area": "src",
-      "loc": 342,
+      "loc": 355,
       "disposition": "reachable"
     },
     {
@@ -1205,7 +1205,7 @@
     {
       "path": "src/types/session.ts",
       "area": "src",
-      "loc": 551,
+      "loc": 552,
       "disposition": "reachable"
     },
     {
@@ -2775,6 +2775,12 @@
       "disposition": "test"
     },
     {
+      "path": "tests/unit/modes/handlers/mathematics-proof-input.test.ts",
+      "area": "tests",
+      "loc": 86,
+      "disposition": "test"
+    },
+    {
       "path": "tests/unit/modes/handlers/mathematics-proof-strategy-fields.test.ts",
       "area": "tests",
       "loc": 58,
@@ -3191,7 +3197,7 @@
     {
       "path": "tests/unit/tools/schemas/field-reach.test.ts",
       "area": "tests",
-      "loc": 487,
+      "loc": 480,
       "disposition": "test"
     },
     {
