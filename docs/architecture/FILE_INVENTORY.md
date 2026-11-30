@@ -5,7 +5,7 @@
 
 # Complete File Inventory
 
-Every tracked TypeScript file in the repository — **579 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
+Every tracked TypeScript file in the repository — **580 files** — not just the ones under `src/`. Built by walking the repo rather than an enumerated list of directories, so a file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
 
 > **Disposition is not a deletion list.** `orphan` means no static import path was found from an entry root. A file reached only through a dynamic `import()` is invisible to a static parser and will read as `orphan` while being entirely live. Verify before deleting anything. This package also publishes to npm, so an export nothing uses in-repo may still be public API for an external caller.
 
@@ -18,7 +18,7 @@ Every tracked TypeScript file in the repository — **579 files** — not just t
 | other | 2 |
 | reachable | 231 |
 | template | 5 |
-| test | 313 |
+| test | 314 |
 | tool | 14 |
 
 ## Per-area counts
@@ -29,8 +29,8 @@ Every tracked TypeScript file in the repository — **579 files** — not just t
 | docs | 2 | 1,828 |
 | src | 243 | 111,314 |
 | templates | 5 | 692 |
-| tests | 313 | 103,141 |
-| tools | 14 | 4,626 |
+| tests | 314 | 103,184 |
+| tools | 14 | 4,627 |
 
 ## All files
 
@@ -401,6 +401,7 @@ Every tracked TypeScript file in the repository — **579 files** — not just t
 | `tests/unit/config-index.test.ts` | tests | 49 | test |
 | `tests/unit/counterfactual.test.ts` | tests | 390 | test |
 | `tests/unit/dependency-graph/extract-description.test.ts` | tests | 31 | test |
+| `tests/unit/dependency-graph/scan-order.test.ts` | tests | 43 | test |
 | `tests/unit/docs/claude-md-metrics.test.ts` | tests | 62 | test |
 | `tests/unit/errors.test.ts` | tests | 137 | test |
 | `tests/unit/evidential.test.ts` | tests | 646 | test |
@@ -611,7 +612,7 @@ Every tracked TypeScript file in the repository — **579 files** — not just t
 | `tools/create-dependency-graph/src/reporters/json-reports.ts` | tools | 159 | tool |
 | `tools/create-dependency-graph/src/reporters/markdown-report.ts` | tools | 303 | tool |
 | `tools/create-dependency-graph/src/reporters/unused-report.ts` | tools | 87 | tool |
-| `tools/create-dependency-graph/src/scanner.ts` | tools | 267 | tool |
+| `tools/create-dependency-graph/src/scanner.ts` | tools | 268 | tool |
 | `tools/create-dependency-graph/src/types.ts` | tools | 101 | tool |
 | `tsup.config.ts` | config | 18 | config |
 | `vitest.config.ts` | config | 34 | config |

@@ -1309,22 +1309,6 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/modes/handlers/causal-fields.ts` - The causal fields of a causal thought.
-
-**Internal Dependencies:**
-| File | Imports | Type |
-|------|---------|------|
-| `../../types/core.js` | `ThinkingMode` | Import |
-| `../../types/core.js` | `CausalThought, ExtendedThoughtType` | Import (type-only) |
-| `../../types/modes/causal.js` | `CausalGraph, Intervention` | Import (type-only) |
-| `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
-| `../../utils/type-guards.js` | `toExtendedThoughtType` | Import |
-
-**Exports:**
-- Functions: `readCausalGraph`, `readInterventions`, `createCausalFields`
-
----
-
 ### `src/modes/handlers/CausalHandler.ts` - CausalHandler - Phase 12 Sprint 6 Enhanced (v8.3.0)
 
 **Internal Dependencies:**
@@ -1631,18 +1615,6 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/modes/handlers/input-warnings.ts` - Input warnings
-
-**Internal Dependencies:**
-| File | Imports | Type |
-|------|---------|------|
-| `./ModeHandler.js` | `ValidationResult` | Import (type-only) |
-
-**Exports:**
-- Functions: `unrecognisedValueWarning`, `droppedValueWarning`, `ignoredMembersWarning`, `inputWarningsField`, `validationSentences`
-
----
-
 ### `src/modes/handlers/MathematicsHandler.ts` - MathematicsHandler - Phase 10 Sprint 3 (v8.4.0)
 
 **Internal Dependencies:**
@@ -1770,19 +1742,6 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/modes/handlers/resolve-mode.ts` - Mode-name resolution
-
-**Internal Dependencies:**
-| File | Imports | Type |
-|------|---------|------|
-| `../../types/core.js` | `ThinkingMode` | Import |
-| `./input-warnings.js` | `unrecognisedValueWarning` | Import |
-
-**Exports:**
-- Functions: `resolveMode`, `unknownModeWarnings`
-
----
-
 ### `src/modes/handlers/ScientificMethodHandler.ts` - ScientificMethodHandler - Phase 15 (v8.4.0)
 
 **Internal Dependencies:**
@@ -1894,6 +1853,47 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Classes: `TemporalHandler`
+
+---
+
+### `src/modes/handlers/causal-fields.ts` - The causal fields of a causal thought.
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../../types/core.js` | `ThinkingMode` | Import |
+| `../../types/core.js` | `CausalThought, ExtendedThoughtType` | Import (type-only) |
+| `../../types/modes/causal.js` | `CausalGraph, Intervention` | Import (type-only) |
+| `../../tools/thinking.js` | `ThinkingToolInput` | Import (type-only) |
+| `../../utils/type-guards.js` | `toExtendedThoughtType` | Import |
+
+**Exports:**
+- Functions: `readCausalGraph`, `readInterventions`, `createCausalFields`
+
+---
+
+### `src/modes/handlers/input-warnings.ts` - Input warnings
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./ModeHandler.js` | `ValidationResult` | Import (type-only) |
+
+**Exports:**
+- Functions: `unrecognisedValueWarning`, `droppedValueWarning`, `ignoredMembersWarning`, `inputWarningsField`, `validationSentences`
+
+---
+
+### `src/modes/handlers/resolve-mode.ts` - Mode-name resolution
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../../types/core.js` | `ThinkingMode` | Import |
+| `./input-warnings.js` | `unrecognisedValueWarning` | Import |
+
+**Exports:**
+- Functions: `resolveMode`, `unknownModeWarnings`
 
 ---
 
@@ -2362,6 +2362,20 @@ The codebase is organized into the following modules:
 
 ## Session Dependencies
 
+### `src/session/SessionMetricsCalculator.ts` - Session Metrics Calculator (v3.4.5)
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../types/index.js` | `ThinkingSession, SessionMetrics, Thought` | Import |
+| `../types/core.js` | `isTemporalThought, isGameTheoryThought, isEvidentialThought` | Import |
+| `../validation/cache.js` | `validationCache` | Import |
+
+**Exports:**
+- Classes: `SessionMetricsCalculator`
+
+---
+
 ### `src/session/manager.ts` - Session Manager for DeepThinking MCP (v9.0.0)
 
 **Node.js Built-in Dependencies:**
@@ -2391,20 +2405,6 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Classes: `SessionManager`
-
----
-
-### `src/session/SessionMetricsCalculator.ts` - Session Metrics Calculator (v3.4.5)
-
-**Internal Dependencies:**
-| File | Imports | Type |
-|------|---------|------|
-| `../types/index.js` | `ThinkingSession, SessionMetrics, Thought` | Import |
-| `../types/core.js` | `isTemporalThought, isGameTheoryThought, isEvidentialThought` | Import |
-| `../validation/cache.js` | `validationCache` | Import |
-
-**Exports:**
-- Classes: `SessionMetricsCalculator`
 
 ---
 
@@ -4374,8 +4374,8 @@ graph TD
     end
 
     subgraph Session
-        N27[manager]
-        N28[SessionMetricsCalculator]
+        N27[SessionMetricsCalculator]
+        N28[manager]
         N29[file-store]
         N30[interface]
     end
@@ -4433,7 +4433,7 @@ graph TD
     N5 --> N4
     N10 --> N26
     N10 --> N24
-    N10 --> N27
+    N10 --> N28
     N10 --> N25
     N10 --> N29
     N10 --> N37
