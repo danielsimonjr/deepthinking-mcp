@@ -111,6 +111,9 @@ export interface ExtendedProofDeps {
   hierarchicalProof?: Pick<HierarchicalProofManager, "createProof">;
   strategyRecommender?: Pick<StrategyRecommender, "recommend">;
   checkStatement?: typeof checkStatement;
+
+  /** Set to `false` to leave the assumption analysis out. Absent means on. */
+  traceAssumptions?: boolean;
 }
 
 const defaultAssumptionTracker = new AssumptionTracker();
@@ -414,9 +417,12 @@ export function analyzeProofExtended(
 
   const result: ProofExtendedAnalysis = {
     stepsAnalyzed: budgeted.length,
-    assumptions: attempt("assumptions", () =>
-      analyzeAssumptions(decomposition, deps),
-    ),
+    // `traceAssumptions: false` leaves the assumption analysis out.
+    ...(deps.traceAssumptions !== false && {
+      assumptions: attempt("assumptions", () =>
+        analyzeAssumptions(decomposition, deps),
+      ),
+    }),
     verification: attempt("verification", () => verifyProof(budgeted, deps)),
     branches: attempt("branches", () => analyzeBranches(budgeted, deps)),
     structure: attempt("structure", () =>

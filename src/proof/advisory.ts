@@ -135,6 +135,9 @@ interface ProofBearingView {
   thoughtType?: string;
   theorems?: Theorem[];
   proofSteps?: MathematicsThought["proofSteps"];
+  analysisDepth?: "shallow" | "standard" | "deep";
+  includeConsistencyCheck?: boolean;
+  traceAssumptions?: boolean;
   theorem?: string;
   proofStrategy?: ProofStrategy;
   decomposition?: ProofDecomposition;
@@ -295,7 +298,15 @@ export function analyzeProofAdvisory(
     const suppliedGaps = proofFields(thought).gapAnalysis;
     const gapAnalysis = suppliedGaps ?? gapAnalyzer.analyzeGaps(decomposition);
     const circular = circularDetector.detectCircularReasoning(decomposition);
-    const inconsistencies = inconsistencyDetector.analyze(decomposition);
+    // An absent flag keeps the full analysis. Only an explicit false (or "shallow") leaves a part out.
+    const flags = proofFields(thought);
+    const withInconsistencies = flags.includeConsistencyCheck !== false;
+    const withAssumptions = flags.traceAssumptions !== false;
+    const withExtended =
+      deps.runExtended !== false && flags.analysisDepth !== "shallow";
+    const inconsistencies = withInconsistencies
+      ? inconsistencyDetector.analyze(decomposition)
+      : [];
 
     const atoms = decomposition.atoms ?? [];
     const gaps = gapAnalysis.gaps ?? [];
@@ -308,8 +319,12 @@ export function analyzeProofAdvisory(
       input: allSteps.length > analysedSteps.length,
       atoms: atoms.length > MAX_PROOF_ATOMS,
       gaps: gaps.length > MAX_PROOF_GAPS,
-      implicitAssumptions: assumptions.length > MAX_PROOF_ASSUMPTIONS,
-      inconsistencies: inconsistencies.length > MAX_PROOF_INCONSISTENCIES,
+      ...(withAssumptions && {
+        implicitAssumptions: assumptions.length > MAX_PROOF_ASSUMPTIONS,
+      }),
+      ...(withInconsistencies && {
+        inconsistencies: inconsistencies.length > MAX_PROOF_INCONSISTENCIES,
+      }),
       cycles: cycles.length > MAX_PROOF_CYCLES,
       suggestions: suggestions.length > MAX_PROOF_NOTES,
       unjustifiedSteps: unjustified.length > MAX_PROOF_NOTES,
@@ -330,15 +345,14 @@ export function analyzeProofAdvisory(
             latex: a.latex,
           }));
 
-    const extended =
-      deps.runExtended === false
-        ? undefined
-        : analyzeProofExtended(
-            decomposition,
-            extendedSteps,
-            decomposition.theorem ?? content?.theorem,
-            deps.extended,
-          );
+    const extended = withExtended
+      ? analyzeProofExtended(
+          decomposition,
+          extendedSteps,
+          decomposition.theorem ?? content?.theorem,
+          { ...deps.extended, traceAssumptions: flags.traceAssumptions },
+        )
+      : undefined;
 
     return {
       available: true,
@@ -352,19 +366,25 @@ export function analyzeProofAdvisory(
       stepsAnalyzed: supplied ? atoms.length : analysedSteps.length,
       atoms: atoms.slice(0, MAX_PROOF_ATOMS),
       gaps: gaps.slice(0, MAX_PROOF_GAPS),
-      implicitAssumptions: assumptions.slice(0, MAX_PROOF_ASSUMPTIONS),
+      ...(withAssumptions && {
+        implicitAssumptions: assumptions.slice(0, MAX_PROOF_ASSUMPTIONS),
+      }),
       suggestions: suggestions.slice(0, MAX_PROOF_NOTES),
       unjustifiedSteps: unjustified.slice(0, MAX_PROOF_NOTES),
       hasCircularReasoning: circular.hasCircularReasoning,
       circularSummary: circular.summary,
       cycles: cycles.slice(0, MAX_PROOF_CYCLES),
-      inconsistencies: inconsistencies.slice(0, MAX_PROOF_INCONSISTENCIES),
+      ...(withInconsistencies && {
+        inconsistencies: inconsistencies.slice(0, MAX_PROOF_INCONSISTENCIES),
+      }),
       totals: {
         steps: supplied ? atoms.length : allSteps.length,
         atoms: atoms.length,
         gaps: gaps.length,
-        implicitAssumptions: assumptions.length,
-        inconsistencies: inconsistencies.length,
+        ...(withAssumptions && { implicitAssumptions: assumptions.length }),
+        ...(withInconsistencies && {
+          inconsistencies: inconsistencies.length,
+        }),
         cycles: cycles.length,
         suggestions: suggestions.length,
         unjustifiedSteps: unjustified.length,

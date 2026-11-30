@@ -837,7 +837,8 @@ callers only. The schema does declare `proofSteps`, `theorem`, `hypotheses`, `an
 `includeConsistencyCheck` and `traceAssumptions`.
 `MathematicsHandler` copies `proofSteps`, `theorem` and `hypotheses` onto the thought when the request sends them.
 The proof advisory reads `proofSteps` and `theorem` as proof content.
-The handler copies `analysisDepth`, `includeConsistencyCheck` and `traceAssumptions` nowhere, so nothing reads them.
+The handler also copies `analysisDepth`, `includeConsistencyCheck` and `traceAssumptions` when the request sends them.
+The proof advisory reads the three flags. An absent flag keeps the full analysis.
 The `proofAnalysis` field is the proof feedback that a client receives.
 
 ### Verdict assembly
@@ -926,7 +927,7 @@ counts differ for that reason.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalTypeScriptFiles | 581 | repo-tools map (whole repository) |
+| totalTypeScriptFiles | 582 | repo-tools map (whole repository) |
 | entryRoots | 1 | repo-tools map (whole repository) |
 | reachableFiles | 235 | repo-tools map (whole repository) |
 | runtimeCircularDeps | 0 | repo-tools map (whole repository) |

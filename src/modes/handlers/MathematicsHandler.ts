@@ -125,6 +125,16 @@ export class MathematicsHandler implements ModeHandler {
         proofSteps: inputAny.proofSteps,
       }),
       ...(inputAny.theorem !== undefined && { theorem: inputAny.theorem }),
+      // Proof analysis flags: an absent flag keeps the full analysis
+      ...(inputAny.analysisDepth !== undefined && {
+        analysisDepth: inputAny.analysisDepth,
+      }),
+      ...(inputAny.includeConsistencyCheck !== undefined && {
+        includeConsistencyCheck: inputAny.includeConsistencyCheck,
+      }),
+      ...(inputAny.traceAssumptions !== undefined && {
+        traceAssumptions: inputAny.traceAssumptions,
+      }),
       ...(inputAny.hypotheses !== undefined && {
         hypotheses: inputAny.hypotheses,
       }),
