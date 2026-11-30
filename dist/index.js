@@ -12191,7 +12191,8 @@ var init_registry = __esm({
       "recursive" /* RECURSIVE */,
       "stochastic" /* STOCHASTIC */,
       "cryptanalytic" /* CRYPTANALYTIC */,
-      "algorithmic" /* ALGORITHMIC */
+      "algorithmic" /* ALGORITHMIC */,
+      "inductive" /* INDUCTIVE */
     ]);
     ModeHandlerRegistry = class _ModeHandlerRegistry {
       static instance = null;
