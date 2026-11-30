@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## Unreleased
 
 - **historical**: `add_thought` now reports the findings of `HistoricalHandler.validate()` in `inputWarnings`. Nothing is rejected. Every field the check reads is declared by the live schema.
+- **temporal**: `add_thought` now reports the findings of `TemporalHandler.validate()` in `inputWarnings`. Nothing is rejected. `validate()` no longer throws on a null entry in `events` or `relations`. Every field the check reads is declared by the live schema.
 - **shannon**: `add_thought` now reports the findings of `ShannonHandler.validate()` in `inputWarnings`. Nothing is rejected. Every field the check reads is declared by the live schema.
 - **physics**: `add_thought` now reports the findings of `PhysicsHandler.validate()` in `inputWarnings`. Nothing is rejected. Every field the check reads is declared by the live schema.
 - **mathematics**: `add_thought` now reports the findings of `MathematicsHandler.validate()` in `inputWarnings`. Nothing is rejected. The tool schema now declares `proofStrategy.baseCase`, `inductiveStep` and `completeness` as optional fields, because the handler stores them and the exporters read them (row 3433). The `deepthinking_mathematics` tool grows from 7,684 B to 7,897 B.
