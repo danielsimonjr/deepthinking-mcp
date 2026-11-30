@@ -12195,6 +12195,7 @@ var init_registry = __esm({
       "algorithmic" /* ALGORITHMIC */,
       "mathematics" /* MATHEMATICS */,
       "inductive" /* INDUCTIVE */,
+      "shannon" /* SHANNON */,
       "physics" /* PHYSICS */,
       "temporal" /* TEMPORAL */
     ]);
