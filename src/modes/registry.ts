@@ -145,6 +145,7 @@ const VALIDATE_WARNING_MODES: ReadonlySet<ThinkingMode> = new Set([
   ThinkingMode.SHANNON,
   ThinkingMode.PHYSICS,
   ThinkingMode.TEMPORAL,
+  ThinkingMode.COUNTERFACTUAL,
 ]);
 
 /**

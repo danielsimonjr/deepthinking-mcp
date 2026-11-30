@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+- **counterfactual**: `add_thought` now reports the findings of `CounterfactualHandler.validate()` in `inputWarnings`. Nothing is rejected. `validate()` no longer throws on a null scenario, condition, outcome or causal chain. Every field the check reads is declared by the live schema.
 - **temporal**: `add_thought` now reports the findings of `TemporalHandler.validate()` in `inputWarnings`. Nothing is rejected. `validate()` no longer throws on a null entry in `events` or `relations`. Every field the check reads is declared by the live schema.
 - **shannon**: `add_thought` now reports the findings of `ShannonHandler.validate()` in `inputWarnings`. Nothing is rejected. Every field the check reads is declared by the live schema.
 - **physics**: `add_thought` now reports the findings of `PhysicsHandler.validate()` in `inputWarnings`. Nothing is rejected. Every field the check reads is declared by the live schema.

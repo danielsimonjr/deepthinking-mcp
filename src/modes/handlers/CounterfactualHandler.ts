@@ -143,12 +143,15 @@ export class CounterfactualHandler implements ModeHandler {
     if (inputAny.counterfactuals && Array.isArray(inputAny.counterfactuals)) {
       for (let i = 0; i < inputAny.counterfactuals.length; i++) {
         const cf = inputAny.counterfactuals[i];
-        const cfValidation = this.validateScenario(cf, `counterfactuals[${i}]`);
+        const cfValidation = this.validateScenario(
+          cf ?? {},
+          `counterfactuals[${i}]`,
+        );
         errors.push(...cfValidation.errors);
         warnings.push(...cfValidation.warnings);
 
         // Check for intervention markers
-        if (cf.conditions && Array.isArray(cf.conditions)) {
+        if (cf?.conditions && Array.isArray(cf.conditions)) {
           const hasIntervention = cf.conditions.some(
             (c: Condition) => c.isIntervention === true,
           );
@@ -189,7 +192,7 @@ export class CounterfactualHandler implements ModeHandler {
     if (inputAny.causalChains && Array.isArray(inputAny.causalChains)) {
       for (let i = 0; i < inputAny.causalChains.length; i++) {
         const chain = inputAny.causalChains[i];
-        const chainValidation = this.validateCausalChain(chain, i);
+        const chainValidation = this.validateCausalChain(chain ?? {}, i);
         errors.push(...chainValidation.errors);
         warnings.push(...chainValidation.warnings);
       }
@@ -238,7 +241,7 @@ export class CounterfactualHandler implements ModeHandler {
     if (scenario.conditions && Array.isArray(scenario.conditions)) {
       for (let i = 0; i < scenario.conditions.length; i++) {
         const condition = scenario.conditions[i];
-        if (!condition.factor || condition.factor.trim().length === 0) {
+        if (!condition?.factor || condition.factor.trim().length === 0) {
           warnings.push(
             createValidationWarning(
               `${path}.conditions[${i}].factor`,
@@ -254,7 +257,7 @@ export class CounterfactualHandler implements ModeHandler {
     if (scenario.outcomes && scenario.outcomes.length > 0) {
       for (let i = 0; i < scenario.outcomes.length; i++) {
         const outcome = scenario.outcomes[i];
-        if ((outcome as any).magnitude !== undefined) {
+        if ((outcome as any)?.magnitude !== undefined) {
           const magnitude = (outcome as any).magnitude;
           if (magnitude < 0 || magnitude > 1) {
             warnings.push(
