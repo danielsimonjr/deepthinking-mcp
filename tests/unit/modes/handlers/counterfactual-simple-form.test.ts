@@ -42,9 +42,14 @@ describe("counterfactual simple form", () => {
     expect(s.conditions).toEqual([
       { factor: SIMPLE.hypothetical, value: "", isIntervention: true },
     ]);
-    expect(s.outcomes).toEqual([
-      { description: SIMPLE.consequence, impact: "neutral" },
-    ]);
+    expect(s.outcomes).toEqual([{ description: SIMPLE.consequence }]);
+  });
+
+  it("invents no impact for the mapped outcome", () => {
+    const outcome = create({ counterfactual: SIMPLE }).counterfactuals[0]
+      .outcomes[0];
+    expect("impact" in outcome).toBe(false);
+    expect("magnitude" in outcome).toBe(false);
   });
 
   it("keeps an explicit actual scenario and counterfactuals (control)", () => {

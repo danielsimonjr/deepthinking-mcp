@@ -114,7 +114,7 @@ export class CounterfactualHandler implements ModeHandler {
                   ]
                 : [],
               outcomes: simple.consequence
-                ? [{ description: simple.consequence, impact: "neutral" }]
+                ? [{ description: simple.consequence }]
                 : [],
             },
           ]
