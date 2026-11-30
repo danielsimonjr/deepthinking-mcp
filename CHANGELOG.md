@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+- **docs**: line 1 of OVERVIEW.md and COMPONENTS.md held three table rows glued to the title with no newline. Both lines are the title again. `tests/unit/scripts/update-verification-counts.test.ts` fails when an architecture document starts with a table row.
+
+- **docs**: the Verification block of seven architecture documents no longer says "Generated 2026-10-23 by `repo-tools map`". It now says that the claim values come from `repo-tools map` and the generated reports come from `npm run docs:deps`. New script `npm run docs:counts` (`scripts/update-verification-counts.mjs`) writes the measured value into each stale Verification row, and changes no generated report. `CircularDependencyResult` has a doc comment.
+
 - **docs**: DIRECTORY_STRUCTURE.md and OVERVIEW.compact.md rewritten to meet STE: sentences of at most 25 words, no ambiguous pronoun, no passive voice. The facts are unchanged.
 - **docs-deps**: the dependency-graph generator now splits an export list of more than 20 names into several items, and words the FILE_INVENTORY introduction in short sentences. The generated reports then meet the STE sentence limit, with no marker and no hand edit. The reports are regenerated.
 

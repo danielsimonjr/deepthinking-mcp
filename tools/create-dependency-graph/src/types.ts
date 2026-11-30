@@ -93,6 +93,11 @@ export interface PackageJson {
   version: string;
 }
 
+/**
+ * The circular dependencies that the scan finds.
+ * `all` lists every cycle. `runtime` lists the cycles that exist at run time.
+ * `typeOnly` lists the cycles that use type imports only. These cycles have no run-time effect.
+ */
 export interface CircularDependencyResult {
   all: string[][];
   runtime: string[][];   // Non-type-only cycles (real runtime issues)

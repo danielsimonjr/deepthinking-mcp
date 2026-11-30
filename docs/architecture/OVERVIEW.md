@@ -1,4 +1,4 @@
-| totalExports | 2095 || totalLinesOfCode | 221731 || totalTypeScriptFiles | 586 |# DeepThinking MCP — Codebase Overview
+# DeepThinking MCP — Codebase Overview
 
 ## Project Summary
 
@@ -134,8 +134,8 @@ own rules.
 
 ## Verification
 
-Generated 2026-10-23 by `repo-tools map`.
-Regenerate the generated reports: `npm run docs:deps` · Check: `repo-tools check . --docs=docs/architecture`
+Claim values come from `repo-tools map`. The generated reports come from `npm run docs:deps`.
+Regenerate the generated reports: `npm run docs:deps` · Write measured values into stale rows: `npm run docs:counts` · Check: `repo-tools check . --docs=docs/architecture`
 
 The claims below come from `repo-tools map .`, which reads the whole repository. The generated reports in this
 directory come from `tools/create-dependency-graph`, which counts files and exports with its own rules. Their
@@ -143,9 +143,9 @@ counts differ for that reason.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalTypeScriptFiles | 586 | repo-tools map (whole repository) |
-| totalLinesOfCode | 221731 | repo-tools map (whole repository) |
-| totalExports | 2095 | repo-tools map (whole repository) |
+| totalTypeScriptFiles | 588 | repo-tools map (whole repository) |
+| totalLinesOfCode | 221847 | repo-tools map (whole repository) |
+| totalExports | 2097 | repo-tools map (whole repository) |
 | totalModules | 5 | repo-tools map (whole repository) |
 | entryRoots | 1 | repo-tools map (whole repository) |
 | reachableFiles | 235 | repo-tools map (whole repository) |

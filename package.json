@@ -32,7 +32,8 @@
     "typecheck": "tsc --noEmit",
     "typecheck:tools": "tsc -p tools/tsconfig.json",
     "prepublishOnly": "npm run build && npm run test:publish",
-    "docs:deps": "npx tsx tools/create-dependency-graph/create-dependency-graph.ts"
+    "docs:deps": "npx tsx tools/create-dependency-graph/create-dependency-graph.ts",
+    "docs:counts": "node scripts/update-verification-counts.mjs"
   },
   "dependencies": {
     "zod": "^4.6.6",
