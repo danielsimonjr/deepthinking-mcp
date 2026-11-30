@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+- **evidential**: the handler now stores `beliefFunction` and `plausibilityFunction`, the two records that `deepthinking_probabilistic` declares for the evidential mode. Both were accepted and dropped before. `EvidentialThought` gains the two optional members. No schema change. `tests/unit/modes/handlers/evidential-belief-plausibility.test.ts` pins both fields and the absent case, and the `field-reach` ledger loses two entries (row 3433).
+
 - **causal**: the effect text of an intervention (`{ node, value, effect }`) now reaches the exporters. `Intervention` gains the optional `effect` member, the markdown export of `ExportService` and `LaTeXExporter` show it, and no confidence is invented for it. `confidence` of an expected effect is optional in the type, and `LaTeXExporter` omits the confidence text when none is set (it printed `NaN%`).
 
 ## [10.1.0] - 2026-11-30

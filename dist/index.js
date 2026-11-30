@@ -5962,6 +5962,8 @@ var init_EvidentialHandler = __esm({
           beliefFunctions,
           combinedBelief: inputAny.combinedBelief,
           plausibility: inputAny.plausibility,
+          beliefFunction: inputAny.beliefFunction,
+          plausibilityFunction: inputAny.plausibilityFunction,
           decisions: inputAny.decisions || []
         };
       }

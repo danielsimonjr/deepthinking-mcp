@@ -101,7 +101,7 @@ const KNOWN_UNREACHED: Record<string, string[]> = {
     "theorem",
     "traceAssumptions",
   ],
-  deepthinking_probabilistic: ["beliefFunction{}", "plausibilityFunction{}"],
+  deepthinking_probabilistic: [],
   deepthinking_scientific: [
     "experiments[].description",
     "experiments[].id",
