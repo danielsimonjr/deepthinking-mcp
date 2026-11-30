@@ -33,6 +33,7 @@ const CausalEdgeSchema = z.object({
   to: IdSchema,
   type: IdSchema.optional(),
   strength: z.number().min(0).max(1).optional(),
+  confidence: z.number().min(0).max(1).optional(),
 });
 
 /**

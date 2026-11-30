@@ -2228,12 +2228,26 @@ function readCausalGraph(input) {
     edges: edges || []
   };
 }
+function readInterventions(input) {
+  const list2 = input.interventions;
+  if (!Array.isArray(list2)) return list2 || [];
+  const isObject = (entry) => typeof entry === "object" && entry !== null;
+  if (!list2.some(isObject)) return list2;
+  return list2.map(
+    (entry) => isObject(entry) ? {
+      ...entry,
+      nodeId: entry.nodeId ?? entry.node,
+      action: entry.action ?? entry.value ?? "",
+      expectedEffects: entry.expectedEffects ?? []
+    } : entry
+  );
+}
 function createCausalFields(input) {
   return {
     mode: "causal" /* CAUSAL */,
     thoughtType: toExtendedThoughtType(input.thoughtType, "problem_definition"),
     causalGraph: readCausalGraph(input),
-    interventions: input.interventions || [],
+    interventions: readInterventions(input),
     mechanisms: input.mechanisms || [],
     confounders: input.confounders || []
   };
@@ -4144,9 +4158,10 @@ var init_CausalHandler = __esm({
           errors.push(...graphValidation.errors);
           warnings.push(...graphValidation.warnings);
         }
-        if (input.interventions && input.interventions.length > 0) {
+        const interventions = readInterventions(input);
+        if (interventions.length > 0) {
           const interventionValidation = this.validateInterventions(
-            input.interventions,
+            interventions,
             causalGraph
           );
           errors.push(...interventionValidation.errors);
@@ -4190,7 +4205,7 @@ var init_CausalHandler = __esm({
       validateCausalGraph(graph) {
         const errors = [];
         const warnings = [];
-        const nodeIds = new Set(graph.nodes.map((n) => n.id));
+        const nodeIds = new Set(graph.nodes.map((n) => n?.id));
         if (nodeIds.size !== graph.nodes.length) {
           errors.push(
             createValidationError(
@@ -4201,6 +4216,7 @@ var init_CausalHandler = __esm({
           );
         }
         for (const edge of graph.edges) {
+          if (!edge) continue;
           if (!nodeIds.has(edge.from)) {
             errors.push(
               createValidationError(
@@ -4238,7 +4254,7 @@ var init_CausalHandler = __esm({
             );
           }
         }
-        const selfLoops = graph.edges.filter((e) => e.from === e.to);
+        const selfLoops = graph.edges.filter((e) => e && e.from === e.to);
         if (selfLoops.length > 0) {
           warnings.push(
             createValidationWarning(
@@ -4259,8 +4275,9 @@ var init_CausalHandler = __esm({
       validateInterventions(interventions, graph) {
         const errors = [];
         const warnings = [];
-        const nodeIds = new Set(graph.nodes.map((n) => n.id));
-        for (const intervention of interventions) {
+        const nodeIds = new Set(graph.nodes.map((n) => n?.id));
+        for (const entry of interventions) {
+          const intervention = entry ?? {};
           if (!nodeIds.has(intervention.nodeId)) {
             errors.push(
               createValidationError(
@@ -4310,10 +4327,10 @@ var init_CausalHandler = __esm({
         const path5 = [];
         const adjacencyList = /* @__PURE__ */ new Map();
         for (const node of graph.nodes) {
-          adjacencyList.set(node.id, []);
+          adjacencyList.set(node?.id, []);
         }
         for (const edge of graph.edges) {
-          const neighbors = adjacencyList.get(edge.from);
+          const neighbors = adjacencyList.get(edge?.from);
           if (neighbors) {
             neighbors.push(edge.to);
           }
@@ -12198,7 +12215,8 @@ var init_registry = __esm({
       "shannon" /* SHANNON */,
       "physics" /* PHYSICS */,
       "historical" /* HISTORICAL */,
-      "temporal" /* TEMPORAL */
+      "temporal" /* TEMPORAL */,
+      "causal" /* CAUSAL */
     ]);
     ModeHandlerRegistry = class _ModeHandlerRegistry {
       static instance = null;
@@ -61606,6 +61624,7 @@ var deepthinking_causal_schema = {
             from: { type: "string" },
             to: { type: "string" },
             strength: { type: "number", minimum: 0, maximum: 1 },
+            confidence: { type: "number", minimum: 0, maximum: 1 },
             type: { type: "string" }
           },
           required: ["from", "to"],
@@ -61642,6 +61661,7 @@ var deepthinking_causal_schema = {
                 from: { type: "string" },
                 to: { type: "string" },
                 strength: { type: "number", minimum: 0, maximum: 1 },
+                confidence: { type: "number", minimum: 0, maximum: 1 },
                 type: { type: "string" }
               },
               required: ["from", "to"],
@@ -65034,7 +65054,8 @@ var CausalEdgeSchema = z.object({
   from: IdSchema,
   to: IdSchema,
   type: IdSchema.optional(),
-  strength: z.number().min(0).max(1).optional()
+  strength: z.number().min(0).max(1).optional(),
+  confidence: z.number().min(0).max(1).optional()
 });
 var CounterfactualSchema = z.object({
   actual: TextSchema.optional(),

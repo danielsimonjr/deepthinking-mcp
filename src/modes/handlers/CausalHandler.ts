@@ -21,7 +21,11 @@ import {
   createValidationError,
   createValidationWarning,
 } from "./ModeHandler.js";
-import { createCausalFields, readCausalGraph } from "./causal-fields.js";
+import {
+  createCausalFields,
+  readCausalGraph,
+  readInterventions,
+} from "./causal-fields.js";
 
 /**
  * CausalHandler - Specialized handler for causal reasoning
@@ -90,9 +94,10 @@ export class CausalHandler implements ModeHandler {
     }
 
     // Validate interventions reference existing nodes
-    if (input.interventions && input.interventions.length > 0) {
+    const interventions = readInterventions(input);
+    if (interventions.length > 0) {
       const interventionValidation = this.validateInterventions(
-        input.interventions,
+        interventions,
         causalGraph,
       );
       errors.push(...interventionValidation.errors);
@@ -147,7 +152,7 @@ export class CausalHandler implements ModeHandler {
   private validateCausalGraph(graph: CausalGraph): ValidationResult {
     const errors = [];
     const warnings = [];
-    const nodeIds = new Set(graph.nodes.map((n) => n.id));
+    const nodeIds = new Set(graph.nodes.map((n) => n?.id));
 
     // Check for duplicate node IDs
     if (nodeIds.size !== graph.nodes.length) {
@@ -162,6 +167,7 @@ export class CausalHandler implements ModeHandler {
 
     // Validate each edge references existing nodes
     for (const edge of graph.edges) {
+      if (!edge) continue;
       if (!nodeIds.has(edge.from)) {
         errors.push(
           createValidationError(
@@ -211,7 +217,7 @@ export class CausalHandler implements ModeHandler {
     }
 
     // Check for self-loops
-    const selfLoops = graph.edges.filter((e) => e.from === e.to);
+    const selfLoops = graph.edges.filter((e) => e && e.from === e.to);
     if (selfLoops.length > 0) {
       warnings.push(
         createValidationWarning(
@@ -238,9 +244,10 @@ export class CausalHandler implements ModeHandler {
   ): ValidationResult {
     const errors = [];
     const warnings = [];
-    const nodeIds = new Set(graph.nodes.map((n) => n.id));
+    const nodeIds = new Set(graph.nodes.map((n) => n?.id));
 
-    for (const intervention of interventions) {
+    for (const entry of interventions) {
+      const intervention = entry ?? ({} as Intervention);
       // Check intervention target exists
       if (!nodeIds.has(intervention.nodeId)) {
         errors.push(
@@ -303,10 +310,10 @@ export class CausalHandler implements ModeHandler {
     // Build adjacency list
     const adjacencyList = new Map<string, string[]>();
     for (const node of graph.nodes) {
-      adjacencyList.set(node.id, []);
+      adjacencyList.set(node?.id, []);
     }
     for (const edge of graph.edges) {
-      const neighbors = adjacencyList.get(edge.from);
+      const neighbors = adjacencyList.get(edge?.from);
       if (neighbors) {
         neighbors.push(edge.to);
       }
