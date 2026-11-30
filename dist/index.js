@@ -8611,9 +8611,9 @@ var init_EngineeringHandler = __esm({
        */
       validateTradeStudy(tradeStudy) {
         const warnings = [];
-        const weights = (tradeStudy.criteria || []).map((c) => c.weight || 0);
+        const weights = (tradeStudy.criteria || []).map((c) => c?.weight).filter((w) => typeof w === "number");
         const totalWeight = weights.reduce((a, b) => a + b, 0);
-        if (Math.abs(totalWeight - 1) > 0.01) {
+        if (weights.length > 0 && Math.abs(totalWeight - 1) > 0.01) {
           warnings.push(
             createValidationWarning(
               "tradeStudy.criteria",
@@ -12180,6 +12180,7 @@ var init_registry = __esm({
       "constraint" /* CONSTRAINT */,
       "custom" /* CUSTOM */,
       "deductive" /* DEDUCTIVE */,
+      "engineering" /* ENGINEERING */,
       "hybrid" /* HYBRID */,
       "metareasoning" /* METAREASONING */,
       "modal" /* MODAL */,

@@ -445,10 +445,13 @@ export class EngineeringHandler implements ModeHandler {
   private validateTradeStudy(tradeStudy: any): any[] {
     const warnings = [];
 
-    // Check criteria weights sum to 1
-    const weights = (tradeStudy.criteria || []).map((c: any) => c.weight || 0);
+    // Check criteria weights sum to 1. A string criterion has no weight, so the
+    // sum is checked only when at least one criterion carries a numeric weight.
+    const weights: number[] = (tradeStudy.criteria || [])
+      .map((c: any) => c?.weight)
+      .filter((w: unknown): w is number => typeof w === "number");
     const totalWeight = weights.reduce((a: number, b: number) => a + b, 0);
-    if (Math.abs(totalWeight - 1.0) > 0.01) {
+    if (weights.length > 0 && Math.abs(totalWeight - 1.0) > 0.01) {
       warnings.push(
         createValidationWarning(
           "tradeStudy.criteria",
