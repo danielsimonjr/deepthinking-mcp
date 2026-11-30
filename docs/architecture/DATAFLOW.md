@@ -25,26 +25,26 @@ follows the code.
 ## 1. General Request Flow
 
 Every tool call enters through one MCP request handler in `src/index.ts`. `buildServer()`
-(`src/index.ts:65`–`86`) creates a `Server` and calls `registerHandlers()` (`src/index.ts:149`–`227`).
+(`src/index.ts:69`–`90`) creates a `Server` and calls `registerHandlers()` (`src/index.ts:150`–`228`).
 `registerHandlers()` registers two handlers on that instance:
 
-- `tools/list` (`src/index.ts:150`) — returns the 13-tool list unconditionally.
-- `tools/call` (`src/index.ts:157`) — the single dispatch point for every tool call.
+- `tools/list` (`src/index.ts:151`) — returns the 13-tool list unconditionally.
+- `tools/call` (`src/index.ts:158`) — the single dispatch point for every tool call.
 
-`main()` (`src/index.ts:1000`) gives `serveStdio()` a factory that calls `buildServer()` and sets
+`main()` (`src/index.ts:997`) gives `serveStdio()` a factory that calls `buildServer()` and sets
 `legacy: "serve"`. The opening exchange of a connection selects the protocol era, and the SDK pins
 one instance from the factory to that connection. The process can therefore serve a client of
 either era, one era for each connection.
 `main()` runs only when the module is the process entry point (`isProcessEntryPoint()`), so
 importing the module starts no server. The module also exports one ready instance,
-`server = buildServer()` (`src/index.ts:98`), so a test can drive the real dispatch path over an
+`server = buildServer()` (`src/index.ts:99`), so a test can drive the real dispatch path over an
 in-memory transport.
 
 ```
 Client
   │  tools/call { name, arguments }
   ▼
-src/index.ts: server.setRequestHandler("tools/call", ...)            [index.ts:157]
+src/index.ts: server.setRequestHandler("tools/call", ...)            [index.ts:158]
   │
   ├─ isValidTool(name)?                                              [tools/definitions.ts]
   │    │
@@ -68,7 +68,7 @@ try { ... } catch (error) {
 }
 ```
 
-The whole dispatch body (`index.ts:160`–`225`) runs inside one `try`/`catch`. The single `catch` handles every error raised
+The whole dispatch body (`index.ts:161`–`226`) runs inside one `try`/`catch`. The single `catch` handles every error raised
 anywhere downstream. The error kinds are a Zod validation failure, a missing session, a thrown
 `DeepThinkingError` subclass, and an unexpected exception. The `catch` block stringifies each error
 and returns that text as an MCP tool result with `isError: true`. There is no per-branch error handling; see
@@ -76,7 +76,7 @@ and returns that text as an MCP tool result with `isError: true`. There is no pe
 
 ### Schema validation happens before any business logic runs
 
-`schema.parse(args)` at `index.ts:164` is a hard gate.
+`schema.parse(args)` at `index.ts:165` is a hard gate.
 The gate runs before `handleAddThought`, `handleSessionAction`, or `handleAnalyze` are ever called.
 A structurally invalid request therefore never reaches a handler function. Each of the 13 tools has its own Zod schema
 (`src/tools/schemas/`). Each mode-grouping tool's schema fixes `mode` to a closed enum of
@@ -129,7 +129,7 @@ single thought this way; see their own sections.
 ```
 handleAddThought(input, toolName)                                    [index.ts:286]
   │
-  ├─ sessionManager = await getSessionManager()                      [index.ts:118, lazy cached promise]
+  ├─ sessionManager = await getSessionManager()                      [index.ts:119, lazy cached promise]
   │
   ├─ sessionId = input.sessionId
   │    └─ if absent: sessionManager.createSession({ mode, title })   [creates a new session first]
@@ -139,7 +139,7 @@ handleAddThought(input, toolName)                                    [index.ts:2
   ├─ thought = thoughtFactory.createThought(input, sessionId)        [services/ThoughtFactory.ts]
   │    │
   │    │   ThoughtFactory is a module-level singleton constructed once at
-  │    │   module load (index.ts:107), with autoRegisterHandlers=true —
+  │    │   module load (index.ts:108), with autoRegisterHandlers=true —
   │    │   its constructor calls registerAllHandlers() (modes/index.ts),
   │    │   which populates the ModeHandlerRegistry singleton with all 35
   │    │   handlers before the first request ever arrives.
@@ -148,13 +148,18 @@ handleAddThought(input, toolName)                                    [index.ts:2
   │         │
   │         ├─ mode = input.mode || ThinkingMode.HYBRID
   │         ├─ handler = this.getHandler(mode)                        [modes/registry.ts]
-  │         │    └─ handlers.get(mode) ?? new GenericModeHandler(mode) [fallback for any
-  │         │                                                           mode with no registered
-  │         │                                                           specialized handler]
-  │         └─ return carryBaseFields(handler.createThought(input, sessionId), input)
-  │              (copies revisionReason, branchFrom, branchId, uncertainty,
-  │               dependencies and assumptions from the input when the
-  │               handler left them unset)
+  │         │    └─ handlers.get(mode) || createGenericHandlerForMode(mode)
+  │         │         [fallback for any mode with no registered specialized handler]
+  │         └─ return withValidateWarnings(
+  │                     withThoughtTypeWarning(
+  │                       carryBaseFields(handler.createThought(input, sessionId), input),
+  │                       input, handler.supportedThoughtTypes),
+  │                     input, handler)
+  │              (carryBaseFields copies revisionReason, branchFrom, branchId,
+  │               uncertainty, dependencies and assumptions from the input when
+  │               the handler left them unset; withThoughtTypeWarning adds an
+  │               inputWarnings sentence when the handler replaced the sent
+  │               thoughtType; withValidateWarnings is described in §3b)
   │
   ├─ session = await sessionManager.addThought(sessionId, thought)    [session/manager.ts]
   │    │   (validates session exists, enforces maxThoughtsInMemory,
@@ -204,7 +209,7 @@ never throws and never blocks thought creation.
 
 ### The legacy `deepthinking` tool's `add_thought` action
 
-Routes through the identical `handleAddThought()` function (`index.ts:194`-`200`).
+Routes through the identical `handleAddThought()` function (`index.ts:195`-`201`).
 The tool name for routing purposes comes from `modeToToolMap[input.mode]`, not from the literal tool name that the client called.
 The function body does not otherwise change behavior based on which of the two entry tools was used.
 
@@ -212,15 +217,15 @@ The function body does not otherwise change behavior based on which of the two e
 
 ## 3. Validation Flow
 
-Three validation mechanisms exist in this codebase. Two of them run on a live `add_thought`-style
+Three validation mechanisms exist in this codebase. All three run on a live `add_thought`-style
 call. Zod runs at the tool boundary and can reject the call. An advisory pass inside
-`SessionManager.addThought()` only reports. The third, `ModeHandler.validate()`, runs only
-inside the multi-mode `analyze` path. This section states which is which — the most
+`SessionManager.addThought()` only reports. The third, `ModeHandler.validate()`, runs inside
+`ModeHandlerRegistry.createThought()` for most modes and only reports. This section states which is which — the most
 consequential fact for anyone extending validation in this codebase.
 
 ### 3a. What actually runs: Zod schema validation at the tool boundary
 
-As described in [§1](#1-general-request-flow), `schema.parse(args)` at `index.ts:164` is the only
+As described in [§1](#1-general-request-flow), `schema.parse(args)` at `index.ts:165` is the only
 validation step that can reject a live request before a thought is created. It checks structural
 shape (required fields, types, enum membership for `mode`) and the input-size caps in
 `src/tools/schemas/shared.ts`. It runs once, per call, before dispatch to
@@ -228,15 +233,16 @@ shape (required fields, types, enum membership for `mode`) and the input-size ca
 outer `try`/`catch` in the `tools/call` handler and returned as a generic
 `Error: <message>` response — see [Error Flow](#10-error-flow).
 
-### 3b. What runs only in `analyze`: `ModeHandler.validate()`
+### 3b. Advisory only: `ModeHandler.validate()`
 
 Every `ModeHandler` implementation carries its own `validate(input): ValidationResult` method
 (declared on the `ModeHandler` interface in `modes/handlers/ModeHandler.ts`), and
-`ModeHandlerRegistry.validate()` and `ThoughtFactory.validate()` both expose it. No handler's
-`createThought()` calls `this.validate()`, and `handleAddThought` never calls `.validate(`. A live
-`add_thought`-style tool call therefore never runs mode-specific business validation
-(required-field combinations, cross-field consistency, mode-specific numeric ranges) through this
-method. The one live caller is the combination analyzer.
+`ModeHandlerRegistry.validate()` and `ThoughtFactory.validate()` both expose it. `validate()` runs in three
+places. `ModeHandlerRegistry.createThought()` runs it through `withValidateWarnings` for the 28 modes
+in `VALIDATE_WARNING_MODES` (`modes/registry.ts`). `AbductiveHandler.createThought()` calls
+`this.validate()` itself. `MultiModeAnalyzer.runMode()` runs it in the combination analyzer.
+On the live path the findings become `inputWarnings` sentences, and a throw becomes one
+`validate() failed:` sentence. Nothing is rejected, and `handleAddThought` never calls `.validate(`.
 `runMode()` in `modes/combinations/analyzer.ts` builds a thought with `factory.createThought()`.
 The same function calls `factory.validate(input)` and folds the result into the insight for that mode. The result is
 advisory there too: it never rejects a mode or fails the analysis. The
@@ -298,9 +304,9 @@ enrichment logic fails on that input. Otherwise, the error never appears.
 
 ### Lazy initialization
 
-`SessionManager` is not constructed at module load. `getSessionManager()` (`index.ts:118`) is an
+`SessionManager` is not constructed at module load. `getSessionManager()` (`index.ts:119`) is an
 async function that every handler calls before touching sessions. The function uses a cached-promise pattern
-(`_sessionManagerPromise`, `index.ts:112`). The cached promise lets concurrent first calls await the same
+(`_sessionManagerPromise`, `index.ts:113`). The cached promise lets concurrent first calls await the same
 initialization, so they do not race to construct two managers:
 
 ```
@@ -344,7 +350,7 @@ A shared lock lives in a directory of per-reader lock files. A reader that relea
 shared lock removes that directory. A second reader can then meet the removal between its
 `mkdir` and its `writeFile`. `acquireSharedLock` treats that race as a retry. An `ENOENT` from
 either call restarts the attempt. So does an `EPERM` from `mkdir` on Windows, and an `EINVAL`
-from `writeFile` on macOS. The `EINVAL` retry first waits one `retryInterval`. A refusal that does not
+from `writeFile` on macOS. The `ENOENT` retry restarts at once. The `EPERM` and `EINVAL` retries first wait one `retryInterval`. A refusal that does not
 clear ends as the timeout error, with the last `EINVAL` as its `cause`. Any other `mkdir` error
 propagates. From `writeFile`, `EEXIST` returns a release function for the lock file that already
 exists, and any other error propagates.
@@ -846,7 +852,7 @@ holds `assumptions`, `verification`, `branches`, `structure`, `strategies` and `
 ## 10. Error Flow
 
 All 13 tools share the single `try`/`catch` around the `tools/call` handler
-(`index.ts:160`-`225`, shown in full in [§1](#1-general-request-flow)). There is no per-tool or
+(`index.ts:161`-`226`, shown in full in [§1](#1-general-request-flow)). There is no per-tool or
 per-action error handling above this point.
 Every failure, regardless of where it originates, ends up at that point and becomes the same MCP response shape:
 
@@ -860,7 +866,7 @@ Zod's `schema.parse(args)` (§1, §3a) throws a `ZodError` on any structural mis
 Examples of a mismatch are: a required field missing, or a string over its `MAX_LENGTHS` cap.
 Other examples are a `mode` value outside the tool's closed enum and an array over its item cap. `ZodError.message` is a JSON-formatted list of per-field issues; that
 whole string becomes the `Error: ...` text the client sees. The Zod validation failure is the one that
-rejects a live request. The mode-specific `ModeHandler.validate()` runs only inside `analyze`,
+rejects a live request. The mode-specific `ModeHandler.validate()` only reports its findings in `inputWarnings`,
 and the `src/validation/` engine only reports; neither rejects a request (§3).
 
 ### An unknown mode
