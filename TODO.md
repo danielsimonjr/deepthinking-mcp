@@ -64,7 +64,7 @@ with the entry.
 
 ## Open
 
-- [ ] 🔴 **`Dependency Audit` fails on `master` every day.** `bun audit --audit-level=high` reports `cross-spawn` 7.0.6 (one critical and two high advisories: GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f). It comes in through `@modelcontextprotocol/client` (`^7.0.5`) and `cross-env` (`^7.0.6`). Both ranges admit the fixed 7.1.2, so the lockfile pin is the cause. Refresh the lockfile so `cross-spawn` resolves to a fixed release, and check that `bun audit --audit-level=high` finds nothing.
+- [x] 🔴 **`Dependency Audit` fails on `master` every day.** `bun audit --audit-level=high` reports `cross-spawn` 7.0.6 (one critical and two high advisories: GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f). It comes in through `@modelcontextprotocol/client` (`^7.0.5`) and `cross-env` (`^7.0.6`). Both ranges admit the fixed 7.1.2, so the lockfile pin is the cause. Refresh the lockfile so `cross-spawn` resolves to a fixed release, and check that `bun audit --audit-level=high` finds nothing. Done: `bun update cross-spawn` moves the lockfile to 7.1.2, with no change to `package.json`; the audit finds no advisory.
 - [ ] **Remove the duplicates that `repo-tools clones` found and this change left.**
   - Three exporters in `src/export/visual/modes/` keep their own `switch (format)`.
     `proof-decomposition` has no GraphML or TikZ case and passes other arguments to SVG.
