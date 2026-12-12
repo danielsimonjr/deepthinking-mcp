@@ -65,6 +65,9 @@ jobs:
       - name: Run type check
         run: bun run typecheck
 
+      - name: Type-check the tools
+        run: bun run typecheck:tools
+
       - name: Run linter
         run: bun run lint
 
