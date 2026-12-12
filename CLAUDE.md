@@ -30,6 +30,7 @@ Build uses **tsup** (ESM output, tree-shaking enabled, sourcemaps, single-file b
 npm run build        # tsup bundle to dist/, then tsc emits the .d.ts files
 npm run dev          # Watch mode compilation
 npm run typecheck    # Type check without emitting
+npm run typecheck:tools # Type check tools/create-dependency-graph (the only tool that builds under the root toolchain)
 npm run lint         # oxlint on src/ (max 356 warnings)
 npm run format       # Prettier auto-format
 npm run format:check # Check formatting
@@ -422,6 +423,10 @@ For parallel reasoning or handling multiple concurrent sessions:
   of the root component differs from `package.json`. The `Test Suite` workflow and the `Publish`
   workflow run it. `sbom.json` is a sixth place that names the version; the Python consistency job
   does not read it.
+- Release step: rebuild `create-dependency-graph.exe`. It is a release asset and not a tracked file, so a
+  rebuild at release keeps the asset equal to the generator sources. Run `cd tools/create-dependency-graph &&
+  npm run build` (needs Bun), generate the reports with the binary and with `npm run docs:deps`, check
+  that the five reports are equal, and replace the asset of the GitHub release.
 - `scripts/check-npm-registry.mjs` does the registry lookup for both runs. Exit 0: on npm. Exit 2:
   absent. Exit 1: the lookup failed.
 
