@@ -6,7 +6,7 @@
  * files, top 10 files' exports), and when the two drifted apart a reader could
  * not tell a truncated console listing from a complete one.
  */
-import { GENERATED_REPORT_BANNER } from '../config.js';
+import { GENERATED_REPORT_BANNER, packageJson } from '../config.js';
 import type { UnusedAnalysis, UnusedExport } from '../types.js';
 
 /** Group unused exports by the file that declares them. */
@@ -60,7 +60,7 @@ export function logUnusedSummary(unusedAnalysis: UnusedAnalysis): void {
 /** Build the complete (untruncated) unused-analysis Markdown report. */
 export function buildUnusedReport(unusedAnalysis: UnusedAnalysis): string {
   let unusedReport = `${GENERATED_REPORT_BANNER}\n# Unused Files and Exports Analysis\n\n`;
-  unusedReport += `**Generated**: ${new Date().toISOString().split('T')[0]}\n\n`;
+  unusedReport += `**Version**: ${packageJson.version}\n\n`;
   unusedReport += `## Summary\n\n`;
   unusedReport += `- **Potentially unused files**: ${unusedAnalysis.unusedFiles.length}\n`;
   unusedReport += `- **Potentially unused exports**: ${unusedAnalysis.unusedExports.length}\n\n`;
