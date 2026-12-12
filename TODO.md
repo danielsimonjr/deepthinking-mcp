@@ -3,6 +3,11 @@
 Repo-level task tracker. Cross-repo roll-up lives in `~/Github/TODO.md`; per-change history is in
 [`CHANGELOG.md`](CHANGELOG.md).
 
+## Open
+
+- [ ] 🔴 **The `Publish` workflow fails on every version tag.** The repository has no `NPM` secret (`gh secret list` is empty) and releases are published by hand. The first step of `.github/workflows/publish.yml` exits 1 when the secret is empty, so the runs for `v10.0.2` and `v10.1.0` ended red. Make the workflow end green with a notice that says the package is published by hand. It must still check the tag against `package.json`, build, test and pack the package, and look up the version on npm. It must publish as before when the secret is set. A manual run with a tag name must check the release and never publish.
+- [ ] 🟡 **`sbom.json` describes version 9.1.3; `package.json` says 10.1.0.** No script, workflow or document writes or reads the file. Regenerate it, and add a gate that fails when the file and `package.json` name different versions. This is a separate change: the `Publish` fix does not touch the file.
+
 ## Flaky on Windows
 
 - [x] 🔴 **`FileSessionStore` concurrent reads return `undefined` on Windows.** `tests/unit/file-store.test.ts > concurrent operations > should handle concurrent reads` failed on windows-latest (Node 22.x) in run 36910387395 attempt 1 and passed on the rerun. The log shows ENOENT opening lock files in `<session>.json.locks\` just before the failure, so concurrent readers race in `src/utils/file-lock.ts` and a read can report an existing session as missing. Find the cause, reproduce it locally on Windows, fix it with a RED test first.
