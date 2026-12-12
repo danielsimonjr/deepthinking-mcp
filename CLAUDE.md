@@ -401,12 +401,23 @@ For parallel reasoning or handling multiple concurrent sessions:
 4. npm run build              # Build AFTER typecheck and tests pass
 5. git add -A && git commit   # Commit source + dist
 6. git push origin master     # Push to GitHub
-7. git tag vX.Y.Z && git push origin vX.Y.Z   # publish.yml publishes to npm
+7. git tag vX.Y.Z && git push origin vX.Y.Z   # publish.yml checks the release
 ```
 
-Do not run `npm publish` locally. `.github/workflows/publish.yml` is the only npm publisher. It runs
-on a `v*` tag, stops when the tag does not match the `package.json` version, and skips a version
-that is already on npm.
+`.github/workflows/publish.yml` checks each `v*` tag. It stops when the tag does not match the
+`package.json` version. It installs, type-checks, builds, tests and packs the package
+(`npm pack --dry-run`: `package.json`, `main` and `bin` must be in it).
+
+- With the repository secret `NPM`, a tag push also publishes a version that is not on npm yet, with
+  provenance. This is the only automated npm publisher (`release.yml` does not publish to npm).
+- Without the secret, the package is published by hand. The run then publishes nothing. It waits
+  up to `REGISTRY_WAIT_MINUTES` for the version on npm, warns when it is still absent, and ends
+  green with the notice "Published by hand". A lookup error that is not a 404 fails the run.
+- A manual run (`workflow_dispatch`) takes a `tag` input and a branch whose `package.json` holds that
+  version. It runs the same checks and never publishes. It fails when the version is absent on npm,
+  so run it after a hand publish to confirm the release.
+- `scripts/check-npm-registry.mjs` does the registry lookup for both runs. Exit 0: on npm. Exit 2:
+  absent. Exit 1: the lookup failed.
 
 ### Entry-point guard (`src/index.ts`)
 
