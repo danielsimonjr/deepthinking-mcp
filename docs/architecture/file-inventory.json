@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 583,
+    "totalFiles": 584,
     "byArea": {
       "docs": {
         "files": 2,
@@ -15,8 +15,8 @@
         "loc": 692
       },
       "tests": {
-        "files": 317,
-        "loc": 103318
+        "files": 318,
+        "loc": 103528
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 231,
       "orphan": 12,
       "template": 5,
-      "test": 317,
+      "test": 318,
       "tool": 14,
       "config": 2
     }
@@ -3060,6 +3060,12 @@
       "path": "tests/unit/sanitization.test.ts",
       "area": "tests",
       "loc": 159,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/scripts/check-npm-registry.test.ts",
+      "area": "tests",
+      "loc": 210,
       "disposition": "test"
     },
     {
