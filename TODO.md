@@ -3,11 +3,6 @@
 Repo-level task tracker. Cross-repo roll-up lives in `~/Github/TODO.md`; per-change history is in
 [`CHANGELOG.md`](CHANGELOG.md).
 
-## Open
-
-- [x] 🔴 **The `Publish` workflow fails on every version tag.** The repository has no `NPM` secret (`gh secret list` is empty) and releases are published by hand. The first step of `.github/workflows/publish.yml` exits 1 when the secret is empty, so the runs for `v10.0.2` and `v10.1.0` ended red. Make the workflow end green with a notice that says the package is published by hand. It must still check the tag against `package.json`, build, test and pack the package, and look up the version on npm. It must publish as before when the secret is set. A manual run with a tag name must check the release and never publish. Done: without the secret the workflow ends green with the notice "Published by hand"; it checks the tag, install, type check, build, tests and package files, and waits for the version on npm (`scripts/check-npm-registry.mjs`). A manual run checks a tag name and never publishes.
-- [ ] 🟡 **`sbom.json` describes version 9.1.3; `package.json` says 10.1.0.** No script, workflow or document writes or reads the file. Regenerate it, and add a gate that fails when the file and `package.json` name different versions. This is a separate change: the `Publish` fix does not touch the file.
-
 ## Flaky on Windows
 
 - [x] 🔴 **`FileSessionStore` concurrent reads return `undefined` on Windows.** `tests/unit/file-store.test.ts > concurrent operations > should handle concurrent reads` failed on windows-latest (Node 22.x) in run 36910387395 attempt 1 and passed on the rerun. The log shows ENOENT opening lock files in `<session>.json.locks\` just before the failure, so concurrent readers race in `src/utils/file-lock.ts` and a read can report an existing session as missing. Find the cause, reproduce it locally on Windows, fix it with a RED test first.
@@ -69,6 +64,8 @@ with the entry.
 
 ## Open
 
+- [x] 🔴 **The `Publish` workflow fails on every version tag.** The repository has no `NPM` secret (`gh secret list` is empty) and releases are published by hand. The first step of `.github/workflows/publish.yml` exits 1 when the secret is empty, so the runs for `v10.0.2` and `v10.1.0` ended red. Make the workflow end green with a notice that says the package is published by hand. It must still check the tag against `package.json`, build, test and pack the package, and look up the version on npm. It must publish as before when the secret is set. A manual run with a tag name must check the release and never publish. Done: without the secret the workflow ends green with the notice "Published by hand"; it checks the tag, install, type check, build, tests and package files, and waits for the version on npm (`scripts/check-npm-registry.mjs`). A manual run checks a tag name and never publishes.
+- [ ] 🟡 **`sbom.json` describes version 9.1.3; `package.json` says 10.1.0.** No script, workflow or document writes or reads the file. Regenerate it, and add a gate that fails when the file and `package.json` name different versions. This is a separate change: the `Publish` fix does not touch the file.
 - [x] 🔴 **`Dependency Audit` fails on `master` every day.** `bun audit --audit-level=high` reports `cross-spawn` 7.0.6 (one critical and two high advisories: GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f). It comes in through `@modelcontextprotocol/client` (`^7.0.5`) and `cross-env` (`^7.0.6`). Both ranges admit the fixed 7.1.2, so the lockfile pin is the cause. Refresh the lockfile so `cross-spawn` resolves to a fixed release, and check that `bun audit --audit-level=high` finds nothing. Done: `bun update cross-spawn` moves the lockfile to 7.1.2, with no change to `package.json`; the audit finds no advisory.
 - [ ] **Remove the duplicates that `repo-tools clones` found and this change left.**
   - Three exporters in `src/export/visual/modes/` keep their own `switch (format)`.
