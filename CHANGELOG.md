@@ -40,6 +40,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **causal**: the effect text of an intervention (`{ node, value, effect }`) now reaches the exporters. `Intervention` gains the optional `effect` member, the markdown export of `ExportService` and `LaTeXExporter` show it, and no confidence is invented for it. `confidence` of an expected effect is optional in the type, and `LaTeXExporter` omits the confidence text when none is set (it printed `NaN%`).
 
+- **security**: the lockfile resolves `cross-spawn` 7.1.2. `bun audit --audit-level=high` reported 7.0.6 (GHSA-ghv9-86vm-4v8m, critical; GHSA-m6qr-m48x-3xhh and GHSA-w3gc-668g-rf8f, high), so the job `Dependency Audit` failed every day. `cross-spawn` is not a direct dependency. `@modelcontextprotocol/client` (`^7.0.5`) and `cross-env` (`^7.0.6`) pull it, and both ranges accept the fixed release. No newer release of either parent raises its range (`@modelcontextprotocol/client` 2.5.0 and `cross-env` 10.1.0 are the latest), so the cause was the lockfile pin, and `package.json` has no override. `bun update cross-spawn` moves the pin. Release 7.1.1 clears the advisories. Release 7.1.2, published a few hours later, also runs a batch file by its resolved path, so the lockfile takes 7.1.2. The audit finds no advisory at the `moderate` level either. The committed `dist/` equals a fresh build.
+
 ## [10.1.0] - 2026-11-30
 
 - **gametheory**: `add_thought` now reports the findings of `GameTheoryHandler.validate()` in `inputWarnings`. Nothing is rejected. `validate()` no longer throws on a null player or strategy or a malformed payoff matrix. Every field the check reads is declared by the live schema.
