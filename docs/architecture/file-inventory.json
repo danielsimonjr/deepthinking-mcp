@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 584,
+    "totalFiles": 585,
     "byArea": {
       "docs": {
         "files": 2,
@@ -15,12 +15,12 @@
         "loc": 692
       },
       "tests": {
-        "files": 318,
-        "loc": 103528
+        "files": 319,
+        "loc": 103631
       },
       "tools": {
         "files": 14,
-        "loc": 4651
+        "loc": 4645
       },
       "config": {
         "files": 2,
@@ -32,7 +32,7 @@
       "reachable": 231,
       "orphan": 12,
       "template": 5,
-      "test": 318,
+      "test": 319,
       "tool": 14,
       "config": 2
     }
@@ -2235,6 +2235,12 @@
       "disposition": "test"
     },
     {
+      "path": "tests/unit/dependency-graph/report-clock.test.ts",
+      "area": "tests",
+      "loc": 103,
+      "disposition": "test"
+    },
+    {
       "path": "tests/unit/dependency-graph/scan-order.test.ts",
       "area": "tests",
       "loc": 43,
@@ -3503,13 +3509,13 @@
     {
       "path": "tools/create-dependency-graph/src/reporters/json-reports.ts",
       "area": "tools",
-      "loc": 159,
+      "loc": 155,
       "disposition": "tool"
     },
     {
       "path": "tools/create-dependency-graph/src/reporters/markdown-report.ts",
       "area": "tools",
-      "loc": 322,
+      "loc": 320,
       "disposition": "tool"
     },
     {

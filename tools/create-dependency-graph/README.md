@@ -39,6 +39,8 @@ Each Markdown file starts with a `GENERATED FILE` banner and the
 **Do not edit these files by hand.** A hand-added marker does not stay: the next
 run of the generator removes it.
 
+The reports hold no clock value. Each report is a function of the source only, and `package.json` gives the stamp: the version. The Test Suite regenerates the reports and fails when they differ from the commit, so a date in a report would fail the check on every day after the commit. `tests/unit/dependency-graph/report-clock.test.ts` runs every report writer on two dates and requires equal output.
+
 ## Source layout
 
 The entry point holds the orchestration only. The work is in `src/`, in layers

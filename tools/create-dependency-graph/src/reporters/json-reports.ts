@@ -14,8 +14,6 @@ import type {
  * Generate JSON output
  */
 export function generateJSON(files: ParsedFile[], modules: ModuleMap, stats: Statistics, circularDeps: CircularDependencyResult): object {
-  const today = new Date().toISOString().split('T')[0];
-
   // Convert modules to JSON-friendly format
   const modulesJson: Record<string, Record<string, object>> = {};
   for (const [category, categoryFiles] of Object.entries(modules)) {
@@ -61,7 +59,6 @@ export function generateJSON(files: ParsedFile[], modules: ModuleMap, stats: Sta
     metadata: {
       name: packageJson.name,
       version: packageJson.version,
-      lastUpdated: today,
       totalFiles: stats.totalTypeScriptFiles,
       totalModules: stats.totalModules,
       totalExports: stats.totalExports
@@ -98,7 +95,6 @@ export function generateCompactSummary(files: ParsedFile[], modules: ModuleMap, 
     m: { // metadata
       n: packageJson.name,
       v: packageJson.version,
-      d: new Date().toISOString().split('T')[0],
       f: stats.totalTypeScriptFiles,
       e: stats.totalExports,
       re: stats.totalReExports

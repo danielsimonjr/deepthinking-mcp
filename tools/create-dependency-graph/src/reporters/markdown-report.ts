@@ -99,14 +99,13 @@ export function generateMermaidDiagram(modules: ModuleMap, files: ParsedFile[]):
  * Generate Markdown output
  */
 export function generateMarkdown(files: ParsedFile[], modules: ModuleMap, stats: Statistics, circularDeps: CircularDependencyResult, matrix: DependencyMatrix): string {
-  const today = new Date().toISOString().split('T')[0];
   const lines: string[] = [];
   const projectName = packageJson.name || 'Project';
 
   lines.push(GENERATED_REPORT_BANNER);
   lines.push(`# ${projectName} - Dependency Graph`);
   lines.push('');
-  lines.push(`**Version**: ${packageJson.version} | **Last Updated**: ${today}`);
+  lines.push(`**Version**: ${packageJson.version}`);
   lines.push('');
   lines.push('This document provides a comprehensive dependency graph of all files, components, imports, functions, and variables in the codebase.');
   lines.push('');
@@ -313,7 +312,6 @@ export function generateMarkdown(files: ParsedFile[], modules: ModuleMap, stats:
   lines.push('');
   lines.push('---');
   lines.push('');
-  lines.push(`*Last Updated*: ${today}`);
   lines.push(`*Version*: ${packageJson.version}`);
   lines.push('');
 

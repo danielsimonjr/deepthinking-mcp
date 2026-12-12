@@ -5,7 +5,7 @@
 
 # Unused Files and Exports Analysis
 
-**Generated**: 2026-12-12
+**Version**: 10.1.0
 
 ## Summary
 
