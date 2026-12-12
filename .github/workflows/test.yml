@@ -166,6 +166,11 @@ jobs:
       - name: Committed build equals a fresh build
         run: bun run check:bundle-content
 
+      # sbom.json is written by `bun run sbom`. A version bump that does not write it again leaves
+      # a bill of materials for an old release. This check reads two files and needs no build.
+      - name: sbom.json names the version in package.json
+        run: bun run check:sbom
+
       - name: Build package
         run: bun run build
 

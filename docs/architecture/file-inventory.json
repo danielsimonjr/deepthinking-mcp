@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 585,
+    "totalFiles": 586,
     "byArea": {
       "docs": {
         "files": 2,
@@ -15,8 +15,8 @@
         "loc": 692
       },
       "tests": {
-        "files": 319,
-        "loc": 103631
+        "files": 320,
+        "loc": 103725
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 231,
       "orphan": 12,
       "template": 5,
-      "test": 319,
+      "test": 320,
       "tool": 14,
       "config": 2
     }
@@ -3072,6 +3072,12 @@
       "path": "tests/unit/scripts/check-npm-registry.test.ts",
       "area": "tests",
       "loc": 210,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/scripts/check-sbom-version.test.ts",
+      "area": "tests",
+      "loc": 94,
       "disposition": "test"
     },
     {
