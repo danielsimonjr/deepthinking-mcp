@@ -19,6 +19,8 @@
   "scripts": {
     "build": "tsup && tsc --emitDeclarationOnly",
     "check:bundle-content": "node scripts/check-bundle-content.mjs",
+    "check:sbom": "node scripts/check-sbom-version.mjs",
+    "sbom": "npm exec --yes --package=@cyclonedx/cyclonedx-npm@4.2.1 -- cyclonedx-npm --ignore-npm-errors --output-file sbom.json",
     "dev": "tsup --watch",
     "test": "vitest",
     "test:run": "cross-env VITEST_REPORT_MODE=summary vitest --run --coverage",

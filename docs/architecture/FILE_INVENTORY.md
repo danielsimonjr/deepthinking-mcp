@@ -5,7 +5,7 @@
 
 # Complete File Inventory
 
-Every tracked TypeScript file in the repository — **585 files** — not just the ones under `src/`. The generator walks the repo and uses no enumerated list of directories. A file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
+Every tracked TypeScript file in the repository — **586 files** — not just the ones under `src/`. The generator walks the repo and uses no enumerated list of directories. A file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
 
 > **Disposition is not a deletion list.** `orphan` means no static import path was found from an entry root. A file reached only through a dynamic `import()` is invisible to a static parser and will read as `orphan` while being entirely live. Verify before deleting anything. This package also publishes to npm, so an export nothing uses in-repo may still be public API for an external caller.
 
@@ -18,7 +18,7 @@ Every tracked TypeScript file in the repository — **585 files** — not just t
 | other | 2 |
 | reachable | 231 |
 | template | 5 |
-| test | 319 |
+| test | 320 |
 | tool | 14 |
 
 ## Per-area counts
@@ -29,7 +29,7 @@ Every tracked TypeScript file in the repository — **585 files** — not just t
 | docs | 2 | 1,828 |
 | src | 243 | 111,322 |
 | templates | 5 | 692 |
-| tests | 319 | 103,631 |
+| tests | 320 | 103,725 |
 | tools | 14 | 4,645 |
 
 ## All files
@@ -542,6 +542,7 @@ Every tracked TypeScript file in the repository — **585 files** — not just t
 | `tests/unit/recommendations.test.ts` | tests | 400 | test |
 | `tests/unit/sanitization.test.ts` | tests | 159 | test |
 | `tests/unit/scripts/check-npm-registry.test.ts` | tests | 210 | test |
+| `tests/unit/scripts/check-sbom-version.test.ts` | tests | 94 | test |
 | `tests/unit/scripts/update-verification-counts.test.ts` | tests | 57 | test |
 | `tests/unit/services/ExportService.test.ts` | tests | 398 | test |
 | `tests/unit/services/ThoughtFactory.test.ts` | tests | 254 | test |
