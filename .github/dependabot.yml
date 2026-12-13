@@ -24,3 +24,10 @@ updates:
     labels:
       - "github-actions"
       - "automated"
+    # The three github/codeql-action steps in codeql.yml (init, autobuild, analyze) must run the
+    # same version, so Dependabot must bump them in one pull request. Without this group it opens
+    # one pull request per step, and each of those pull requests fails the CodeQL job.
+    groups:
+      codeql-action:
+        patterns:
+          - "github/codeql-action*"
