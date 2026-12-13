@@ -30,7 +30,7 @@ Build uses **tsup** (ESM output, tree-shaking enabled, sourcemaps, single-file b
 npm run build        # tsup bundle to dist/, then tsc emits the .d.ts files
 npm run dev          # Watch mode compilation
 npm run typecheck    # Type check without emitting
-npm run typecheck:tools # Type check tools/create-dependency-graph (the only tool that builds under the root toolchain)
+npm run typecheck:tools # Type check each tool under tools/ with its own tsconfig
 npm run lint         # oxlint on src/ (max 356 warnings)
 npm run format       # Prettier auto-format
 npm run format:check # Check formatting
