@@ -423,6 +423,9 @@ For parallel reasoning or handling multiple concurrent sessions:
   of the root component differs from `package.json`. The `Test Suite` workflow and the `Publish`
   workflow run it. `sbom.json` is a sixth place that names the version; the Python consistency job
   does not read it.
+- `bun run check:lockfile` fails when a registry entry of `bun.lock` has an empty or malformed integrity hash.
+  The `build` job of the `Test Suite` workflow runs it. To fill a hash, take `dist.integrity` from the registry
+  for the locked `name@version`. Do not delete the lock: Bun then re-resolves the versions.
 - Release step: rebuild `create-dependency-graph.exe`. It is a release asset and not a tracked file, so a
   rebuild at release keeps the asset equal to the generator sources. Run `cd tools/create-dependency-graph &&
   npm run build` (needs Bun), generate the reports with the binary and with `npm run docs:deps`, check

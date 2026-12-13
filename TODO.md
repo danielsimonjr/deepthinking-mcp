@@ -15,6 +15,10 @@ Repo-level task tracker. Cross-repo roll-up lives in `~/Github/TODO.md`; per-cha
 
 - [ ] 🟢 **`CritiqueHandler` reads `work`, an alias that no schema accepts.** `src/modes/handlers/CritiqueHandler.ts` reads `work || critiquedWork` (lines 77 and 138), and Zod removes `work` before the handler runs, so only `critiquedWork` ever arrives. Decide: declare `work` as an accepted alias, or remove the dead read. The behaviour stays as it is until then.
 
+## Lockfile integrity
+
+- [x] 🟡 **`bun.lock` holds 63 registry entries with an empty integrity field.** A frozen install cannot verify these packages, and the Claude Code plugin updater refuses to install them. The empty fields date from `064d14d`, which replaced `package-lock.json` with `bun.lock`: the npm lock had no `integrity` for those entries, and the Bun migration copied them as `""`. Later `bun install` runs keep an entry that is already locked, so only a re-resolved entry gained a hash. Fill each empty field with the `dist.integrity` of the registry for the locked `name@version`, with no version change. Add `scripts/check-lockfile-integrity.mjs`, wired to `bun run check:lockfile` in the `build` job and to a unit test that reads the committed `bun.lock`, so an empty field fails CI. Done: 63 of 63 hashes filled from the registry; the 234 `name@version` pairs and the lock header are unchanged; a frozen install on Bun 1.4.2 with an empty cache downloaded every package and passed, and a changed hash fails it.
+
 ## Dependabot ignore rules to restore when remediation returns
 
 The root Dependabot entry was removed on 2026-10-01 because no updater ecosystem works on a

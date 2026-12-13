@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 590,
+    "totalFiles": 591,
     "byArea": {
       "docs": {
         "files": 2,
@@ -15,8 +15,8 @@
         "loc": 692
       },
       "tests": {
-        "files": 322,
-        "loc": 104223
+        "files": 323,
+        "loc": 104307
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 233,
       "orphan": 12,
       "template": 5,
-      "test": 322,
+      "test": 323,
       "tool": 14,
       "config": 2
     }
@@ -3084,6 +3084,12 @@
       "path": "tests/unit/sanitization.test.ts",
       "area": "tests",
       "loc": 159,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/scripts/check-lockfile-integrity.test.ts",
+      "area": "tests",
+      "loc": 84,
       "disposition": "test"
     },
     {
