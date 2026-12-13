@@ -5,7 +5,7 @@
 
 # Unused Files and Exports Analysis
 
-**Version**: 10.1.0
+**Version**: 10.2.0
 
 ## Summary
 

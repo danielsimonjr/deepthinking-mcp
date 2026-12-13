@@ -3,9 +3,9 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
   "version": 1,
-  "serialNumber": "urn:uuid:98005aff-4b2b-49ee-a486-d596886e72a8",
+  "serialNumber": "urn:uuid:495cf334-7997-4fb2-b8be-56b726ddb05a",
   "metadata": {
-    "timestamp": "2026-12-12T22:51:35.339Z",
+    "timestamp": "2026-12-13T20:54:54.559Z",
     "tools": {
       "components": [
         {
@@ -98,8 +98,8 @@
     "component": {
       "type": "application",
       "name": "deepthinking-mcp",
-      "version": "10.1.0",
-      "bom-ref": "deepthinking-mcp@10.1.0",
+      "version": "10.2.0",
+      "bom-ref": "deepthinking-mcp@10.2.0",
       "author": "Daniel Simon Jr.",
       "description": "Comprehensive MCP server with 34 reasoning modes (30 accessible via 13 focused tools) including historical reasoning, academic research (synthesis, argumentation, critique, analysis), engineering/algorithmic (CLRS), meta-reasoning for strategic oversight, taxonomy classifier, enterprise security, and visual export capabilities",
       "licenses": [
@@ -110,7 +110,7 @@
           }
         }
       ],
-      "purl": "pkg:npm/deepthinking-mcp@10.1.0?vcs_url=git%2Bhttps%3A%2F%2Fgithub.com%2Fdanielsimonjr%2Fdeepthinking-mcp.git",
+      "purl": "pkg:npm/deepthinking-mcp@10.2.0?vcs_url=git%2Bhttps%3A%2F%2Fgithub.com%2Fdanielsimonjr%2Fdeepthinking-mcp.git",
       "externalReferences": [
         {
           "url": "git+https://github.com/danielsimonjr/deepthinking-mcp.git",
@@ -150,7 +150,7 @@
       "name": "client",
       "group": "@modelcontextprotocol",
       "version": "2.3.1",
-      "bom-ref": "deepthinking-mcp@10.1.0|@modelcontextprotocol/client@2.3.1",
+      "bom-ref": "deepthinking-mcp@10.2.0|@modelcontextprotocol/client@2.3.1",
       "author": "Anthropic, PBC",
       "description": "Model Context Protocol implementation for TypeScript - Client package",
       "licenses": [
@@ -195,7 +195,7 @@
       "name": "core",
       "group": "@modelcontextprotocol",
       "version": "2.3.1",
-      "bom-ref": "deepthinking-mcp@10.1.0|@modelcontextprotocol/core@2.3.1",
+      "bom-ref": "deepthinking-mcp@10.2.0|@modelcontextprotocol/core@2.3.1",
       "author": "Anthropic, PBC",
       "description": "Model Context Protocol for TypeScript — public Zod schemas (spec + OAuth/OpenID)",
       "licenses": [
@@ -240,7 +240,7 @@
       "name": "server",
       "group": "@modelcontextprotocol",
       "version": "2.3.1",
-      "bom-ref": "deepthinking-mcp@10.1.0|@modelcontextprotocol/server@2.3.1",
+      "bom-ref": "deepthinking-mcp@10.2.0|@modelcontextprotocol/server@2.3.1",
       "author": "Anthropic, PBC",
       "description": "Model Context Protocol implementation for TypeScript - Server package",
       "licenses": [
@@ -285,7 +285,7 @@
       "name": "js-yaml",
       "group": "@types",
       "version": "4.0.9",
-      "bom-ref": "deepthinking-mcp@10.1.0|@types/js-yaml@4.0.9",
+      "bom-ref": "deepthinking-mcp@10.2.0|@types/js-yaml@4.0.9",
       "description": "TypeScript definitions for js-yaml",
       "licenses": [
         {
@@ -325,7 +325,7 @@
       "name": "node",
       "group": "@types",
       "version": "26.6.2",
-      "bom-ref": "deepthinking-mcp@10.1.0|@types/node@26.6.2",
+      "bom-ref": "deepthinking-mcp@10.2.0|@types/node@26.6.2",
       "description": "TypeScript definitions for node",
       "licenses": [
         {
@@ -365,7 +365,7 @@
       "name": "coverage-v8",
       "group": "@vitest",
       "version": "5.0.5",
-      "bom-ref": "deepthinking-mcp@10.1.0|@vitest/coverage-v8@5.0.5",
+      "bom-ref": "deepthinking-mcp@10.2.0|@vitest/coverage-v8@5.0.5",
       "author": "Anthony Fu",
       "description": "V8 coverage provider for Vitest",
       "licenses": [
@@ -405,7 +405,7 @@
       "type": "library",
       "name": "cross-env",
       "version": "10.1.0",
-      "bom-ref": "deepthinking-mcp@10.1.0|cross-env@10.1.0",
+      "bom-ref": "deepthinking-mcp@10.2.0|cross-env@10.1.0",
       "author": "Kent C. Dodds",
       "description": "Run scripts that set and use environment variables across platforms",
       "licenses": [
@@ -449,7 +449,7 @@
       "type": "library",
       "name": "js-yaml",
       "version": "5.4.2",
-      "bom-ref": "deepthinking-mcp@10.1.0|js-yaml@5.4.2",
+      "bom-ref": "deepthinking-mcp@10.2.0|js-yaml@5.4.2",
       "author": "Vladimir Zapparov",
       "description": "YAML 1.2 parser and serializer",
       "licenses": [
@@ -489,7 +489,7 @@
       "type": "library",
       "name": "oxlint",
       "version": "1.83.0",
-      "bom-ref": "deepthinking-mcp@10.1.0|oxlint@1.83.0",
+      "bom-ref": "deepthinking-mcp@10.2.0|oxlint@1.83.0",
       "author": "Boshen and oxc contributors",
       "description": "Linter for the JavaScript Oxidation Compiler",
       "licenses": [
@@ -533,7 +533,7 @@
       "type": "library",
       "name": "prettier",
       "version": "3.9.8",
-      "bom-ref": "deepthinking-mcp@10.1.0|prettier@3.9.8",
+      "bom-ref": "deepthinking-mcp@10.2.0|prettier@3.9.8",
       "author": "James Long",
       "description": "Prettier is an opinionated code formatter",
       "licenses": [
@@ -577,7 +577,7 @@
       "type": "library",
       "name": "tsup",
       "version": "8.5.1",
-      "bom-ref": "deepthinking-mcp@10.1.0|tsup@8.5.1",
+      "bom-ref": "deepthinking-mcp@10.2.0|tsup@8.5.1",
       "author": "EGOIST",
       "description": "Bundle your TypeScript library with no config, powered by esbuild",
       "licenses": [
@@ -621,7 +621,7 @@
       "type": "library",
       "name": "tsx",
       "version": "4.23.13",
-      "bom-ref": "deepthinking-mcp@10.1.0|tsx@4.23.13",
+      "bom-ref": "deepthinking-mcp@10.2.0|tsx@4.23.13",
       "author": "Hiroki Osame",
       "description": "TypeScript Execute (tsx): Node.js enhanced with esbuild to run TypeScript & ESM files",
       "licenses": [
@@ -665,7 +665,7 @@
       "type": "library",
       "name": "typescript",
       "version": "7.0.2",
-      "bom-ref": "deepthinking-mcp@10.1.0|typescript@7.0.2",
+      "bom-ref": "deepthinking-mcp@10.2.0|typescript@7.0.2",
       "author": "Microsoft Corp.",
       "description": "TypeScript is a language for application scale JavaScript development",
       "licenses": [
@@ -709,7 +709,7 @@
       "type": "library",
       "name": "vitest",
       "version": "5.0.5",
-      "bom-ref": "deepthinking-mcp@10.1.0|vitest@5.0.5",
+      "bom-ref": "deepthinking-mcp@10.2.0|vitest@5.0.5",
       "author": "Anthony Fu",
       "description": "Next generation testing framework powered by Vite",
       "licenses": [
@@ -753,7 +753,7 @@
           "type": "library",
           "name": "tinyexec",
           "version": "1.3.1",
-          "bom-ref": "deepthinking-mcp@10.1.0|vitest@5.0.5|tinyexec@1.3.1",
+          "bom-ref": "deepthinking-mcp@10.2.0|vitest@5.0.5|tinyexec@1.3.1",
           "author": "James Garbutt",
           "description": "A minimal library for executing processes in Node",
           "licenses": [
@@ -799,7 +799,7 @@
       "type": "library",
       "name": "zod",
       "version": "4.6.7",
-      "bom-ref": "deepthinking-mcp@10.1.0|zod@4.6.7",
+      "bom-ref": "deepthinking-mcp@10.2.0|zod@4.6.7",
       "author": "Colin McDonnell",
       "description": "TypeScript-first schema declaration and validation library with static type inference",
       "licenses": [
@@ -839,7 +839,7 @@
       "type": "library",
       "name": "cross-spawn",
       "version": "7.1.2",
-      "bom-ref": "deepthinking-mcp@10.1.0|cross-spawn@7.1.2",
+      "bom-ref": "deepthinking-mcp@10.2.0|cross-spawn@7.1.2",
       "author": "André Cruz",
       "description": "Cross platform child_process#spawn and child_process#spawnSync",
       "licenses": [
@@ -883,7 +883,7 @@
       "type": "library",
       "name": "eventsource-parser",
       "version": "3.0.8",
-      "bom-ref": "deepthinking-mcp@10.1.0|eventsource-parser@3.0.8",
+      "bom-ref": "deepthinking-mcp@10.2.0|eventsource-parser@3.0.8",
       "author": "Espen Hovlandsdal",
       "description": "Streaming, source-agnostic EventSource/Server-Sent Events parser",
       "licenses": [
@@ -927,7 +927,7 @@
       "type": "library",
       "name": "eventsource",
       "version": "3.0.7",
-      "bom-ref": "deepthinking-mcp@10.1.0|eventsource@3.0.7",
+      "bom-ref": "deepthinking-mcp@10.2.0|eventsource@3.0.7",
       "author": "Espen Hovlandsdal",
       "description": "WhatWG/W3C compliant EventSource client for Node.js and browsers",
       "licenses": [
@@ -971,7 +971,7 @@
       "type": "library",
       "name": "jose",
       "version": "6.2.3",
-      "bom-ref": "deepthinking-mcp@10.1.0|jose@6.2.3",
+      "bom-ref": "deepthinking-mcp@10.2.0|jose@6.2.3",
       "author": "Filip Skokan",
       "description": "JWA, JWS, JWE, JWT, JWK, JWKS for Node.js, Browser, Cloudflare Workers, Deno, Bun, and other Web-interoperable runtimes",
       "licenses": [
@@ -1011,7 +1011,7 @@
       "type": "library",
       "name": "pkce-challenge",
       "version": "5.0.1",
-      "bom-ref": "deepthinking-mcp@10.1.0|pkce-challenge@5.0.1",
+      "bom-ref": "deepthinking-mcp@10.2.0|pkce-challenge@5.0.1",
       "author": "crouchcd",
       "description": "Generate or verify a Proof Key for Code Exchange (PKCE) challenge pair",
       "licenses": [
@@ -1055,7 +1055,7 @@
       "type": "library",
       "name": "undici-types",
       "version": "8.9.0",
-      "bom-ref": "deepthinking-mcp@10.1.0|undici-types@8.9.0",
+      "bom-ref": "deepthinking-mcp@10.2.0|undici-types@8.9.0",
       "description": "A stand-alone types package for Undici",
       "licenses": [
         {
@@ -1095,7 +1095,7 @@
       "name": "v8-coverage",
       "group": "@bcoe",
       "version": "1.0.2",
-      "bom-ref": "deepthinking-mcp@10.1.0|@bcoe/v8-coverage@1.0.2",
+      "bom-ref": "deepthinking-mcp@10.2.0|@bcoe/v8-coverage@1.0.2",
       "author": "Charles Samborski",
       "description": "Helper functions for V8 coverage files.",
       "licenses": [
@@ -1140,7 +1140,7 @@
       "name": "istanbul-lib-coverage",
       "group": "@vitest",
       "version": "1.0.2",
-      "bom-ref": "deepthinking-mcp@10.1.0|@vitest/istanbul-lib-coverage@1.0.2",
+      "bom-ref": "deepthinking-mcp@10.2.0|@vitest/istanbul-lib-coverage@1.0.2",
       "author": "Vitest Team",
       "description": "Data library for istanbul coverage objects",
       "licenses": [
@@ -1185,7 +1185,7 @@
       "name": "istanbul-lib-report",
       "group": "@vitest",
       "version": "1.0.2",
-      "bom-ref": "deepthinking-mcp@10.1.0|@vitest/istanbul-lib-report@1.0.2",
+      "bom-ref": "deepthinking-mcp@10.2.0|@vitest/istanbul-lib-report@1.0.2",
       "author": "Vitest Team",
       "description": "Base reporting library and report generators for istanbul",
       "licenses": [
@@ -1229,7 +1229,7 @@
       "type": "library",
       "name": "ast-v8-to-istanbul",
       "version": "1.0.7",
-      "bom-ref": "deepthinking-mcp@10.1.0|ast-v8-to-istanbul@1.0.7",
+      "bom-ref": "deepthinking-mcp@10.2.0|ast-v8-to-istanbul@1.0.7",
       "author": "Ari Perkkiö",
       "description": "AST-aware v8-to-istanbul",
       "licenses": [
@@ -1269,7 +1269,7 @@
       "type": "library",
       "name": "magicast",
       "version": "0.5.5",
-      "bom-ref": "deepthinking-mcp@10.1.0|magicast@0.5.5",
+      "bom-ref": "deepthinking-mcp@10.2.0|magicast@0.5.5",
       "description": "Modify a JS/TS file and write back magically just like JSON!",
       "licenses": [
         {
@@ -1308,7 +1308,7 @@
       "type": "library",
       "name": "obug",
       "version": "3.0.0",
-      "bom-ref": "deepthinking-mcp@10.1.0|obug@3.0.0",
+      "bom-ref": "deepthinking-mcp@10.2.0|obug@3.0.0",
       "author": "Kevin Deng",
       "description": "A lightweight JavaScript debugging utility, forked from debug, featuring TypeScript and ESM support.",
       "licenses": [
@@ -1352,7 +1352,7 @@
       "type": "library",
       "name": "std-env",
       "version": "4.3.0",
-      "bom-ref": "deepthinking-mcp@10.1.0|std-env@4.3.0",
+      "bom-ref": "deepthinking-mcp@10.2.0|std-env@4.3.0",
       "description": "Runtime agnostic JS utils",
       "licenses": [
         {
@@ -1391,7 +1391,7 @@
       "type": "library",
       "name": "tinyrainbow",
       "version": "3.2.0",
-      "bom-ref": "deepthinking-mcp@10.1.0|tinyrainbow@3.2.0",
+      "bom-ref": "deepthinking-mcp@10.2.0|tinyrainbow@3.2.0",
       "description": "A small library to print colourful messages.",
       "licenses": [
         {
@@ -1435,7 +1435,7 @@
       "name": "invariant",
       "group": "@epic-web",
       "version": "1.0.0",
-      "bom-ref": "deepthinking-mcp@10.1.0|@epic-web/invariant@1.0.0",
+      "bom-ref": "deepthinking-mcp@10.2.0|@epic-web/invariant@1.0.0",
       "author": "Kent C. Dodds",
       "description": "Type safe utilities for throwing errors (and responses) if things aren't quite right. Inspired by npm.im/invariant",
       "licenses": [
@@ -1475,7 +1475,7 @@
       "type": "library",
       "name": "argparse",
       "version": "2.0.1",
-      "bom-ref": "deepthinking-mcp@10.1.0|argparse@2.0.1",
+      "bom-ref": "deepthinking-mcp@10.2.0|argparse@2.0.1",
       "description": "CLI arguments parser. Native port of python's argparse.",
       "licenses": [
         {
@@ -1515,7 +1515,7 @@
       "name": "binding-win32-x64-msvc",
       "group": "@oxlint",
       "version": "1.83.0",
-      "bom-ref": "deepthinking-mcp@10.1.0|@oxlint/binding-win32-x64-msvc@1.83.0",
+      "bom-ref": "deepthinking-mcp@10.2.0|@oxlint/binding-win32-x64-msvc@1.83.0",
       "author": "Boshen and oxc contributors",
       "description": "Linter for the JavaScript Oxidation Compiler",
       "licenses": [
@@ -1559,7 +1559,7 @@
       "type": "library",
       "name": "bundle-require",
       "version": "5.1.0",
-      "bom-ref": "deepthinking-mcp@10.1.0|bundle-require@5.1.0",
+      "bom-ref": "deepthinking-mcp@10.2.0|bundle-require@5.1.0",
       "description": "bundle and require a file",
       "licenses": [
         {
@@ -1585,7 +1585,7 @@
       "type": "library",
       "name": "cac",
       "version": "6.7.14",
-      "bom-ref": "deepthinking-mcp@10.1.0|cac@6.7.14",
+      "bom-ref": "deepthinking-mcp@10.2.0|cac@6.7.14",
       "author": "egoist",
       "description": "Simple yet powerful framework for building command-line apps.",
       "licenses": [
@@ -1629,7 +1629,7 @@
       "type": "library",
       "name": "chokidar",
       "version": "4.0.3",
-      "bom-ref": "deepthinking-mcp@10.1.0|chokidar@4.0.3",
+      "bom-ref": "deepthinking-mcp@10.2.0|chokidar@4.0.3",
       "author": "Paul Miller",
       "description": "Minimal and efficient cross-platform file watching library",
       "licenses": [
@@ -1673,7 +1673,7 @@
       "type": "library",
       "name": "consola",
       "version": "3.4.2",
-      "bom-ref": "deepthinking-mcp@10.1.0|consola@3.4.2",
+      "bom-ref": "deepthinking-mcp@10.2.0|consola@3.4.2",
       "description": "Elegant Console Wrapper",
       "licenses": [
         {
@@ -1716,7 +1716,7 @@
       "type": "library",
       "name": "debug",
       "version": "4.4.3",
-      "bom-ref": "deepthinking-mcp@10.1.0|debug@4.4.3",
+      "bom-ref": "deepthinking-mcp@10.2.0|debug@4.4.3",
       "author": "Josh Junon",
       "description": "Lightweight debugging utility for Node.js and the browser",
       "licenses": [
@@ -1760,7 +1760,7 @@
       "type": "library",
       "name": "esbuild",
       "version": "0.28.1",
-      "bom-ref": "deepthinking-mcp@10.1.0|esbuild@0.28.1",
+      "bom-ref": "deepthinking-mcp@10.2.0|esbuild@0.28.1",
       "description": "An extremely fast JavaScript and CSS bundler and minifier.",
       "licenses": [
         {
@@ -1803,7 +1803,7 @@
       "type": "library",
       "name": "fix-dts-default-cjs-exports",
       "version": "1.0.1",
-      "bom-ref": "deepthinking-mcp@10.1.0|fix-dts-default-cjs-exports@1.0.1",
+      "bom-ref": "deepthinking-mcp@10.2.0|fix-dts-default-cjs-exports@1.0.1",
       "author": "userquin",
       "description": "Utility to fix TypeScript declarations when using default exports in CommonJS.",
       "licenses": [
@@ -1843,7 +1843,7 @@
           "type": "library",
           "name": "magic-string",
           "version": "0.30.21",
-          "bom-ref": "deepthinking-mcp@10.1.0|fix-dts-default-cjs-exports@1.0.1|magic-string@0.30.21",
+          "bom-ref": "deepthinking-mcp@10.2.0|fix-dts-default-cjs-exports@1.0.1|magic-string@0.30.21",
           "author": "Rich Harris",
           "description": "Modify strings, generate sourcemaps",
           "licenses": [
@@ -1884,7 +1884,7 @@
               "name": "sourcemap-codec",
               "group": "@jridgewell",
               "version": "1.5.5",
-              "bom-ref": "deepthinking-mcp@10.1.0|fix-dts-default-cjs-exports@1.0.1|magic-string@0.30.21|@jridgewell/sourcemap-codec@1.5.5",
+              "bom-ref": "deepthinking-mcp@10.2.0|fix-dts-default-cjs-exports@1.0.1|magic-string@0.30.21|@jridgewell/sourcemap-codec@1.5.5",
               "author": "Justin Ridgewell",
               "description": "Encode/decode sourcemap mappings",
               "licenses": [
@@ -1928,7 +1928,7 @@
       "type": "library",
       "name": "joycon",
       "version": "3.1.1",
-      "bom-ref": "deepthinking-mcp@10.1.0|joycon@3.1.1",
+      "bom-ref": "deepthinking-mcp@10.2.0|joycon@3.1.1",
       "author": "egoist",
       "description": "Load config with ease.",
       "licenses": [
@@ -1972,7 +1972,7 @@
       "type": "library",
       "name": "picocolors",
       "version": "1.1.1",
-      "bom-ref": "deepthinking-mcp@10.1.0|picocolors@1.1.1",
+      "bom-ref": "deepthinking-mcp@10.2.0|picocolors@1.1.1",
       "author": "Alexey Raspopov",
       "description": "The tiniest and the fastest library for terminal output formatting with ANSI colors",
       "licenses": [
@@ -2012,7 +2012,7 @@
       "type": "library",
       "name": "postcss-load-config",
       "version": "6.0.1",
-      "bom-ref": "deepthinking-mcp@10.1.0|postcss-load-config@6.0.1",
+      "bom-ref": "deepthinking-mcp@10.2.0|postcss-load-config@6.0.1",
       "author": "Michael Ciniawky",
       "description": "Autoload Config for PostCSS",
       "licenses": [
@@ -2056,7 +2056,7 @@
       "type": "library",
       "name": "postcss",
       "version": "8.5.23",
-      "bom-ref": "deepthinking-mcp@10.1.0|postcss@8.5.23",
+      "bom-ref": "deepthinking-mcp@10.2.0|postcss@8.5.23",
       "author": "Andrey Sitnik",
       "description": "Tool for transforming styles with JS plugins",
       "licenses": [
@@ -2100,7 +2100,7 @@
       "type": "library",
       "name": "resolve-from",
       "version": "5.0.0",
-      "bom-ref": "deepthinking-mcp@10.1.0|resolve-from@5.0.0",
+      "bom-ref": "deepthinking-mcp@10.2.0|resolve-from@5.0.0",
       "author": "Sindre Sorhus",
       "description": "Resolve the path of a module like `require.resolve()` but from a given path",
       "licenses": [
@@ -2144,7 +2144,7 @@
       "type": "library",
       "name": "rollup",
       "version": "4.60.2",
-      "bom-ref": "deepthinking-mcp@10.1.0|rollup@4.60.2",
+      "bom-ref": "deepthinking-mcp@10.2.0|rollup@4.60.2",
       "author": "Rich Harris",
       "description": "Next-generation ES module bundler",
       "licenses": [
@@ -2192,7 +2192,7 @@
       "type": "library",
       "name": "source-map",
       "version": "0.7.6",
-      "bom-ref": "deepthinking-mcp@10.1.0|source-map@0.7.6",
+      "bom-ref": "deepthinking-mcp@10.2.0|source-map@0.7.6",
       "author": "Nick Fitzgerald",
       "description": "Generates and consumes source maps",
       "licenses": [
@@ -2236,7 +2236,7 @@
       "type": "library",
       "name": "sucrase",
       "version": "3.35.1",
-      "bom-ref": "deepthinking-mcp@10.1.0|sucrase@3.35.1",
+      "bom-ref": "deepthinking-mcp@10.2.0|sucrase@3.35.1",
       "author": "Alan Pierce",
       "description": "Super-fast alternative to Babel for when you can target modern JS runtimes",
       "licenses": [
@@ -2280,7 +2280,7 @@
       "type": "library",
       "name": "tinyexec",
       "version": "0.3.2",
-      "bom-ref": "deepthinking-mcp@10.1.0|tinyexec@0.3.2",
+      "bom-ref": "deepthinking-mcp@10.2.0|tinyexec@0.3.2",
       "author": "James Garbutt",
       "description": "A minimal library for executing processes in Node",
       "licenses": [
@@ -2320,7 +2320,7 @@
       "type": "library",
       "name": "tinyglobby",
       "version": "0.2.17",
-      "bom-ref": "deepthinking-mcp@10.1.0|tinyglobby@0.2.17",
+      "bom-ref": "deepthinking-mcp@10.2.0|tinyglobby@0.2.17",
       "author": "Superchupu",
       "description": "A fast and minimal alternative to globby and fast-glob",
       "licenses": [
@@ -2364,7 +2364,7 @@
           "type": "library",
           "name": "picomatch",
           "version": "4.0.4",
-          "bom-ref": "deepthinking-mcp@10.1.0|tinyglobby@0.2.17|picomatch@4.0.4",
+          "bom-ref": "deepthinking-mcp@10.2.0|tinyglobby@0.2.17|picomatch@4.0.4",
           "author": "Jon Schlinkert",
           "description": "Blazing fast and accurate glob matcher written in JavaScript, with no dependencies and full support for standard and extended Bash glob features, including braces, extglobs, POSIX brackets, and regular expressions.",
           "licenses": [
@@ -2410,7 +2410,7 @@
       "type": "library",
       "name": "tree-kill",
       "version": "1.2.2",
-      "bom-ref": "deepthinking-mcp@10.1.0|tree-kill@1.2.2",
+      "bom-ref": "deepthinking-mcp@10.2.0|tree-kill@1.2.2",
       "author": "Peteris Krumins",
       "description": "kill trees of processes",
       "licenses": [
@@ -2451,7 +2451,7 @@
       "name": "typescript-win32-x64",
       "group": "@typescript",
       "version": "7.0.2",
-      "bom-ref": "deepthinking-mcp@10.1.0|@typescript/typescript-win32-x64@7.0.2",
+      "bom-ref": "deepthinking-mcp@10.2.0|@typescript/typescript-win32-x64@7.0.2",
       "author": "Microsoft Corp.",
       "description": "TypeScript is a language for application scale JavaScript development",
       "licenses": [
@@ -2496,7 +2496,7 @@
       "name": "chai",
       "group": "@types",
       "version": "5.2.3",
-      "bom-ref": "deepthinking-mcp@10.1.0|@types/chai@5.2.3",
+      "bom-ref": "deepthinking-mcp@10.2.0|@types/chai@5.2.3",
       "description": "TypeScript definitions for chai",
       "licenses": [
         {
@@ -2536,7 +2536,7 @@
       "name": "mocker",
       "group": "@vitest",
       "version": "5.0.5",
-      "bom-ref": "deepthinking-mcp@10.1.0|@vitest/mocker@5.0.5",
+      "bom-ref": "deepthinking-mcp@10.2.0|@vitest/mocker@5.0.5",
       "description": "Vitest module mocker implementation",
       "licenses": [
         {
@@ -2575,7 +2575,7 @@
       "type": "library",
       "name": "chai",
       "version": "6.3.0",
-      "bom-ref": "deepthinking-mcp@10.1.0|chai@6.3.0",
+      "bom-ref": "deepthinking-mcp@10.2.0|chai@6.3.0",
       "author": "Jake Luer",
       "description": "BDD/TDD assertion library for node.js and the browser. Test framework agnostic.",
       "licenses": [
@@ -2619,7 +2619,7 @@
       "type": "library",
       "name": "es-module-lexer",
       "version": "2.3.2",
-      "bom-ref": "deepthinking-mcp@10.1.0|es-module-lexer@2.3.2",
+      "bom-ref": "deepthinking-mcp@10.2.0|es-module-lexer@2.3.2",
       "author": "Guy Bedford",
       "description": "Lexes ES modules returning their import/export metadata",
       "licenses": [
@@ -2659,7 +2659,7 @@
       "type": "library",
       "name": "expect-type",
       "version": "1.4.0",
-      "bom-ref": "deepthinking-mcp@10.1.0|expect-type@1.4.0",
+      "bom-ref": "deepthinking-mcp@10.2.0|expect-type@1.4.0",
       "licenses": [
         {
           "license": {
@@ -2701,7 +2701,7 @@
       "type": "library",
       "name": "magic-string",
       "version": "1.4.3",
-      "bom-ref": "deepthinking-mcp@10.1.0|magic-string@1.4.3",
+      "bom-ref": "deepthinking-mcp@10.2.0|magic-string@1.4.3",
       "author": "Rich Harris",
       "description": "Modify strings, generate sourcemaps",
       "licenses": [
@@ -2741,7 +2741,7 @@
       "type": "library",
       "name": "picomatch",
       "version": "4.0.7",
-      "bom-ref": "deepthinking-mcp@10.1.0|picomatch@4.0.7",
+      "bom-ref": "deepthinking-mcp@10.2.0|picomatch@4.0.7",
       "author": "Jon Schlinkert",
       "description": "Blazing fast and accurate glob matcher written in JavaScript, with no dependencies and full support for standard and extended Bash glob features, including braces, extglobs, POSIX brackets, and regular expressions.",
       "licenses": [
@@ -2785,7 +2785,7 @@
       "type": "library",
       "name": "tinybench",
       "version": "6.2.2",
-      "bom-ref": "deepthinking-mcp@10.1.0|tinybench@6.2.2",
+      "bom-ref": "deepthinking-mcp@10.2.0|tinybench@6.2.2",
       "description": "🔎 A simple, tiny and lightweight benchmarking library!",
       "licenses": [
         {
@@ -2828,7 +2828,7 @@
       "type": "library",
       "name": "vite",
       "version": "8.1.6",
-      "bom-ref": "deepthinking-mcp@10.1.0|vite@8.1.6",
+      "bom-ref": "deepthinking-mcp@10.2.0|vite@8.1.6",
       "author": "Evan You",
       "description": "Native-ESM powered web dev build tool",
       "licenses": [
@@ -2872,7 +2872,7 @@
       "type": "library",
       "name": "why-is-node-running",
       "version": "3.2.1",
-      "bom-ref": "deepthinking-mcp@10.1.0|why-is-node-running@3.2.1",
+      "bom-ref": "deepthinking-mcp@10.2.0|why-is-node-running@3.2.1",
       "author": "Mathias Buus",
       "description": "Node is running but you don't know why? why-is-node-running is here to help you.",
       "licenses": [
@@ -2916,7 +2916,7 @@
       "type": "library",
       "name": "path-key",
       "version": "3.1.1",
-      "bom-ref": "deepthinking-mcp@10.1.0|path-key@3.1.1",
+      "bom-ref": "deepthinking-mcp@10.2.0|path-key@3.1.1",
       "author": "Sindre Sorhus",
       "description": "Get the PATH environment variable key cross-platform",
       "licenses": [
@@ -2960,7 +2960,7 @@
       "type": "library",
       "name": "shebang-command",
       "version": "2.0.0",
-      "bom-ref": "deepthinking-mcp@10.1.0|shebang-command@2.0.0",
+      "bom-ref": "deepthinking-mcp@10.2.0|shebang-command@2.0.0",
       "author": "Kevin Mårtensson",
       "description": "Get the command from a shebang",
       "licenses": [
@@ -3004,7 +3004,7 @@
       "type": "library",
       "name": "which",
       "version": "2.0.2",
-      "bom-ref": "deepthinking-mcp@10.1.0|which@2.0.2",
+      "bom-ref": "deepthinking-mcp@10.2.0|which@2.0.2",
       "author": "Isaac Z. Schlueter",
       "description": "Like which(1) unix command. Find the first instance of an executable in the PATH.",
       "licenses": [
@@ -3049,7 +3049,7 @@
       "name": "trace-mapping",
       "group": "@jridgewell",
       "version": "0.3.31",
-      "bom-ref": "deepthinking-mcp@10.1.0|@jridgewell/trace-mapping@0.3.31",
+      "bom-ref": "deepthinking-mcp@10.2.0|@jridgewell/trace-mapping@0.3.31",
       "author": "Justin Ridgewell",
       "description": "Trace the original position through a source map",
       "licenses": [
@@ -3090,7 +3090,7 @@
           "name": "sourcemap-codec",
           "group": "@jridgewell",
           "version": "1.5.5",
-          "bom-ref": "deepthinking-mcp@10.1.0|@jridgewell/trace-mapping@0.3.31|@jridgewell/sourcemap-codec@1.5.5",
+          "bom-ref": "deepthinking-mcp@10.2.0|@jridgewell/trace-mapping@0.3.31|@jridgewell/sourcemap-codec@1.5.5",
           "author": "Justin Ridgewell",
           "description": "Encode/decode sourcemap mappings",
           "licenses": [
@@ -3132,7 +3132,7 @@
       "type": "library",
       "name": "estree-walker",
       "version": "3.0.3",
-      "bom-ref": "deepthinking-mcp@10.1.0|estree-walker@3.0.3",
+      "bom-ref": "deepthinking-mcp@10.2.0|estree-walker@3.0.3",
       "author": "Rich Harris",
       "description": "Traverse an ESTree-compliant AST",
       "licenses": [
@@ -3172,7 +3172,7 @@
       "type": "library",
       "name": "js-tokens",
       "version": "10.0.0",
-      "bom-ref": "deepthinking-mcp@10.1.0|js-tokens@10.0.0",
+      "bom-ref": "deepthinking-mcp@10.2.0|js-tokens@10.0.0",
       "author": "Simon Lydell",
       "description": "Tiny JavaScript tokenizer.",
       "licenses": [
@@ -3213,7 +3213,7 @@
       "name": "parser",
       "group": "@babel",
       "version": "7.29.8",
-      "bom-ref": "deepthinking-mcp@10.1.0|@babel/parser@7.29.8",
+      "bom-ref": "deepthinking-mcp@10.2.0|@babel/parser@7.29.8",
       "author": "The Babel Team",
       "description": "A JavaScript parser",
       "licenses": [
@@ -3258,7 +3258,7 @@
       "name": "types",
       "group": "@babel",
       "version": "7.29.8",
-      "bom-ref": "deepthinking-mcp@10.1.0|@babel/types@7.29.8",
+      "bom-ref": "deepthinking-mcp@10.2.0|@babel/types@7.29.8",
       "author": "The Babel Team",
       "description": "Babel Types is a Lodash-esque utility library for AST nodes",
       "licenses": [
@@ -3302,7 +3302,7 @@
       "type": "library",
       "name": "source-map-js",
       "version": "1.2.2",
-      "bom-ref": "deepthinking-mcp@10.1.0|source-map-js@1.2.2",
+      "bom-ref": "deepthinking-mcp@10.2.0|source-map-js@1.2.2",
       "author": "Valentin 7rulnik Semirulnik",
       "description": "Generates and consumes source maps",
       "licenses": [
@@ -3346,7 +3346,7 @@
       "type": "library",
       "name": "load-tsconfig",
       "version": "0.2.5",
-      "bom-ref": "deepthinking-mcp@10.1.0|load-tsconfig@0.2.5",
+      "bom-ref": "deepthinking-mcp@10.2.0|load-tsconfig@0.2.5",
       "description": "Load tsconfig.json",
       "licenses": [
         {
@@ -3372,7 +3372,7 @@
       "type": "library",
       "name": "readdirp",
       "version": "4.1.2",
-      "bom-ref": "deepthinking-mcp@10.1.0|readdirp@4.1.2",
+      "bom-ref": "deepthinking-mcp@10.2.0|readdirp@4.1.2",
       "author": "Thorsten Lorenz",
       "description": "Recursive version of fs.readdir with small RAM & CPU footprint.",
       "licenses": [
@@ -3416,7 +3416,7 @@
       "type": "library",
       "name": "ms",
       "version": "2.1.3",
-      "bom-ref": "deepthinking-mcp@10.1.0|ms@2.1.3",
+      "bom-ref": "deepthinking-mcp@10.2.0|ms@2.1.3",
       "description": "Tiny millisecond conversion utility",
       "licenses": [
         {
@@ -3456,7 +3456,7 @@
       "name": "win32-x64",
       "group": "@esbuild",
       "version": "0.28.1",
-      "bom-ref": "deepthinking-mcp@10.1.0|@esbuild/win32-x64@0.28.1",
+      "bom-ref": "deepthinking-mcp@10.2.0|@esbuild/win32-x64@0.28.1",
       "description": "The Windows 64-bit binary for esbuild, a JavaScript bundler.",
       "licenses": [
         {
@@ -3499,7 +3499,7 @@
       "type": "library",
       "name": "mlly",
       "version": "1.8.2",
-      "bom-ref": "deepthinking-mcp@10.1.0|mlly@1.8.2",
+      "bom-ref": "deepthinking-mcp@10.2.0|mlly@1.8.2",
       "description": "Missing ECMAScript module utils for Node.js",
       "licenses": [
         {
@@ -3538,7 +3538,7 @@
       "type": "library",
       "name": "lilconfig",
       "version": "3.1.3",
-      "bom-ref": "deepthinking-mcp@10.1.0|lilconfig@3.1.3",
+      "bom-ref": "deepthinking-mcp@10.2.0|lilconfig@3.1.3",
       "author": "antonk52",
       "description": "A zero-dependency alternative to cosmiconfig",
       "licenses": [
@@ -3582,7 +3582,7 @@
       "type": "library",
       "name": "nanoid",
       "version": "3.3.18",
-      "bom-ref": "deepthinking-mcp@10.1.0|nanoid@3.3.18",
+      "bom-ref": "deepthinking-mcp@10.2.0|nanoid@3.3.18",
       "author": "Andrey Sitnik",
       "description": "A tiny (116 bytes), secure URL-friendly unique string ID generator",
       "licenses": [
@@ -3627,7 +3627,7 @@
       "name": "rollup-win32-x64-gnu",
       "group": "@rollup",
       "version": "4.60.2",
-      "bom-ref": "deepthinking-mcp@10.1.0|@rollup/rollup-win32-x64-gnu@4.60.2",
+      "bom-ref": "deepthinking-mcp@10.2.0|@rollup/rollup-win32-x64-gnu@4.60.2",
       "author": "Lukas Taegert-Atkinson",
       "description": "Native bindings for Rollup",
       "licenses": [
@@ -3668,7 +3668,7 @@
       "name": "rollup-win32-x64-msvc",
       "group": "@rollup",
       "version": "4.60.2",
-      "bom-ref": "deepthinking-mcp@10.1.0|@rollup/rollup-win32-x64-msvc@4.60.2",
+      "bom-ref": "deepthinking-mcp@10.2.0|@rollup/rollup-win32-x64-msvc@4.60.2",
       "author": "Lukas Taegert-Atkinson",
       "description": "Native bindings for Rollup",
       "licenses": [
@@ -3709,7 +3709,7 @@
       "name": "estree",
       "group": "@types",
       "version": "1.0.8",
-      "bom-ref": "deepthinking-mcp@10.1.0|@types/estree@1.0.8",
+      "bom-ref": "deepthinking-mcp@10.2.0|@types/estree@1.0.8",
       "description": "TypeScript definitions for estree",
       "licenses": [
         {
@@ -3749,7 +3749,7 @@
       "name": "gen-mapping",
       "group": "@jridgewell",
       "version": "0.3.13",
-      "bom-ref": "deepthinking-mcp@10.1.0|@jridgewell/gen-mapping@0.3.13",
+      "bom-ref": "deepthinking-mcp@10.2.0|@jridgewell/gen-mapping@0.3.13",
       "author": "Justin Ridgewell",
       "description": "Generate source maps",
       "licenses": [
@@ -3790,7 +3790,7 @@
           "name": "sourcemap-codec",
           "group": "@jridgewell",
           "version": "1.5.5",
-          "bom-ref": "deepthinking-mcp@10.1.0|@jridgewell/gen-mapping@0.3.13|@jridgewell/sourcemap-codec@1.5.5",
+          "bom-ref": "deepthinking-mcp@10.2.0|@jridgewell/gen-mapping@0.3.13|@jridgewell/sourcemap-codec@1.5.5",
           "author": "Justin Ridgewell",
           "description": "Encode/decode sourcemap mappings",
           "licenses": [
@@ -3832,7 +3832,7 @@
       "type": "library",
       "name": "commander",
       "version": "4.1.1",
-      "bom-ref": "deepthinking-mcp@10.1.0|commander@4.1.1",
+      "bom-ref": "deepthinking-mcp@10.2.0|commander@4.1.1",
       "author": "TJ Holowaychuk",
       "description": "the complete solution for node.js command-line programs",
       "licenses": [
@@ -3876,7 +3876,7 @@
       "type": "library",
       "name": "lines-and-columns",
       "version": "1.2.4",
-      "bom-ref": "deepthinking-mcp@10.1.0|lines-and-columns@1.2.4",
+      "bom-ref": "deepthinking-mcp@10.2.0|lines-and-columns@1.2.4",
       "author": "Brian Donovan",
       "description": "Maps lines and columns to character offsets and back.",
       "licenses": [
@@ -3916,7 +3916,7 @@
       "type": "library",
       "name": "mz",
       "version": "2.7.0",
-      "bom-ref": "deepthinking-mcp@10.1.0|mz@2.7.0",
+      "bom-ref": "deepthinking-mcp@10.2.0|mz@2.7.0",
       "author": "Jonathan Ong",
       "description": "modernize node.js to current ECMAScript standards",
       "licenses": [
@@ -3956,7 +3956,7 @@
       "type": "library",
       "name": "pirates",
       "version": "4.0.7",
-      "bom-ref": "deepthinking-mcp@10.1.0|pirates@4.0.7",
+      "bom-ref": "deepthinking-mcp@10.2.0|pirates@4.0.7",
       "author": "Ari Porad",
       "description": "Properly hijack require, i.e., properly define require hooks and customizations",
       "licenses": [
@@ -4000,7 +4000,7 @@
       "type": "library",
       "name": "ts-interface-checker",
       "version": "0.1.13",
-      "bom-ref": "deepthinking-mcp@10.1.0|ts-interface-checker@0.1.13",
+      "bom-ref": "deepthinking-mcp@10.2.0|ts-interface-checker@0.1.13",
       "author": "Dmitry S, Grist Labs",
       "description": "Runtime library to validate data against TypeScript interfaces",
       "licenses": [
@@ -4040,7 +4040,7 @@
       "type": "library",
       "name": "fdir",
       "version": "6.5.0",
-      "bom-ref": "deepthinking-mcp@10.1.0|fdir@6.5.0",
+      "bom-ref": "deepthinking-mcp@10.2.0|fdir@6.5.0",
       "author": "thecodrr",
       "description": "The fastest directory crawler & globbing alternative to glob, fast-glob, & tiny-glob. Crawls 1m files in < 1s",
       "licenses": [
@@ -4085,7 +4085,7 @@
       "name": "deep-eql",
       "group": "@types",
       "version": "4.0.2",
-      "bom-ref": "deepthinking-mcp@10.1.0|@types/deep-eql@4.0.2",
+      "bom-ref": "deepthinking-mcp@10.2.0|@types/deep-eql@4.0.2",
       "description": "TypeScript definitions for deep-eql",
       "licenses": [
         {
@@ -4124,7 +4124,7 @@
       "type": "library",
       "name": "assertion-error",
       "version": "2.0.1",
-      "bom-ref": "deepthinking-mcp@10.1.0|assertion-error@2.0.1",
+      "bom-ref": "deepthinking-mcp@10.2.0|assertion-error@2.0.1",
       "author": "Jake Luer",
       "description": "Error constructor for test and validation frameworks that implements standardized AssertionError specification.",
       "licenses": [
@@ -4169,7 +4169,7 @@
       "name": "spy",
       "group": "@vitest",
       "version": "5.0.5",
-      "bom-ref": "deepthinking-mcp@10.1.0|@vitest/spy@5.0.5",
+      "bom-ref": "deepthinking-mcp@10.2.0|@vitest/spy@5.0.5",
       "description": "Lightweight Jest compatible spy implementation",
       "licenses": [
         {
@@ -4209,7 +4209,7 @@
       "name": "sourcemap-codec",
       "group": "@jridgewell",
       "version": "1.6.0",
-      "bom-ref": "deepthinking-mcp@10.1.0|@jridgewell/sourcemap-codec@1.6.0",
+      "bom-ref": "deepthinking-mcp@10.2.0|@jridgewell/sourcemap-codec@1.6.0",
       "author": "Justin Ridgewell",
       "description": "Encode/decode sourcemap mappings",
       "licenses": [
@@ -4249,7 +4249,7 @@
       "type": "library",
       "name": "lightningcss",
       "version": "1.32.0",
-      "bom-ref": "deepthinking-mcp@10.1.0|lightningcss@1.32.0",
+      "bom-ref": "deepthinking-mcp@10.2.0|lightningcss@1.32.0",
       "description": "A CSS parser, transformer, and minifier written in Rust",
       "licenses": [
         {
@@ -4292,7 +4292,7 @@
       "type": "library",
       "name": "rolldown",
       "version": "1.1.5",
-      "bom-ref": "deepthinking-mcp@10.1.0|rolldown@1.1.5",
+      "bom-ref": "deepthinking-mcp@10.2.0|rolldown@1.1.5",
       "description": "Fast JavaScript/TypeScript bundler in Rust with Rollup-compatible API.",
       "licenses": [
         {
@@ -4335,7 +4335,7 @@
       "type": "library",
       "name": "shebang-regex",
       "version": "3.0.0",
-      "bom-ref": "deepthinking-mcp@10.1.0|shebang-regex@3.0.0",
+      "bom-ref": "deepthinking-mcp@10.2.0|shebang-regex@3.0.0",
       "author": "Sindre Sorhus",
       "description": "Regular expression for matching a shebang line",
       "licenses": [
@@ -4379,7 +4379,7 @@
       "type": "library",
       "name": "isexe",
       "version": "2.0.0",
-      "bom-ref": "deepthinking-mcp@10.1.0|isexe@2.0.0",
+      "bom-ref": "deepthinking-mcp@10.2.0|isexe@2.0.0",
       "author": "Isaac Z. Schlueter",
       "description": "Minimal module to check if a file is executable.",
       "licenses": [
@@ -4420,7 +4420,7 @@
       "name": "resolve-uri",
       "group": "@jridgewell",
       "version": "3.1.2",
-      "bom-ref": "deepthinking-mcp@10.1.0|@jridgewell/resolve-uri@3.1.2",
+      "bom-ref": "deepthinking-mcp@10.2.0|@jridgewell/resolve-uri@3.1.2",
       "author": "Justin Ridgewell",
       "description": "Resolve a URI relative to an optional base URI",
       "licenses": [
@@ -4465,7 +4465,7 @@
       "name": "helper-string-parser",
       "group": "@babel",
       "version": "7.29.7",
-      "bom-ref": "deepthinking-mcp@10.1.0|@babel/helper-string-parser@7.29.7",
+      "bom-ref": "deepthinking-mcp@10.2.0|@babel/helper-string-parser@7.29.7",
       "author": "The Babel Team",
       "description": "A utility package to parse strings",
       "licenses": [
@@ -4510,7 +4510,7 @@
       "name": "helper-validator-identifier",
       "group": "@babel",
       "version": "7.29.7",
-      "bom-ref": "deepthinking-mcp@10.1.0|@babel/helper-validator-identifier@7.29.7",
+      "bom-ref": "deepthinking-mcp@10.2.0|@babel/helper-validator-identifier@7.29.7",
       "author": "The Babel Team",
       "description": "Validate identifier/keywords name",
       "licenses": [
@@ -4554,7 +4554,7 @@
       "type": "library",
       "name": "acorn",
       "version": "8.16.0",
-      "bom-ref": "deepthinking-mcp@10.1.0|acorn@8.16.0",
+      "bom-ref": "deepthinking-mcp@10.2.0|acorn@8.16.0",
       "description": "ECMAScript parser",
       "licenses": [
         {
@@ -4597,7 +4597,7 @@
       "type": "library",
       "name": "pathe",
       "version": "2.0.3",
-      "bom-ref": "deepthinking-mcp@10.1.0|pathe@2.0.3",
+      "bom-ref": "deepthinking-mcp@10.2.0|pathe@2.0.3",
       "description": "Universal filesystem path utils",
       "licenses": [
         {
@@ -4636,7 +4636,7 @@
       "type": "library",
       "name": "pkg-types",
       "version": "1.3.1",
-      "bom-ref": "deepthinking-mcp@10.1.0|pkg-types@1.3.1",
+      "bom-ref": "deepthinking-mcp@10.2.0|pkg-types@1.3.1",
       "description": "Node.js utilities and TypeScript definitions for `package.json` and `tsconfig.json`",
       "licenses": [
         {
@@ -4675,7 +4675,7 @@
       "type": "library",
       "name": "ufo",
       "version": "1.6.4",
-      "bom-ref": "deepthinking-mcp@10.1.0|ufo@1.6.4",
+      "bom-ref": "deepthinking-mcp@10.2.0|ufo@1.6.4",
       "description": "URL utils for humans",
       "licenses": [
         {
@@ -4714,7 +4714,7 @@
       "type": "library",
       "name": "any-promise",
       "version": "1.3.0",
-      "bom-ref": "deepthinking-mcp@10.1.0|any-promise@1.3.0",
+      "bom-ref": "deepthinking-mcp@10.2.0|any-promise@1.3.0",
       "author": "Kevin Beaty",
       "description": "Resolve any installed ES6 compatible promise",
       "licenses": [
@@ -4754,7 +4754,7 @@
       "type": "library",
       "name": "object-assign",
       "version": "4.1.1",
-      "bom-ref": "deepthinking-mcp@10.1.0|object-assign@4.1.1",
+      "bom-ref": "deepthinking-mcp@10.2.0|object-assign@4.1.1",
       "author": "Sindre Sorhus",
       "description": "ES2015 `Object.assign()` ponyfill",
       "licenses": [
@@ -4798,7 +4798,7 @@
       "type": "library",
       "name": "thenify-all",
       "version": "1.6.0",
-      "bom-ref": "deepthinking-mcp@10.1.0|thenify-all@1.6.0",
+      "bom-ref": "deepthinking-mcp@10.2.0|thenify-all@1.6.0",
       "author": "Jonathan Ong",
       "description": "Promisifies all the selected functions in an object",
       "licenses": [
@@ -4842,7 +4842,7 @@
       "type": "library",
       "name": "detect-libc",
       "version": "2.1.2",
-      "bom-ref": "deepthinking-mcp@10.1.0|detect-libc@2.1.2",
+      "bom-ref": "deepthinking-mcp@10.2.0|detect-libc@2.1.2",
       "author": "Lovell Fuller",
       "description": "Node.js module to detect the C standard library (libc) implementation family and version",
       "licenses": [
@@ -4886,7 +4886,7 @@
       "type": "library",
       "name": "lightningcss-win32-x64-msvc",
       "version": "1.32.0",
-      "bom-ref": "deepthinking-mcp@10.1.0|lightningcss-win32-x64-msvc@1.32.0",
+      "bom-ref": "deepthinking-mcp@10.2.0|lightningcss-win32-x64-msvc@1.32.0",
       "description": "A CSS parser, transformer, and minifier written in Rust",
       "licenses": [
         {
@@ -4930,7 +4930,7 @@
       "name": "types",
       "group": "@oxc-project",
       "version": "0.139.0",
-      "bom-ref": "deepthinking-mcp@10.1.0|@oxc-project/types@0.139.0",
+      "bom-ref": "deepthinking-mcp@10.2.0|@oxc-project/types@0.139.0",
       "author": "Boshen and oxc contributors",
       "description": "Types for Oxc AST nodes",
       "licenses": [
@@ -4971,7 +4971,7 @@
       "name": "binding-win32-x64-msvc",
       "group": "@rolldown",
       "version": "1.1.5",
-      "bom-ref": "deepthinking-mcp@10.1.0|@rolldown/binding-win32-x64-msvc@1.1.5",
+      "bom-ref": "deepthinking-mcp@10.2.0|@rolldown/binding-win32-x64-msvc@1.1.5",
       "description": "Fast JavaScript/TypeScript bundler in Rust with Rollup-compatible API.",
       "licenses": [
         {
@@ -5015,7 +5015,7 @@
       "name": "pluginutils",
       "group": "@rolldown",
       "version": "1.0.1",
-      "bom-ref": "deepthinking-mcp@10.1.0|@rolldown/pluginutils@1.0.1",
+      "bom-ref": "deepthinking-mcp@10.2.0|@rolldown/pluginutils@1.0.1",
       "description": "Plugin utilities for Rolldown",
       "licenses": [
         {
@@ -5054,7 +5054,7 @@
       "type": "library",
       "name": "confbox",
       "version": "0.1.8",
-      "bom-ref": "deepthinking-mcp@10.1.0|confbox@0.1.8",
+      "bom-ref": "deepthinking-mcp@10.2.0|confbox@0.1.8",
       "description": "Compact and high quality YAML, TOML, JSONC and JSON5 parsers",
       "licenses": [
         {
@@ -5093,7 +5093,7 @@
       "type": "library",
       "name": "thenify",
       "version": "3.3.1",
-      "bom-ref": "deepthinking-mcp@10.1.0|thenify@3.3.1",
+      "bom-ref": "deepthinking-mcp@10.2.0|thenify@3.3.1",
       "author": "Jonathan Ong",
       "description": "Promisify a callback-based function",
       "licenses": [
@@ -5132,614 +5132,614 @@
   ],
   "dependencies": [
     {
-      "ref": "deepthinking-mcp@10.1.0",
+      "ref": "deepthinking-mcp@10.2.0",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|@modelcontextprotocol/client@2.3.1",
-        "deepthinking-mcp@10.1.0|@modelcontextprotocol/core@2.3.1",
-        "deepthinking-mcp@10.1.0|@modelcontextprotocol/server@2.3.1",
-        "deepthinking-mcp@10.1.0|@types/js-yaml@4.0.9",
-        "deepthinking-mcp@10.1.0|@types/node@26.6.2",
-        "deepthinking-mcp@10.1.0|@vitest/coverage-v8@5.0.5",
-        "deepthinking-mcp@10.1.0|cross-env@10.1.0",
-        "deepthinking-mcp@10.1.0|js-yaml@5.4.2",
-        "deepthinking-mcp@10.1.0|oxlint@1.83.0",
-        "deepthinking-mcp@10.1.0|prettier@3.9.8",
-        "deepthinking-mcp@10.1.0|tsup@8.5.1",
-        "deepthinking-mcp@10.1.0|tsx@4.23.13",
-        "deepthinking-mcp@10.1.0|typescript@7.0.2",
-        "deepthinking-mcp@10.1.0|vitest@5.0.5",
-        "deepthinking-mcp@10.1.0|zod@4.6.7"
+        "deepthinking-mcp@10.2.0|@modelcontextprotocol/client@2.3.1",
+        "deepthinking-mcp@10.2.0|@modelcontextprotocol/core@2.3.1",
+        "deepthinking-mcp@10.2.0|@modelcontextprotocol/server@2.3.1",
+        "deepthinking-mcp@10.2.0|@types/js-yaml@4.0.9",
+        "deepthinking-mcp@10.2.0|@types/node@26.6.2",
+        "deepthinking-mcp@10.2.0|@vitest/coverage-v8@5.0.5",
+        "deepthinking-mcp@10.2.0|cross-env@10.1.0",
+        "deepthinking-mcp@10.2.0|js-yaml@5.4.2",
+        "deepthinking-mcp@10.2.0|oxlint@1.83.0",
+        "deepthinking-mcp@10.2.0|prettier@3.9.8",
+        "deepthinking-mcp@10.2.0|tsup@8.5.1",
+        "deepthinking-mcp@10.2.0|tsx@4.23.13",
+        "deepthinking-mcp@10.2.0|typescript@7.0.2",
+        "deepthinking-mcp@10.2.0|vitest@5.0.5",
+        "deepthinking-mcp@10.2.0|zod@4.6.7"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@modelcontextprotocol/client@2.3.1",
+      "ref": "deepthinking-mcp@10.2.0|@modelcontextprotocol/client@2.3.1",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|@modelcontextprotocol/core@2.3.1",
-        "deepthinking-mcp@10.1.0|cross-spawn@7.1.2",
-        "deepthinking-mcp@10.1.0|eventsource-parser@3.0.8",
-        "deepthinking-mcp@10.1.0|eventsource@3.0.7",
-        "deepthinking-mcp@10.1.0|jose@6.2.3",
-        "deepthinking-mcp@10.1.0|pkce-challenge@5.0.1",
-        "deepthinking-mcp@10.1.0|zod@4.6.7"
+        "deepthinking-mcp@10.2.0|@modelcontextprotocol/core@2.3.1",
+        "deepthinking-mcp@10.2.0|cross-spawn@7.1.2",
+        "deepthinking-mcp@10.2.0|eventsource-parser@3.0.8",
+        "deepthinking-mcp@10.2.0|eventsource@3.0.7",
+        "deepthinking-mcp@10.2.0|jose@6.2.3",
+        "deepthinking-mcp@10.2.0|pkce-challenge@5.0.1",
+        "deepthinking-mcp@10.2.0|zod@4.6.7"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@modelcontextprotocol/core@2.3.1",
+      "ref": "deepthinking-mcp@10.2.0|@modelcontextprotocol/core@2.3.1",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|zod@4.6.7"
+        "deepthinking-mcp@10.2.0|zod@4.6.7"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@modelcontextprotocol/server@2.3.1",
+      "ref": "deepthinking-mcp@10.2.0|@modelcontextprotocol/server@2.3.1",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|@modelcontextprotocol/core@2.3.1",
-        "deepthinking-mcp@10.1.0|zod@4.6.7"
+        "deepthinking-mcp@10.2.0|@modelcontextprotocol/core@2.3.1",
+        "deepthinking-mcp@10.2.0|zod@4.6.7"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@types/js-yaml@4.0.9"
+      "ref": "deepthinking-mcp@10.2.0|@types/js-yaml@4.0.9"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@types/node@26.6.2",
+      "ref": "deepthinking-mcp@10.2.0|@types/node@26.6.2",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|undici-types@8.9.0"
+        "deepthinking-mcp@10.2.0|undici-types@8.9.0"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@vitest/coverage-v8@5.0.5",
+      "ref": "deepthinking-mcp@10.2.0|@vitest/coverage-v8@5.0.5",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|@bcoe/v8-coverage@1.0.2",
-        "deepthinking-mcp@10.1.0|@vitest/istanbul-lib-coverage@1.0.2",
-        "deepthinking-mcp@10.1.0|@vitest/istanbul-lib-report@1.0.2",
-        "deepthinking-mcp@10.1.0|ast-v8-to-istanbul@1.0.7",
-        "deepthinking-mcp@10.1.0|magicast@0.5.5",
-        "deepthinking-mcp@10.1.0|obug@3.0.0",
-        "deepthinking-mcp@10.1.0|std-env@4.3.0",
-        "deepthinking-mcp@10.1.0|tinyrainbow@3.2.0",
-        "deepthinking-mcp@10.1.0|vitest@5.0.5"
+        "deepthinking-mcp@10.2.0|@bcoe/v8-coverage@1.0.2",
+        "deepthinking-mcp@10.2.0|@vitest/istanbul-lib-coverage@1.0.2",
+        "deepthinking-mcp@10.2.0|@vitest/istanbul-lib-report@1.0.2",
+        "deepthinking-mcp@10.2.0|ast-v8-to-istanbul@1.0.7",
+        "deepthinking-mcp@10.2.0|magicast@0.5.5",
+        "deepthinking-mcp@10.2.0|obug@3.0.0",
+        "deepthinking-mcp@10.2.0|std-env@4.3.0",
+        "deepthinking-mcp@10.2.0|tinyrainbow@3.2.0",
+        "deepthinking-mcp@10.2.0|vitest@5.0.5"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|cross-env@10.1.0",
+      "ref": "deepthinking-mcp@10.2.0|cross-env@10.1.0",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|@epic-web/invariant@1.0.0",
-        "deepthinking-mcp@10.1.0|cross-spawn@7.1.2"
+        "deepthinking-mcp@10.2.0|@epic-web/invariant@1.0.0",
+        "deepthinking-mcp@10.2.0|cross-spawn@7.1.2"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|js-yaml@5.4.2",
+      "ref": "deepthinking-mcp@10.2.0|js-yaml@5.4.2",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|argparse@2.0.1"
+        "deepthinking-mcp@10.2.0|argparse@2.0.1"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|oxlint@1.83.0",
+      "ref": "deepthinking-mcp@10.2.0|oxlint@1.83.0",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|@oxlint/binding-win32-x64-msvc@1.83.0"
+        "deepthinking-mcp@10.2.0|@oxlint/binding-win32-x64-msvc@1.83.0"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|prettier@3.9.8"
+      "ref": "deepthinking-mcp@10.2.0|prettier@3.9.8"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|tsup@8.5.1",
+      "ref": "deepthinking-mcp@10.2.0|tsup@8.5.1",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|bundle-require@5.1.0",
-        "deepthinking-mcp@10.1.0|cac@6.7.14",
-        "deepthinking-mcp@10.1.0|chokidar@4.0.3",
-        "deepthinking-mcp@10.1.0|consola@3.4.2",
-        "deepthinking-mcp@10.1.0|debug@4.4.3",
-        "deepthinking-mcp@10.1.0|esbuild@0.28.1",
-        "deepthinking-mcp@10.1.0|fix-dts-default-cjs-exports@1.0.1",
-        "deepthinking-mcp@10.1.0|joycon@3.1.1",
-        "deepthinking-mcp@10.1.0|picocolors@1.1.1",
-        "deepthinking-mcp@10.1.0|postcss-load-config@6.0.1",
-        "deepthinking-mcp@10.1.0|postcss@8.5.23",
-        "deepthinking-mcp@10.1.0|resolve-from@5.0.0",
-        "deepthinking-mcp@10.1.0|rollup@4.60.2",
-        "deepthinking-mcp@10.1.0|source-map@0.7.6",
-        "deepthinking-mcp@10.1.0|sucrase@3.35.1",
-        "deepthinking-mcp@10.1.0|tinyexec@0.3.2",
-        "deepthinking-mcp@10.1.0|tinyglobby@0.2.17",
-        "deepthinking-mcp@10.1.0|tree-kill@1.2.2",
-        "deepthinking-mcp@10.1.0|typescript@7.0.2"
+        "deepthinking-mcp@10.2.0|bundle-require@5.1.0",
+        "deepthinking-mcp@10.2.0|cac@6.7.14",
+        "deepthinking-mcp@10.2.0|chokidar@4.0.3",
+        "deepthinking-mcp@10.2.0|consola@3.4.2",
+        "deepthinking-mcp@10.2.0|debug@4.4.3",
+        "deepthinking-mcp@10.2.0|esbuild@0.28.1",
+        "deepthinking-mcp@10.2.0|fix-dts-default-cjs-exports@1.0.1",
+        "deepthinking-mcp@10.2.0|joycon@3.1.1",
+        "deepthinking-mcp@10.2.0|picocolors@1.1.1",
+        "deepthinking-mcp@10.2.0|postcss-load-config@6.0.1",
+        "deepthinking-mcp@10.2.0|postcss@8.5.23",
+        "deepthinking-mcp@10.2.0|resolve-from@5.0.0",
+        "deepthinking-mcp@10.2.0|rollup@4.60.2",
+        "deepthinking-mcp@10.2.0|source-map@0.7.6",
+        "deepthinking-mcp@10.2.0|sucrase@3.35.1",
+        "deepthinking-mcp@10.2.0|tinyexec@0.3.2",
+        "deepthinking-mcp@10.2.0|tinyglobby@0.2.17",
+        "deepthinking-mcp@10.2.0|tree-kill@1.2.2",
+        "deepthinking-mcp@10.2.0|typescript@7.0.2"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|tsx@4.23.13",
+      "ref": "deepthinking-mcp@10.2.0|tsx@4.23.13",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|esbuild@0.28.1"
+        "deepthinking-mcp@10.2.0|esbuild@0.28.1"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|typescript@7.0.2",
+      "ref": "deepthinking-mcp@10.2.0|typescript@7.0.2",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|@typescript/typescript-win32-x64@7.0.2"
+        "deepthinking-mcp@10.2.0|@typescript/typescript-win32-x64@7.0.2"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|vitest@5.0.5",
+      "ref": "deepthinking-mcp@10.2.0|vitest@5.0.5",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|@types/chai@5.2.3",
-        "deepthinking-mcp@10.1.0|@types/node@26.6.2",
-        "deepthinking-mcp@10.1.0|@vitest/coverage-v8@5.0.5",
-        "deepthinking-mcp@10.1.0|@vitest/mocker@5.0.5",
-        "deepthinking-mcp@10.1.0|chai@6.3.0",
-        "deepthinking-mcp@10.1.0|es-module-lexer@2.3.2",
-        "deepthinking-mcp@10.1.0|expect-type@1.4.0",
-        "deepthinking-mcp@10.1.0|magic-string@1.4.3",
-        "deepthinking-mcp@10.1.0|obug@3.0.0",
-        "deepthinking-mcp@10.1.0|picomatch@4.0.7",
-        "deepthinking-mcp@10.1.0|std-env@4.3.0",
-        "deepthinking-mcp@10.1.0|tinybench@6.2.2",
-        "deepthinking-mcp@10.1.0|vitest@5.0.5|tinyexec@1.3.1",
-        "deepthinking-mcp@10.1.0|tinyglobby@0.2.17",
-        "deepthinking-mcp@10.1.0|vite@8.1.6",
-        "deepthinking-mcp@10.1.0|why-is-node-running@3.2.1"
+        "deepthinking-mcp@10.2.0|@types/chai@5.2.3",
+        "deepthinking-mcp@10.2.0|@types/node@26.6.2",
+        "deepthinking-mcp@10.2.0|@vitest/coverage-v8@5.0.5",
+        "deepthinking-mcp@10.2.0|@vitest/mocker@5.0.5",
+        "deepthinking-mcp@10.2.0|chai@6.3.0",
+        "deepthinking-mcp@10.2.0|es-module-lexer@2.3.2",
+        "deepthinking-mcp@10.2.0|expect-type@1.4.0",
+        "deepthinking-mcp@10.2.0|magic-string@1.4.3",
+        "deepthinking-mcp@10.2.0|obug@3.0.0",
+        "deepthinking-mcp@10.2.0|picomatch@4.0.7",
+        "deepthinking-mcp@10.2.0|std-env@4.3.0",
+        "deepthinking-mcp@10.2.0|tinybench@6.2.2",
+        "deepthinking-mcp@10.2.0|vitest@5.0.5|tinyexec@1.3.1",
+        "deepthinking-mcp@10.2.0|tinyglobby@0.2.17",
+        "deepthinking-mcp@10.2.0|vite@8.1.6",
+        "deepthinking-mcp@10.2.0|why-is-node-running@3.2.1"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|vitest@5.0.5|tinyexec@1.3.1"
+      "ref": "deepthinking-mcp@10.2.0|vitest@5.0.5|tinyexec@1.3.1"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|zod@4.6.7"
+      "ref": "deepthinking-mcp@10.2.0|zod@4.6.7"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|cross-spawn@7.1.2",
+      "ref": "deepthinking-mcp@10.2.0|cross-spawn@7.1.2",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|path-key@3.1.1",
-        "deepthinking-mcp@10.1.0|shebang-command@2.0.0",
-        "deepthinking-mcp@10.1.0|which@2.0.2"
+        "deepthinking-mcp@10.2.0|path-key@3.1.1",
+        "deepthinking-mcp@10.2.0|shebang-command@2.0.0",
+        "deepthinking-mcp@10.2.0|which@2.0.2"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|eventsource-parser@3.0.8"
+      "ref": "deepthinking-mcp@10.2.0|eventsource-parser@3.0.8"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|eventsource@3.0.7",
+      "ref": "deepthinking-mcp@10.2.0|eventsource@3.0.7",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|eventsource-parser@3.0.8"
+        "deepthinking-mcp@10.2.0|eventsource-parser@3.0.8"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|jose@6.2.3"
+      "ref": "deepthinking-mcp@10.2.0|jose@6.2.3"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|pkce-challenge@5.0.1"
+      "ref": "deepthinking-mcp@10.2.0|pkce-challenge@5.0.1"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|undici-types@8.9.0"
+      "ref": "deepthinking-mcp@10.2.0|undici-types@8.9.0"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@bcoe/v8-coverage@1.0.2"
+      "ref": "deepthinking-mcp@10.2.0|@bcoe/v8-coverage@1.0.2"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@vitest/istanbul-lib-coverage@1.0.2"
+      "ref": "deepthinking-mcp@10.2.0|@vitest/istanbul-lib-coverage@1.0.2"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@vitest/istanbul-lib-report@1.0.2",
+      "ref": "deepthinking-mcp@10.2.0|@vitest/istanbul-lib-report@1.0.2",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|@vitest/istanbul-lib-coverage@1.0.2"
+        "deepthinking-mcp@10.2.0|@vitest/istanbul-lib-coverage@1.0.2"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|ast-v8-to-istanbul@1.0.7",
+      "ref": "deepthinking-mcp@10.2.0|ast-v8-to-istanbul@1.0.7",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|@jridgewell/trace-mapping@0.3.31",
-        "deepthinking-mcp@10.1.0|estree-walker@3.0.3",
-        "deepthinking-mcp@10.1.0|js-tokens@10.0.0"
+        "deepthinking-mcp@10.2.0|@jridgewell/trace-mapping@0.3.31",
+        "deepthinking-mcp@10.2.0|estree-walker@3.0.3",
+        "deepthinking-mcp@10.2.0|js-tokens@10.0.0"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|magicast@0.5.5",
+      "ref": "deepthinking-mcp@10.2.0|magicast@0.5.5",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|@babel/parser@7.29.8",
-        "deepthinking-mcp@10.1.0|@babel/types@7.29.8",
-        "deepthinking-mcp@10.1.0|source-map-js@1.2.2"
+        "deepthinking-mcp@10.2.0|@babel/parser@7.29.8",
+        "deepthinking-mcp@10.2.0|@babel/types@7.29.8",
+        "deepthinking-mcp@10.2.0|source-map-js@1.2.2"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|obug@3.0.0"
+      "ref": "deepthinking-mcp@10.2.0|obug@3.0.0"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|std-env@4.3.0"
+      "ref": "deepthinking-mcp@10.2.0|std-env@4.3.0"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|tinyrainbow@3.2.0"
+      "ref": "deepthinking-mcp@10.2.0|tinyrainbow@3.2.0"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@epic-web/invariant@1.0.0"
+      "ref": "deepthinking-mcp@10.2.0|@epic-web/invariant@1.0.0"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|argparse@2.0.1"
+      "ref": "deepthinking-mcp@10.2.0|argparse@2.0.1"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@oxlint/binding-win32-x64-msvc@1.83.0"
+      "ref": "deepthinking-mcp@10.2.0|@oxlint/binding-win32-x64-msvc@1.83.0"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|bundle-require@5.1.0",
+      "ref": "deepthinking-mcp@10.2.0|bundle-require@5.1.0",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|esbuild@0.28.1",
-        "deepthinking-mcp@10.1.0|load-tsconfig@0.2.5"
+        "deepthinking-mcp@10.2.0|esbuild@0.28.1",
+        "deepthinking-mcp@10.2.0|load-tsconfig@0.2.5"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|cac@6.7.14"
+      "ref": "deepthinking-mcp@10.2.0|cac@6.7.14"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|chokidar@4.0.3",
+      "ref": "deepthinking-mcp@10.2.0|chokidar@4.0.3",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|readdirp@4.1.2"
+        "deepthinking-mcp@10.2.0|readdirp@4.1.2"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|consola@3.4.2"
+      "ref": "deepthinking-mcp@10.2.0|consola@3.4.2"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|debug@4.4.3",
+      "ref": "deepthinking-mcp@10.2.0|debug@4.4.3",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|ms@2.1.3"
+        "deepthinking-mcp@10.2.0|ms@2.1.3"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|esbuild@0.28.1",
+      "ref": "deepthinking-mcp@10.2.0|esbuild@0.28.1",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|@esbuild/win32-x64@0.28.1"
+        "deepthinking-mcp@10.2.0|@esbuild/win32-x64@0.28.1"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|fix-dts-default-cjs-exports@1.0.1",
+      "ref": "deepthinking-mcp@10.2.0|fix-dts-default-cjs-exports@1.0.1",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|fix-dts-default-cjs-exports@1.0.1|magic-string@0.30.21",
-        "deepthinking-mcp@10.1.0|mlly@1.8.2",
-        "deepthinking-mcp@10.1.0|rollup@4.60.2"
+        "deepthinking-mcp@10.2.0|fix-dts-default-cjs-exports@1.0.1|magic-string@0.30.21",
+        "deepthinking-mcp@10.2.0|mlly@1.8.2",
+        "deepthinking-mcp@10.2.0|rollup@4.60.2"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|fix-dts-default-cjs-exports@1.0.1|magic-string@0.30.21",
+      "ref": "deepthinking-mcp@10.2.0|fix-dts-default-cjs-exports@1.0.1|magic-string@0.30.21",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|fix-dts-default-cjs-exports@1.0.1|magic-string@0.30.21|@jridgewell/sourcemap-codec@1.5.5"
+        "deepthinking-mcp@10.2.0|fix-dts-default-cjs-exports@1.0.1|magic-string@0.30.21|@jridgewell/sourcemap-codec@1.5.5"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|fix-dts-default-cjs-exports@1.0.1|magic-string@0.30.21|@jridgewell/sourcemap-codec@1.5.5"
+      "ref": "deepthinking-mcp@10.2.0|fix-dts-default-cjs-exports@1.0.1|magic-string@0.30.21|@jridgewell/sourcemap-codec@1.5.5"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|joycon@3.1.1"
+      "ref": "deepthinking-mcp@10.2.0|joycon@3.1.1"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|picocolors@1.1.1"
+      "ref": "deepthinking-mcp@10.2.0|picocolors@1.1.1"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|postcss-load-config@6.0.1",
+      "ref": "deepthinking-mcp@10.2.0|postcss-load-config@6.0.1",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|lilconfig@3.1.3",
-        "deepthinking-mcp@10.1.0|postcss@8.5.23",
-        "deepthinking-mcp@10.1.0|tsx@4.23.13"
+        "deepthinking-mcp@10.2.0|lilconfig@3.1.3",
+        "deepthinking-mcp@10.2.0|postcss@8.5.23",
+        "deepthinking-mcp@10.2.0|tsx@4.23.13"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|postcss@8.5.23",
+      "ref": "deepthinking-mcp@10.2.0|postcss@8.5.23",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|nanoid@3.3.18",
-        "deepthinking-mcp@10.1.0|picocolors@1.1.1",
-        "deepthinking-mcp@10.1.0|source-map-js@1.2.2"
+        "deepthinking-mcp@10.2.0|nanoid@3.3.18",
+        "deepthinking-mcp@10.2.0|picocolors@1.1.1",
+        "deepthinking-mcp@10.2.0|source-map-js@1.2.2"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|resolve-from@5.0.0"
+      "ref": "deepthinking-mcp@10.2.0|resolve-from@5.0.0"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|rollup@4.60.2",
+      "ref": "deepthinking-mcp@10.2.0|rollup@4.60.2",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|@rollup/rollup-win32-x64-gnu@4.60.2",
-        "deepthinking-mcp@10.1.0|@rollup/rollup-win32-x64-msvc@4.60.2",
-        "deepthinking-mcp@10.1.0|@types/estree@1.0.8"
+        "deepthinking-mcp@10.2.0|@rollup/rollup-win32-x64-gnu@4.60.2",
+        "deepthinking-mcp@10.2.0|@rollup/rollup-win32-x64-msvc@4.60.2",
+        "deepthinking-mcp@10.2.0|@types/estree@1.0.8"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|source-map@0.7.6"
+      "ref": "deepthinking-mcp@10.2.0|source-map@0.7.6"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|sucrase@3.35.1",
+      "ref": "deepthinking-mcp@10.2.0|sucrase@3.35.1",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|@jridgewell/gen-mapping@0.3.13",
-        "deepthinking-mcp@10.1.0|commander@4.1.1",
-        "deepthinking-mcp@10.1.0|lines-and-columns@1.2.4",
-        "deepthinking-mcp@10.1.0|mz@2.7.0",
-        "deepthinking-mcp@10.1.0|pirates@4.0.7",
-        "deepthinking-mcp@10.1.0|tinyglobby@0.2.17",
-        "deepthinking-mcp@10.1.0|ts-interface-checker@0.1.13"
+        "deepthinking-mcp@10.2.0|@jridgewell/gen-mapping@0.3.13",
+        "deepthinking-mcp@10.2.0|commander@4.1.1",
+        "deepthinking-mcp@10.2.0|lines-and-columns@1.2.4",
+        "deepthinking-mcp@10.2.0|mz@2.7.0",
+        "deepthinking-mcp@10.2.0|pirates@4.0.7",
+        "deepthinking-mcp@10.2.0|tinyglobby@0.2.17",
+        "deepthinking-mcp@10.2.0|ts-interface-checker@0.1.13"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|tinyexec@0.3.2"
+      "ref": "deepthinking-mcp@10.2.0|tinyexec@0.3.2"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|tinyglobby@0.2.17",
+      "ref": "deepthinking-mcp@10.2.0|tinyglobby@0.2.17",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|fdir@6.5.0",
-        "deepthinking-mcp@10.1.0|tinyglobby@0.2.17|picomatch@4.0.4"
+        "deepthinking-mcp@10.2.0|fdir@6.5.0",
+        "deepthinking-mcp@10.2.0|tinyglobby@0.2.17|picomatch@4.0.4"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|tinyglobby@0.2.17|picomatch@4.0.4"
+      "ref": "deepthinking-mcp@10.2.0|tinyglobby@0.2.17|picomatch@4.0.4"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|tree-kill@1.2.2"
+      "ref": "deepthinking-mcp@10.2.0|tree-kill@1.2.2"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@typescript/typescript-win32-x64@7.0.2"
+      "ref": "deepthinking-mcp@10.2.0|@typescript/typescript-win32-x64@7.0.2"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@types/chai@5.2.3",
+      "ref": "deepthinking-mcp@10.2.0|@types/chai@5.2.3",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|@types/deep-eql@4.0.2",
-        "deepthinking-mcp@10.1.0|assertion-error@2.0.1"
+        "deepthinking-mcp@10.2.0|@types/deep-eql@4.0.2",
+        "deepthinking-mcp@10.2.0|assertion-error@2.0.1"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@vitest/mocker@5.0.5",
+      "ref": "deepthinking-mcp@10.2.0|@vitest/mocker@5.0.5",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|@jridgewell/trace-mapping@0.3.31",
-        "deepthinking-mcp@10.1.0|@vitest/spy@5.0.5",
-        "deepthinking-mcp@10.1.0|estree-walker@3.0.3",
-        "deepthinking-mcp@10.1.0|magic-string@1.4.3",
-        "deepthinking-mcp@10.1.0|vite@8.1.6"
+        "deepthinking-mcp@10.2.0|@jridgewell/trace-mapping@0.3.31",
+        "deepthinking-mcp@10.2.0|@vitest/spy@5.0.5",
+        "deepthinking-mcp@10.2.0|estree-walker@3.0.3",
+        "deepthinking-mcp@10.2.0|magic-string@1.4.3",
+        "deepthinking-mcp@10.2.0|vite@8.1.6"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|chai@6.3.0"
+      "ref": "deepthinking-mcp@10.2.0|chai@6.3.0"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|es-module-lexer@2.3.2"
+      "ref": "deepthinking-mcp@10.2.0|es-module-lexer@2.3.2"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|expect-type@1.4.0"
+      "ref": "deepthinking-mcp@10.2.0|expect-type@1.4.0"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|magic-string@1.4.3",
+      "ref": "deepthinking-mcp@10.2.0|magic-string@1.4.3",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|@jridgewell/sourcemap-codec@1.6.0"
+        "deepthinking-mcp@10.2.0|@jridgewell/sourcemap-codec@1.6.0"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|picomatch@4.0.7"
+      "ref": "deepthinking-mcp@10.2.0|picomatch@4.0.7"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|tinybench@6.2.2"
+      "ref": "deepthinking-mcp@10.2.0|tinybench@6.2.2"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|vite@8.1.6",
+      "ref": "deepthinking-mcp@10.2.0|vite@8.1.6",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|@types/node@26.6.2",
-        "deepthinking-mcp@10.1.0|esbuild@0.28.1",
-        "deepthinking-mcp@10.1.0|lightningcss@1.32.0",
-        "deepthinking-mcp@10.1.0|picomatch@4.0.7",
-        "deepthinking-mcp@10.1.0|postcss@8.5.23",
-        "deepthinking-mcp@10.1.0|rolldown@1.1.5",
-        "deepthinking-mcp@10.1.0|tinyglobby@0.2.17",
-        "deepthinking-mcp@10.1.0|tsx@4.23.13"
+        "deepthinking-mcp@10.2.0|@types/node@26.6.2",
+        "deepthinking-mcp@10.2.0|esbuild@0.28.1",
+        "deepthinking-mcp@10.2.0|lightningcss@1.32.0",
+        "deepthinking-mcp@10.2.0|picomatch@4.0.7",
+        "deepthinking-mcp@10.2.0|postcss@8.5.23",
+        "deepthinking-mcp@10.2.0|rolldown@1.1.5",
+        "deepthinking-mcp@10.2.0|tinyglobby@0.2.17",
+        "deepthinking-mcp@10.2.0|tsx@4.23.13"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|why-is-node-running@3.2.1"
+      "ref": "deepthinking-mcp@10.2.0|why-is-node-running@3.2.1"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|path-key@3.1.1"
+      "ref": "deepthinking-mcp@10.2.0|path-key@3.1.1"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|shebang-command@2.0.0",
+      "ref": "deepthinking-mcp@10.2.0|shebang-command@2.0.0",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|shebang-regex@3.0.0"
+        "deepthinking-mcp@10.2.0|shebang-regex@3.0.0"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|which@2.0.2",
+      "ref": "deepthinking-mcp@10.2.0|which@2.0.2",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|isexe@2.0.0"
+        "deepthinking-mcp@10.2.0|isexe@2.0.0"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@jridgewell/trace-mapping@0.3.31",
+      "ref": "deepthinking-mcp@10.2.0|@jridgewell/trace-mapping@0.3.31",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|@jridgewell/resolve-uri@3.1.2",
-        "deepthinking-mcp@10.1.0|@jridgewell/trace-mapping@0.3.31|@jridgewell/sourcemap-codec@1.5.5"
+        "deepthinking-mcp@10.2.0|@jridgewell/resolve-uri@3.1.2",
+        "deepthinking-mcp@10.2.0|@jridgewell/trace-mapping@0.3.31|@jridgewell/sourcemap-codec@1.5.5"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@jridgewell/trace-mapping@0.3.31|@jridgewell/sourcemap-codec@1.5.5"
+      "ref": "deepthinking-mcp@10.2.0|@jridgewell/trace-mapping@0.3.31|@jridgewell/sourcemap-codec@1.5.5"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|estree-walker@3.0.3",
+      "ref": "deepthinking-mcp@10.2.0|estree-walker@3.0.3",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|@types/estree@1.0.8"
+        "deepthinking-mcp@10.2.0|@types/estree@1.0.8"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|js-tokens@10.0.0"
+      "ref": "deepthinking-mcp@10.2.0|js-tokens@10.0.0"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@babel/parser@7.29.8",
+      "ref": "deepthinking-mcp@10.2.0|@babel/parser@7.29.8",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|@babel/types@7.29.8"
+        "deepthinking-mcp@10.2.0|@babel/types@7.29.8"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@babel/types@7.29.8",
+      "ref": "deepthinking-mcp@10.2.0|@babel/types@7.29.8",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|@babel/helper-string-parser@7.29.7",
-        "deepthinking-mcp@10.1.0|@babel/helper-validator-identifier@7.29.7"
+        "deepthinking-mcp@10.2.0|@babel/helper-string-parser@7.29.7",
+        "deepthinking-mcp@10.2.0|@babel/helper-validator-identifier@7.29.7"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|source-map-js@1.2.2"
+      "ref": "deepthinking-mcp@10.2.0|source-map-js@1.2.2"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|load-tsconfig@0.2.5"
+      "ref": "deepthinking-mcp@10.2.0|load-tsconfig@0.2.5"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|readdirp@4.1.2"
+      "ref": "deepthinking-mcp@10.2.0|readdirp@4.1.2"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|ms@2.1.3"
+      "ref": "deepthinking-mcp@10.2.0|ms@2.1.3"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@esbuild/win32-x64@0.28.1"
+      "ref": "deepthinking-mcp@10.2.0|@esbuild/win32-x64@0.28.1"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|mlly@1.8.2",
+      "ref": "deepthinking-mcp@10.2.0|mlly@1.8.2",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|acorn@8.16.0",
-        "deepthinking-mcp@10.1.0|pathe@2.0.3",
-        "deepthinking-mcp@10.1.0|pkg-types@1.3.1",
-        "deepthinking-mcp@10.1.0|ufo@1.6.4"
+        "deepthinking-mcp@10.2.0|acorn@8.16.0",
+        "deepthinking-mcp@10.2.0|pathe@2.0.3",
+        "deepthinking-mcp@10.2.0|pkg-types@1.3.1",
+        "deepthinking-mcp@10.2.0|ufo@1.6.4"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|lilconfig@3.1.3"
+      "ref": "deepthinking-mcp@10.2.0|lilconfig@3.1.3"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|nanoid@3.3.18"
+      "ref": "deepthinking-mcp@10.2.0|nanoid@3.3.18"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@rollup/rollup-win32-x64-gnu@4.60.2"
+      "ref": "deepthinking-mcp@10.2.0|@rollup/rollup-win32-x64-gnu@4.60.2"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@rollup/rollup-win32-x64-msvc@4.60.2"
+      "ref": "deepthinking-mcp@10.2.0|@rollup/rollup-win32-x64-msvc@4.60.2"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@types/estree@1.0.8"
+      "ref": "deepthinking-mcp@10.2.0|@types/estree@1.0.8"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@jridgewell/gen-mapping@0.3.13",
+      "ref": "deepthinking-mcp@10.2.0|@jridgewell/gen-mapping@0.3.13",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|@jridgewell/gen-mapping@0.3.13|@jridgewell/sourcemap-codec@1.5.5",
-        "deepthinking-mcp@10.1.0|@jridgewell/trace-mapping@0.3.31"
+        "deepthinking-mcp@10.2.0|@jridgewell/gen-mapping@0.3.13|@jridgewell/sourcemap-codec@1.5.5",
+        "deepthinking-mcp@10.2.0|@jridgewell/trace-mapping@0.3.31"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@jridgewell/gen-mapping@0.3.13|@jridgewell/sourcemap-codec@1.5.5"
+      "ref": "deepthinking-mcp@10.2.0|@jridgewell/gen-mapping@0.3.13|@jridgewell/sourcemap-codec@1.5.5"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|commander@4.1.1"
+      "ref": "deepthinking-mcp@10.2.0|commander@4.1.1"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|lines-and-columns@1.2.4"
+      "ref": "deepthinking-mcp@10.2.0|lines-and-columns@1.2.4"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|mz@2.7.0",
+      "ref": "deepthinking-mcp@10.2.0|mz@2.7.0",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|any-promise@1.3.0",
-        "deepthinking-mcp@10.1.0|object-assign@4.1.1",
-        "deepthinking-mcp@10.1.0|thenify-all@1.6.0"
+        "deepthinking-mcp@10.2.0|any-promise@1.3.0",
+        "deepthinking-mcp@10.2.0|object-assign@4.1.1",
+        "deepthinking-mcp@10.2.0|thenify-all@1.6.0"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|pirates@4.0.7"
+      "ref": "deepthinking-mcp@10.2.0|pirates@4.0.7"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|ts-interface-checker@0.1.13"
+      "ref": "deepthinking-mcp@10.2.0|ts-interface-checker@0.1.13"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|fdir@6.5.0",
+      "ref": "deepthinking-mcp@10.2.0|fdir@6.5.0",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|picomatch@4.0.7"
+        "deepthinking-mcp@10.2.0|picomatch@4.0.7"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@types/deep-eql@4.0.2"
+      "ref": "deepthinking-mcp@10.2.0|@types/deep-eql@4.0.2"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|assertion-error@2.0.1"
+      "ref": "deepthinking-mcp@10.2.0|assertion-error@2.0.1"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@vitest/spy@5.0.5"
+      "ref": "deepthinking-mcp@10.2.0|@vitest/spy@5.0.5"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@jridgewell/sourcemap-codec@1.6.0"
+      "ref": "deepthinking-mcp@10.2.0|@jridgewell/sourcemap-codec@1.6.0"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|lightningcss@1.32.0",
+      "ref": "deepthinking-mcp@10.2.0|lightningcss@1.32.0",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|detect-libc@2.1.2",
-        "deepthinking-mcp@10.1.0|lightningcss-win32-x64-msvc@1.32.0"
+        "deepthinking-mcp@10.2.0|detect-libc@2.1.2",
+        "deepthinking-mcp@10.2.0|lightningcss-win32-x64-msvc@1.32.0"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|rolldown@1.1.5",
+      "ref": "deepthinking-mcp@10.2.0|rolldown@1.1.5",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|@oxc-project/types@0.139.0",
-        "deepthinking-mcp@10.1.0|@rolldown/binding-win32-x64-msvc@1.1.5",
-        "deepthinking-mcp@10.1.0|@rolldown/pluginutils@1.0.1"
+        "deepthinking-mcp@10.2.0|@oxc-project/types@0.139.0",
+        "deepthinking-mcp@10.2.0|@rolldown/binding-win32-x64-msvc@1.1.5",
+        "deepthinking-mcp@10.2.0|@rolldown/pluginutils@1.0.1"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|shebang-regex@3.0.0"
+      "ref": "deepthinking-mcp@10.2.0|shebang-regex@3.0.0"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|isexe@2.0.0"
+      "ref": "deepthinking-mcp@10.2.0|isexe@2.0.0"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@jridgewell/resolve-uri@3.1.2"
+      "ref": "deepthinking-mcp@10.2.0|@jridgewell/resolve-uri@3.1.2"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@babel/helper-string-parser@7.29.7"
+      "ref": "deepthinking-mcp@10.2.0|@babel/helper-string-parser@7.29.7"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@babel/helper-validator-identifier@7.29.7"
+      "ref": "deepthinking-mcp@10.2.0|@babel/helper-validator-identifier@7.29.7"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|acorn@8.16.0"
+      "ref": "deepthinking-mcp@10.2.0|acorn@8.16.0"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|pathe@2.0.3"
+      "ref": "deepthinking-mcp@10.2.0|pathe@2.0.3"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|pkg-types@1.3.1",
+      "ref": "deepthinking-mcp@10.2.0|pkg-types@1.3.1",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|confbox@0.1.8",
-        "deepthinking-mcp@10.1.0|mlly@1.8.2",
-        "deepthinking-mcp@10.1.0|pathe@2.0.3"
+        "deepthinking-mcp@10.2.0|confbox@0.1.8",
+        "deepthinking-mcp@10.2.0|mlly@1.8.2",
+        "deepthinking-mcp@10.2.0|pathe@2.0.3"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|ufo@1.6.4"
+      "ref": "deepthinking-mcp@10.2.0|ufo@1.6.4"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|any-promise@1.3.0"
+      "ref": "deepthinking-mcp@10.2.0|any-promise@1.3.0"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|object-assign@4.1.1"
+      "ref": "deepthinking-mcp@10.2.0|object-assign@4.1.1"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|thenify-all@1.6.0",
+      "ref": "deepthinking-mcp@10.2.0|thenify-all@1.6.0",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|thenify@3.3.1"
+        "deepthinking-mcp@10.2.0|thenify@3.3.1"
       ]
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|detect-libc@2.1.2"
+      "ref": "deepthinking-mcp@10.2.0|detect-libc@2.1.2"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|lightningcss-win32-x64-msvc@1.32.0"
+      "ref": "deepthinking-mcp@10.2.0|lightningcss-win32-x64-msvc@1.32.0"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@oxc-project/types@0.139.0"
+      "ref": "deepthinking-mcp@10.2.0|@oxc-project/types@0.139.0"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@rolldown/binding-win32-x64-msvc@1.1.5"
+      "ref": "deepthinking-mcp@10.2.0|@rolldown/binding-win32-x64-msvc@1.1.5"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|@rolldown/pluginutils@1.0.1"
+      "ref": "deepthinking-mcp@10.2.0|@rolldown/pluginutils@1.0.1"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|confbox@0.1.8"
+      "ref": "deepthinking-mcp@10.2.0|confbox@0.1.8"
     },
     {
-      "ref": "deepthinking-mcp@10.1.0|thenify@3.3.1",
+      "ref": "deepthinking-mcp@10.2.0|thenify@3.3.1",
       "dependsOn": [
-        "deepthinking-mcp@10.1.0|any-promise@1.3.0"
+        "deepthinking-mcp@10.2.0|any-promise@1.3.0"
       ]
     }
   ]
