@@ -3,7 +3,7 @@ metadata:
   version: 10.1.0
   totalFiles: 245
   totalModules: 14
-  totalExports: 1165
+  totalExports: 1167
 entryPoints:
   - file: src/index.ts
     type: main
@@ -3262,6 +3262,7 @@ modules:
             - FileSessionStore
         - file: ./tools/definitions.js
           imports:
+            - ignoredFields
             - isValidTool
             - modeToToolMap
             - toolList
@@ -6737,6 +6738,12 @@ modules:
         - file: ./schemas/modes/academic.js
           imports:
             - AcademicSchema
+        - file: ./schemas/modes/academic-fields.js
+          imports:
+            - academicHandlerFields
+        - file: ./schemas/modes/computability.js
+          imports:
+            - computabilityFields
         - file: ./schemas/analyze.js
           imports:
             - analyzeInputSchema
@@ -6745,18 +6752,22 @@ modules:
         - tools
         - toolList
         - modeToToolMap
+        - tolerantFieldNames
         - getToolForMode
         - isValidTool
         - getSchemaForTool
+        - ignoredFields
       functions:
         - getToolForMode
         - isValidTool
         - getSchemaForTool
+        - ignoredFields
       constants:
         - toolSchemas
         - tools
         - toolList
         - modeToToolMap
+        - tolerantFieldNames
     src/tools/json-schemas.ts:
       description: Hand-Written JSON Schemas for MCP Tools (v4.4.0)
       externalDependencies: []
@@ -11496,17 +11507,17 @@ dependencyGraph:
 statistics:
   totalTypeScriptFiles: 245
   totalModules: 14
-  totalLinesOfCode: 112785
-  totalExports: 1165
+  totalLinesOfCode: 112826
+  totalExports: 1167
   totalClasses: 133
   totalInterfaces: 513
-  totalFunctions: 388
+  totalFunctions: 389
   totalTypeGuards: 52
   totalEnums: 3
-  totalConstants: 140
+  totalConstants: 141
   totalReExports: 515
   totalTypeOnlyImports: 337
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 58
   unusedFilesCount: 12
-  unusedExportsCount: 423
+  unusedExportsCount: 424

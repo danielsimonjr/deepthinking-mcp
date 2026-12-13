@@ -1055,7 +1055,7 @@ The codebase is organized into the following modules:
 | `./session/manager.js` | `SessionManager` | Import |
 | `./services/RecommendationService.js` | `buildModeRecommendation` | Import |
 | `./session/storage/file-store.js` | `FileSessionStore` | Import |
-| `./tools/definitions.js` | `isValidTool, modeToToolMap, toolList, toolSchemas` | Import |
+| `./tools/definitions.js` | `ignoredFields, isValidTool, modeToToolMap, toolList, toolSchemas` | Import |
 | `./types/index.js` | `ThinkingMode, isFullyImplemented, AddThoughtResponse, AnalyzeResponse, MCPResponse, ProblemCharacteristics` | Import |
 | `./tools/thinking.js` | `ThinkingToolInput` | Import |
 
@@ -2574,11 +2574,13 @@ The codebase is organized into the following modules:
 | `./schemas/modes/scientific.js` | `ScientificSchema` | Import |
 | `./schemas/modes/engineering.js` | `EngineeringSchema` | Import |
 | `./schemas/modes/academic.js` | `AcademicSchema` | Import |
+| `./schemas/modes/academic-fields.js` | `academicHandlerFields` | Import |
+| `./schemas/modes/computability.js` | `computabilityFields` | Import |
 | `./schemas/analyze.js` | `analyzeInputSchema` | Import |
 
 **Exports:**
-- Functions: `getToolForMode`, `isValidTool`, `getSchemaForTool`
-- Constants: `toolSchemas`, `tools`, `toolList`, `modeToToolMap`
+- Functions: `getToolForMode`, `isValidTool`, `getSchemaForTool`, `ignoredFields`
+- Constants: `toolSchemas`, `tools`, `toolList`, `modeToToolMap`, `tolerantFieldNames`
 
 ---
 
@@ -4525,12 +4527,12 @@ graph TD
 |----------|-------|
 | Total TypeScript Files | 245 |
 | Total Modules | 14 |
-| Total Lines of Code | 112785 |
-| Total Exports | 1165 |
+| Total Lines of Code | 112826 |
+| Total Exports | 1167 |
 | Total Re-exports | 515 |
 | Total Classes | 133 |
 | Total Interfaces | 513 |
-| Total Functions | 388 |
+| Total Functions | 389 |
 | Total Type Guards | 52 |
 | Total Enums | 3 |
 | Type-only Imports | 337 |

@@ -13,6 +13,8 @@ Repo-level task tracker. Cross-repo roll-up lives in `~/Github/TODO.md`; per-cha
 
 - [x] 🟡 **`deepthinking_academic` and the computability mode of `deepthinking_mathematics` drop the fields that their handlers read.** Zod removes an undeclared property before the handler runs. The academic handlers read 34 fields and the computability handler reads 12 that no schema declares. Declare them in the Zod schemas, advertise the part that fits under the 16,000-byte tool cap, and pin and name the rest as in `advertised-omissions.ts`. No tool is added, removed, renamed or split.
 
+- [ ] 🟢 **`CritiqueHandler` reads `work`, an alias that no schema accepts.** `src/modes/handlers/CritiqueHandler.ts` reads `work || critiquedWork` (lines 77 and 138), and Zod removes `work` before the handler runs, so only `critiquedWork` ever arrives. Decide: declare `work` as an accepted alias, or remove the dead read. The behaviour stays as it is until then.
+
 ## Dependabot ignore rules to restore when remediation returns
 
 The root Dependabot entry was removed on 2026-10-01 because no updater ecosystem works on a

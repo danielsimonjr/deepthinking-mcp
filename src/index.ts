@@ -29,6 +29,7 @@ import { SessionManager } from "./session/manager.js";
 import { buildModeRecommendation } from "./services/RecommendationService.js";
 import { FileSessionStore } from "./session/storage/file-store.js";
 import {
+  ignoredFields,
   isValidTool,
   modeToToolMap,
   toolList,
@@ -175,7 +176,14 @@ function registerHandlers(server: Server): void {
         }
 
         // All other tools are for adding thoughts
-        return await handleAddThought(input as ThoughtInput, name);
+        const result = await handleAddThought(input as ThoughtInput, name);
+        const ignored = ignoredFields(name, args, input);
+        return ignored.length > 0
+          ? prependWarning(
+              result,
+              `Ignored malformed field(s): ${ignored.join(", ")}\n\n`,
+            )
+          : result;
       }
 
       // Handle legacy tool (backward compatibility)

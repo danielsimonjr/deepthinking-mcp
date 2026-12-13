@@ -60,11 +60,11 @@ The server validates `arguments` against a Zod schema before running any logic
 (`src/tools/definitions.ts` maps each tool name to its Zod schema in `toolSchemas`). The JSON
 Schema advertised by `tools/list` (`src/tools/json-schemas.ts`) is hand-written for client-side
 display. The Zod schema (`src/tools/schemas/`) is the actual gate. Both schemas list the same
-top-level fields for each tool. They agree on the type, the enum members, the `required` list and
+top-level fields for each tool, except the fields that the size cap leaves out of `tools/list` (pinned in `tests/unit/tools/schemas/advertised-omissions.ts`). They agree on the type, the enum members, the `required` list and
 the length, count and numeric bounds of every nested string, array and number. They differ in two
 details:
 
-- The advertised JSON Schema sets `additionalProperties` to `false`. The Zod schema strips an
+- The advertised JSON Schema sets `additionalProperties` to `false` for every tool except `deepthinking_academic` and `deepthinking_mathematics`. Those two roots are open, because their Zod schemas accept fields that `tools/list` does not list (the tool description names them). The Zod schema strips an
   unknown field and returns no error, so the server accepts a call with an unknown field and
   ignores the field.
 - The Zod schema limits two things in a record (an object with dynamic keys). The two limits are
@@ -1718,4 +1718,4 @@ counts differ for that reason.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalTypeScriptFiles | 596 | repo-tools map (whole repository) |
+| totalTypeScriptFiles | 597 | repo-tools map (whole repository) |

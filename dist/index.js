@@ -68255,6 +68255,18 @@ var modeToToolMap = {
 function isValidTool(toolName) {
   return toolName in toolSchemas;
 }
+var tolerantFieldNames = {
+  deepthinking_academic: Object.keys(academicHandlerFields),
+  deepthinking_mathematics: Object.keys(computabilityFields)
+};
+function ignoredFields(toolName, raw, parsed) {
+  if (typeof raw !== "object" || raw === null) return [];
+  const sent = raw;
+  const kept = parsed ?? {};
+  return (tolerantFieldNames[toolName] ?? []).filter(
+    (name2) => sent[name2] !== void 0 && kept[name2] === void 0
+  );
+}
 
 // src/index.ts
 init_types();
@@ -68328,7 +68340,14 @@ function registerHandlers(server2) {
         if (name2 === "deepthinking_analyze") {
           return await handleAnalyze(input);
         }
-        return await handleAddThought(input, name2);
+        const result = await handleAddThought(input, name2);
+        const ignored = ignoredFields(name2, args, input);
+        return ignored.length > 0 ? prependWarning(
+          result,
+          `Ignored malformed field(s): ${ignored.join(", ")}
+
+`
+        ) : result;
       }
       if (name2 === "deepthinking") {
         const { ThinkingToolSchema: ThinkingToolSchema2 } = await Promise.resolve().then(() => (init_thinking(), thinking_exports));

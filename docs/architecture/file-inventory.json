@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 589,
+    "totalFiles": 590,
     "byArea": {
       "docs": {
         "files": 2,
@@ -8,15 +8,15 @@
       },
       "src": {
         "files": 245,
-        "loc": 112785
+        "loc": 112826
       },
       "templates": {
         "files": 5,
         "loc": 692
       },
       "tests": {
-        "files": 321,
-        "loc": 104100
+        "files": 322,
+        "loc": 104223
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 233,
       "orphan": 12,
       "template": 5,
-      "test": 321,
+      "test": 322,
       "tool": 14,
       "config": 2
     }
@@ -359,7 +359,7 @@
     {
       "path": "src/index.ts",
       "area": "src",
-      "loc": 1058,
+      "loc": 1066,
       "disposition": "reachable"
     },
     {
@@ -875,7 +875,7 @@
     {
       "path": "src/tools/definitions.ts",
       "area": "src",
-      "loc": 190,
+      "loc": 223,
       "disposition": "reachable"
     },
     {
@@ -1764,6 +1764,12 @@
       "path": "tests/integration/historical-contract.test.ts",
       "area": "tests",
       "loc": 129,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/integration/ignored-fields-warning.test.ts",
+      "area": "tests",
+      "loc": 123,
       "disposition": "test"
     },
     {

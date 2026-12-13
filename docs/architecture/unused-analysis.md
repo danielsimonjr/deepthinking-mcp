@@ -10,7 +10,7 @@
 ## Summary
 
 - **Potentially unused files**: 12
-- **Potentially unused exports**: 423
+- **Potentially unused exports**: 424
 
 ## Potentially Unused Files
 
@@ -280,6 +280,7 @@ These exports are not imported by any other file in the codebase:
 - `getToolForMode` (function)
 - `getSchemaForTool` (function)
 - `tools` (constant)
+- `tolerantFieldNames` (constant)
 
 ### `src/tools/json-schemas.ts`
 
