@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+- **CI runs repo-tools 2.15.0.** The pin was 2.8.0, seven minor versions behind, so a local check with the current version failed on a tree that CI accepted. The `unusedExportsCount` row moves from 201 to 202: the newer version no longer counts the `HybridThought` type of `HybridHandler.ts` as used on the strength of a different type with the same name.
+
 - **`npm run typecheck:tools` works again, and CI runs it.** The script named `tools/tsconfig.json`, a file that does not exist. It now type-checks each tool under `tools/` with the config of that tool. Two configs are corrected: `chunking-for-files` and `compress-for-context` get the Node types, and `compress-for-context` uses `NodeNext` in place of a module resolution that TypeScript removed.
 
 - **docs**: `CLAUDE.md` lists the rebuild of `create-dependency-graph.exe` as a release step. The binary is a release asset and not a tracked file, so it drifts from the generator sources unless a release rebuilds it. The step names the build command, the check that the binary and `npm run docs:deps` write equal reports, and the replacement of the release asset.
