@@ -11,7 +11,7 @@ Repo-level task tracker. Cross-repo roll-up lives in `~/Github/TODO.md`; per-cha
 
 ## Handler fields under the tool size cap
 
-- [ ] 🟡 **`deepthinking_academic` and the computability mode of `deepthinking_mathematics` drop the fields that their handlers read.** Zod removes an undeclared property before the handler runs. The academic handlers read 34 fields and the computability handler reads 12 that no schema declares. Declare them in the Zod schemas, advertise the part that fits under the 16,000-byte tool cap, and pin and name the rest as in `advertised-omissions.ts`. No tool is added, removed, renamed or split.
+- [x] 🟡 **`deepthinking_academic` and the computability mode of `deepthinking_mathematics` drop the fields that their handlers read.** Zod removes an undeclared property before the handler runs. The academic handlers read 34 fields and the computability handler reads 12 that no schema declares. Declare them in the Zod schemas, advertise the part that fits under the 16,000-byte tool cap, and pin and name the rest as in `advertised-omissions.ts`. No tool is added, removed, renamed or split.
 
 ## Dependabot ignore rules to restore when remediation returns
 

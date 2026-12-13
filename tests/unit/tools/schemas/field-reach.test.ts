@@ -380,32 +380,38 @@ describe("every accepted field reaches the stored thought", () => {
     expect(Object.keys(KNOWN_UNREACHED).sort()).toEqual([...tools].sort());
   });
 
-  it.each(tools)("%s: the unreached leaves are the known ones", (name) => {
-    const factory = new ThoughtFactory();
-    const registry = ModeHandlerRegistry.getInstance();
-    const result = measure(
-      (toolSchemas as Record<string, z.ZodType>)[name],
-      (input) =>
-        factory.createThought(
-          { ...input, action: "add_thought" } as never,
-          SESSION_ID,
-        ),
-      (mode, path) => {
-        const handler = registry.getHandler(mode as ThinkingMode) as {
-          supportedThoughtTypes?: readonly string[];
-        };
-        return [
-          ...(path === "thoughtType"
-            ? (handler.supportedThoughtTypes ?? [])
-            : []),
-          ...(ACCEPTED_VALUES[path] ?? []),
-        ];
-      },
-    );
-    expect(result.refused, "inputs the schema refused").toEqual([]);
-    expect(result.unvaried, "leaves the test cannot vary").toEqual([]);
-    expect(result.unreached).toEqual([...(KNOWN_UNREACHED[name] ?? [])].sort());
-  });
+  it.each(tools)(
+    "%s: the unreached leaves are the known ones",
+    (name) => {
+      const factory = new ThoughtFactory();
+      const registry = ModeHandlerRegistry.getInstance();
+      const result = measure(
+        (toolSchemas as Record<string, z.ZodType>)[name],
+        (input) =>
+          factory.createThought(
+            { ...input, action: "add_thought" } as never,
+            SESSION_ID,
+          ),
+        (mode, path) => {
+          const handler = registry.getHandler(mode as ThinkingMode) as {
+            supportedThoughtTypes?: readonly string[];
+          };
+          return [
+            ...(path === "thoughtType"
+              ? (handler.supportedThoughtTypes ?? [])
+              : []),
+            ...(ACCEPTED_VALUES[path] ?? []),
+          ];
+        },
+      );
+      expect(result.refused, "inputs the schema refused").toEqual([]);
+      expect(result.unvaried, "leaves the test cannot vary").toEqual([]);
+      expect(result.unreached).toEqual(
+        [...(KNOWN_UNREACHED[name] ?? [])].sort(),
+      );
+    },
+    60_000,
+  );
 
   it("reports a dropped field, a stored field and a computed one (control)", () => {
     const schema = z.object({

@@ -49,7 +49,7 @@ The codebase is organized into the following modules:
 - **services**: 3 files
 - **session**: 4 files
 - **taxonomy**: 7 files
-- **tools**: 19 files
+- **tools**: 21 files
 - **types**: 37 files
 - **utils**: 6 files
 - **validation**: 44 files
@@ -2660,6 +2660,24 @@ The codebase is organized into the following modules:
 
 ---
 
+### `src/tools/schemas/modes/academic-fields.ts` - Academic Mode Handler Fields
+
+**External Dependencies:**
+| Package | Import |
+|---------|--------|
+| `zod` | `z` |
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../shared.js` | `IdSchema, NameSchema, TextSchema, IdArraySchema, TextArraySchema, boundedRecord` | Import |
+| `../../../utils/sanitization.js` | `MAX_LENGTHS` | Import |
+
+**Exports:**
+- Constants: `academicHandlerFields`
+
+---
+
 ### `src/tools/schemas/modes/academic.ts` - Academic Mode Schema (v7.5.0)
 
 **External Dependencies:**
@@ -2673,6 +2691,7 @@ The codebase is organized into the following modules:
 | `../base.js` | `BaseThoughtSchema` | Import |
 | `../shared.js` | `ConfidenceSchema, IdSchema, NameSchema, TextSchema, IdArraySchema` | Import |
 | `../../../utils/sanitization.js` | `MAX_LENGTHS` | Import |
+| `./academic-fields.js` | `academicHandlerFields` | Import |
 
 **Exports:**
 - Constants: `AcademicModeEnum`, `AcademicSchema`
@@ -2714,6 +2733,24 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Constants: `CausalSchema`
+
+---
+
+### `src/tools/schemas/modes/computability.ts` - Computability Mode Fields
+
+**External Dependencies:**
+| Package | Import |
+|---------|--------|
+| `zod` | `z` |
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `../shared.js` | `IdSchema, NameSchema, TextSchema, IdArraySchema, TextArraySchema` | Import |
+| `../../../utils/sanitization.js` | `MAX_LENGTHS` | Import |
+
+**Exports:**
+- Constants: `computabilityFields`
 
 ---
 
@@ -2790,6 +2827,7 @@ The codebase is organized into the following modules:
 | `../base.js` | `BaseThoughtSchema` | Import |
 | `../shared.js` | `ProofTypeEnum, TransformationEnum, IdSchema, TextSchema, IdArraySchema, NameSchema, TextArraySchema` | Import |
 | `../../../utils/sanitization.js` | `MAX_LENGTHS` | Import |
+| `./computability.js` | `computabilityFields` | Import |
 
 **Exports:**
 - Constants: `MathematicalModelSchema`, `TensorPropertiesSchema`, `PhysicalInterpretationSchema`, `MathSchema`
@@ -4417,7 +4455,7 @@ graph TD
         N39[schema-bounds]
         N40[analyze]
         N41[base]
-        N42[...14 more]
+        N42[...16 more]
     end
 
     subgraph Types
@@ -4485,10 +4523,10 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total TypeScript Files | 243 |
+| Total TypeScript Files | 245 |
 | Total Modules | 14 |
-| Total Lines of Code | 111322 |
-| Total Exports | 1162 |
+| Total Lines of Code | 112757 |
+| Total Exports | 1164 |
 | Total Re-exports | 515 |
 | Total Classes | 133 |
 | Total Interfaces | 513 |

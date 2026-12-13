@@ -1,22 +1,22 @@
 {
   "summary": {
-    "totalFiles": 586,
+    "totalFiles": 589,
     "byArea": {
       "docs": {
         "files": 2,
         "loc": 1828
       },
       "src": {
-        "files": 243,
-        "loc": 111322
+        "files": 245,
+        "loc": 112757
       },
       "templates": {
         "files": 5,
         "loc": 692
       },
       "tests": {
-        "files": 320,
-        "loc": 103725
+        "files": 321,
+        "loc": 104033
       },
       "tools": {
         "files": 14,
@@ -29,10 +29,10 @@
     },
     "byDisposition": {
       "other": 2,
-      "reachable": 231,
+      "reachable": 233,
       "orphan": 12,
       "template": 5,
-      "test": 320,
+      "test": 321,
       "tool": 14,
       "config": 2
     }
@@ -881,7 +881,7 @@
     {
       "path": "src/tools/json-schemas.ts",
       "area": "src",
-      "loc": 4469,
+      "loc": 5025,
       "disposition": "reachable"
     },
     {
@@ -909,9 +909,15 @@
       "disposition": "reachable"
     },
     {
+      "path": "src/tools/schemas/modes/academic-fields.ts",
+      "area": "src",
+      "loc": 623,
+      "disposition": "reachable"
+    },
+    {
       "path": "src/tools/schemas/modes/academic.ts",
       "area": "src",
-      "loc": 265,
+      "loc": 269,
       "disposition": "reachable"
     },
     {
@@ -924,6 +930,12 @@
       "path": "src/tools/schemas/modes/causal.ts",
       "area": "src",
       "loc": 204,
+      "disposition": "reachable"
+    },
+    {
+      "path": "src/tools/schemas/modes/computability.ts",
+      "area": "src",
+      "loc": 248,
       "disposition": "reachable"
     },
     {
@@ -947,7 +959,7 @@
     {
       "path": "src/tools/schemas/modes/mathematics.ts",
       "area": "src",
-      "loc": 134,
+      "loc": 138,
       "disposition": "reachable"
     },
     {
@@ -3221,7 +3233,7 @@
     {
       "path": "tests/unit/tools/schemas/advertised-omissions.ts",
       "area": "tests",
-      "loc": 69,
+      "loc": 108,
       "disposition": "test"
     },
     {
@@ -3251,7 +3263,13 @@
     {
       "path": "tests/unit/tools/schemas/field-reach.test.ts",
       "area": "tests",
-      "loc": 469,
+      "loc": 475,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/tools/schemas/handler-field-declaration.test.ts",
+      "area": "tests",
+      "loc": 263,
       "disposition": "test"
     },
     {

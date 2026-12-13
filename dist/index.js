@@ -21,8 +21,8 @@ var __esm = (fn, res, err) => function __init() {
   }
 };
 var __export = (target, all) => {
-  for (var name in all)
-    __defProp(target, name, { get: all[name], enumerable: true });
+  for (var name2 in all)
+    __defProp(target, name2, { get: all[name2], enumerable: true });
 };
 var init_esm_shims = __esm({
   "node_modules/tsup/assets/esm_shims.js"() {
@@ -2229,11 +2229,11 @@ function readCausalGraph(input) {
   };
 }
 function readInterventions(input) {
-  const list2 = input.interventions;
-  if (!Array.isArray(list2)) return list2 || [];
+  const list3 = input.interventions;
+  if (!Array.isArray(list3)) return list3 || [];
   const isObject = (entry) => typeof entry === "object" && entry !== null;
-  if (!list2.some(isObject)) return list2;
-  return list2.map(
+  if (!list3.some(isObject)) return list3;
+  return list3.map(
     (entry) => isObject(entry) ? {
       ...entry,
       nodeId: entry.nodeId ?? entry.node,
@@ -3230,9 +3230,9 @@ var init_PhysicsHandler = __esm({
 
 // src/modes/handlers/input-warnings.ts
 function echo(value) {
-  const text2 = String(value);
+  const text3 = String(value);
   return JSON.stringify(
-    text2.length > MAX_ECHO ? `${text2.slice(0, MAX_ECHO)}...` : text2
+    text3.length > MAX_ECHO ? `${text3.slice(0, MAX_ECHO)}...` : text3
   );
 }
 function unrecognisedValueWarning(field, value, recognised, fallback) {
@@ -3249,9 +3249,9 @@ function droppedValueWarning(field, value, recognised) {
 function ignoredMembersWarning(mode, field, members, readBy) {
   if (members.length === 0) return void 0;
   const names = members.map((member) => `${field}.${member}`);
-  const list2 = names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+  const list3 = names.length === 1 ? names[0] : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
   const [subject, object] = names.length === 1 ? ["it is", "it"] : ["they are", "them"];
-  return `${mode.charAt(0).toUpperCase()}${mode.slice(1)} mode ignores ${list2}; ${subject} not stored (${readBy} mode reads ${object}).`;
+  return `${mode.charAt(0).toUpperCase()}${mode.slice(1)} mode ignores ${list3}; ${subject} not stored (${readBy} mode reads ${object}).`;
 }
 function inputWarningsField(sentences) {
   const kept = sentences.filter((s) => s !== void 0);
@@ -3259,10 +3259,10 @@ function inputWarningsField(sentences) {
 }
 function validationSentences(result, existing = []) {
   const sentences = [];
-  const add = (field, text2) => {
+  const add = (field, text3) => {
     if (existing.some((s) => s.startsWith(`Unknown ${field} `))) return;
-    if (existing.includes(text2) || sentences.includes(text2)) return;
-    sentences.push(text2);
+    if (existing.includes(text3) || sentences.includes(text3)) return;
+    sentences.push(text3);
   };
   for (const e of result.errors) add(e.field, `${e.field}: ${e.message}.`);
   for (const w of result.warnings) {
@@ -3282,19 +3282,19 @@ var init_input_warnings = __esm({
 });
 
 // src/modes/handlers/resolve-mode.ts
-function resolveMode(name) {
-  return MODES_BY_NAME.get(name.toLowerCase()) ?? "sequential" /* SEQUENTIAL */;
+function resolveMode(name2) {
+  return MODES_BY_NAME.get(name2.toLowerCase()) ?? "sequential" /* SEQUENTIAL */;
 }
 function unknownModeWarnings(field, names) {
   if (!Array.isArray(names)) return [];
   const sentences = [];
   const seen = /* @__PURE__ */ new Set();
-  for (const name of names) {
-    if (seen.has(name) || MODES_BY_NAME.has(name.toLowerCase())) continue;
-    seen.add(name);
+  for (const name2 of names) {
+    if (seen.has(name2) || MODES_BY_NAME.has(name2.toLowerCase())) continue;
+    seen.add(name2);
     const sentence = unrecognisedValueWarning(
       field,
-      name,
+      name2,
       MODE_NAMES,
       "sequential" /* SEQUENTIAL */
     );
@@ -3606,9 +3606,9 @@ var init_HybridHandler = __esm({
         let bestMode = contributions[0].mode;
         let bestScore = 0;
         for (const contrib of contributions) {
-          const score = contrib.confidence * (0.5 + contrib.agreementWithOthers * 0.5);
-          if (score > bestScore) {
-            bestScore = score;
+          const score2 = contrib.confidence * (0.5 + contrib.agreementWithOthers * 0.5);
+          if (score2 > bestScore) {
+            bestScore = score2;
             bestMode = contrib.mode;
           }
         }
@@ -7258,10 +7258,10 @@ var init_SynthesisHandler = __esm({
           }
         }
         const coveredSources = Array.from(coveredSourceIds).filter(
-          (id) => sourceIds.has(id)
+          (id2) => sourceIds.has(id2)
         );
         const uncoveredSources = Array.from(sourceIds).filter(
-          (id) => !coveredSourceIds.has(id)
+          (id2) => !coveredSourceIds.has(id2)
         );
         return {
           coverageRatio: sourceIds.size > 0 ? coveredSources.length / sourceIds.size : 0,
@@ -8599,14 +8599,14 @@ var init_EngineeringHandler = __esm({
         }
         const enhancedScores = (raw.scores || []).map((s) => {
           const criteriaId = s.criteriaId || "";
-          const score = s.score || 0;
+          const score2 = s.score || 0;
           return {
             ...s,
             alternativeId: s.alternativeId || "",
             criteriaId,
-            score,
+            score: score2,
             rationale: s.rationale || "",
-            weightedScore: score * (criteriaWeights[criteriaId] || 0)
+            weightedScore: score2 * (criteriaWeights[criteriaId] || 0)
           };
         });
         return {
@@ -8706,8 +8706,8 @@ var init_EngineeringHandler = __esm({
             )
           );
         }
-        const altIds = (tradeStudy.alternatives || []).map((a) => a?.id).filter((id) => id !== void 0);
-        const critIds = (tradeStudy.criteria || []).map((c) => c?.id).filter((id) => id !== void 0);
+        const altIds = (tradeStudy.alternatives || []).map((a) => a?.id).filter((id2) => id2 !== void 0);
+        const critIds = (tradeStudy.criteria || []).map((c) => c?.id).filter((id2) => id2 !== void 0);
         const scoreKeys = (tradeStudy.scores || []).map(
           (s) => `${s?.alternativeId}-${s?.criteriaId}`
         );
@@ -10793,8 +10793,8 @@ var init_ModalHandler = __esm({
 
 // src/modes/stochastic/models/moments.ts
 function param(params, ...names) {
-  for (const name of names) {
-    const value = params[name];
+  for (const name2 of names) {
+    const value = params[name2];
     if (typeof value === "number" && Number.isFinite(value)) return value;
   }
   return void 0;
@@ -12758,7 +12758,7 @@ function sanitizeThoughtContent(content) {
     "thought content"
   );
 }
-function escapeLatex(text2) {
+function escapeLatex(text3) {
   const latexEscapeMap = {
     "\\": "\\textbackslash{}",
     "{": "\\{",
@@ -12771,7 +12771,7 @@ function escapeLatex(text2) {
     "~": "\\textasciitilde{}",
     "^": "\\textasciicircum{}"
   };
-  return text2.replace(/[\\{}$&%#_~^]/g, (char) => latexEscapeMap[char] || char);
+  return text3.replace(/[\\{}$&%#_~^]/g, (char) => latexEscapeMap[char] || char);
 }
 var MAX_LENGTHS;
 var init_sanitization = __esm({
@@ -16589,8 +16589,8 @@ function validateFrequencyAnalysis(thought) {
 function validateHypotheses(thought) {
   const issues = [];
   const hypotheses = thought.hypotheses;
-  const ids = hypotheses.map((h) => h.id);
-  const duplicates = ids.filter((id, idx) => ids.indexOf(id) !== idx);
+  const ids2 = hypotheses.map((h) => h.id);
+  const duplicates = ids2.filter((id2, idx) => ids2.indexOf(id2) !== idx);
   if (duplicates.length > 0) {
     issues.push({
       severity: "error",
@@ -16727,8 +16727,8 @@ __export(engineering_exports, {
 function validateRequirements(thought) {
   const issues = [];
   const reqs = thought.requirements;
-  const ids = reqs.requirements.map((r) => r.id);
-  const duplicates = ids.filter((id, idx) => ids.indexOf(id) !== idx);
+  const ids2 = reqs.requirements.map((r) => r.id);
+  const duplicates = ids2.filter((id2, idx) => ids2.indexOf(id2) !== idx);
   if (duplicates.length > 0) {
     issues.push({
       severity: "error",
@@ -16741,7 +16741,7 @@ function validateRequirements(thought) {
   for (const req of reqs.requirements) {
     if (req.tracesTo) {
       for (const parentId of req.tracesTo) {
-        if (!ids.includes(parentId)) {
+        if (!ids2.includes(parentId)) {
           issues.push({
             severity: "warning",
             thoughtNumber: thought.thoughtNumber,
@@ -16796,10 +16796,10 @@ function validateTradeStudy(thought) {
   const critIds = study.criteria.filter((c) => typeof c === "object" && c !== null).map((c) => c.id);
   for (const altId of altIds) {
     for (const critId of critIds) {
-      const score = study.scores.find(
+      const score2 = study.scores.find(
         (s) => s.alternativeId === altId && s.criteriaId === critId
       );
-      if (!score) {
+      if (!score2) {
         issues.push({
           severity: "warning",
           thoughtNumber: thought.thoughtNumber,
@@ -16910,8 +16910,8 @@ function validateFMEA(thought) {
 function validateDesignDecisions(thought) {
   const issues = [];
   const log = thought.designDecisions;
-  const ids = log.decisions.map((d) => d.id);
-  const duplicates = ids.filter((id, idx) => ids.indexOf(id) !== idx);
+  const ids2 = log.decisions.map((d) => d.id);
+  const duplicates = ids2.filter((id2, idx) => ids2.indexOf(id2) !== idx);
   if (duplicates.length > 0) {
     issues.push({
       severity: "error",
@@ -16922,7 +16922,7 @@ function validateDesignDecisions(thought) {
     });
   }
   for (const decision of log.decisions) {
-    if (decision.supersededBy && !ids.includes(decision.supersededBy)) {
+    if (decision.supersededBy && !ids2.includes(decision.supersededBy)) {
       issues.push({
         severity: "warning",
         thoughtNumber: thought.thoughtNumber,
@@ -19256,8 +19256,8 @@ __export(profiles_exports, {
   listExportProfileIds: () => listExportProfileIds,
   recommendExportProfile: () => recommendExportProfile
 });
-function getExportProfile(id) {
-  return EXPORT_PROFILES[id];
+function getExportProfile(id2) {
+  return EXPORT_PROFILES[id2];
 }
 function getAllExportProfiles() {
   return Object.values(EXPORT_PROFILES);
@@ -19271,14 +19271,14 @@ function getExportProfilesByTag(tag) {
 function getExportProfilesByFormat(format) {
   return getAllExportProfiles().filter((p) => p.formats.includes(format));
 }
-function isValidExportProfileId(id) {
-  return id in EXPORT_PROFILES;
+function isValidExportProfileId(id2) {
+  return id2 in EXPORT_PROFILES;
 }
 function listExportProfileIds() {
   return Object.keys(EXPORT_PROFILES);
 }
-function getExportProfileMetadata(id) {
-  const profile = EXPORT_PROFILES[id];
+function getExportProfileMetadata(id2) {
+  const profile = EXPORT_PROFILES[id2];
   if (!profile) return void 0;
   return {
     id: profile.id,
@@ -19289,12 +19289,12 @@ function getExportProfileMetadata(id) {
     tags: profile.tags
   };
 }
-function combineExportProfiles(profileIds, name, mergeOptions = "union") {
-  const profiles = profileIds.map((id) => EXPORT_PROFILES[id]).filter((p) => p !== void 0);
+function combineExportProfiles(profileIds, name2, mergeOptions = "union") {
+  const profiles = profileIds.map((id2) => EXPORT_PROFILES[id2]).filter((p) => p !== void 0);
   if (profiles.length === 0) {
     return {
       id: "minimal",
-      name,
+      name: name2,
       description: "Custom combined profile",
       formats: ["json", "markdown"],
       options: {},
@@ -19322,7 +19322,7 @@ function combineExportProfiles(profileIds, name, mergeOptions = "union") {
   tagSet.add("custom");
   return {
     id: `custom_${Date.now()}`,
-    name,
+    name: name2,
     description: `Combined profile from: ${profileIds.join(", ")}`,
     formats,
     options: mergedOptions,
@@ -20957,8 +20957,8 @@ var init_file_exporter = __esm({
 });
 
 // src/modes/combinations/presets.ts
-function getPreset(id) {
-  return PRESETS[id];
+function getPreset(id2) {
+  return PRESETS[id2];
 }
 function getAllPresets() {
   return Object.values(PRESETS);
@@ -20976,11 +20976,11 @@ function getPresetsByStrategy(strategy) {
     (preset) => preset.mergeStrategy === strategy
   );
 }
-function combinePresets(presetIds, name, mergeStrategy = "union") {
+function combinePresets(presetIds, name2, mergeStrategy = "union") {
   const modes = /* @__PURE__ */ new Set();
   const tags = /* @__PURE__ */ new Set();
-  for (const id of presetIds) {
-    const preset = PRESETS[id];
+  for (const id2 of presetIds) {
+    const preset = PRESETS[id2];
     if (preset) {
       preset.modes.forEach((m) => modes.add(m));
       preset.tags?.forEach((t) => tags.add(t));
@@ -20988,7 +20988,7 @@ function combinePresets(presetIds, name, mergeStrategy = "union") {
   }
   return {
     id: `custom_${presetIds.join("_")}`,
-    name,
+    name: name2,
     description: `Custom combination of ${presetIds.join(", ")}`,
     modes: [...modes],
     mergeStrategy,
@@ -20996,11 +20996,11 @@ function combinePresets(presetIds, name, mergeStrategy = "union") {
     tags: [...tags, "custom"]
   };
 }
-function isValidPresetId(id) {
-  return id in PRESETS;
+function isValidPresetId(id2) {
+  return id2 in PRESETS;
 }
-function getPresetMetadata(id) {
-  const preset = PRESETS[id];
+function getPresetMetadata(id2) {
+  const preset = PRESETS[id2];
   if (!preset) return void 0;
   return {
     id: preset.id,
@@ -21157,9 +21157,9 @@ var init_combination_types = __esm({
 });
 
 // src/modes/combinations/text-similarity.ts
-function wordSimilarity(text1, text2) {
+function wordSimilarity(text1, text22) {
   const words1 = new Set(text1.toLowerCase().split(/\s+/));
-  const words2 = new Set(text2.toLowerCase().split(/\s+/));
+  const words2 = new Set(text22.toLowerCase().split(/\s+/));
   const intersection = new Set([...words1].filter((w) => words2.has(w)));
   const union = /* @__PURE__ */ new Set([...words1, ...words2]);
   return union.size > 0 ? intersection.size / union.size : 0;
@@ -21586,8 +21586,8 @@ var init_merger = __esm({
       /**
        * Find a similar insight in a list
        */
-      findSimilar(insight, list2) {
-        return list2.find((i) => this.areSimilar(insight, i));
+      findSimilar(insight, list3) {
+        return list3.find((i) => this.areSimilar(insight, i));
       }
       /**
        * Merge a group of similar insights into one
@@ -22443,11 +22443,11 @@ var init_analyzer = __esm({
        * somewhere no handler reads.
        */
       buildModeInput(mode, request) {
-        const text2 = request.context ? `${request.thought}
+        const text3 = request.context ? `${request.thought}
 
 Context: ${request.context}` : request.thought;
         return {
-          thought: text2,
+          thought: text3,
           thoughtNumber: 1,
           totalThoughts: 1,
           nextThoughtNeeded: false,
@@ -22546,8 +22546,8 @@ Context: ${request.context}` : request.thought;
         const joined = names.join(", ");
         return truncated > 0 ? `${joined} (+${truncated} more)` : joined;
       }
-      truncate(text2, max) {
-        return text2.length <= max ? text2 : `${text2.slice(0, max - 3)}...`;
+      truncate(text3, max) {
+        return text3.length <= max ? text3 : `${text3.slice(0, max - 3)}...`;
       }
       /**
        * Collect insights from mode results into a map
@@ -22752,12 +22752,12 @@ init_esm_shims();
 
 // src/export/visual/utils.ts
 init_esm_shims();
-function sanitizeId(id) {
-  return id.replace(/[^a-zA-Z0-9_]/g, "_");
+function sanitizeId(id2) {
+  return id2.replace(/[^a-zA-Z0-9_]/g, "_");
 }
-function truncateWithSuffix(text2, maxLength, suffix = "...") {
-  if (text2.length <= maxLength) return text2;
-  return text2.substring(0, maxLength - suffix.length) + suffix;
+function truncateWithSuffix(text3, maxLength, suffix = "...") {
+  if (text3.length <= maxLength) return text3;
+  return text3.substring(0, maxLength - suffix.length) + suffix;
 }
 
 // src/export/visual/visual-exporter.ts
@@ -22813,11 +22813,11 @@ function exportByFormat(thought, options, converters) {
 
 // src/export/visual/utils/dot.ts
 init_esm_shims();
-function sanitizeDotId(id) {
-  if (/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(id)) {
-    return id;
+function sanitizeDotId(id2) {
+  if (/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(id2)) {
+    return id2;
   }
-  return `"${escapeDotString(id)}"`;
+  return `"${escapeDotString(id2)}"`;
 }
 function escapeDotString(str) {
   return str.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\n/g, "\\n").replace(/\r/g, "\\r").replace(/\t/g, "\\t");
@@ -22898,9 +22898,9 @@ function renderDotEdgeAttrs(edge) {
   return attrs.length > 0 ? ` [${attrs.join(", ")}]` : "";
 }
 function renderDotNode(node) {
-  const id = sanitizeDotId(node.id);
+  const id2 = sanitizeDotId(node.id);
   const attrs = renderDotNodeAttrs(node);
-  return `  ${id}${attrs};`;
+  return `  ${id2}${attrs};`;
 }
 function renderDotEdge(edge, directed = true) {
   const source = sanitizeDotId(edge.source);
@@ -22982,8 +22982,8 @@ var DOTGraphBuilder = class _DOTGraphBuilder {
    * @param name - The graph name
    * @returns this for chaining
    */
-  setGraphName(name) {
-    this.options.graphName = name;
+  setGraphName(name2) {
+    this.options.graphName = name2;
     return this;
   }
   /**
@@ -23198,8 +23198,8 @@ var DOTGraphBuilder = class _DOTGraphBuilder {
 
 // src/export/visual/utils/mermaid.ts
 init_esm_shims();
-function sanitizeMermaidId(id) {
-  return id.replace(/[^a-zA-Z0-9_]/g, "_").replace(/^(\d)/, "_$1").replace(/__+/g, "_").replace(/^_+|_+$/g, "") || "node";
+function sanitizeMermaidId(id2) {
+  return id2.replace(/[^a-zA-Z0-9_]/g, "_").replace(/^(\d)/, "_$1").replace(/__+/g, "_").replace(/^_+|_+$/g, "") || "node";
 }
 function escapeMermaidLabel(label) {
   return label.replace(/"/g, "#quot;").replace(/</g, "#lt;").replace(/>/g, "#gt;").replace(/\[/g, "#91;").replace(/\]/g, "#93;").replace(/\{/g, "#123;").replace(/\}/g, "#125;").replace(/\|/g, "#124;").replace(/\n/g, "<br/>").replace(/#lt;br\/?#gt;/gi, "<br/>");
@@ -23239,10 +23239,10 @@ function getNodeShapeBrackets(shape) {
   }
 }
 function renderMermaidNode(node) {
-  const id = sanitizeMermaidId(node.id);
+  const id2 = sanitizeMermaidId(node.id);
   const label = escapeMermaidLabel(node.label);
   const [open, close] = getNodeShapeBrackets(node.shape || "rectangle");
-  let nodeStr = `  ${id}${open}"${label}"${close}`;
+  let nodeStr = `  ${id2}${open}"${label}"${close}`;
   if (node.className) {
     nodeStr += `:::${node.className}`;
   }
@@ -23250,14 +23250,14 @@ function renderMermaidNode(node) {
 }
 function renderMermaidNodeStyle(nodeId, style) {
   if (!style) return "";
-  const id = sanitizeMermaidId(nodeId);
+  const id2 = sanitizeMermaidId(nodeId);
   const styles = [];
   if (style.fill) styles.push(`fill:${style.fill}`);
   if (style.stroke) styles.push(`stroke:${style.stroke}`);
   if (style.strokeWidth) styles.push(`stroke-width:${style.strokeWidth}`);
   if (style.color) styles.push(`color:${style.color}`);
   if (styles.length === 0) return "";
-  return `  style ${id} ${styles.join(",")}`;
+  return `  style ${id2} ${styles.join(",")}`;
 }
 function getEdgeArrow(style) {
   switch (style) {
@@ -23287,9 +23287,9 @@ function renderMermaidEdge(edge) {
 }
 function renderMermaidSubgraph(subgraph) {
   const lines = [];
-  const id = sanitizeMermaidId(subgraph.id);
+  const id2 = sanitizeMermaidId(subgraph.id);
   const label = escapeMermaidLabel(subgraph.label);
-  lines.push(`  subgraph ${id}["${label}"]`);
+  lines.push(`  subgraph ${id2}["${label}"]`);
   if (subgraph.direction) {
     lines.push(`    direction ${subgraph.direction}`);
   }
@@ -23422,9 +23422,9 @@ var MermaidGraphBuilder = class _MermaidGraphBuilder {
    * @param direction - Optional direction for the subgraph
    * @returns this for chaining
    */
-  addSubgraph(id, label, nodeIds, direction) {
+  addSubgraph(id2, label, nodeIds, direction) {
     this.subgraphs.push({
-      id,
+      id: id2,
       label,
       nodes: nodeIds,
       direction
@@ -23658,8 +23658,8 @@ var MermaidGanttBuilder = class {
    * Start a new section
    * @param name - Section name
    */
-  addSection(name) {
-    this.currentSection = { name, tasks: [] };
+  addSection(name2) {
+    this.currentSection = { name: name2, tasks: [] };
     this.sections.push(this.currentSection);
     return this;
   }
@@ -24100,8 +24100,8 @@ function generateAsciiNumberedList(items, indent = 2, startNumber = 1) {
   const indentStr = " ".repeat(indent);
   const maxNumWidth = String(startNumber + items.length - 1).length;
   return items.map((item, index) => {
-    const num = String(startNumber + index).padStart(maxNumWidth, " ");
-    return `${indentStr}${num}. ${item}`;
+    const num2 = String(startNumber + index).padStart(maxNumWidth, " ");
+    return `${indentStr}${num2}. ${item}`;
   }).join("\n");
 }
 function generateAsciiTreeList(items, prefix = "") {
@@ -24464,8 +24464,8 @@ var ASCIIDocBuilder = class _ASCIIDocBuilder {
    * @param text - The text to add
    * @returns this for chaining
    */
-  addText(text2) {
-    this.content.push(text2);
+  addText(text3) {
+    this.content.push(text3);
     return this;
   }
   /**
@@ -24473,8 +24473,8 @@ var ASCIIDocBuilder = class _ASCIIDocBuilder {
    * @param count - Number of empty lines to add (default: 1)
    * @returns this for chaining
    */
-  addEmptyLine(count = 1) {
-    for (let i = 0; i < count; i++) {
+  addEmptyLine(count2 = 1) {
+    for (let i = 0; i < count2; i++) {
       this.content.push("");
     }
     return this;
@@ -24494,8 +24494,8 @@ var ASCIIDocBuilder = class _ASCIIDocBuilder {
    * @returns The total number of lines in the document
    */
   get lineCount() {
-    return this.content.reduce((count, item) => {
-      return count + item.split("\n").length;
+    return this.content.reduce((count2, item) => {
+      return count2 + item.split("\n").length;
     }, 0);
   }
   /**
@@ -24604,11 +24604,11 @@ function getNodeColor(type, colorScheme = "default") {
   const palette = COLOR_PALETTES[colorScheme] || COLOR_PALETTES.default;
   return palette[type] || palette.neutral;
 }
-function escapeSVGText(text2) {
-  return text2.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+function escapeSVGText(text3) {
+  return text3.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
-function truncateText(text2, maxChars = 30) {
-  return truncateWithSuffix(text2, maxChars);
+function truncateText(text3, maxChars = 30) {
+  return truncateWithSuffix(text3, maxChars);
 }
 function generateSVGHeader(width, height, title) {
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -25451,8 +25451,8 @@ function renderProgressBar(percent, color = "primary") {
       <div class="progress-fill" style="width: ${clampedPercent}%; background: var(--${color}-color)"></div>
     </div>`;
 }
-function renderBadge(text2, type = "primary") {
-  return `<span class="badge badge-${type}">${escapeHTML(text2)}</span>`;
+function renderBadge(text3, type = "primary") {
+  return `<span class="badge badge-${type}">${escapeHTML(text3)}</span>`;
 }
 function renderTable(headers, rows, options = {}) {
   const headerCells = headers.map((h) => `<th>${escapeHTML(h)}</th>`).join("");
@@ -25487,8 +25487,8 @@ function renderList(items, ordered = false) {
 
 // src/export/visual/utils/modelica.ts
 init_esm_shims();
-function sanitizeModelicaId(id) {
-  let sanitized = id.replace(/[-\s]/g, "_");
+function sanitizeModelicaId(id2) {
+  let sanitized = id2.replace(/[-\s]/g, "_");
   sanitized = sanitized.replace(/[^a-zA-Z0-9_]/g, "");
   if (!/^[a-zA-Z]/.test(sanitized)) {
     sanitized = "id_" + sanitized;
@@ -25498,16 +25498,16 @@ function sanitizeModelicaId(id) {
 function escapeModelicaString(str) {
   return str.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\n/g, "\\n").replace(/\r/g, "\\r").replace(/\t/g, "\\t");
 }
-function generateModelicaPackageHeader(name, description, options = {}) {
-  const packageName = options.packageName || sanitizeModelicaId(name);
+function generateModelicaPackageHeader(name2, description, options = {}) {
+  const packageName = options.packageName || sanitizeModelicaId(name2);
   const lines = [];
   lines.push(`package ${packageName}`);
   lines.push(`  "${escapeModelicaString(description)}"`);
   lines.push("");
   return lines.join("\n");
 }
-function generateModelicaPackageFooter(name, options = {}) {
-  const packageName = options.packageName || sanitizeModelicaId(name);
+function generateModelicaPackageFooter(name2, options = {}) {
+  const packageName = options.packageName || sanitizeModelicaId(name2);
   const lines = [];
   if (options.includeAnnotations !== false) {
     lines.push("  annotation(");
@@ -25631,8 +25631,8 @@ function generateHierarchyModelica(rootName, rootDescription, children, options 
 
 // src/export/visual/utils/uml.ts
 init_esm_shims();
-function sanitizeUmlId(id) {
-  let sanitized = id.replace(/[^a-zA-Z0-9_]/g, "_");
+function sanitizeUmlId(id2) {
+  let sanitized = id2.replace(/[^a-zA-Z0-9_]/g, "_");
   if (!/^[a-zA-Z]/.test(sanitized)) {
     sanitized = "id_" + sanitized;
   }
@@ -25686,14 +25686,14 @@ function generateUmlFooter() {
 }
 function renderUmlNode(node) {
   const lines = [];
-  const id = sanitizeUmlId(node.id);
+  const id2 = sanitizeUmlId(node.id);
   const label = node.label || node.id;
   const shape = node.shape || "rectangle";
   switch (shape) {
     case "class":
     case "interface":
     case "abstract":
-      lines.push(`${shape} "${escapeUml(label)}" as ${id} {`);
+      lines.push(`${shape} "${escapeUml(label)}" as ${id2} {`);
       if (node.attributes && node.attributes.length > 0) {
         for (const attr of node.attributes) {
           lines.push(`  ${escapeUml(attr)}`);
@@ -25708,47 +25708,47 @@ function renderUmlNode(node) {
       lines.push("}");
       break;
     case "usecase":
-      lines.push(`usecase "${escapeUml(label)}" as ${id}`);
+      lines.push(`usecase "${escapeUml(label)}" as ${id2}`);
       break;
     case "actor":
-      lines.push(`actor "${escapeUml(label)}" as ${id}`);
+      lines.push(`actor "${escapeUml(label)}" as ${id2}`);
       break;
     case "component":
-      lines.push(`component "${escapeUml(label)}" as ${id}`);
+      lines.push(`component "${escapeUml(label)}" as ${id2}`);
       break;
     case "node":
-      lines.push(`node "${escapeUml(label)}" as ${id}`);
+      lines.push(`node "${escapeUml(label)}" as ${id2}`);
       break;
     case "database":
-      lines.push(`database "${escapeUml(label)}" as ${id}`);
+      lines.push(`database "${escapeUml(label)}" as ${id2}`);
       break;
     case "package":
-      lines.push(`package "${escapeUml(label)}" as ${id} {`);
+      lines.push(`package "${escapeUml(label)}" as ${id2} {`);
       lines.push("}");
       break;
     case "folder":
-      lines.push(`folder "${escapeUml(label)}" as ${id}`);
+      lines.push(`folder "${escapeUml(label)}" as ${id2}`);
       break;
     case "cloud":
-      lines.push(`cloud "${escapeUml(label)}" as ${id}`);
+      lines.push(`cloud "${escapeUml(label)}" as ${id2}`);
       break;
     case "state":
-      lines.push(`state "${escapeUml(label)}" as ${id}`);
+      lines.push(`state "${escapeUml(label)}" as ${id2}`);
       break;
     case "activity":
       lines.push(`:${escapeUml(label)};`);
       break;
     case "entity":
-      lines.push(`entity "${escapeUml(label)}" as ${id}`);
+      lines.push(`entity "${escapeUml(label)}" as ${id2}`);
       break;
     case "rectangle":
     default:
       if (node.stereotype) {
         lines.push(
-          `rectangle "${escapeUml(label)}" <<${escapeUml(node.stereotype)}>> as ${id}`
+          `rectangle "${escapeUml(label)}" <<${escapeUml(node.stereotype)}>> as ${id2}`
         );
       } else {
-        lines.push(`rectangle "${escapeUml(label)}" as ${id}`);
+        lines.push(`rectangle "${escapeUml(label)}" as ${id2}`);
       }
   }
   if (node.color) {
@@ -25813,12 +25813,12 @@ function generateStateDiagram(states, transitions, currentState, options = {}) {
   const lines = [];
   lines.push(generateUmlHeader({ ...options}));
   for (const state of states) {
-    const id = sanitizeUmlId(state);
+    const id2 = sanitizeUmlId(state);
     const isCurrent = state === currentState;
     if (isCurrent) {
-      lines.push(`state "${escapeUml(state)}" as ${id} #lightblue`);
+      lines.push(`state "${escapeUml(state)}" as ${id2} #lightblue`);
     } else {
-      lines.push(`state "${escapeUml(state)}" as ${id}`);
+      lines.push(`state "${escapeUml(state)}" as ${id2}`);
     }
   }
   lines.push("");
@@ -26095,13 +26095,13 @@ function generateCausalJson(title, mode, causes, effects, links, options = {}) {
 
 // src/export/visual/utils/markdown.ts
 init_esm_shims();
-function heading(text2, level = 1) {
+function heading(text3, level = 1) {
   const prefix = "#".repeat(level);
-  return `${prefix} ${text2}
+  return `${prefix} ${text3}
 `;
 }
-function bold(text2) {
-  return `**${text2}**`;
+function bold(text3) {
+  return `**${text3}**`;
 }
 function codeBlock(code, language = "") {
   return `\`\`\`${language}
@@ -26109,18 +26109,18 @@ ${code}
 \`\`\`
 `;
 }
-function listItem(text2, style = "bullet", indent = 0) {
+function listItem(text3, style = "bullet", indent = 0) {
   const indentStr = "  ".repeat(indent);
   switch (style) {
     case "numbered":
-      return `${indentStr}1. ${text2}`;
+      return `${indentStr}1. ${text3}`;
     case "checkbox":
-      return `${indentStr}- [ ] ${text2}`;
+      return `${indentStr}- [ ] ${text3}`;
     case "checkbox-checked":
-      return `${indentStr}- [x] ${text2}`;
+      return `${indentStr}- [x] ${text3}`;
     case "bullet":
     default:
-      return `${indentStr}- ${text2}`;
+      return `${indentStr}- ${text3}`;
   }
 }
 function list(items, style = "bullet") {
@@ -26142,8 +26142,8 @@ function getAlignmentSeparator(alignment) {
       return ":---";
   }
 }
-function escapeTableCell(text2) {
-  return text2.replace(/\|/g, "\\|");
+function escapeTableCell(text3) {
+  return text3.replace(/\|/g, "\\|");
 }
 function table(headers, rows, alignments) {
   const aligns = headers.map(() => "left");
@@ -31364,20 +31364,20 @@ function causalToUML(thought, options) {
   const edges = [];
   const causes = thought.causalGraph.nodes.filter((n) => n.type === "cause");
   for (const cause of causes) {
-    const id = sanitizeModelicaId(cause.id);
+    const id2 = sanitizeModelicaId(cause.id);
     nodes.push({
-      id: `cause_${id}`,
-      label: includeLabels ? cause.name.substring(0, 40) : id,
+      id: `cause_${id2}`,
+      label: includeLabels ? cause.name.substring(0, 40) : id2,
       shape: "rectangle",
       color: "FFB74D"
     });
   }
   const effects = thought.causalGraph.nodes.filter((n) => n.type === "effect");
   for (const effect of effects) {
-    const id = sanitizeModelicaId(effect.id);
+    const id2 = sanitizeModelicaId(effect.id);
     nodes.push({
-      id: `effect_${id}`,
-      label: includeLabels ? effect.name.substring(0, 40) : id,
+      id: `effect_${id2}`,
+      label: includeLabels ? effect.name.substring(0, 40) : id2,
       shape: "rectangle",
       color: "4FC3F7"
     });
@@ -31386,10 +31386,10 @@ function causalToUML(thought, options) {
     (n) => n.type === "mediator"
   );
   for (const mediator of mediators) {
-    const id = sanitizeModelicaId(mediator.id);
+    const id2 = sanitizeModelicaId(mediator.id);
     nodes.push({
-      id: `mediator_${id}`,
-      label: includeLabels ? mediator.name.substring(0, 40) : id,
+      id: `mediator_${id2}`,
+      label: includeLabels ? mediator.name.substring(0, 40) : id2,
       shape: "rectangle",
       color: "81C784"
     });
@@ -31398,10 +31398,10 @@ function causalToUML(thought, options) {
     (n) => n.type === "confounder"
   );
   for (const confounder of confounders) {
-    const id = sanitizeModelicaId(confounder.id);
+    const id2 = sanitizeModelicaId(confounder.id);
     nodes.push({
-      id: `confounder_${id}`,
-      label: includeLabels ? confounder.name.substring(0, 40) : id,
+      id: `confounder_${id2}`,
+      label: includeLabels ? confounder.name.substring(0, 40) : id2,
       shape: "cloud",
       color: "E57373"
     });
@@ -32071,8 +32071,8 @@ function renderGraphModel(model, format) {
       );
   }
 }
-function truncateGraphLabel(text2, max) {
-  const flat = text2.replace(/\s+/g, " ").trim();
+function truncateGraphLabel(text3, max) {
+  const flat = text3.replace(/\s+/g, " ").trim();
   return flat.length > max ? `${flat.slice(0, max - 3)}...` : flat;
 }
 function itemNodes(model) {
@@ -32548,14 +32548,14 @@ function historicalToASCII(thought) {
     builder.addEmptyLine().addSection("HISTORICAL EVENTS");
     const eventItems = thought.events.map((event) => {
       const dateStr = formatDate(event.date);
-      let text2 = `[${event.significance.toUpperCase()}] ${event.name} (${dateStr})`;
+      let text3 = `[${event.significance.toUpperCase()}] ${event.name} (${dateStr})`;
       if (event.location) {
-        text2 += ` - ${event.location}`;
+        text3 += ` - ${event.location}`;
       }
       if (event.actors && event.actors.length > 0) {
-        text2 += ` | Actors: ${event.actors.join(", ")}`;
+        text3 += ` | Actors: ${event.actors.join(", ")}`;
       }
-      return text2;
+      return text3;
     });
     builder.addBulletList(eventItems);
   }
@@ -32579,14 +32579,14 @@ function historicalToASCII(thought) {
     builder.addEmptyLine().addSection("SOURCES");
     const sourceItems = thought.sources.map((source) => {
       const reliability = Math.round(source.reliability * 100);
-      let text2 = `[${source.type.toUpperCase()}] ${source.title} (${reliability}% reliable)`;
+      let text3 = `[${source.type.toUpperCase()}] ${source.title} (${reliability}% reliable)`;
       if (source.author) {
-        text2 += ` by ${source.author}`;
+        text3 += ` by ${source.author}`;
       }
       if (source.bias) {
-        text2 += ` | Bias: ${source.bias.type}`;
+        text3 += ` | Bias: ${source.bias.type}`;
       }
-      return text2;
+      return text3;
     });
     builder.addBulletList(sourceItems);
   }
@@ -32604,22 +32604,22 @@ function historicalToASCII(thought) {
   if (thought.actors && thought.actors.length > 0) {
     builder.addEmptyLine().addSection("HISTORICAL ACTORS");
     const actorItems = thought.actors.map((actor) => {
-      let text2 = `${actor.name} (${actor.type})`;
+      let text3 = `${actor.name} (${actor.type})`;
       if (actor.roles && actor.roles.length > 0) {
-        text2 += ` | Roles: ${actor.roles.join(", ")}`;
+        text3 += ` | Roles: ${actor.roles.join(", ")}`;
       }
-      return text2;
+      return text3;
     });
     builder.addBulletList(actorItems);
   }
   if (thought.patterns && thought.patterns.length > 0) {
     builder.addEmptyLine().addSection("DETECTED PATTERNS");
     const patternItems = thought.patterns.map((pattern) => {
-      let text2 = `${pattern.name} [${pattern.type}] - ${Math.round(pattern.confidence * 100)}% confidence`;
+      let text3 = `${pattern.name} [${pattern.type}] - ${Math.round(pattern.confidence * 100)}% confidence`;
       if (pattern.description) {
-        text2 += `: ${pattern.description}`;
+        text3 += `: ${pattern.description}`;
       }
-      return text2;
+      return text3;
     });
     builder.addBulletList(patternItems);
   }
@@ -32856,8 +32856,8 @@ function counterfactualToSVG(thought, options) {
   const actualColors = getNodeColor("tertiary", colorScheme);
   svg += renderRectNode(actualPos, actualColors);
   const cfColors = getNodeColor("primary", colorScheme);
-  for (const [id, pos] of positions) {
-    if (id !== interventionId && id !== actualId) {
+  for (const [id2, pos] of positions) {
+    if (id2 !== interventionId && id2 !== actualId) {
       svg += renderStadiumNode(pos, cfColors);
     }
   }
@@ -34028,8 +34028,8 @@ function evidentialToSVG(thought, options) {
   const frameColors = getNodeColor("warning", colorScheme);
   const hypColors = getNodeColor("primary", colorScheme);
   svg += renderEllipseNode(framePos, frameColors);
-  for (const [id, pos] of positions) {
-    if (id !== "frame") {
+  for (const [id2, pos] of positions) {
+    if (id2 !== "frame") {
       svg += renderRectNode(pos, hypColors);
     }
   }
@@ -35257,7 +35257,7 @@ function gameTheoryToModelica(thought, options) {
     const strategyNames = thought.strategies.map(
       (s) => sanitizeModelicaId(s.name)
     );
-    modelica += strategyNames.map((name) => `    ${name}`).join(",\n");
+    modelica += strategyNames.map((name2) => `    ${name2}`).join(",\n");
     modelica += '\n  ) "Available strategies";\n\n';
     modelica += "  record Strategy\n";
     modelica += '    "Strategy definition"\n';
@@ -38133,10 +38133,10 @@ function firstPrinciplesToSVG(thought, options) {
   const axiomColors = getNodeColor("primary", colorScheme);
   const stepColors = getNodeColor("neutral", colorScheme);
   const conclusionColors = getNodeColor("success", colorScheme);
-  for (const [id, pos] of positions) {
-    if (id === "conclusion") {
+  for (const [id2, pos] of positions) {
+    if (id2 === "conclusion") {
       svg += renderStadiumNode(pos, conclusionColors);
-    } else if (id.startsWith("Step")) {
+    } else if (id2.startsWith("Step")) {
       svg += renderRectNode(pos, stepColors);
     } else {
       svg += renderEllipseNode(pos, axiomColors);
@@ -43111,11 +43111,11 @@ function engineeringToMermaid(thought, options) {
   if (thought.requirements?.requirements.length) {
     const reqIds = [];
     for (const req of thought.requirements.requirements.slice(0, 5)) {
-      const id = sanitizeId(req.id);
+      const id2 = sanitizeId(req.id);
       const label = includeLabels ? req.title.slice(0, 30) : req.id;
       const status = req.status === "verified" ? "\u2713" : req.status === "implemented" ? "\u2699" : "\u25CB";
-      builder.addNode({ id, label: `${status} ${label}` });
-      reqIds.push(id);
+      builder.addNode({ id: id2, label: `${status} ${label}` });
+      reqIds.push(id2);
     }
     if (thought.requirements.requirements.length > 5) {
       builder.addNode({
@@ -43130,11 +43130,11 @@ function engineeringToMermaid(thought, options) {
   if (thought.tradeStudy) {
     const altIds = [];
     for (const alt of thought.tradeStudy.alternatives.slice(0, 4)) {
-      const id = sanitizeId(alt.id);
+      const id2 = sanitizeId(alt.id);
       const icon = alt.id === thought.tradeStudy.recommendation ? "\u2605" : "\u25CB";
       const label = includeLabels ? alt.name.slice(0, 25) : alt.id;
-      builder.addNode({ id, label: `${icon} ${label}` });
-      altIds.push(id);
+      builder.addNode({ id: id2, label: `${icon} ${label}` });
+      altIds.push(id2);
     }
     if (thought.tradeStudy.alternatives.length > 4) {
       builder.addNode({
@@ -43152,11 +43152,11 @@ function engineeringToMermaid(thought, options) {
       (a, b) => b.rpn - a.rpn
     );
     for (const fm of sortedModes.slice(0, 4)) {
-      const id = sanitizeId(fm.id);
+      const id2 = sanitizeId(fm.id);
       const risk = fm.rpn >= thought.fmea.rpnThreshold ? "\u{1F534}" : fm.rpn >= 100 ? "\u{1F7E1}" : "\u{1F7E2}";
       const label = includeMetrics ? `${fm.failureMode.slice(0, 20)} (RPN:${fm.rpn})` : fm.failureMode.slice(0, 25);
-      builder.addNode({ id, label: `${risk} ${label}`, shape: "hexagon" });
-      fmIds.push(id);
+      builder.addNode({ id: id2, label: `${risk} ${label}`, shape: "hexagon" });
+      fmIds.push(id2);
     }
     if (thought.fmea.failureModes.length > 4) {
       builder.addNode({
@@ -43171,11 +43171,11 @@ function engineeringToMermaid(thought, options) {
   if (thought.designDecisions?.decisions.length) {
     const decIds = [];
     for (const dec of thought.designDecisions.decisions.slice(0, 4)) {
-      const id = sanitizeId(dec.id);
+      const id2 = sanitizeId(dec.id);
       const status = dec.status === "accepted" ? "\u2713" : dec.status === "proposed" ? "?" : "\u2717";
       const label = includeLabels ? dec.title.slice(0, 25) : dec.id;
-      builder.addNode({ id, label: `${status} ${label}`, shape: "stadium" });
-      decIds.push(id);
+      builder.addNode({ id: id2, label: `${status} ${label}`, shape: "stadium" });
+      decIds.push(id2);
     }
     if (thought.designDecisions.decisions.length > 4) {
       builder.addNode({
@@ -43669,8 +43669,8 @@ function engineeringToTikZ(thought, options) {
     title: `Engineering: ${thought.analysisType}`
   });
 }
-function sanitizeModelicaId2(id) {
-  let sanitized = id.replace(/[-\s]/g, "_");
+function sanitizeModelicaId2(id2) {
+  let sanitized = id2.replace(/[-\s]/g, "_");
   sanitized = sanitized.replace(/[^a-zA-Z0-9_]/g, "");
   if (!/^[a-zA-Z]/.test(sanitized)) {
     sanitized = "id_" + sanitized;
@@ -43787,9 +43787,9 @@ function engineeringToModelica(thought, options) {
     const recScores = thought.tradeStudy.scores.filter(
       (s) => s.alternativeId === thought.tradeStudy.recommendation
     );
-    for (const score of recScores) {
-      const critId = sanitizeModelicaId2(score.criteriaId);
-      lines.push(`    final parameter Real score_${critId} = ${score.score};`);
+    for (const score2 of recScores) {
+      const critId = sanitizeModelicaId2(score2.criteriaId);
+      lines.push(`    final parameter Real score_${critId} = ${score2.score};`);
     }
     lines.push("");
     if (modelicaIncludeAnnotations) {
@@ -45896,12 +45896,12 @@ function getSVGColors(type, colorScheme) {
   };
   return colors[type] || colors.derived;
 }
-function escapeSVGText2(text2) {
-  return text2.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+function escapeSVGText2(text3) {
+  return text3.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
-function truncateText2(text2, maxChars) {
-  if (text2.length <= maxChars) return text2;
-  return text2.substring(0, maxChars - 3) + "...";
+function truncateText2(text3, maxChars) {
+  if (text3.length <= maxChars) return text3;
+  return text3.substring(0, maxChars - 3) + "...";
 }
 function renderSVGNode(pos, colorScheme) {
   const colors = getSVGColors(pos.type, colorScheme);
@@ -49465,8 +49465,8 @@ var DependencyGraphBuilder = class {
 
 // src/proof/word-overlap.ts
 init_esm_shims();
-function longWords(text2, longerThan) {
-  return new Set(text2.split(/\s+/).filter((w) => w.length > longerThan));
+function longWords(text3, longerThan) {
+  return new Set(text3.split(/\s+/).filter((w) => w.length > longerThan));
 }
 function wordOverlap(a, b, { longerThan, denominator }) {
   const wordsA = longWords(a, longerThan);
@@ -49616,10 +49616,10 @@ var ProofDecomposer = class {
   findMatchingStatements(reference, statementIds) {
     const matches = [];
     const refLower = reference.toLowerCase().trim();
-    for (const [statement, id] of statementIds) {
+    for (const [statement, id2] of statementIds) {
       const stmtLower = statement.toLowerCase();
       if (stmtLower.includes(refLower) || refLower.includes(stmtLower) || this.hasSignificantOverlap(refLower, stmtLower)) {
-        matches.push(id);
+        matches.push(id2);
       }
     }
     return matches;
@@ -49638,7 +49638,7 @@ var ProofDecomposer = class {
    * @returns ProofDecomposition with atoms and dependencies
    */
   decompose(proof, theorem) {
-    const id = randomUUID();
+    const id2 = randomUUID();
     const steps = typeof proof === "string" ? this.parseProofText(proof) : proof;
     const originalProof = typeof proof === "string" ? proof : steps.map((s) => s.content).join("\n");
     const atoms = this.extractStatements(steps);
@@ -49654,7 +49654,7 @@ var ProofDecomposer = class {
     const completeness = this.computeCompleteness(atoms, gaps);
     const rigorLevel = this.assessRigorLevel(atoms, gaps, implicitAssumptions);
     return {
-      id,
+      id: id2,
       originalProof,
       theorem,
       atoms,
@@ -49671,8 +49671,8 @@ var ProofDecomposer = class {
   /**
    * Parse proof text into structured steps
    */
-  parseProofText(text2) {
-    const sentences = text2.split(/(?<=[.!?])\s+|\n+/).map((s) => s.trim()).filter((s) => s.length > 0);
+  parseProofText(text3) {
+    const sentences = text3.split(/(?<=[.!?])\s+|\n+/).map((s) => s.trim()).filter((s) => s.length > 0);
     return sentences.map((content) => ({ content }));
   }
   /**
@@ -49807,14 +49807,14 @@ var ProofDecomposer = class {
       const assumptions = [];
       const path5 = [];
       const visited = /* @__PURE__ */ new Set();
-      const trace = (id) => {
-        if (visited.has(id)) return;
-        visited.add(id);
-        const atom = graph.nodes.get(id);
+      const trace = (id2) => {
+        if (visited.has(id2)) return;
+        visited.add(id2);
+        const atom = graph.nodes.get(id2);
         if (!atom) return;
-        path5.push(id);
+        path5.push(id2);
         if (atom.type === "axiom" || atom.type === "definition" || atom.type === "hypothesis") {
-          assumptions.push(id);
+          assumptions.push(id2);
           return;
         }
         if (atom.derivedFrom) {
@@ -49859,11 +49859,11 @@ var ProofDecomposer = class {
     const reachable = /* @__PURE__ */ new Set();
     const stack = [...graph.roots];
     while (stack.length > 0) {
-      const id = stack.pop();
-      if (reachable.has(id)) continue;
-      reachable.add(id);
+      const id2 = stack.pop();
+      if (reachable.has(id2)) continue;
+      reachable.add(id2);
       for (const edge of graph.edges) {
-        if (edge.from === id && !reachable.has(edge.to)) {
+        if (edge.from === id2 && !reachable.has(edge.to)) {
           stack.push(edge.to);
         }
       }
@@ -49890,12 +49890,12 @@ var ProofDecomposer = class {
    */
   findImplicitAssumptions(atoms, steps) {
     const implicitAssumptions = [];
-    let count = 0;
+    let count2 = 0;
     const implicitPatterns = [
       {
         pattern: /(?:clearly|obviously|trivially|it is clear that)/i,
         type: "existence_assumption",
-        suggestedFormulation: (text2) => `Explicitly state and justify: "${text2.substring(0, 50)}..."`
+        suggestedFormulation: (text3) => `Explicitly state and justify: "${text3.substring(0, 50)}..."`
       },
       {
         pattern: /(?:for\s+(?:all|any|every)|∀)\s+([a-zA-Z_]\w*)/i,
@@ -49931,7 +49931,7 @@ var ProofDecomposer = class {
         const match = step.content.match(pattern);
         if (match) {
           implicitAssumptions.push({
-            id: `impl-${++count}`,
+            id: `impl-${++count2}`,
             statement: step.content.substring(0, 100),
             type,
             usedInStep: atom.id,
@@ -49949,17 +49949,17 @@ var ProofDecomposer = class {
    */
   computeCompleteness(atoms, gaps) {
     if (atoms.length === 0) return 0;
-    let score = 1;
+    let score2 = 1;
     for (const gap of gaps) {
       switch (gap.severity) {
         case "critical":
-          score -= 0.25;
+          score2 -= 0.25;
           break;
         case "significant":
-          score -= 0.1;
+          score2 -= 0.1;
           break;
         case "minor":
-          score -= 0.03;
+          score2 -= 0.03;
           break;
       }
     }
@@ -49967,8 +49967,8 @@ var ProofDecomposer = class {
       (a) => a.type === "axiom" || a.type === "definition" || a.type === "hypothesis" || a.derivedFrom && a.derivedFrom.length > 0
     ).length;
     const justificationScore = justifiedCount / atoms.length;
-    score = score * 0.7 + justificationScore * 0.3;
-    return Math.max(0, Math.min(1, score));
+    score2 = score2 * 0.7 + justificationScore * 0.3;
+    return Math.max(0, Math.min(1, score2));
   }
   /**
    * Assess the rigor level of the proof
@@ -50212,7 +50212,7 @@ var GapAnalyzer = class {
    */
   computeLeapDistance(atom, graph) {
     if (!atom.derivedFrom || atom.derivedFrom.length === 0) return 0;
-    const deps = atom.derivedFrom.map((id) => graph.nodes.get(id)).filter(Boolean);
+    const deps = atom.derivedFrom.map((id2) => graph.nodes.get(id2)).filter(Boolean);
     if (deps.length === 0) return 0;
     const atomComplexity = this.estimateStatementComplexity(atom.statement);
     const avgDepComplexity = deps.reduce(
@@ -50446,11 +50446,11 @@ var GapAnalyzer = class {
    */
   findImplicitAssumptions(atoms, gaps) {
     const implicitAssumptions = [];
-    let count = 0;
+    let count2 = 0;
     for (const gap of gaps) {
       if (gap.type === "implicit_assumption") {
         implicitAssumptions.push({
-          id: `impl-${++count}`,
+          id: `impl-${++count2}`,
           statement: gap.description,
           type: "existence_assumption",
           usedInStep: gap.location.to,
@@ -50462,7 +50462,7 @@ var GapAnalyzer = class {
     for (const atom of atoms) {
       if (/\/\s*([a-zA-Z_]\w*|\([^)]+\))/.test(atom.statement)) {
         implicitAssumptions.push({
-          id: `impl-${++count}`,
+          id: `impl-${++count2}`,
           statement: "Division operation implies non-zero divisor",
           type: "domain_assumption",
           usedInStep: atom.id,
@@ -50472,7 +50472,7 @@ var GapAnalyzer = class {
       }
       if (/√|\\sqrt/.test(atom.statement)) {
         implicitAssumptions.push({
-          id: `impl-${++count}`,
+          id: `impl-${++count2}`,
           statement: "Square root implies non-negative argument",
           type: "domain_assumption",
           usedInStep: atom.id,
@@ -50482,7 +50482,7 @@ var GapAnalyzer = class {
       }
       if (/log|ln|\\log/.test(atom.statement)) {
         implicitAssumptions.push({
-          id: `impl-${++count}`,
+          id: `impl-${++count2}`,
           statement: "Logarithm implies positive argument",
           type: "domain_assumption",
           usedInStep: atom.id,
@@ -50578,25 +50578,25 @@ var GapAnalyzer = class {
    */
   computeCompleteness(atoms, gaps, implicitAssumptions) {
     if (atoms.length === 0) return 0;
-    let score = 1;
+    let score2 = 1;
     for (const gap of gaps) {
       switch (gap.severity) {
         case "critical":
-          score -= 0.25;
+          score2 -= 0.25;
           break;
         case "significant":
-          score -= 0.1;
+          score2 -= 0.1;
           break;
         case "minor":
-          score -= 0.02;
+          score2 -= 0.02;
           break;
       }
     }
     const criticalImplicit = implicitAssumptions.filter(
       (a) => a.shouldBeExplicit
     ).length;
-    score -= criticalImplicit * 0.05;
-    return Math.max(0, Math.min(1, score));
+    score2 -= criticalImplicit * 0.05;
+    return Math.max(0, Math.min(1, score2));
   }
 };
 
@@ -50705,16 +50705,16 @@ var CircularReasoningDetector = class {
    */
   createCircularPath(statementIds, graph) {
     const statements = statementIds.map(
-      (id) => graph.nodes.get(id)?.statement || id
+      (id2) => graph.nodes.get(id2)?.statement || id2
     );
     const visualPath = statementIds.join(" \u2192 ") + " \u2192 " + statementIds[0];
     let severity = "minor";
-    const conclusionInCycle = statementIds.some((id) => {
-      const node = graph.nodes.get(id);
+    const conclusionInCycle = statementIds.some((id2) => {
+      const node = graph.nodes.get(id2);
       return node?.type === "conclusion";
     });
-    const hypothesisInCycle = statementIds.some((id) => {
-      const node = graph.nodes.get(id);
+    const hypothesisInCycle = statementIds.some((id2) => {
+      const node = graph.nodes.get(id2);
       return node?.type === "hypothesis";
     });
     if (conclusionInCycle) {
@@ -50875,12 +50875,12 @@ var CircularReasoningDetector = class {
   analyzeCycle(cycle, graph) {
     const involvedStatements = [];
     const breakPoints = [];
-    for (const id of cycle.statements) {
-      const node = graph.nodes.get(id);
+    for (const id2 of cycle.statements) {
+      const node = graph.nodes.get(id2);
       if (node) {
         involvedStatements.push(node);
         if (node.type === "derived" && node.derivedFrom && node.derivedFrom.length > 1) {
-          breakPoints.push(id);
+          breakPoints.push(id2);
         }
       }
     }
@@ -51451,14 +51451,14 @@ var AssumptionTracker = class {
     const path5 = [];
     const implicitAssumptions = [];
     const visited = /* @__PURE__ */ new Set();
-    const trace = (id) => {
-      if (visited.has(id)) return;
-      visited.add(id);
-      const node = graph.nodes.get(id);
+    const trace = (id2) => {
+      if (visited.has(id2)) return;
+      visited.add(id2);
+      const node = graph.nodes.get(id2);
       if (!node) return;
-      path5.push(id);
+      path5.push(id2);
       if (node.type === "axiom" || node.type === "definition" || node.type === "hypothesis") {
-        assumptions.push(id);
+        assumptions.push(id2);
         return;
       }
       if (node.derivedFrom && node.derivedFrom.length > 0) {
@@ -51467,10 +51467,10 @@ var AssumptionTracker = class {
         }
       } else {
         implicitAssumptions.push({
-          id: `impl-trace-${id}`,
+          id: `impl-trace-${id2}`,
           statement: node.statement,
           type: "existence_assumption",
-          usedInStep: id,
+          usedInStep: id2,
           shouldBeExplicit: true,
           suggestedFormulation: `Make explicit: "${node.statement.substring(0, 50)}..."`
         });
@@ -51573,16 +51573,16 @@ var AssumptionTracker = class {
     let changed = true;
     while (changed) {
       changed = false;
-      for (const [id, node] of graph.nodes) {
-        if (reachable.has(id)) continue;
+      for (const [id2, node] of graph.nodes) {
+        if (reachable.has(id2)) continue;
         if (node.derivedFrom && node.derivedFrom.length > 0) {
           const allDepsReachable = node.derivedFrom.every(
             (d) => reachable.has(d)
           );
           if (allDepsReachable) {
-            reachable.add(id);
+            reachable.add(id2);
             changed = true;
-            if (id === conclusion) return true;
+            if (id2 === conclusion) return true;
           }
         }
       }
@@ -51610,7 +51610,7 @@ var AssumptionTracker = class {
     for (const edge of dependencies.edges) {
       referenced.add(edge.from);
     }
-    return [...assumptionIds].filter((id) => !referenced.has(id));
+    return [...assumptionIds].filter((id2) => !referenced.has(id2));
   }
   /**
    * Check if assumptions are properly discharged in proof by contradiction
@@ -51666,11 +51666,11 @@ var AssumptionTracker = class {
    */
   dependsOn(aId, bId, graph) {
     const visited = /* @__PURE__ */ new Set();
-    const check = (id) => {
-      if (id === bId) return true;
-      if (visited.has(id)) return false;
-      visited.add(id);
-      const node = graph.nodes.get(id);
+    const check = (id2) => {
+      if (id2 === bId) return true;
+      if (visited.has(id2)) return false;
+      visited.add(id2);
+      const node = graph.nodes.get(id2);
       if (!node || !node.derivedFrom) return false;
       return node.derivedFrom.some((depId) => check(depId));
     };
@@ -51689,10 +51689,10 @@ var AssumptionTracker = class {
       const current = queue.shift();
       if (visited.has(current)) continue;
       visited.add(current);
-      for (const [id, node] of graph.nodes) {
-        if (node.derivedFrom?.includes(current) && !visited.has(id)) {
-          dependents.push(id);
-          queue.push(id);
+      for (const [id2, node] of graph.nodes) {
+        if (node.derivedFrom?.includes(current) && !visited.has(id2)) {
+          dependents.push(id2);
+          queue.push(id2);
         }
       }
     }
@@ -52007,7 +52007,7 @@ var ProofVerifier = class {
    */
   extractReferences(step, currentIndex) {
     const refs = [];
-    const text2 = `${step.content} ${step.justification || ""}`;
+    const text3 = `${step.content} ${step.justification || ""}`;
     const patterns = [
       /step\s*(\d+)/gi,
       /\((\d+)\)/g,
@@ -52016,7 +52016,7 @@ var ProofVerifier = class {
     ];
     for (const pattern of patterns) {
       let match;
-      while ((match = pattern.exec(text2)) !== null) {
+      while ((match = pattern.exec(text3)) !== null) {
         const ref = parseInt(match[1], 10) - 1;
         if (ref >= 0 && ref < currentIndex) {
           refs.push(ref);
@@ -52654,16 +52654,16 @@ var HierarchicalProofManager = class {
    * @param name - Optional name for the theorem
    * @returns HierarchicalProof with extracted sub-proofs
    */
-  createProof(statement, steps, name) {
-    const id = randomUUID();
+  createProof(statement, steps, name2) {
+    const id2 = randomUUID();
     const subProofs = this.options.autoExtractLemmas ? this.extractSubProofs(steps) : [];
     const isComplete = this.checkCompleteness(steps, subProofs);
     const dependencies = this.extractDependencies(steps);
     const proof = {
-      id,
+      id: id2,
       type: "theorem",
       statement,
-      name,
+      name: name2,
       proof: steps,
       subProofs,
       dependencies,
@@ -52678,11 +52678,11 @@ var HierarchicalProofManager = class {
    * Create a proof element (lemma, corollary, etc.)
    */
   createElement(input) {
-    const id = randomUUID();
+    const id2 = randomUUID();
     const subProofs = this.options.autoExtractLemmas ? this.extractSubProofs(input.proof) : [];
     const isComplete = this.checkCompleteness(input.proof, subProofs);
     const proof = {
-      id,
+      id: id2,
       type: input.type,
       statement: input.statement,
       name: input.name,
@@ -52838,7 +52838,7 @@ var HierarchicalProofManager = class {
   extractDependencies(steps) {
     const deps = /* @__PURE__ */ new Set();
     for (const step of steps) {
-      const text2 = `${step.content} ${step.justification || ""}`;
+      const text3 = `${step.content} ${step.justification || ""}`;
       const refPatterns = [
         /(?:by|from|using)\s+(Lemma|Theorem|Corollary|Proposition|Claim)\s*(\d+|[A-Z])?/gi,
         /\[([^\]]+)\]/g
@@ -52846,7 +52846,7 @@ var HierarchicalProofManager = class {
       ];
       for (const pattern of refPatterns) {
         let match;
-        while ((match = pattern.exec(text2)) !== null) {
+        while ((match = pattern.exec(text3)) !== null) {
           const ref = match[0].replace(/^(?:by|from|using)\s+/i, "").trim();
           if (ref && ref.length > 0) {
             deps.add(ref);
@@ -52972,9 +52972,9 @@ var HierarchicalProofManager = class {
   /**
    * Find a proof element by ID
    */
-  findById(tree, id) {
-    if (tree.root.id === id) return tree.root;
-    return tree.lemmas.get(id);
+  findById(tree, id2) {
+    if (tree.root.id === id2) return tree.root;
+    return tree.lemmas.get(id2);
   }
   /**
    * Find proof elements by type
@@ -53016,9 +53016,9 @@ var HierarchicalProofManager = class {
     const traverse = (proof, indent) => {
       const prefix = "  ".repeat(indent);
       const status = proof.isComplete ? "\u2713" : "\u25CB";
-      const name = proof.name || proof.type;
+      const name2 = proof.name || proof.type;
       const statement = proof.statement.length > 50 ? proof.statement.substring(0, 50) + "..." : proof.statement;
-      lines.push(`${prefix}${status} ${name}: ${statement}`);
+      lines.push(`${prefix}${status} ${name2}: ${statement}`);
       for (const sub of proof.subProofs) {
         traverse(sub, indent + 1);
       }
@@ -53056,9 +53056,9 @@ var HierarchicalProofManager = class {
       const mermaidId = idMap.get(proof.id);
       if (!mermaidId) return;
       for (const depName of proof.dependencies) {
-        for (const [id, elem] of tree.lemmas) {
+        for (const [id2, elem] of tree.lemmas) {
           if (elem.name?.toLowerCase() === depName.toLowerCase()) {
-            const depMermaidId = idMap.get(id);
+            const depMermaidId = idMap.get(id2);
             if (depMermaidId) {
               lines.push(`  ${depMermaidId} -.-> ${mermaidId}`);
             }
@@ -53314,35 +53314,35 @@ var StrategyRecommender = class {
   matchStrategies(features) {
     const results = [];
     for (const sw of this.strategyWeights) {
-      let score = sw.baseScore;
+      let score2 = sw.baseScore;
       const matchedFeatures = [];
       for (const [feature, weight] of Object.entries(sw.weights)) {
         const featureKey = feature;
         const featureValue = features[featureKey];
         if (typeof featureValue === "boolean" && featureValue) {
-          score += weight;
+          score2 += weight;
           matchedFeatures.push(feature);
         } else if (Array.isArray(featureValue) && featureValue.length > 0) {
-          score += weight * 0.5;
+          score2 += weight * 0.5;
           matchedFeatures.push(feature);
         }
       }
-      score = this.applyDomainBonus(
-        score,
+      score2 = this.applyDomainBonus(
+        score2,
         sw.strategy,
         features.domainType,
         matchedFeatures
       );
-      score = this.applyAdditionalFeatureBonus(
-        score,
+      score2 = this.applyAdditionalFeatureBonus(
+        score2,
         sw.strategy,
         features.additionalFeatures,
         matchedFeatures
       );
-      score = Math.min(1, Math.max(0, score));
+      score2 = Math.min(1, Math.max(0, score2));
       results.push({
         strategy: sw.strategy,
-        score,
+        score: score2,
         matchedFeatures
       });
     }
@@ -53351,7 +53351,7 @@ var StrategyRecommender = class {
   /**
    * Apply domain-specific score bonuses
    */
-  applyDomainBonus(score, strategy, domain, matchedFeatures) {
+  applyDomainBonus(score2, strategy, domain, matchedFeatures) {
     const bonuses = {
       natural_numbers: {
         induction: 0.3,
@@ -53370,14 +53370,14 @@ var StrategyRecommender = class {
       if (bonus > 0) {
         matchedFeatures.push(`domain:${domain}`);
       }
-      return score + bonus;
+      return score2 + bonus;
     }
-    return score;
+    return score2;
   }
   /**
    * Apply bonuses based on additional features
    */
-  applyAdditionalFeatureBonus(score, strategy, additionalFeatures, matchedFeatures) {
+  applyAdditionalFeatureBonus(score2, strategy, additionalFeatures, matchedFeatures) {
     const featureBonuses = {
       impossibility: { contradiction: 0.3, infinite_descent: 0.2 },
       constructive: { construction: 0.4, direct: 0.2 },
@@ -53397,7 +53397,7 @@ var StrategyRecommender = class {
         }
       }
     }
-    return score + bonus;
+    return score2 + bonus;
   }
   /**
    * Create a recommendation from a scored strategy
@@ -54276,11 +54276,11 @@ function findFallacies(steps, deps) {
 function analyzeProofExtended(decomposition, steps, theorem, deps = {}) {
   const budgeted = steps.slice(0, MAX_EXTENDED_PROOF_STEPS);
   const failed = [];
-  function attempt(name, fn) {
+  function attempt(name2, fn) {
     try {
       return fn();
     } catch {
-      failed.push(name);
+      failed.push(name2);
       return void 0;
     }
   }
@@ -54340,8 +54340,8 @@ function proofFields(thought) {
 function toSteps(statements) {
   return statements.map((s) => s.trim()).filter((s) => s.length > 0).map((content) => ({ content }));
 }
-function splitText(text2) {
-  return toSteps(text2.split(STATEMENT_SPLIT));
+function splitText(text3) {
+  return toSteps(text3.split(STATEMENT_SPLIT));
 }
 function findProofContent(thought) {
   const t = proofFields(thought);
@@ -54715,9 +54715,9 @@ var MultiModalAnalyzer = class {
     }
     let dominantMode = session.mode;
     let maxCount = 0;
-    for (const [mode, count] of modeDistribution) {
-      if (count > maxCount) {
-        maxCount = count;
+    for (const [mode, count2] of modeDistribution) {
+      if (count2 > maxCount) {
+        maxCount = count2;
         dominantMode = mode;
       }
     }
@@ -54816,17 +54816,17 @@ var MultiModalAnalyzer = class {
    */
   calculateCombinationSynergy(modes) {
     let totalSynergy = 0;
-    let count = 0;
+    let count2 = 0;
     for (let i = 0; i < modes.length - 1; i++) {
       const synergy = MODE_SYNERGIES.find(
         (s) => s.mode1 === modes[i] && s.mode2 === modes[i + 1]
       );
       if (synergy) {
         totalSynergy += synergy.synergyScore;
-        count++;
+        count2++;
       }
     }
-    return count > 0 ? totalSynergy / count : 0.5;
+    return count2 > 0 ? totalSynergy / count2 : 0.5;
   }
   /**
    * Calculate flow complexity
@@ -54978,11 +54978,11 @@ var MultiModalAnalyzer = class {
     report.push(`- **Adaptability:** ${(flow.adaptability * 100).toFixed(1)}%`);
     report.push("");
     report.push("## Mode Distribution");
-    for (const [mode, count] of flow.modeDistribution) {
-      const percentage = (count / flow.session.thoughts.length * 100).toFixed(
+    for (const [mode, count2] of flow.modeDistribution) {
+      const percentage = (count2 / flow.session.thoughts.length * 100).toFixed(
         1
       );
-      report.push(`- **${mode}:** ${count} thoughts (${percentage}%)`);
+      report.push(`- **${mode}:** ${count2} thoughts (${percentage}%)`);
     }
     report.push("");
     report.push("## Mode Transitions");
@@ -57597,8 +57597,8 @@ var REASONING_TAXONOMY = [
   // Note: In a complete implementation, all 110 types would be fully detailed
   // This provides the structure and examples for the comprehensive taxonomy
 ];
-function getReasoningType(id) {
-  return REASONING_TAXONOMY.find((t) => t.id === id);
+function getReasoningType(id2) {
+  return REASONING_TAXONOMY.find((t) => t.id === id2);
 }
 function getReasoningTypesByCategory(category) {
   return REASONING_TAXONOMY.filter((t) => t.category === category);
@@ -57687,8 +57687,8 @@ var TaxonomyClassifier = class {
    * scoring applies to any prose - including a problem description supplied to
    * `recommend_mode`, which is not a thought and never becomes one.
    */
-  classifyText(text2) {
-    const content = text2.toLowerCase();
+  classifyText(text3) {
+    const content = text3.toLowerCase();
     const tokens = this.tokenize(content);
     const matches = /* @__PURE__ */ new Map();
     for (const token of tokens) {
@@ -57737,8 +57737,8 @@ var TaxonomyClassifier = class {
   /**
    * Tokenize content for analysis
    */
-  tokenize(text2) {
-    return text2.toLowerCase().split(/\W+/).filter((token) => token.length > 2);
+  tokenize(text3) {
+    return text3.toLowerCase().split(/\W+/).filter((token) => token.length > 2);
   }
   /**
    * Calculate keyword match score
@@ -57759,109 +57759,109 @@ var TaxonomyClassifier = class {
    * Calculate contextual score based on content patterns
    */
   calculateContextScore(content, type) {
-    let score = 0;
+    let score2 = 0;
     if (type.formalDefinition && content.includes("\u2200") || content.includes("\u2203") || content.includes("\u22A2")) {
-      score += 1.5;
+      score2 += 1.5;
     }
     switch (type.category) {
       case "deductive":
         if (/therefore|thus|hence|consequently|it follows that/i.test(content)) {
-          score += 1;
+          score2 += 1;
         }
         if (/premise|conclusion|valid|sound/i.test(content)) {
-          score += 0.5;
+          score2 += 0.5;
         }
         break;
       case "inductive":
         if (/pattern|observe|generalize|probably|likely/i.test(content)) {
-          score += 1;
+          score2 += 1;
         }
         if (/sample|evidence|data/i.test(content)) {
-          score += 0.5;
+          score2 += 0.5;
         }
         break;
       case "abductive":
         if (/explain|best explanation|hypothesis|account for/i.test(content)) {
-          score += 1;
+          score2 += 1;
         }
         if (/inference to the best|why|because/i.test(content)) {
-          score += 0.5;
+          score2 += 0.5;
         }
         break;
       case "analogical":
         if (/similar|like|analogous|compare|parallel/i.test(content)) {
-          score += 1;
+          score2 += 1;
         }
         if (/metaphor|correspond/i.test(content)) {
-          score += 0.5;
+          score2 += 0.5;
         }
         break;
       case "causal":
         if (/cause|effect|because|due to|result/i.test(content)) {
-          score += 1;
+          score2 += 1;
         }
         if (/mechanism|influence|impact/i.test(content)) {
-          score += 0.5;
+          score2 += 0.5;
         }
         break;
       case "mathematical":
         if (/proof|theorem|lemma|corollary|axiom/i.test(content)) {
-          score += 1;
+          score2 += 1;
         }
         if (/equation|formula|calculate|derive/i.test(content)) {
-          score += 0.5;
+          score2 += 0.5;
         }
         break;
       case "scientific":
         if (/experiment|hypothesis|test|observe|measure/i.test(content)) {
-          score += 1;
+          score2 += 1;
         }
         if (/theory|model|predict|verify/i.test(content)) {
-          score += 0.5;
+          score2 += 0.5;
         }
         break;
       case "probabilistic":
         if (/probability|chance|likelihood|odds|risk/i.test(content)) {
-          score += 1;
+          score2 += 1;
         }
         if (/uncertain|random|stochastic|distribution/i.test(content)) {
-          score += 0.5;
+          score2 += 0.5;
         }
         break;
       case "dialectical":
         if (/thesis|antithesis|synthesis|contradict/i.test(content)) {
-          score += 1;
+          score2 += 1;
         }
         if (/argue|debate|oppose|counter/i.test(content)) {
-          score += 0.5;
+          score2 += 0.5;
         }
         break;
       case "practical":
         if (/practical|pragmatic|useful|apply|implement/i.test(content)) {
-          score += 1;
+          score2 += 1;
         }
         if (/solution|approach|strategy|method/i.test(content)) {
-          score += 0.5;
+          score2 += 0.5;
         }
         break;
       case "creative":
         if (/imagine|invent|create|novel|original/i.test(content)) {
-          score += 1;
+          score2 += 1;
         }
         if (/brainstorm|innovate|generate|explore/i.test(content)) {
-          score += 0.5;
+          score2 += 0.5;
         }
         break;
       case "critical":
         if (/critique|evaluate|assess|analyze|examine/i.test(content)) {
-          score += 1;
+          score2 += 1;
         }
         if (/weakness|strength|flaw|valid/i.test(content)) {
-          score += 0.5;
+          score2 += 0.5;
         }
         break;
     }
-    return score;
+    return score2;
   }
   /**
    * Get a reasoning type by ID
@@ -58009,17 +58009,17 @@ var TaxonomyNavigator = class {
     }
     for (const type of candidates) {
       const matchReasons = [];
-      let score = 0;
+      let score2 = 0;
       if (filters.categories?.includes(type.category)) {
-        score += 10;
+        score2 += 10;
         matchReasons.push(`Category: ${type.category}`);
       }
       if (filters.difficulties?.includes(type.difficulty)) {
-        score += 5;
+        score2 += 5;
         matchReasons.push(`Difficulty: ${type.difficulty}`);
       }
       if (filters.frequencies?.includes(type.usageFrequency)) {
-        score += 3;
+        score2 += 3;
         matchReasons.push(`Frequency: ${type.usageFrequency}`);
       }
       if (filters.keywords) {
@@ -58028,7 +58028,7 @@ var TaxonomyNavigator = class {
             (tk) => tk.toLowerCase().includes(k.toLowerCase())
           )
         );
-        score += matchedKeywords.length * 7;
+        score2 += matchedKeywords.length * 7;
         if (matchedKeywords.length > 0) {
           matchReasons.push(`Keywords: ${matchedKeywords.join(", ")}`);
         }
@@ -58039,7 +58039,7 @@ var TaxonomyNavigator = class {
             (tApp) => tApp.toLowerCase().includes(app.toLowerCase())
           )
         );
-        score += matchedApps.length * 8;
+        score2 += matchedApps.length * 8;
         if (matchedApps.length > 0) {
           matchReasons.push(`Applications: ${matchedApps.join(", ")}`);
         }
@@ -58047,16 +58047,16 @@ var TaxonomyNavigator = class {
       if (filters.searchText) {
         const lowerSearch = filters.searchText.toLowerCase();
         if (type.name.toLowerCase().includes(lowerSearch)) {
-          score += 20;
+          score2 += 20;
           matchReasons.push("Name match");
         } else if (type.description.toLowerCase().includes(lowerSearch)) {
-          score += 10;
+          score2 += 10;
           matchReasons.push("Description match");
         }
       }
       results.push({
         type,
-        relevanceScore: score || 1,
+        relevanceScore: score2 || 1,
         // Minimum score 1
         matchReasons
       });
@@ -58071,7 +58071,7 @@ var TaxonomyNavigator = class {
     const lowerKeyword = keyword.toLowerCase();
     const typeIds = this.keywordIndex.get(lowerKeyword);
     if (!typeIds) return [];
-    return Array.from(typeIds).map((id) => this.index.get(id)).filter(Boolean);
+    return Array.from(typeIds).map((id2) => this.index.get(id2)).filter(Boolean);
   }
   /**
    * Find reasoning types by application
@@ -58081,8 +58081,8 @@ var TaxonomyNavigator = class {
     const lowerApp = application.toLowerCase();
     for (const [app, typeIds] of this.applicationIndex) {
       if (app.includes(lowerApp)) {
-        for (const id of typeIds) {
-          const type = this.index.get(id);
+        for (const id2 of typeIds) {
+          const type = this.index.get(id2);
           if (type) results.push(type);
         }
       }
@@ -58095,10 +58095,10 @@ var TaxonomyNavigator = class {
   explore(typeId) {
     const startType = this.index.get(typeId);
     if (!startType) return null;
-    const prerequisites = startType.prerequisites.map((id) => this.index.get(id)).filter(Boolean);
-    const related = startType.relatedTypes.map((id) => this.index.get(id)).filter(Boolean);
+    const prerequisites = startType.prerequisites.map((id2) => this.index.get(id2)).filter(Boolean);
+    const related = startType.relatedTypes.map((id2) => this.index.get(id2)).filter(Boolean);
     const categoryTypeIds = this.categoryIndex.get(startType.category) || /* @__PURE__ */ new Set();
-    const sameCategory = Array.from(categoryTypeIds).filter((id) => id !== typeId).map((id) => this.index.get(id)).filter(Boolean);
+    const sameCategory = Array.from(categoryTypeIds).filter((id2) => id2 !== typeId).map((id2) => this.index.get(id2)).filter(Boolean);
     const startApps = new Set(
       startType.applications.map((a) => a.toLowerCase())
     );
@@ -58129,14 +58129,14 @@ var TaxonomyNavigator = class {
   computeLearningPath(targetId) {
     const path5 = [];
     const visited = /* @__PURE__ */ new Set();
-    const visit = (id) => {
-      if (visited.has(id)) return;
-      const type = this.index.get(id);
+    const visit = (id2) => {
+      if (visited.has(id2)) return;
+      const type = this.index.get(id2);
       if (!type) return;
       for (const prereqId of type.prerequisites) {
         visit(prereqId);
       }
-      visited.add(id);
+      visited.add(id2);
       path5.push(type);
     };
     visit(targetId);
@@ -58148,12 +58148,12 @@ var TaxonomyNavigator = class {
   buildDependencyGraph(startId, depth = 2) {
     const graph = /* @__PURE__ */ new Map();
     const visited = /* @__PURE__ */ new Set();
-    const traverse = (id, currentDepth) => {
-      if (visited.has(id) || currentDepth > depth) return;
-      visited.add(id);
-      const type = this.index.get(id);
+    const traverse = (id2, currentDepth) => {
+      if (visited.has(id2) || currentDepth > depth) return;
+      visited.add(id2);
+      const type = this.index.get(id2);
       if (!type) return;
-      graph.set(id, type.prerequisites);
+      graph.set(id2, type.prerequisites);
       for (const prereqId of type.prerequisites) {
         traverse(prereqId, currentDepth + 1);
       }
@@ -58176,8 +58176,8 @@ var TaxonomyNavigator = class {
     ];
     const visited = /* @__PURE__ */ new Set([fromId]);
     while (queue.length > 0) {
-      const { id, path: path5 } = queue.shift();
-      if (id === toId) {
+      const { id: id2, path: path5 } = queue.shift();
+      if (id2 === toId) {
         const totalDistance = path5.reduce(
           (sum, step) => sum + step.distance,
           0
@@ -58187,7 +58187,7 @@ var TaxonomyNavigator = class {
       if (path5.length >= maxDepth) {
         continue;
       }
-      const current = this.index.get(id);
+      const current = this.index.get(id2);
       if (!current) continue;
       const neighbors = [];
       for (const prereqId of current.prerequisites) {
@@ -58210,7 +58210,7 @@ var TaxonomyNavigator = class {
       }
       const categoryTypeIds = this.categoryIndex.get(current.category) || /* @__PURE__ */ new Set();
       for (const catId of categoryTypeIds) {
-        if (!visited.has(catId) && catId !== id) {
+        if (!visited.has(catId) && catId !== id2) {
           neighbors.push({
             id: catId,
             relationship: "same_category",
@@ -58315,9 +58315,9 @@ var TaxonomyNavigator = class {
    */
   getOverview() {
     const stats = getTaxonomyStats();
-    const categories = Array.from(stats.byCategory.entries()).map(([category, count]) => {
+    const categories = Array.from(stats.byCategory.entries()).map(([category, count2]) => {
       const types = getReasoningTypesByCategory(category).map((t) => t.name);
-      return { name: category, count, types };
+      return { name: category, count: count2, types };
     }).sort((a, b) => b.count - a.count);
     const popularTypes = Array.from(this.index.values()).filter((t) => t.usageFrequency === "very_common").slice(0, 20);
     return {
@@ -59180,7 +59180,7 @@ var SuggestionEngine = class {
       reliability: 0,
       scalability: 0
     };
-    let count = 0;
+    let count2 = 0;
     for (const thought of session.thoughts) {
       const typeId = this.mapModeToType(thought.mode);
       const metadata = typeId ? this.getMetadata(typeId) : null;
@@ -59196,13 +59196,13 @@ var SuggestionEngine = class {
         for (const key in qualitySum) {
           qualitySum[key] += metadata.qualityMetrics[key];
         }
-        count++;
+        count2++;
       }
     }
     const averageQualityMetrics = { ...qualitySum };
-    if (count > 0) {
+    if (count2 > 0) {
       for (const key in averageQualityMetrics) {
-        averageQualityMetrics[key] /= count;
+        averageQualityMetrics[key] /= count2;
       }
     }
     const uniqueModes = new Set(session.thoughts.map((t) => t.mode)).size;
@@ -59335,8 +59335,8 @@ function project(suggestion) {
   };
 }
 function suggestReasoningTypesAdvisory(input, deps = {}) {
-  const text2 = classifiableText(input);
-  if (!input.characteristics && !text2) {
+  const text3 = classifiableText(input);
+  if (!input.characteristics && !text3) {
     return {
       available: false,
       reason: "Reasoning-type advice unavailable: no problem description was supplied."
@@ -59345,9 +59345,9 @@ function suggestReasoningTypesAdvisory(input, deps = {}) {
   const classifier = deps.classifier ?? defaultClassifier;
   const engine = deps.engine ?? defaultEngine;
   let classification;
-  if (text2) {
+  if (text3) {
     try {
-      const result = classifier.classifyText(text2);
+      const result = classifier.classifyText(text3);
       classification = {
         primaryTypeId: result.primaryType.id,
         primaryTypeName: result.primaryType.name,
@@ -60159,33 +60159,33 @@ var FileSessionStore = class {
    * Prepare an object for serialization by converting special types
    * Recursively processes the object tree to handle Date and Map objects
    */
-  prepareForSerialization(obj) {
-    if (obj === null || obj === void 0) {
-      return obj;
+  prepareForSerialization(obj2) {
+    if (obj2 === null || obj2 === void 0) {
+      return obj2;
     }
-    if (obj instanceof Date) {
+    if (obj2 instanceof Date) {
       return {
         _type: "Date",
-        value: obj.toISOString()
+        value: obj2.toISOString()
       };
     }
-    if (obj instanceof Map) {
+    if (obj2 instanceof Map) {
       return {
         _type: "Map",
-        value: Array.from(obj.entries())
+        value: Array.from(obj2.entries())
       };
     }
-    if (Array.isArray(obj)) {
-      return obj.map((item) => this.prepareForSerialization(item));
+    if (Array.isArray(obj2)) {
+      return obj2.map((item) => this.prepareForSerialization(item));
     }
-    if (typeof obj === "object") {
+    if (typeof obj2 === "object") {
       const result = {};
-      for (const [key, value] of Object.entries(obj)) {
+      for (const [key, value] of Object.entries(obj2)) {
         result[key] = this.prepareForSerialization(value);
       }
       return result;
     }
-    return obj;
+    return obj2;
   }
   /**
    * Restore an object from serialization by reconstructing special types
@@ -60202,28 +60202,28 @@ var FileSessionStore = class {
    *      currently emitted by `prepareForSerialization`); anything else is
    *      treated as a tampered file and rejected.
    */
-  restoreFromSerialization(obj) {
-    if (obj === null || obj === void 0) {
-      return obj;
+  restoreFromSerialization(obj2) {
+    if (obj2 === null || obj2 === void 0) {
+      return obj2;
     }
-    if (typeof obj === "object" && !Array.isArray(obj) && Object.prototype.hasOwnProperty.call(obj, "_type")) {
-      const marker = obj._type;
+    if (typeof obj2 === "object" && !Array.isArray(obj2) && Object.prototype.hasOwnProperty.call(obj2, "_type")) {
+      const marker = obj2._type;
       if (marker === "Date") {
-        return new Date(obj.value);
+        return new Date(obj2.value);
       }
       if (marker === "Map") {
-        return new Map(obj.value);
+        return new Map(obj2.value);
       }
       throw new Error(
         `restoreFromSerialization: unknown _type marker ${JSON.stringify(marker)} (only 'Date' and 'Map' are allowed)`
       );
     }
-    if (Array.isArray(obj)) {
-      return obj.map((item) => this.restoreFromSerialization(item));
+    if (Array.isArray(obj2)) {
+      return obj2.map((item) => this.restoreFromSerialization(item));
     }
-    if (typeof obj === "object") {
+    if (typeof obj2 === "object") {
       const result = /* @__PURE__ */ Object.create(null);
-      for (const [key, value] of Object.entries(obj)) {
+      for (const [key, value] of Object.entries(obj2)) {
         if (key === "__proto__" || key === "constructor" || key === "prototype") {
           continue;
         }
@@ -60231,7 +60231,7 @@ var FileSessionStore = class {
       }
       return result;
     }
-    return obj;
+    return obj2;
   }
 };
 
@@ -60241,7 +60241,7 @@ init_esm_shims();
 // src/tools/json-schemas.ts
 init_esm_shims();
 init_profiles();
-var exportProfileDescription = `Pre-configured export bundle. ${listExportProfileIds().map((id) => `${id}: ${EXPORT_PROFILES[id].formats.join("+")}`).join(", ")}`;
+var exportProfileDescription = `Pre-configured export bundle. ${listExportProfileIds().map((id2) => `${id2}: ${EXPORT_PROFILES[id2].formats.join("+")}`).join(", ")}`;
 var baseThoughtProperties = {
   sessionId: {
     type: "string",
@@ -60649,9 +60649,184 @@ var referenceJson = {
   },
   additionalProperties: false
 };
+var textJson = () => ({ type: "string" });
+var textListJson = () => ({ type: "array", items: textJson() });
+var numberJson = () => ({ type: "number" });
+var intJson = () => ({ type: "integer" });
+var enumJson = (...values) => ({ type: "string", enum: values });
+var claimJson = () => ({
+  type: "object",
+  properties: {
+    id: textJson(),
+    statement: textJson(),
+    type: enumJson("fact", "value", "policy", "definition", "cause"),
+    scope: enumJson("universal", "general", "particular"),
+    strength: enumJson("strong", "moderate", "tentative"),
+    contested: { type: "boolean" },
+    latex: textJson()
+  },
+  description: "Current claim (argumentation)"
+});
+var conceptRelationJson = () => ({
+  type: "object",
+  properties: {
+    id: textJson(),
+    fromId: textJson(),
+    toId: textJson(),
+    type: enumJson(
+      "causes",
+      "correlates",
+      "contradicts",
+      "supports",
+      "extends",
+      "refines",
+      "subsumes"
+    ),
+    strength: numberJson(),
+    evidence: textListJson(),
+    description: textJson()
+  }
+});
+var dataSegmentJson = () => ({
+  type: "object",
+  properties: {
+    id: textJson(),
+    sourceId: textJson(),
+    text: textJson(),
+    startPosition: intJson(),
+    endPosition: intJson(),
+    context: textJson(),
+    participantId: textJson(),
+    codes: textListJson(),
+    memos: textListJson()
+  }
+});
+var turingMachineJson = () => ({
+  type: "object",
+  properties: {
+    id: textJson(),
+    name: textJson(),
+    description: textJson(),
+    states: textListJson(),
+    inputAlphabet: textListJson(),
+    tapeAlphabet: textListJson(),
+    blankSymbol: textJson(),
+    transitions: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          fromState: textJson(),
+          readSymbol: textJson(),
+          toState: textJson(),
+          writeSymbol: textJson(),
+          direction: { type: "string", enum: ["L", "R", "S"] }
+        },
+        required: [
+          "fromState",
+          "readSymbol",
+          "toState",
+          "writeSymbol",
+          "direction"
+        ]
+      }
+    },
+    initialState: textJson(),
+    acceptStates: textListJson(),
+    rejectStates: textListJson(),
+    type: {
+      type: "string",
+      enum: ["deterministic", "nondeterministic", "multi_tape", "oracle"]
+    },
+    oracle: textJson()
+  }
+});
+var decisionProblemJson = () => ({
+  type: "object",
+  properties: {
+    id: textJson(),
+    name: textJson(),
+    description: textJson(),
+    inputFormat: textJson(),
+    question: textJson(),
+    yesInstances: textListJson(),
+    noInstances: textListJson(),
+    decidabilityStatus: {
+      type: "string",
+      enum: ["decidable", "semi_decidable", "undecidable", "unknown"]
+    },
+    complexityClass: textJson(),
+    reducesTo: textListJson(),
+    reducesFrom: textListJson()
+  }
+});
+var reductionJson = () => ({
+  type: "object",
+  properties: {
+    id: textJson(),
+    fromProblem: textJson(),
+    toProblem: textJson(),
+    type: {
+      type: "string",
+      enum: ["many_one", "turing", "polynomial_time", "log_space"]
+    },
+    reductionFunction: {
+      type: "object",
+      properties: {
+        description: textJson(),
+        inputTransformation: textJson(),
+        outputInterpretation: textJson(),
+        preserves: textJson()
+      }
+    },
+    correctnessProof: {
+      type: "object",
+      properties: {
+        forwardDirection: textJson(),
+        backwardDirection: textJson()
+      }
+    },
+    reductionComplexity: textJson()
+  }
+});
+var diagonalizationJson = () => ({
+  type: "object",
+  properties: {
+    id: textJson(),
+    enumeration: {
+      type: "object",
+      properties: {
+        description: textJson(),
+        indexSet: textJson(),
+        enumeratedObjects: textJson()
+      }
+    },
+    diagonalConstruction: {
+      type: "object",
+      properties: {
+        description: textJson(),
+        rule: textJson(),
+        resultingObject: textJson()
+      }
+    },
+    contradiction: {
+      type: "object",
+      properties: {
+        assumption: textJson(),
+        consequence: textJson(),
+        impossibility: textJson()
+      }
+    },
+    pattern: {
+      type: "string",
+      enum: ["cantor", "turing", "godel", "rice", "custom"]
+    },
+    historicalNote: textJson()
+  }
+});
 var deepthinking_mathematics_schema = {
   name: "deepthinking_mathematics",
-  description: "Math/physics/computability: proofs, Turing machines, decidability, tensors, LaTeX, conservation laws",
+  description: "Math/physics/computability: proofs, Turing machines, decidability, tensors, LaTeX, conservation laws. Computability mode also accepts these fields, which are not listed: currentProblem, decidabilityProof.decidingMachine, decidabilityProof.reduction, decidabilityProof.diagonalization. See https://github.com/danielsimonjr/deepthinking-mcp/blob/master/docs/modes/COMPUTABILITY.md",
   inputSchema: {
     type: "object",
     properties: {
@@ -60793,7 +60968,166 @@ var deepthinking_mathematics_schema = {
         },
         additionalProperties: false,
         description: "Fields, interactions and symmetry group (physics)"
-      }
+      },
+      // Computability fields. The Zod schema accepts more than is listed here; the
+      // omitted paths are pinned in tests/unit/tools/schemas/advertised-omissions.ts.
+      machines: {
+        type: "array",
+        items: turingMachineJson(),
+        description: "Turing machines (computability)"
+      },
+      computationTrace: {
+        type: "object",
+        properties: {
+          machine: textJson(),
+          input: textJson(),
+          steps: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                stepNumber: { type: "integer" },
+                state: textJson(),
+                tapeContents: textJson(),
+                headPosition: { type: "integer" }
+              },
+              required: ["stepNumber", "state", "tapeContents", "headPosition"]
+            }
+          },
+          result: {
+            type: "string",
+            enum: ["accept", "reject", "loop", "running"]
+          },
+          totalSteps: { type: "integer" },
+          spaceUsed: { type: "integer" },
+          isTerminating: { type: "boolean" },
+          terminationReason: textJson()
+        },
+        description: "Execution trace of one machine on one input"
+      },
+      problems: {
+        type: "array",
+        items: decisionProblemJson()
+      },
+      reductions: {
+        type: "array",
+        items: reductionJson()
+      },
+      reductionChain: textListJson(),
+      decidabilityProof: {
+        type: "object",
+        properties: {
+          id: textJson(),
+          problem: textJson(),
+          conclusion: {
+            type: "string",
+            enum: ["decidable", "semi_decidable", "undecidable"]
+          },
+          method: {
+            type: "string",
+            enum: [
+              "direct_machine",
+              "reduction",
+              "diagonalization",
+              "rice_theorem",
+              "oracle"
+            ]
+          },
+          knownUndecidableProblem: textJson(),
+          riceApplication: {
+            type: "object",
+            properties: {
+              property: textJson(),
+              isNontrivial: { type: "boolean" },
+              isSemantic: { type: "boolean" }
+            },
+            required: ["property", "isNontrivial", "isSemantic"]
+          },
+          proofSteps: textListJson(),
+          keyInsights: textListJson()
+        }
+      },
+      diagonalization: diagonalizationJson(),
+      complexityAnalysis: {
+        type: "object",
+        properties: {
+          id: textJson(),
+          problem: textJson(),
+          timeComplexity: {
+            type: "object",
+            properties: {
+              upperBound: textJson(),
+              lowerBound: textJson(),
+              tightBound: textJson(),
+              worstCase: textJson(),
+              averageCase: textJson(),
+              bestCase: textJson()
+            },
+            required: ["upperBound"]
+          },
+          spaceComplexity: {
+            type: "object",
+            properties: {
+              upperBound: textJson(),
+              lowerBound: textJson(),
+              tightBound: textJson()
+            },
+            required: ["upperBound"]
+          },
+          complexityClass: textJson(),
+          classJustification: textJson(),
+          hardnessResults: {
+            type: "object",
+            properties: {
+              hardFor: textJson(),
+              completeFor: textJson(),
+              reductionUsed: textJson()
+            },
+            required: ["hardFor"]
+          },
+          openQuestions: textListJson()
+        }
+      },
+      oracleAnalysis: {
+        type: "object",
+        properties: {
+          id: textJson(),
+          baseClass: textJson(),
+          oracle: textJson(),
+          resultingClass: textJson(),
+          relativizedResults: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                statement: textJson(),
+                holdsRelativeTo: textListJson(),
+                failsRelativeTo: textListJson()
+              },
+              required: ["statement"]
+            }
+          },
+          separationOracles: textListJson(),
+          collapseOracles: textListJson()
+        }
+      },
+      classicProblems: {
+        type: "array",
+        items: {
+          type: "string",
+          enum: [
+            "halting_problem",
+            "acceptance_problem",
+            "emptiness_problem",
+            "equivalence_problem",
+            "regularity_problem",
+            "ambiguity_problem",
+            "post_correspondence",
+            "hilberts_tenth"
+          ]
+        }
+      },
+      keyInsight: textJson()
     },
     required: [...baseThoughtRequired],
     additionalProperties: false
@@ -63943,7 +64277,7 @@ var deepthinking_engineering_schema = {
 };
 var deepthinking_academic_schema = {
   name: "deepthinking_academic",
-  description: "Academic: synthesis (literature review), argumentation (Toulmin), critique (peer review), analysis (qualitative)",
+  description: "Academic: synthesis (literature review), argumentation (Toulmin), critique (peer review), analysis (qualitative). Each mode also accepts these fields, which are not listed: synthesis: findings, patterns, contradictions, framework, reviewMetadata; argumentation: arguments, currentArgument, argumentChain, dialectic; critique: methodologyEvaluation, argumentCritique, evidenceCritique, contributionEvaluation; analysis: codebook, currentCodes, thematicMap, gtCategories, discoursePatterns, rigorAssessment. See https://github.com/danielsimonjr/deepthinking-mcp/tree/master/docs/modes",
   inputSchema: {
     type: "object",
     properties: {
@@ -64241,6 +64575,206 @@ var deepthinking_academic_schema = {
       keyInsight: {
         type: "string",
         description: "Key insight from the analysis"
+      },
+      // Fields that the academic handlers read. The Zod schema accepts more than is
+      // listed here; the omitted fields are pinned in
+      // tests/unit/tools/schemas/advertised-omissions.ts.
+      concepts: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: textJson(),
+            term: textJson(),
+            definition: textJson(),
+            sourceIds: textListJson(),
+            frequency: intJson(),
+            importance: numberJson(),
+            relatedConcepts: textListJson(),
+            variations: textListJson()
+          }
+        },
+        description: "Concepts (synthesis)"
+      },
+      relations: {
+        type: "array",
+        items: conceptRelationJson(),
+        description: "Relations between concepts (synthesis)"
+      },
+      conclusions: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            statement: textJson(),
+            confidence: numberJson(),
+            supportingSources: textListJson(),
+            qualifications: textListJson(),
+            implications: textListJson(),
+            futureDirections: textListJson()
+          }
+        },
+        description: "Conclusions (synthesis)"
+      },
+      currentClaim: claimJson(),
+      backings: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: textJson(),
+            content: textJson(),
+            type: enumJson(
+              "theoretical",
+              "empirical",
+              "authoritative",
+              "definitional",
+              "precedent"
+            ),
+            source: textJson(),
+            warrantId: textJson(),
+            credibility: numberJson()
+          }
+        },
+        description: "Backings of warrants (argumentation)"
+      },
+      qualifiers: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: textJson(),
+            term: textJson(),
+            certainty: numberJson(),
+            conditions: textListJson(),
+            scope: textJson()
+          }
+        },
+        description: "Qualifiers (argumentation)"
+      },
+      fallacies: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: textJson(),
+            name: textJson(),
+            category: enumJson("formal", "informal"),
+            description: textJson(),
+            location: textJson(),
+            severity: enumJson("critical", "significant", "minor"),
+            correction: textJson()
+          }
+        },
+        description: "Fallacies found (argumentation)"
+      },
+      rhetoricalStrategies: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: textJson(),
+            appeal: enumJson("ethos", "pathos", "logos"),
+            technique: textJson(),
+            content: textJson(),
+            effectiveness: numberJson(),
+            appropriateness: enumJson(
+              "appropriate",
+              "questionable",
+              "inappropriate"
+            ),
+            context: textJson()
+          }
+        },
+        description: "Rhetorical strategies (argumentation)"
+      },
+      audienceConsideration: {
+        type: "object",
+        properties: {
+          targetAudience: textJson(),
+          sharedAssumptions: textListJson(),
+          potentialResistance: textListJson(),
+          persuasionStrategy: textJson()
+        },
+        description: "Audience (argumentation)"
+      },
+      critiquePoints: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: textJson(),
+            type: enumJson("strength", "weakness", "concern", "suggestion"),
+            category: enumJson(
+              "methodology",
+              "argument",
+              "evidence",
+              "contribution",
+              "writing",
+              "ethics"
+            ),
+            severity: enumJson("critical", "major", "minor", "neutral"),
+            description: textJson(),
+            location: textJson(),
+            recommendation: textJson(),
+            evidence: textJson()
+          }
+        },
+        description: "Critique points (critique)"
+      },
+      improvements: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: textJson(),
+            area: textJson(),
+            current: textJson(),
+            suggested: textJson(),
+            rationale: textJson(),
+            priority: enumJson("essential", "recommended", "optional"),
+            feasibility: enumJson("easy", "moderate", "difficult")
+          }
+        },
+        description: "Improvement suggestions (critique)"
+      },
+      verdict: {
+        type: "object",
+        properties: {
+          recommendation: enumJson(
+            "accept",
+            "minor_revision",
+            "major_revision",
+            "reject"
+          ),
+          confidence: numberJson(),
+          summary: textJson(),
+          majorStrengths: textListJson(),
+          majorWeaknesses: textListJson(),
+          keyImprovements: textListJson()
+        },
+        description: "Verdict (critique)"
+      },
+      dataSegments: {
+        type: "array",
+        items: dataSegmentJson(),
+        description: "Data segments (analysis)"
+      },
+      totalSegments: intJson(),
+      theoreticalSampling: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: textJson(),
+            currentGaps: textListJson(),
+            samplingDecision: textJson(),
+            rationale: textJson(),
+            categoryTargeted: textJson(),
+            outcome: textJson()
+          }
+        },
+        description: "Theoretical sampling (analysis)"
       }
     },
     required: [...baseThoughtRequired],
@@ -64561,8 +65095,8 @@ function copyBounds(target, derived) {
     }
   }
   if (isNode(target.properties) && isNode(source.properties)) {
-    for (const [name, child] of Object.entries(target.properties)) {
-      copyBounds(child, source.properties[name]);
+    for (const [name2, child] of Object.entries(target.properties)) {
+      copyBounds(child, source.properties[name2]);
     }
   }
   const targetArms = target.oneOf ?? target.anyOf;
@@ -64647,6 +65181,187 @@ init_shared();
 init_esm_shims();
 init_shared();
 init_sanitization();
+
+// src/tools/schemas/modes/computability.ts
+init_esm_shims();
+init_shared();
+init_sanitization();
+var NESTED = MAX_LENGTHS.NESTED_ARRAY_ITEMS;
+var MachineSchema = z.object({
+  id: IdSchema.optional(),
+  name: NameSchema.optional(),
+  description: TextSchema.optional(),
+  states: IdArraySchema.optional(),
+  inputAlphabet: IdArraySchema.optional(),
+  tapeAlphabet: IdArraySchema.optional(),
+  blankSymbol: IdSchema.optional(),
+  transitions: z.array(
+    z.object({
+      fromState: IdSchema,
+      readSymbol: IdSchema,
+      toState: IdSchema,
+      writeSymbol: IdSchema,
+      direction: z.enum(["L", "R", "S"])
+    })
+  ).max(NESTED).optional(),
+  initialState: IdSchema.optional(),
+  acceptStates: IdArraySchema.optional(),
+  rejectStates: IdArraySchema.optional(),
+  type: z.enum(["deterministic", "nondeterministic", "multi_tape", "oracle"]).optional(),
+  oracle: IdSchema.optional()
+});
+var ReductionSchema = z.object({
+  id: IdSchema.optional(),
+  fromProblem: IdSchema.optional(),
+  toProblem: IdSchema.optional(),
+  type: z.enum(["many_one", "turing", "polynomial_time", "log_space"]).optional(),
+  reductionFunction: z.object({
+    description: TextSchema.optional(),
+    inputTransformation: TextSchema.optional(),
+    outputInterpretation: TextSchema.optional(),
+    preserves: TextSchema.optional()
+  }).optional(),
+  correctnessProof: z.object({
+    forwardDirection: TextSchema.optional(),
+    backwardDirection: TextSchema.optional()
+  }).optional(),
+  reductionComplexity: TextSchema.optional()
+});
+var DiagonalizationSchema = z.object({
+  id: IdSchema.optional(),
+  enumeration: z.object({
+    description: TextSchema.optional(),
+    indexSet: IdSchema.optional(),
+    enumeratedObjects: TextSchema.optional()
+  }).optional(),
+  diagonalConstruction: z.object({
+    description: TextSchema.optional(),
+    rule: TextSchema.optional(),
+    resultingObject: TextSchema.optional()
+  }).optional(),
+  contradiction: z.object({
+    assumption: TextSchema.optional(),
+    consequence: TextSchema.optional(),
+    impossibility: TextSchema.optional()
+  }).optional(),
+  pattern: z.enum(["cantor", "turing", "godel", "rice", "custom"]).optional(),
+  historicalNote: TextSchema.optional()
+});
+var DecisionProblemSchema = z.object({
+  id: IdSchema.optional(),
+  name: NameSchema.optional(),
+  description: TextSchema.optional(),
+  inputFormat: TextSchema.optional(),
+  question: TextSchema.optional(),
+  yesInstances: TextArraySchema.optional(),
+  noInstances: TextArraySchema.optional(),
+  decidabilityStatus: z.enum(["decidable", "semi_decidable", "undecidable", "unknown"]).optional(),
+  complexityClass: IdSchema.optional(),
+  reducesTo: IdArraySchema.optional(),
+  reducesFrom: IdArraySchema.optional()
+});
+var ClassicProblemEnum = z.enum([
+  "halting_problem",
+  "acceptance_problem",
+  "emptiness_problem",
+  "equivalence_problem",
+  "regularity_problem",
+  "ambiguity_problem",
+  "post_correspondence",
+  "hilberts_tenth"
+]);
+var computabilityFields = {
+  machines: z.array(MachineSchema).max(NESTED).optional(),
+  computationTrace: z.object({
+    machine: IdSchema.optional(),
+    input: TextSchema.optional(),
+    steps: z.array(
+      z.object({
+        stepNumber: z.number().int().min(0),
+        state: IdSchema,
+        tapeContents: TextSchema,
+        headPosition: z.number().int()
+      })
+    ).max(NESTED).optional(),
+    result: z.enum(["accept", "reject", "loop", "running"]).optional(),
+    totalSteps: z.number().int().min(0).optional(),
+    spaceUsed: z.number().int().min(0).optional(),
+    isTerminating: z.boolean().optional(),
+    terminationReason: TextSchema.optional()
+  }).optional(),
+  problems: z.array(DecisionProblemSchema).max(NESTED).optional(),
+  currentProblem: DecisionProblemSchema.optional(),
+  reductions: z.array(ReductionSchema).max(NESTED).optional(),
+  reductionChain: IdArraySchema.optional(),
+  decidabilityProof: z.object({
+    id: IdSchema.optional(),
+    problem: TextSchema.optional(),
+    conclusion: z.enum(["decidable", "semi_decidable", "undecidable"]).optional(),
+    method: z.enum([
+      "direct_machine",
+      "reduction",
+      "diagonalization",
+      "rice_theorem",
+      "oracle"
+    ]).optional(),
+    decidingMachine: MachineSchema.optional(),
+    reduction: ReductionSchema.optional(),
+    knownUndecidableProblem: IdSchema.optional(),
+    diagonalization: DiagonalizationSchema.optional(),
+    riceApplication: z.object({
+      property: TextSchema,
+      isNontrivial: z.boolean(),
+      isSemantic: z.boolean()
+    }).optional(),
+    proofSteps: TextArraySchema.optional(),
+    keyInsights: TextArraySchema.optional()
+  }).optional(),
+  diagonalization: DiagonalizationSchema.optional(),
+  complexityAnalysis: z.object({
+    id: IdSchema.optional(),
+    problem: TextSchema.optional(),
+    timeComplexity: z.object({
+      upperBound: IdSchema,
+      lowerBound: IdSchema.optional(),
+      tightBound: IdSchema.optional(),
+      worstCase: IdSchema.optional(),
+      averageCase: IdSchema.optional(),
+      bestCase: IdSchema.optional()
+    }).optional(),
+    spaceComplexity: z.object({
+      upperBound: IdSchema,
+      lowerBound: IdSchema.optional(),
+      tightBound: IdSchema.optional()
+    }).optional(),
+    complexityClass: IdSchema.optional(),
+    classJustification: TextSchema.optional(),
+    hardnessResults: z.object({
+      hardFor: IdSchema,
+      completeFor: IdSchema.optional(),
+      reductionUsed: IdSchema.optional()
+    }).optional(),
+    openQuestions: TextArraySchema.optional()
+  }).optional(),
+  oracleAnalysis: z.object({
+    id: IdSchema.optional(),
+    baseClass: IdSchema.optional(),
+    oracle: IdSchema.optional(),
+    resultingClass: IdSchema.optional(),
+    relativizedResults: z.array(
+      z.object({
+        statement: TextSchema,
+        holdsRelativeTo: IdArraySchema.optional(),
+        failsRelativeTo: IdArraySchema.optional()
+      })
+    ).max(NESTED).optional(),
+    separationOracles: IdArraySchema.optional(),
+    collapseOracles: IdArraySchema.optional()
+  }).optional(),
+  classicProblems: z.array(ClassicProblemEnum).max(8).optional(),
+  keyInsight: TextSchema.optional()
+};
+
+// src/tools/schemas/modes/mathematics.ts
 var ProofStrategySchema = z.object({
   type: ProofTypeEnum,
   steps: IdArraySchema,
@@ -64722,7 +65437,9 @@ var MathSchema = BaseThoughtSchema.extend({
     interactions: IdArraySchema.optional(),
     symmetryGroup: IdSchema.optional(),
     gaugeSymmetries: IdArraySchema.optional()
-  }).optional()
+  }).optional(),
+  // Fields the computability handler reads
+  ...computabilityFields
 });
 
 // src/tools/schemas/modes/core.ts
@@ -66548,6 +67265,588 @@ var EngineeringSchema = BaseThoughtSchema.extend({
 init_esm_shims();
 init_shared();
 init_sanitization();
+
+// src/tools/schemas/modes/academic-fields.ts
+init_esm_shims();
+init_shared();
+init_sanitization();
+var NESTED2 = MAX_LENGTHS.NESTED_ARRAY_ITEMS;
+var id = IdSchema.optional();
+var name = NameSchema.optional();
+var text2 = TextSchema.optional();
+var ids = IdArraySchema.optional();
+var texts2 = TextArraySchema.optional();
+var num = z.number().optional();
+var flag = z.boolean().optional();
+var score = z.number().min(0).max(1).optional();
+var count = z.number().int().min(0).optional();
+var obj = (shape) => z.object(shape).optional();
+var list2 = (shape) => z.array(z.object(shape)).max(NESTED2).optional();
+var oneOf = (...values) => z.enum(values).optional();
+var conceptShape = {
+  id,
+  term: name,
+  definition: text2,
+  sourceIds: ids,
+  frequency: count,
+  importance: score,
+  relatedConcepts: ids,
+  variations: ids
+};
+var relationShape = {
+  id,
+  fromId: id,
+  toId: id,
+  type: oneOf(
+    "causes",
+    "correlates",
+    "contradicts",
+    "supports",
+    "extends",
+    "refines",
+    "subsumes"
+  ),
+  strength: score,
+  evidence: ids,
+  description: text2
+};
+var claimShape = {
+  id,
+  statement: text2,
+  type: oneOf("fact", "value", "policy", "definition", "cause"),
+  scope: oneOf("universal", "general", "particular"),
+  strength: oneOf("strong", "moderate", "tentative"),
+  contested: flag,
+  latex: text2
+};
+var groundsShape = {
+  id,
+  type: oneOf(
+    "empirical",
+    "statistical",
+    "testimonial",
+    "analogical",
+    "logical",
+    "textual"
+  ),
+  content: text2,
+  source: id,
+  reliability: score,
+  relevance: score,
+  sufficiency: oneOf("sufficient", "partial", "insufficient"),
+  verifiable: flag
+};
+var warrantShape = {
+  id,
+  statement: text2,
+  type: oneOf(
+    "generalization",
+    "analogy",
+    "causal",
+    "authority",
+    "principle",
+    "definition"
+  ),
+  implicit: flag,
+  strength: score,
+  assumptions: ids,
+  groundsIds: ids,
+  claimId: id
+};
+var backingShape = {
+  id,
+  content: text2,
+  type: oneOf(
+    "theoretical",
+    "empirical",
+    "authoritative",
+    "definitional",
+    "precedent"
+  ),
+  source: id,
+  warrantId: id,
+  credibility: score
+};
+var qualifierShape = {
+  id,
+  term: name,
+  certainty: score,
+  conditions: ids,
+  scope: id
+};
+var rebuttalShape = {
+  id,
+  objection: text2,
+  type: oneOf("factual", "logical", "ethical", "practical", "definitional"),
+  strength: oneOf("strong", "moderate", "weak"),
+  targetElement: oneOf("claim", "grounds", "warrant", "backing"),
+  targetId: id,
+  response: obj({
+    strategy: oneOf("refute", "concede", "qualify", "reframe", "outweigh"),
+    content: text2,
+    effectiveness: score
+  })
+};
+var toulminShape = {
+  id,
+  name,
+  claim: obj(claimShape),
+  grounds: list2(groundsShape),
+  warrants: list2(warrantShape),
+  backings: list2(backingShape),
+  qualifiers: list2(qualifierShape),
+  rebuttals: list2(rebuttalShape),
+  overallStrength: score,
+  validity: oneOf("valid", "invalid", "questionable"),
+  soundness: oneOf("sound", "unsound", "questionable")
+};
+var dialecticPositionShape = {
+  id,
+  role: oneOf("thesis", "antithesis", "synthesis"),
+  statement: text2,
+  proponents: ids,
+  arguments: list2(toulminShape),
+  strengths: texts2,
+  weaknesses: texts2
+};
+var codeShape = {
+  id,
+  label: name,
+  definition: text2,
+  type: oneOf(
+    "descriptive",
+    "in_vivo",
+    "process",
+    "initial",
+    "focused",
+    "axial",
+    "theoretical",
+    "emotion",
+    "value",
+    "versus",
+    "evaluation"
+  ),
+  examples: ids,
+  dataSegmentIds: ids,
+  frequency: count,
+  parentCodeId: id,
+  childCodeIds: ids,
+  relatedCodeIds: ids,
+  memoIds: ids
+};
+var dataSegmentShape = {
+  id,
+  sourceId: id,
+  text: text2,
+  startPosition: count,
+  endPosition: count,
+  context: text2,
+  participantId: id,
+  codes: ids,
+  memos: ids
+};
+var qualitativeThemeShape = {
+  id,
+  name,
+  definition: text2,
+  level: oneOf("initial", "candidate", "refined", "final"),
+  codeIds: ids,
+  dataSegmentIds: ids,
+  subthemeIds: ids,
+  parentThemeId: id,
+  prevalence: score,
+  richness: score,
+  keyQuotes: list2({ quote: text2, sourceId: id, significance: text2 }),
+  narrative: text2,
+  boundaryConditions: texts2,
+  memoIds: ids
+};
+var methodologyShape = {
+  id,
+  design: obj({
+    designType: id,
+    appropriateness: oneOf(
+      "appropriate",
+      "somewhat_appropriate",
+      "inappropriate"
+    ),
+    justification: text2,
+    alternatives: texts2,
+    rating: num
+  }),
+  sample: obj({
+    sampleSize: count,
+    sampleType: id,
+    representativeness: oneOf("representative", "limited", "biased", "unclear"),
+    selectionMethod: text2,
+    adequacy: oneOf("adequate", "marginal", "inadequate"),
+    concerns: texts2,
+    rating: num
+  }),
+  analysis: obj({
+    methods: ids,
+    appropriateness: oneOf(
+      "appropriate",
+      "somewhat_appropriate",
+      "inappropriate"
+    ),
+    rigor: oneOf("rigorous", "adequate", "inadequate"),
+    transparency: oneOf("transparent", "partial", "opaque"),
+    reproducibility: oneOf("reproducible", "partially", "not_reproducible"),
+    concerns: texts2,
+    rating: num
+  }),
+  validity: obj({
+    internal: obj({ rating: num, threats: texts2, mitigations: texts2 }),
+    external: obj({ rating: num, generalizability: text2, limitations: texts2 }),
+    construct: obj({ rating: num, operationalization: text2, concerns: texts2 }),
+    statistical: obj({
+      rating: num,
+      powerAnalysis: flag,
+      effectSizes: flag,
+      concerns: texts2
+    })
+  }),
+  overallRating: num,
+  majorConcerns: texts2,
+  minorConcerns: texts2
+};
+var academicHandlerFields = {
+  // Synthesis
+  concepts: list2(conceptShape),
+  findings: list2({
+    id,
+    statement: text2,
+    sourceIds: ids,
+    evidenceStrength: oneOf("strong", "moderate", "weak", "conflicting"),
+    methodology: text2,
+    limitations: texts2,
+    implications: texts2,
+    replicationStatus: oneOf(
+      "replicated",
+      "partial",
+      "not_replicated",
+      "unknown"
+    )
+  }),
+  patterns: list2({
+    id,
+    name,
+    description: text2,
+    type: oneOf(
+      "trend",
+      "correlation",
+      "causal",
+      "methodological",
+      "theoretical"
+    ),
+    sourceIds: ids,
+    confidence: score,
+    exceptions: texts2,
+    conditions: texts2
+  }),
+  relations: list2(relationShape),
+  contradictions: list2({
+    id,
+    description: text2,
+    position1: obj({ statement: text2, sourceIds: ids, reasoning: text2 }),
+    position2: obj({ statement: text2, sourceIds: ids, reasoning: text2 }),
+    possibleResolution: text2,
+    methodologicalDifferences: texts2,
+    contextualDifferences: texts2
+  }),
+  framework: obj({
+    id,
+    name,
+    description: text2,
+    coreConstructs: list2(conceptShape),
+    relationships: list2(relationShape),
+    assumptions: texts2,
+    scope: text2,
+    limitations: texts2,
+    applicability: texts2,
+    diagram: text2
+  }),
+  conclusions: list2({
+    statement: text2,
+    confidence: score,
+    supportingSources: ids,
+    qualifications: texts2,
+    implications: texts2,
+    futureDirections: texts2
+  }),
+  reviewMetadata: obj({
+    searchStrategy: texts2,
+    inclusionCriteria: texts2,
+    exclusionCriteria: texts2,
+    dateRange: obj({ from: num, to: num }),
+    totalSourcesFound: count,
+    sourcesIncluded: count,
+    sourcesExcluded: count
+  }),
+  // Argumentation
+  currentClaim: obj(claimShape),
+  backings: list2(backingShape),
+  qualifiers: list2(qualifierShape),
+  arguments: list2(toulminShape),
+  currentArgument: obj(toulminShape),
+  argumentChain: obj({
+    id,
+    arguments: list2(toulminShape),
+    finalClaim: obj(claimShape),
+    chainStrength: score,
+    weakestLink: id
+  }),
+  dialectic: obj({
+    id,
+    topic: text2,
+    thesis: obj(dialecticPositionShape),
+    antithesis: obj(dialecticPositionShape),
+    synthesis: obj(dialecticPositionShape),
+    resolution: oneOf(
+      "thesis_prevails",
+      "antithesis_prevails",
+      "synthesis_achieved",
+      "unresolved"
+    ),
+    resolutionReasoning: text2
+  }),
+  rhetoricalStrategies: list2({
+    id,
+    appeal: oneOf("ethos", "pathos", "logos"),
+    technique: text2,
+    content: text2,
+    effectiveness: score,
+    appropriateness: oneOf("appropriate", "questionable", "inappropriate"),
+    context: text2
+  }),
+  audienceConsideration: obj({
+    targetAudience: text2,
+    sharedAssumptions: texts2,
+    potentialResistance: texts2,
+    persuasionStrategy: text2
+  }),
+  fallacies: list2({
+    id,
+    name,
+    category: oneOf("formal", "informal"),
+    description: text2,
+    location: text2,
+    severity: oneOf("critical", "significant", "minor"),
+    correction: text2
+  }),
+  // Critique
+  methodologyEvaluation: obj(methodologyShape),
+  argumentCritique: obj({
+    id,
+    logicalStructure: obj({
+      premises: obj({ stated: texts2, unstated: texts2, questionable: texts2 }),
+      conclusions: obj({
+        main: text2,
+        supporting: texts2,
+        overreaching: texts2
+      }),
+      inferentialGaps: texts2,
+      circularReasoning: flag,
+      overallCoherence: num
+    }),
+    fallaciesIdentified: list2({
+      name,
+      location: text2,
+      severity: oneOf("critical", "significant", "minor")
+    }),
+    unsupportedClaims: texts2,
+    overinterpretations: texts2,
+    strengths: texts2,
+    rating: num
+  }),
+  evidenceCritique: obj({
+    id,
+    evidenceProvided: list2({
+      description: text2,
+      quality: obj({
+        type: oneOf("primary", "secondary", "tertiary"),
+        reliability: num,
+        validity: num,
+        relevance: num,
+        sufficiency: num,
+        concerns: texts2
+      })
+    }),
+    evidenceMissing: texts2,
+    cherryPicking: flag,
+    misrepresentation: texts2,
+    appropriateCitations: flag,
+    overallRating: num
+  }),
+  contributionEvaluation: obj({
+    id,
+    novelty: obj({
+      theoreticalNovelty: num,
+      methodologicalNovelty: num,
+      empiricalNovelty: num,
+      overallNovelty: num,
+      comparisonToExisting: text2,
+      incrementalOrTransformative: oneOf(
+        "incremental",
+        "significant",
+        "transformative"
+      )
+    }),
+    impact: obj({
+      potentialImpact: oneOf("high", "moderate", "low"),
+      targetAudience: texts2,
+      practicalImplications: texts2,
+      theoreticalImplications: texts2,
+      limitations: texts2
+    }),
+    clarity: num,
+    significance: oneOf("major", "moderate", "minor", "unclear"),
+    positionInLiterature: text2
+  }),
+  critiquePoints: list2({
+    id,
+    type: oneOf("strength", "weakness", "concern", "suggestion"),
+    category: oneOf(
+      "methodology",
+      "argument",
+      "evidence",
+      "contribution",
+      "writing",
+      "ethics"
+    ),
+    severity: oneOf("critical", "major", "minor", "neutral"),
+    description: text2,
+    location: text2,
+    recommendation: text2,
+    evidence: text2
+  }),
+  improvements: list2({
+    id,
+    area: text2,
+    current: text2,
+    suggested: text2,
+    rationale: text2,
+    priority: oneOf("essential", "recommended", "optional"),
+    feasibility: oneOf("easy", "moderate", "difficult")
+  }),
+  verdict: obj({
+    recommendation: oneOf(
+      "accept",
+      "minor_revision",
+      "major_revision",
+      "reject"
+    ),
+    confidence: score,
+    summary: text2,
+    majorStrengths: texts2,
+    majorWeaknesses: texts2,
+    keyImprovements: texts2
+  }),
+  // Analysis
+  dataSegments: list2(dataSegmentShape),
+  totalSegments: count,
+  codebook: obj({
+    id,
+    name,
+    version: num,
+    codes: list2(codeShape),
+    codeHierarchy: obj({
+      rootCodeIds: ids,
+      parentChildMap: boundedRecord(IdSchema, IdArraySchema).optional()
+    }),
+    cooccurrences: list2({
+      codeId1: id,
+      codeId2: id,
+      frequency: count,
+      segmentIds: ids,
+      relationship: text2
+    }),
+    intercoderReliability: score
+  }),
+  currentCodes: list2(codeShape),
+  thematicMap: obj({
+    id,
+    name,
+    themes: list2(qualitativeThemeShape),
+    relationships: list2({
+      themeId1: id,
+      themeId2: id,
+      type: oneOf(
+        "hierarchical",
+        "associative",
+        "causal",
+        "temporal",
+        "contrast"
+      ),
+      description: text2
+    }),
+    overarchingNarrative: text2,
+    diagramNotation: text2
+  }),
+  gtCategories: list2({
+    id,
+    name,
+    definition: text2,
+    properties: list2({ name, dimensions: texts2 }),
+    codes: ids,
+    isCore: flag,
+    saturation: oneOf("saturated", "developing", "sparse"),
+    relationships: list2({
+      categoryId: id,
+      type: oneOf("causal", "contextual", "consequential", "strategy"),
+      description: text2
+    })
+  }),
+  theoreticalSampling: list2({
+    id,
+    currentGaps: texts2,
+    samplingDecision: text2,
+    rationale: text2,
+    categoryTargeted: id,
+    outcome: text2
+  }),
+  discoursePatterns: list2({
+    id,
+    name,
+    description: text2,
+    type: oneOf(
+      "interpretive_repertoire",
+      "subject_position",
+      "ideological_dilemma",
+      "rhetorical_device",
+      "power_relation"
+    ),
+    examples: list2(dataSegmentShape),
+    function: text2,
+    effects: texts2
+  }),
+  rigorAssessment: obj({
+    credibility: obj({ rating: num, strategies: texts2 }),
+    transferability: obj({
+      rating: num,
+      thickDescription: flag,
+      contextProvided: flag
+    }),
+    dependability: obj({
+      rating: num,
+      auditTrail: flag,
+      codebookStability: num
+    }),
+    confirmability: obj({
+      rating: num,
+      reflexivity: flag,
+      peerDebriefing: flag
+    }),
+    saturation: obj({
+      achieved: flag,
+      evidence: text2,
+      newCodesLastN: count
+    })
+  })
+};
+
+// src/tools/schemas/modes/academic.ts
 var AcademicModeEnum = z.enum([
   "synthesis",
   "argumentation",
@@ -66706,7 +68005,9 @@ var AcademicSchema = BaseThoughtSchema.extend({
   memos: z.array(MemoSchema).max(MAX_LENGTHS.NESTED_ARRAY_ITEMS).optional(),
   saturationReached: z.boolean().optional(),
   // Shared
-  keyInsight: TextSchema.optional()
+  keyInsight: TextSchema.optional(),
+  // Fields the academic handlers read
+  ...academicHandlerFields
 });
 
 // src/tools/schemas/analyze.ts
@@ -67006,20 +68307,20 @@ function registerHandlers(server2) {
     };
   });
   server2.setRequestHandler("tools/call", async (request) => {
-    const { name, arguments: args } = request.params;
+    const { name: name2, arguments: args } = request.params;
     try {
-      if (isValidTool(name)) {
-        const schema = toolSchemas[name];
+      if (isValidTool(name2)) {
+        const schema = toolSchemas[name2];
         const input = schema.parse(args);
-        if (name === "deepthinking_session") {
+        if (name2 === "deepthinking_session") {
           return await handleSessionAction(input);
         }
-        if (name === "deepthinking_analyze") {
+        if (name2 === "deepthinking_analyze") {
           return await handleAnalyze(input);
         }
-        return await handleAddThought(input, name);
+        return await handleAddThought(input, name2);
       }
-      if (name === "deepthinking") {
+      if (name2 === "deepthinking") {
         const { ThinkingToolSchema: ThinkingToolSchema2 } = await Promise.resolve().then(() => (init_thinking(), thinking_exports));
         const input = ThinkingToolSchema2.parse(args);
         const deprecationWarning = '\u26A0\uFE0F DEPRECATED: The "deepthinking" tool is deprecated. Use the focused tools instead: deepthinking_core, deepthinking_mathematics, deepthinking_temporal, deepthinking_probabilistic, deepthinking_causal, deepthinking_strategic, deepthinking_analytical, deepthinking_scientific, deepthinking_session. See docs/migration/v4.0-tool-splitting.md for details.\n\n';
@@ -67043,7 +68344,7 @@ function registerHandlers(server2) {
             throw new Error(`Unknown action: ${input.action}`);
         }
       }
-      throw new Error(`Unknown tool: ${name}`);
+      throw new Error(`Unknown tool: ${name2}`);
     } catch (error) {
       return {
         content: [

@@ -17,6 +17,7 @@ import {
   TextArraySchema,
 } from "../shared.js";
 import { MAX_LENGTHS } from "../../../utils/sanitization.js";
+import { computabilityFields } from "./computability.js";
 
 const ProofStrategySchema = z.object({
   type: ProofTypeEnum,
@@ -124,6 +125,9 @@ export const MathSchema = BaseThoughtSchema.extend({
       gaugeSymmetries: IdArraySchema.optional(),
     })
     .optional(),
+
+  // Fields the computability handler reads
+  ...computabilityFields,
 });
 
 /**
