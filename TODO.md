@@ -9,6 +9,10 @@ Repo-level task tracker. Cross-repo roll-up lives in `~/Github/TODO.md`; per-cha
 - [x] 🔴 **The shared-lock `mkdir` itself loses the same race.** The coverage job on `master` 82c8907 (run 37135019767) failed "never fails concurrent staggered readers": 22 of 40 readers rejected. The recursive `mkdir` in `acquireSharedLock` sat outside the retry, and a concurrent `rmdir` makes it throw `ENOENT` (and `EPERM` on Windows): 1,860 and 14 in an 8 s Node 24 probe. Fixed with RED tests per error code, an `EACCES` test that must still fail at once, and a staggered test that names the rejected codes.
 - [x] 2026-10-03 · five-axis pass (shared-lock mkdir race): stability — the read path no longer fails on a concurrent release, and the staggered test now names each rejection's code; reliability — no non-race `mkdir` error is swallowed (`EACCES` still fails in under 1 s). NOT done: speed not measured (no hot-path change); `ENOENT` retries without a sleep, as the existing `writeFile` retry does, so a sustained race spins until `timeout`. CHANGELOG: folded two stray `[Unreleased]` sections (one shipped in 10.0.1, one belongs to the next release) and dropped the superseded "TypeScript stays at 6" bullet; duplicate subsection headings inside 10.0.0 and older were left as they are.
 
+## Handler fields under the tool size cap
+
+- [ ] 🟡 **`deepthinking_academic` and the computability mode of `deepthinking_mathematics` drop the fields that their handlers read.** Zod removes an undeclared property before the handler runs. The academic handlers read 34 fields and the computability handler reads 12 that no schema declares. Declare them in the Zod schemas, advertise the part that fits under the 16,000-byte tool cap, and pin and name the rest as in `advertised-omissions.ts`. No tool is added, removed, renamed or split.
+
 ## Dependabot ignore rules to restore when remediation returns
 
 The root Dependabot entry was removed on 2026-10-01 because no updater ecosystem works on a
