@@ -2580,7 +2580,7 @@ The codebase is organized into the following modules:
 
 **Exports:**
 - Functions: `getToolForMode`, `isValidTool`, `getSchemaForTool`, `ignoredFields`
-- Constants: `toolSchemas`, `tools`, `toolList`, `modeToToolMap`, `tolerantFieldNames`
+- Constants: `toolSchemas`, `tools`, `toolList`, `modeToToolMap`
 
 ---
 
@@ -4528,7 +4528,7 @@ graph TD
 | Total TypeScript Files | 245 |
 | Total Modules | 14 |
 | Total Lines of Code | 112826 |
-| Total Exports | 1167 |
+| Total Exports | 1166 |
 | Total Re-exports | 515 |
 | Total Classes | 133 |
 | Total Interfaces | 513 |

@@ -3,7 +3,7 @@ metadata:
   version: 10.1.0
   totalFiles: 245
   totalModules: 14
-  totalExports: 1167
+  totalExports: 1166
 entryPoints:
   - file: src/index.ts
     type: main
@@ -6752,7 +6752,6 @@ modules:
         - tools
         - toolList
         - modeToToolMap
-        - tolerantFieldNames
         - getToolForMode
         - isValidTool
         - getSchemaForTool
@@ -6767,7 +6766,6 @@ modules:
         - tools
         - toolList
         - modeToToolMap
-        - tolerantFieldNames
     src/tools/json-schemas.ts:
       description: Hand-Written JSON Schemas for MCP Tools (v4.4.0)
       externalDependencies: []
@@ -11508,16 +11506,16 @@ statistics:
   totalTypeScriptFiles: 245
   totalModules: 14
   totalLinesOfCode: 112826
-  totalExports: 1167
+  totalExports: 1166
   totalClasses: 133
   totalInterfaces: 513
   totalFunctions: 389
   totalTypeGuards: 52
   totalEnums: 3
-  totalConstants: 141
+  totalConstants: 140
   totalReExports: 515
   totalTypeOnlyImports: 337
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 58
   unusedFilesCount: 12
-  unusedExportsCount: 424
+  unusedExportsCount: 423

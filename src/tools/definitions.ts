@@ -195,7 +195,7 @@ export function getSchemaForTool(toolName: string) {
  * `tolerantFields` in `schemas/shared.ts`), in schema order. The server names
  * the ones that it dropped in the reply.
  */
-export const tolerantFieldNames: Readonly<Record<string, readonly string[]>> = {
+const tolerantFieldNames: Readonly<Record<string, readonly string[]>> = {
   deepthinking_academic: Object.keys(academicHandlerFields),
   deepthinking_mathematics: Object.keys(computabilityFields),
 };
