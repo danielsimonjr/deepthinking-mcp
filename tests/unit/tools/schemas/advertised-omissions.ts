@@ -29,6 +29,45 @@ export const ADVERTISED_OMISSIONS: Record<
   string,
   Record<string, readonly string[]>
 > = {
+  deepthinking_academic: {
+    synthesis: [
+      "contradictions",
+      "findings",
+      "framework",
+      "patterns",
+      "reviewMetadata",
+    ],
+    argumentation: [
+      "argumentChain",
+      "arguments",
+      "currentArgument",
+      "dialectic",
+    ],
+    critique: [
+      "argumentCritique",
+      "contributionEvaluation",
+      "evidenceCritique",
+      "methodologyEvaluation",
+    ],
+    analysis: [
+      "codebook",
+      "currentCodes",
+      "discoursePatterns",
+      "gtCategories",
+      "rigorAssessment",
+      "thematicMap",
+    ],
+  },
+  deepthinking_mathematics: {
+    mathematics: [],
+    physics: [],
+    computability: [
+      "currentProblem",
+      "decidabilityProof.decidingMachine",
+      "decidabilityProof.diagonalization",
+      "decidabilityProof.reduction",
+    ],
+  },
   deepthinking_engineering: {
     engineering: [],
     recursive: [],

@@ -345,3 +345,24 @@ export type Transformation = z.infer<typeof TransformationEnum>;
  * TypeScript infers it from ShannonStageEnum.
  */
 export type ShannonStage = z.infer<typeof ShannonStageEnum>;
+
+/**
+ * Make each field of a set of optional fields ignore a malformed value.
+ *
+ * These fields were not declared before, so Zod removed them and a call that
+ * carried a malformed value still succeeded. A field declared now keeps that
+ * outcome: a value that does not fit its schema is dropped and the call goes
+ * on. A well-formed value is bounded and reaches the handler. Use this for a
+ * newly declared optional field only; a field declared earlier keeps its strict
+ * schema.
+ */
+export function tolerantFields<T extends Record<string, z.ZodOptional>>(
+  fields: T,
+): { [K in keyof T]: z.ZodCatch<T[K]> } {
+  return Object.fromEntries(
+    Object.entries(fields).map(([key, schema]) => [
+      key,
+      schema.catch(undefined as never),
+    ]),
+  ) as { [K in keyof T]: z.ZodCatch<T[K]> };
+}

@@ -1,0 +1,2 @@
+# One reviewed finding per line: <rule> <path glob> <reason>
+email dist/index.js.map The generated source map embeds library documentation that holds one placeholder address at the example.com domain. It is not a real address.

@@ -5,7 +5,7 @@
 
 # Complete File Inventory
 
-Every tracked TypeScript file in the repository — **586 files** — not just the ones under `src/`. The generator walks the repo and uses no enumerated list of directories. A file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
+Every tracked TypeScript file in the repository — **590 files** — not just the ones under `src/`. The generator walks the repo and uses no enumerated list of directories. A file in a directory nobody thought of still appears (tagged `other`) instead of silently vanishing.
 
 > **Disposition is not a deletion list.** `orphan` means no static import path was found from an entry root. A file reached only through a dynamic `import()` is invisible to a static parser and will read as `orphan` while being entirely live. Verify before deleting anything. This package also publishes to npm, so an export nothing uses in-repo may still be public API for an external caller.
 
@@ -16,9 +16,9 @@ Every tracked TypeScript file in the repository — **586 files** — not just t
 | config | 2 |
 | orphan | 12 |
 | other | 2 |
-| reachable | 231 |
+| reachable | 233 |
 | template | 5 |
-| test | 320 |
+| test | 322 |
 | tool | 14 |
 
 ## Per-area counts
@@ -27,9 +27,9 @@ Every tracked TypeScript file in the repository — **586 files** — not just t
 |---|---|---|
 | config | 2 | 52 |
 | docs | 2 | 1,828 |
-| src | 243 | 111,322 |
+| src | 245 | 112,826 |
 | templates | 5 | 692 |
-| tests | 320 | 103,725 |
+| tests | 322 | 104,223 |
 | tools | 14 | 4,645 |
 
 ## All files
@@ -89,7 +89,7 @@ Every tracked TypeScript file in the repository — **586 files** — not just t
 | `src/export/visual/utils/tikz.ts` | src | 500 | reachable |
 | `src/export/visual/utils/uml.ts` | src | 431 | reachable |
 | `src/export/visual/visual-exporter.ts` | src | 230 | reachable |
-| `src/index.ts` | src | 1058 | reachable |
+| `src/index.ts` | src | 1066 | reachable |
 | `src/interfaces/ILogger.ts` | src | 179 | reachable |
 | `src/modes/combinations/analyzer.ts` | src | 932 | reachable |
 | `src/modes/combinations/combination-types.ts` | src | 412 | reachable |
@@ -175,24 +175,26 @@ Every tracked TypeScript file in the repository — **586 files** — not just t
 | `src/taxonomy/navigator.ts` | src | 710 | reachable |
 | `src/taxonomy/reasoning-types.ts` | src | 1457 | reachable |
 | `src/taxonomy/suggestion-engine.ts` | src | 1177 | reachable |
-| `src/tools/definitions.ts` | src | 190 | reachable |
-| `src/tools/json-schemas.ts` | src | 4469 | reachable |
+| `src/tools/definitions.ts` | src | 223 | reachable |
+| `src/tools/json-schemas.ts` | src | 5025 | reachable |
 | `src/tools/schema-bounds.ts` | src | 118 | reachable |
 | `src/tools/schemas/analyze.ts` | src | 259 | reachable |
 | `src/tools/schemas/base.ts` | src | 83 | reachable |
 | `src/tools/schemas/index.ts` | src | 27 | reachable |
-| `src/tools/schemas/modes/academic.ts` | src | 265 | reachable |
+| `src/tools/schemas/modes/academic-fields.ts` | src | 626 | reachable |
+| `src/tools/schemas/modes/academic.ts` | src | 269 | reachable |
 | `src/tools/schemas/modes/analytical.ts` | src | 424 | reachable |
 | `src/tools/schemas/modes/causal.ts` | src | 204 | reachable |
+| `src/tools/schemas/modes/computability.ts` | src | 252 | reachable |
 | `src/tools/schemas/modes/core.ts` | src | 173 | reachable |
 | `src/tools/schemas/modes/engineering.ts` | src | 722 | reachable |
 | `src/tools/schemas/modes/index.ts` | src | 20 | reachable |
-| `src/tools/schemas/modes/mathematics.ts` | src | 134 | reachable |
+| `src/tools/schemas/modes/mathematics.ts` | src | 138 | reachable |
 | `src/tools/schemas/modes/probabilistic.ts` | src | 266 | reachable |
 | `src/tools/schemas/modes/scientific.ts` | src | 437 | reachable |
 | `src/tools/schemas/modes/strategic.ts` | src | 367 | reachable |
 | `src/tools/schemas/modes/temporal.ts` | src | 321 | reachable |
-| `src/tools/schemas/shared.ts` | src | 348 | reachable |
+| `src/tools/schemas/shared.ts` | src | 369 | reachable |
 | `src/tools/thinking.ts` | src | 1570 | reachable |
 | `src/types/core.ts` | src | 898 | reachable |
 | `src/types/handlers.ts` | src | 276 | reachable |
@@ -322,6 +324,7 @@ Every tracked TypeScript file in the repository — **586 files** — not just t
 | `tests/integration/handlers/synthesis.handler.test.ts` | tests | 162 | test |
 | `tests/integration/handlers/systemsthinking.handler.test.ts` | tests | 244 | test |
 | `tests/integration/historical-contract.test.ts` | tests | 129 | test |
+| `tests/integration/ignored-fields-warning.test.ts` | tests | 123 | test |
 | `tests/integration/index-importable.test.ts` | tests | 94 | test |
 | `tests/integration/index-server.test.ts` | tests | 333 | test |
 | `tests/integration/index-tool-dispatch.test.ts` | tests | 105 | test |
@@ -566,12 +569,13 @@ Every tracked TypeScript file in the repository — **586 files** — not just t
 | `tests/unit/tools/knowledge-pack-tools.test.ts` | tests | 82 | test |
 | `tests/unit/tools/mode-reachability.test.ts` | tests | 591 | test |
 | `tests/unit/tools/schema-bounds.test.ts` | tests | 152 | test |
-| `tests/unit/tools/schemas/advertised-omissions.ts` | tests | 69 | test |
-| `tests/unit/tools/schemas/advertised-schema-conformance.test.ts` | tests | 298 | test |
+| `tests/unit/tools/schemas/advertised-omissions.ts` | tests | 108 | test |
+| `tests/unit/tools/schemas/advertised-schema-conformance.test.ts` | tests | 305 | test |
 | `tests/unit/tools/schemas/analyze-custom-modes.test.ts` | tests | 65 | test |
 | `tests/unit/tools/schemas/bounded-inputs.test.ts` | tests | 115 | test |
 | `tests/unit/tools/schemas/bounds.test.ts` | tests | 539 | test |
-| `tests/unit/tools/schemas/field-reach.test.ts` | tests | 469 | test |
+| `tests/unit/tools/schemas/field-reach.test.ts` | tests | 475 | test |
+| `tests/unit/tools/schemas/handler-field-declaration.test.ts` | tests | 323 | test |
 | `tests/unit/tools/schemas/schema-contract.test.ts` | tests | 423 | test |
 | `tests/unit/tools/schemas/schema-validation.test.ts` | tests | 233 | test |
 | `tests/unit/tools/schemas/tool-definitions.test.ts` | tests | 325 | test |

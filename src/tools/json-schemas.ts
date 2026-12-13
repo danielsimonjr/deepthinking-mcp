@@ -460,6 +460,203 @@ const referenceJson = {
   additionalProperties: false,
 } as const;
 
+// Factories, not shared objects: withZodBounds copies bounds into the clone, and one
+// shared object would take the bound of the first place it appears.
+const textJson = () => ({ type: "string" }) as const;
+const textListJson = () => ({ type: "array", items: textJson() }) as const;
+const numberJson = () => ({ type: "number" }) as const;
+const intJson = () => ({ type: "integer" }) as const;
+const enumJson = (...values: string[]) =>
+  ({ type: "string", enum: values }) as const;
+
+const claimJson = () =>
+  ({
+    type: "object",
+    properties: {
+      id: textJson(),
+      statement: textJson(),
+      type: enumJson("fact", "value", "policy", "definition", "cause"),
+      scope: enumJson("universal", "general", "particular"),
+      strength: enumJson("strong", "moderate", "tentative"),
+      contested: { type: "boolean" },
+      latex: textJson(),
+    },
+    description: "Current claim (argumentation)",
+  }) as const;
+
+const conceptRelationJson = () =>
+  ({
+    type: "object",
+    properties: {
+      id: textJson(),
+      fromId: textJson(),
+      toId: textJson(),
+      type: enumJson(
+        "causes",
+        "correlates",
+        "contradicts",
+        "supports",
+        "extends",
+        "refines",
+        "subsumes",
+      ),
+      strength: numberJson(),
+      evidence: textListJson(),
+      description: textJson(),
+    },
+  }) as const;
+
+const dataSegmentJson = () =>
+  ({
+    type: "object",
+    properties: {
+      id: textJson(),
+      sourceId: textJson(),
+      text: textJson(),
+      startPosition: intJson(),
+      endPosition: intJson(),
+      context: textJson(),
+      participantId: textJson(),
+      codes: textListJson(),
+      memos: textListJson(),
+    },
+  }) as const;
+
+/**
+ * Computability fields (deepthinking_mathematics). Every member is optional:
+ * the handler fills the missing members of a machine, reduction and proof.
+ */
+const turingMachineJson = () =>
+  ({
+    type: "object",
+    properties: {
+      id: textJson(),
+      name: textJson(),
+      description: textJson(),
+      states: textListJson(),
+      inputAlphabet: textListJson(),
+      tapeAlphabet: textListJson(),
+      blankSymbol: textJson(),
+      transitions: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            fromState: textJson(),
+            readSymbol: textJson(),
+            toState: textJson(),
+            writeSymbol: textJson(),
+            direction: { type: "string", enum: ["L", "R", "S"] },
+          },
+          required: [
+            "fromState",
+            "readSymbol",
+            "toState",
+            "writeSymbol",
+            "direction",
+          ],
+        },
+      },
+      initialState: textJson(),
+      acceptStates: textListJson(),
+      rejectStates: textListJson(),
+      type: {
+        type: "string",
+        enum: ["deterministic", "nondeterministic", "multi_tape", "oracle"],
+      },
+      oracle: textJson(),
+    },
+  }) as const;
+
+const decisionProblemJson = () =>
+  ({
+    type: "object",
+    properties: {
+      id: textJson(),
+      name: textJson(),
+      description: textJson(),
+      inputFormat: textJson(),
+      question: textJson(),
+      yesInstances: textListJson(),
+      noInstances: textListJson(),
+      decidabilityStatus: {
+        type: "string",
+        enum: ["decidable", "semi_decidable", "undecidable", "unknown"],
+      },
+      complexityClass: textJson(),
+      reducesTo: textListJson(),
+      reducesFrom: textListJson(),
+    },
+  }) as const;
+
+const reductionJson = () =>
+  ({
+    type: "object",
+    properties: {
+      id: textJson(),
+      fromProblem: textJson(),
+      toProblem: textJson(),
+      type: {
+        type: "string",
+        enum: ["many_one", "turing", "polynomial_time", "log_space"],
+      },
+      reductionFunction: {
+        type: "object",
+        properties: {
+          description: textJson(),
+          inputTransformation: textJson(),
+          outputInterpretation: textJson(),
+          preserves: textJson(),
+        },
+      },
+      correctnessProof: {
+        type: "object",
+        properties: {
+          forwardDirection: textJson(),
+          backwardDirection: textJson(),
+        },
+      },
+      reductionComplexity: textJson(),
+    },
+  }) as const;
+
+const diagonalizationJson = () =>
+  ({
+    type: "object",
+    properties: {
+      id: textJson(),
+      enumeration: {
+        type: "object",
+        properties: {
+          description: textJson(),
+          indexSet: textJson(),
+          enumeratedObjects: textJson(),
+        },
+      },
+      diagonalConstruction: {
+        type: "object",
+        properties: {
+          description: textJson(),
+          rule: textJson(),
+          resultingObject: textJson(),
+        },
+      },
+      contradiction: {
+        type: "object",
+        properties: {
+          assumption: textJson(),
+          consequence: textJson(),
+          impossibility: textJson(),
+        },
+      },
+      pattern: {
+        type: "string",
+        enum: ["cantor", "turing", "godel", "rice", "custom"],
+      },
+      historicalNote: textJson(),
+    },
+  }) as const;
+
 /**
  * deepthinking_mathematics - Mathematics, Physics, and Computability modes
  * Phase 8: Added proof decomposition fields
@@ -468,7 +665,7 @@ const referenceJson = {
 export const deepthinking_mathematics_schema = {
   name: "deepthinking_mathematics",
   description:
-    "Math/physics/computability: proofs, Turing machines, decidability, tensors, LaTeX, conservation laws",
+    "Math/physics/computability: proofs, Turing machines, decidability, tensors, LaTeX, conservation laws. Computability mode also accepts these fields, which are not listed: currentProblem, decidabilityProof.decidingMachine, decidabilityProof.reduction, decidabilityProof.diagonalization. See https://github.com/danielsimonjr/deepthinking-mcp/blob/master/docs/modes/COMPUTABILITY.md. A malformed optional field in these modes is ignored.",
   inputSchema: {
     type: "object",
     properties: {
@@ -613,9 +810,168 @@ export const deepthinking_mathematics_schema = {
         additionalProperties: false,
         description: "Fields, interactions and symmetry group (physics)",
       },
+      // Computability fields. The Zod schema accepts more than is listed here; the
+      // omitted paths are pinned in tests/unit/tools/schemas/advertised-omissions.ts.
+      machines: {
+        type: "array",
+        items: turingMachineJson(),
+        description: "Turing machines (computability)",
+      },
+      computationTrace: {
+        type: "object",
+        properties: {
+          machine: textJson(),
+          input: textJson(),
+          steps: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                stepNumber: { type: "integer" },
+                state: textJson(),
+                tapeContents: textJson(),
+                headPosition: { type: "integer" },
+              },
+              required: ["stepNumber", "state", "tapeContents", "headPosition"],
+            },
+          },
+          result: {
+            type: "string",
+            enum: ["accept", "reject", "loop", "running"],
+          },
+          totalSteps: { type: "integer" },
+          spaceUsed: { type: "integer" },
+          isTerminating: { type: "boolean" },
+          terminationReason: textJson(),
+        },
+        description: "Execution trace of one machine on one input",
+      },
+      problems: {
+        type: "array",
+        items: decisionProblemJson(),
+      },
+      reductions: {
+        type: "array",
+        items: reductionJson(),
+      },
+      reductionChain: textListJson(),
+      decidabilityProof: {
+        type: "object",
+        properties: {
+          id: textJson(),
+          problem: textJson(),
+          conclusion: {
+            type: "string",
+            enum: ["decidable", "semi_decidable", "undecidable"],
+          },
+          method: {
+            type: "string",
+            enum: [
+              "direct_machine",
+              "reduction",
+              "diagonalization",
+              "rice_theorem",
+              "oracle",
+            ],
+          },
+          knownUndecidableProblem: textJson(),
+          riceApplication: {
+            type: "object",
+            properties: {
+              property: textJson(),
+              isNontrivial: { type: "boolean" },
+              isSemantic: { type: "boolean" },
+            },
+            required: ["property", "isNontrivial", "isSemantic"],
+          },
+          proofSteps: textListJson(),
+          keyInsights: textListJson(),
+        },
+      },
+      diagonalization: diagonalizationJson(),
+      complexityAnalysis: {
+        type: "object",
+        properties: {
+          id: textJson(),
+          problem: textJson(),
+          timeComplexity: {
+            type: "object",
+            properties: {
+              upperBound: textJson(),
+              lowerBound: textJson(),
+              tightBound: textJson(),
+              worstCase: textJson(),
+              averageCase: textJson(),
+              bestCase: textJson(),
+            },
+            required: ["upperBound"],
+          },
+          spaceComplexity: {
+            type: "object",
+            properties: {
+              upperBound: textJson(),
+              lowerBound: textJson(),
+              tightBound: textJson(),
+            },
+            required: ["upperBound"],
+          },
+          complexityClass: textJson(),
+          classJustification: textJson(),
+          hardnessResults: {
+            type: "object",
+            properties: {
+              hardFor: textJson(),
+              completeFor: textJson(),
+              reductionUsed: textJson(),
+            },
+            required: ["hardFor"],
+          },
+          openQuestions: textListJson(),
+        },
+      },
+      oracleAnalysis: {
+        type: "object",
+        properties: {
+          id: textJson(),
+          baseClass: textJson(),
+          oracle: textJson(),
+          resultingClass: textJson(),
+          relativizedResults: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                statement: textJson(),
+                holdsRelativeTo: textListJson(),
+                failsRelativeTo: textListJson(),
+              },
+              required: ["statement"],
+            },
+          },
+          separationOracles: textListJson(),
+          collapseOracles: textListJson(),
+        },
+      },
+      classicProblems: {
+        type: "array",
+        items: {
+          type: "string",
+          enum: [
+            "halting_problem",
+            "acceptance_problem",
+            "emptiness_problem",
+            "equivalence_problem",
+            "regularity_problem",
+            "ambiguity_problem",
+            "post_correspondence",
+            "hilberts_tenth",
+          ],
+        },
+      },
+      keyInsight: textJson(),
     },
     required: [...baseThoughtRequired],
-    additionalProperties: false,
+    // Open on purpose: the Zod schema accepts fields that this schema does not list (see the tool description).
   },
 } as const;
 
@@ -3865,7 +4221,7 @@ export const deepthinking_engineering_schema = {
 export const deepthinking_academic_schema = {
   name: "deepthinking_academic",
   description:
-    "Academic: synthesis (literature review), argumentation (Toulmin), critique (peer review), analysis (qualitative)",
+    "Academic: synthesis (literature review), argumentation (Toulmin), critique (peer review), analysis (qualitative). Each mode also accepts these fields, which are not listed: synthesis: findings, patterns, contradictions, framework, reviewMetadata; argumentation: arguments, currentArgument, argumentChain, dialectic; critique: methodologyEvaluation, argumentCritique, evidenceCritique, contributionEvaluation; analysis: codebook, currentCodes, thematicMap, gtCategories, discoursePatterns, rigorAssessment. See https://github.com/danielsimonjr/deepthinking-mcp/tree/master/docs/modes. A malformed optional field in these modes is ignored.",
   inputSchema: {
     type: "object",
     properties: {
@@ -4165,9 +4521,209 @@ export const deepthinking_academic_schema = {
         type: "string",
         description: "Key insight from the analysis",
       },
+      // Fields that the academic handlers read. The Zod schema accepts more than is
+      // listed here; the omitted fields are pinned in
+      // tests/unit/tools/schemas/advertised-omissions.ts.
+      concepts: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: textJson(),
+            term: textJson(),
+            definition: textJson(),
+            sourceIds: textListJson(),
+            frequency: intJson(),
+            importance: numberJson(),
+            relatedConcepts: textListJson(),
+            variations: textListJson(),
+          },
+        },
+        description: "Concepts (synthesis)",
+      },
+      relations: {
+        type: "array",
+        items: conceptRelationJson(),
+        description: "Relations between concepts (synthesis)",
+      },
+      conclusions: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            statement: textJson(),
+            confidence: numberJson(),
+            supportingSources: textListJson(),
+            qualifications: textListJson(),
+            implications: textListJson(),
+            futureDirections: textListJson(),
+          },
+        },
+        description: "Conclusions (synthesis)",
+      },
+      currentClaim: claimJson(),
+      backings: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: textJson(),
+            content: textJson(),
+            type: enumJson(
+              "theoretical",
+              "empirical",
+              "authoritative",
+              "definitional",
+              "precedent",
+            ),
+            source: textJson(),
+            warrantId: textJson(),
+            credibility: numberJson(),
+          },
+        },
+        description: "Backings of warrants (argumentation)",
+      },
+      qualifiers: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: textJson(),
+            term: textJson(),
+            certainty: numberJson(),
+            conditions: textListJson(),
+            scope: textJson(),
+          },
+        },
+        description: "Qualifiers (argumentation)",
+      },
+      fallacies: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: textJson(),
+            name: textJson(),
+            category: enumJson("formal", "informal"),
+            description: textJson(),
+            location: textJson(),
+            severity: enumJson("critical", "significant", "minor"),
+            correction: textJson(),
+          },
+        },
+        description: "Fallacies found (argumentation)",
+      },
+      rhetoricalStrategies: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: textJson(),
+            appeal: enumJson("ethos", "pathos", "logos"),
+            technique: textJson(),
+            content: textJson(),
+            effectiveness: numberJson(),
+            appropriateness: enumJson(
+              "appropriate",
+              "questionable",
+              "inappropriate",
+            ),
+            context: textJson(),
+          },
+        },
+        description: "Rhetorical strategies (argumentation)",
+      },
+      audienceConsideration: {
+        type: "object",
+        properties: {
+          targetAudience: textJson(),
+          sharedAssumptions: textListJson(),
+          potentialResistance: textListJson(),
+          persuasionStrategy: textJson(),
+        },
+        description: "Audience (argumentation)",
+      },
+      critiquePoints: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: textJson(),
+            type: enumJson("strength", "weakness", "concern", "suggestion"),
+            category: enumJson(
+              "methodology",
+              "argument",
+              "evidence",
+              "contribution",
+              "writing",
+              "ethics",
+            ),
+            severity: enumJson("critical", "major", "minor", "neutral"),
+            description: textJson(),
+            location: textJson(),
+            recommendation: textJson(),
+            evidence: textJson(),
+          },
+        },
+        description: "Critique points (critique)",
+      },
+      improvements: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: textJson(),
+            area: textJson(),
+            current: textJson(),
+            suggested: textJson(),
+            rationale: textJson(),
+            priority: enumJson("essential", "recommended", "optional"),
+            feasibility: enumJson("easy", "moderate", "difficult"),
+          },
+        },
+        description: "Improvement suggestions (critique)",
+      },
+      verdict: {
+        type: "object",
+        properties: {
+          recommendation: enumJson(
+            "accept",
+            "minor_revision",
+            "major_revision",
+            "reject",
+          ),
+          confidence: numberJson(),
+          summary: textJson(),
+          majorStrengths: textListJson(),
+          majorWeaknesses: textListJson(),
+          keyImprovements: textListJson(),
+        },
+        description: "Verdict (critique)",
+      },
+      dataSegments: {
+        type: "array",
+        items: dataSegmentJson(),
+        description: "Data segments (analysis)",
+      },
+      totalSegments: intJson(),
+      theoreticalSampling: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            id: textJson(),
+            currentGaps: textListJson(),
+            samplingDecision: textJson(),
+            rationale: textJson(),
+            categoryTargeted: textJson(),
+            outcome: textJson(),
+          },
+        },
+        description: "Theoretical sampling (analysis)",
+      },
     },
     required: [...baseThoughtRequired],
-    additionalProperties: false,
+    // Open on purpose: the Zod schema accepts fields that this schema does not list (see the tool description).
   },
 } as const;
 

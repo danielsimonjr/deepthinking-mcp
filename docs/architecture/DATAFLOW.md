@@ -31,7 +31,7 @@ Every tool call enters through one MCP request handler in `src/index.ts`. `build
 - `tools/list` (`src/index.ts:151`) — returns the 13-tool list unconditionally.
 - `tools/call` (`src/index.ts:158`) — the single dispatch point for every tool call.
 
-`main()` (`src/index.ts:997`) gives `serveStdio()` a factory that calls `buildServer()` and sets
+`main()` (`src/index.ts:1005`) gives `serveStdio()` a factory that calls `buildServer()` and sets
 `legacy: "serve"`. The opening exchange of a connection selects the protocol era, and the SDK pins
 one instance from the factory to that connection. The process can therefore serve a client of
 either era, one era for each connection.
@@ -938,9 +938,9 @@ counts differ for that reason.
 
 | Claim | Value | Source |
 |---|---|---|
-| totalTypeScriptFiles | 593 | repo-tools map (whole repository) |
+| totalTypeScriptFiles | 597 | repo-tools map (whole repository) |
 | entryRoots | 1 | repo-tools map (whole repository) |
-| reachableFiles | 235 | repo-tools map (whole repository) |
+| reachableFiles | 237 | repo-tools map (whole repository) |
 | runtimeCircularDeps | 0 | repo-tools map (whole repository) |
 | typeOnlyCircularDeps | 97 | repo-tools map (whole repository) |
 

@@ -720,3 +720,7 @@ Analysis mode integrates with:
 
 - [Architecture Overview](../architecture/DEPENDENCY_GRAPH.md) - System architecture
 - [Meta-Reasoning Mode](./METAREASONING.md) - Strategic oversight
+
+## Malformed fields
+
+A malformed optional field of this mode is ignored: the server drops the field and the call goes on. A well-formed field is bounded and reaches the handler.

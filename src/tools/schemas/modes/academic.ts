@@ -15,6 +15,7 @@ import {
   IdArraySchema,
 } from "../shared.js";
 import { MAX_LENGTHS } from "../../../utils/sanitization.js";
+import { academicHandlerFields } from "./academic-fields.js";
 
 /**
  * Academic mode enum
@@ -255,6 +256,9 @@ export const AcademicSchema = BaseThoughtSchema.extend({
 
   // Shared
   keyInsight: TextSchema.optional(),
+
+  // Fields the academic handlers read
+  ...academicHandlerFields,
 });
 
 /**

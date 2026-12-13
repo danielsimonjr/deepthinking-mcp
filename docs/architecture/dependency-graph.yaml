@@ -1,9 +1,9 @@
 metadata:
   name: deepthinking-mcp
   version: 10.1.0
-  totalFiles: 243
+  totalFiles: 245
   totalModules: 14
-  totalExports: 1162
+  totalExports: 1166
 entryPoints:
   - file: src/index.ts
     type: main
@@ -3262,6 +3262,7 @@ modules:
             - FileSessionStore
         - file: ./tools/definitions.js
           imports:
+            - ignoredFields
             - isValidTool
             - modeToToolMap
             - toolList
@@ -6737,6 +6738,12 @@ modules:
         - file: ./schemas/modes/academic.js
           imports:
             - AcademicSchema
+        - file: ./schemas/modes/academic-fields.js
+          imports:
+            - academicHandlerFields
+        - file: ./schemas/modes/computability.js
+          imports:
+            - computabilityFields
         - file: ./schemas/analyze.js
           imports:
             - analyzeInputSchema
@@ -6748,10 +6755,12 @@ modules:
         - getToolForMode
         - isValidTool
         - getSchemaForTool
+        - ignoredFields
       functions:
         - getToolForMode
         - isValidTool
         - getSchemaForTool
+        - ignoredFields
       constants:
         - toolSchemas
         - tools
@@ -6948,6 +6957,30 @@ modules:
         - type AnalyticalInput
         - ScientificSchema
         - type ScientificInput
+    src/tools/schemas/modes/academic-fields.ts:
+      description: Academic Mode Handler Fields
+      externalDependencies:
+        - package: zod
+          imports:
+            - z
+      nodeDependencies: []
+      internalDependencies:
+        - file: ../shared.js
+          imports:
+            - IdSchema
+            - NameSchema
+            - TextSchema
+            - IdArraySchema
+            - TextArraySchema
+            - boundedRecord
+            - tolerantFields
+        - file: ../../../utils/sanitization.js
+          imports:
+            - MAX_LENGTHS
+      exports:
+        - academicHandlerFields
+      constants:
+        - academicHandlerFields
     src/tools/schemas/modes/academic.ts:
       description: Academic Mode Schema (v7.5.0)
       externalDependencies:
@@ -6969,6 +7002,9 @@ modules:
         - file: ../../../utils/sanitization.js
           imports:
             - MAX_LENGTHS
+        - file: ./academic-fields.js
+          imports:
+            - academicHandlerFields
       exports:
         - AcademicModeEnum
         - AcademicSchema
@@ -7025,6 +7061,29 @@ modules:
         - CausalSchema
       constants:
         - CausalSchema
+    src/tools/schemas/modes/computability.ts:
+      description: Computability Mode Fields
+      externalDependencies:
+        - package: zod
+          imports:
+            - z
+      nodeDependencies: []
+      internalDependencies:
+        - file: ../shared.js
+          imports:
+            - IdSchema
+            - NameSchema
+            - TextSchema
+            - IdArraySchema
+            - TextArraySchema
+            - tolerantFields
+        - file: ../../../utils/sanitization.js
+          imports:
+            - MAX_LENGTHS
+      exports:
+        - computabilityFields
+      constants:
+        - computabilityFields
     src/tools/schemas/modes/core.ts:
       description: Core Mode Schemas (v5.0.0)
       externalDependencies:
@@ -7207,6 +7266,9 @@ modules:
         - file: ../../../utils/sanitization.js
           imports:
             - MAX_LENGTHS
+        - file: ./computability.js
+          imports:
+            - computabilityFields
       exports:
         - MathematicalModelSchema
         - TensorPropertiesSchema
@@ -7365,9 +7427,11 @@ modules:
         - DescribedEntitySchema
         - boundedArray
         - boundedRecord
+        - tolerantFields
       functions:
         - boundedArray
         - boundedRecord
+        - tolerantFields
       constants:
         - ConfidenceSchema
         - PositiveIntSchema
@@ -11330,9 +11394,11 @@ dependencyGraph:
         - src/tools/schemas/analyze.ts
         - src/tools/schemas/base.ts
         - src/tools/schemas/index.ts
+        - src/tools/schemas/modes/academic-fields.ts
         - src/tools/schemas/modes/academic.ts
         - src/tools/schemas/modes/analytical.ts
         - src/tools/schemas/modes/causal.ts
+        - src/tools/schemas/modes/computability.ts
         - src/tools/schemas/modes/core.ts
         - src/tools/schemas/modes/engineering.ts
         - src/tools/schemas/modes/index.ts
@@ -11437,16 +11503,16 @@ dependencyGraph:
         - src/validation/validators/registry.ts
         - src/validation/validators/validation-utils.ts
 statistics:
-  totalTypeScriptFiles: 243
+  totalTypeScriptFiles: 245
   totalModules: 14
-  totalLinesOfCode: 111322
-  totalExports: 1162
+  totalLinesOfCode: 112826
+  totalExports: 1166
   totalClasses: 133
   totalInterfaces: 513
-  totalFunctions: 387
+  totalFunctions: 389
   totalTypeGuards: 52
   totalEnums: 3
-  totalConstants: 138
+  totalConstants: 140
   totalReExports: 515
   totalTypeOnlyImports: 337
   runtimeCircularDeps: 0

@@ -1,22 +1,22 @@
 {
   "summary": {
-    "totalFiles": 586,
+    "totalFiles": 590,
     "byArea": {
       "docs": {
         "files": 2,
         "loc": 1828
       },
       "src": {
-        "files": 243,
-        "loc": 111322
+        "files": 245,
+        "loc": 112826
       },
       "templates": {
         "files": 5,
         "loc": 692
       },
       "tests": {
-        "files": 320,
-        "loc": 103725
+        "files": 322,
+        "loc": 104223
       },
       "tools": {
         "files": 14,
@@ -29,10 +29,10 @@
     },
     "byDisposition": {
       "other": 2,
-      "reachable": 231,
+      "reachable": 233,
       "orphan": 12,
       "template": 5,
-      "test": 320,
+      "test": 322,
       "tool": 14,
       "config": 2
     }
@@ -359,7 +359,7 @@
     {
       "path": "src/index.ts",
       "area": "src",
-      "loc": 1058,
+      "loc": 1066,
       "disposition": "reachable"
     },
     {
@@ -875,13 +875,13 @@
     {
       "path": "src/tools/definitions.ts",
       "area": "src",
-      "loc": 190,
+      "loc": 223,
       "disposition": "reachable"
     },
     {
       "path": "src/tools/json-schemas.ts",
       "area": "src",
-      "loc": 4469,
+      "loc": 5025,
       "disposition": "reachable"
     },
     {
@@ -909,9 +909,15 @@
       "disposition": "reachable"
     },
     {
+      "path": "src/tools/schemas/modes/academic-fields.ts",
+      "area": "src",
+      "loc": 626,
+      "disposition": "reachable"
+    },
+    {
       "path": "src/tools/schemas/modes/academic.ts",
       "area": "src",
-      "loc": 265,
+      "loc": 269,
       "disposition": "reachable"
     },
     {
@@ -924,6 +930,12 @@
       "path": "src/tools/schemas/modes/causal.ts",
       "area": "src",
       "loc": 204,
+      "disposition": "reachable"
+    },
+    {
+      "path": "src/tools/schemas/modes/computability.ts",
+      "area": "src",
+      "loc": 252,
       "disposition": "reachable"
     },
     {
@@ -947,7 +959,7 @@
     {
       "path": "src/tools/schemas/modes/mathematics.ts",
       "area": "src",
-      "loc": 134,
+      "loc": 138,
       "disposition": "reachable"
     },
     {
@@ -977,7 +989,7 @@
     {
       "path": "src/tools/schemas/shared.ts",
       "area": "src",
-      "loc": 348,
+      "loc": 369,
       "disposition": "reachable"
     },
     {
@@ -1752,6 +1764,12 @@
       "path": "tests/integration/historical-contract.test.ts",
       "area": "tests",
       "loc": 129,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/integration/ignored-fields-warning.test.ts",
+      "area": "tests",
+      "loc": 123,
       "disposition": "test"
     },
     {
@@ -3221,13 +3239,13 @@
     {
       "path": "tests/unit/tools/schemas/advertised-omissions.ts",
       "area": "tests",
-      "loc": 69,
+      "loc": 108,
       "disposition": "test"
     },
     {
       "path": "tests/unit/tools/schemas/advertised-schema-conformance.test.ts",
       "area": "tests",
-      "loc": 298,
+      "loc": 305,
       "disposition": "test"
     },
     {
@@ -3251,7 +3269,13 @@
     {
       "path": "tests/unit/tools/schemas/field-reach.test.ts",
       "area": "tests",
-      "loc": 469,
+      "loc": 475,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/tools/schemas/handler-field-declaration.test.ts",
+      "area": "tests",
+      "loc": 323,
       "disposition": "test"
     },
     {

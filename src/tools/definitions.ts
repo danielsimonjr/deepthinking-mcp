@@ -22,6 +22,8 @@ import { AnalyticalSchema } from "./schemas/modes/analytical.js";
 import { ScientificSchema } from "./schemas/modes/scientific.js";
 import { EngineeringSchema } from "./schemas/modes/engineering.js";
 import { AcademicSchema } from "./schemas/modes/academic.js";
+import { academicHandlerFields } from "./schemas/modes/academic-fields.js";
+import { computabilityFields } from "./schemas/modes/computability.js";
 import { analyzeInputSchema } from "./schemas/analyze.js";
 
 /**
@@ -186,4 +188,35 @@ export function getSchemaForTool(toolName: string) {
     throw new Error(`Unknown tool: ${toolName}`);
   }
   return toolSchemas[toolName as keyof typeof toolSchemas];
+}
+
+/**
+ * The newly declared fields of each tool that drop a malformed value (see
+ * `tolerantFields` in `schemas/shared.ts`), in schema order. The server names
+ * the ones that it dropped in the reply.
+ */
+const tolerantFieldNames: Readonly<Record<string, readonly string[]>> = {
+  deepthinking_academic: Object.keys(academicHandlerFields),
+  deepthinking_mathematics: Object.keys(computabilityFields),
+};
+
+/**
+ * Name the tolerant fields that the call sent and the schema dropped.
+ *
+ * @param toolName - The tool that was called.
+ * @param raw - The arguments as the client sent them.
+ * @param parsed - The arguments after the Zod schema ran.
+ * @returns The names of the dropped fields, in schema order; empty when none.
+ */
+export function ignoredFields(
+  toolName: string,
+  raw: unknown,
+  parsed: unknown,
+): string[] {
+  if (typeof raw !== "object" || raw === null) return [];
+  const sent = raw as Record<string, unknown>;
+  const kept = (parsed ?? {}) as Record<string, unknown>;
+  return (tolerantFieldNames[toolName] ?? []).filter(
+    (name) => sent[name] !== undefined && kept[name] === undefined,
+  );
 }
