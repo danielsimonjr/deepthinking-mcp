@@ -665,7 +665,7 @@ const diagonalizationJson = () =>
 export const deepthinking_mathematics_schema = {
   name: "deepthinking_mathematics",
   description:
-    "Math/physics/computability: proofs, Turing machines, decidability, tensors, LaTeX, conservation laws. Computability mode also accepts these fields, which are not listed: currentProblem, decidabilityProof.decidingMachine, decidabilityProof.reduction, decidabilityProof.diagonalization. See https://github.com/danielsimonjr/deepthinking-mcp/blob/master/docs/modes/COMPUTABILITY.md",
+    "Math/physics/computability: proofs, Turing machines, decidability, tensors, LaTeX, conservation laws. Computability mode also accepts these fields, which are not listed: currentProblem, decidabilityProof.decidingMachine, decidabilityProof.reduction, decidabilityProof.diagonalization. See https://github.com/danielsimonjr/deepthinking-mcp/blob/master/docs/modes/COMPUTABILITY.md. A malformed optional field in these modes is ignored.",
   inputSchema: {
     type: "object",
     properties: {
@@ -971,7 +971,7 @@ export const deepthinking_mathematics_schema = {
       keyInsight: textJson(),
     },
     required: [...baseThoughtRequired],
-    additionalProperties: false,
+    // Open on purpose: the Zod schema accepts fields that this schema does not list (see the tool description).
   },
 } as const;
 
@@ -4221,7 +4221,7 @@ export const deepthinking_engineering_schema = {
 export const deepthinking_academic_schema = {
   name: "deepthinking_academic",
   description:
-    "Academic: synthesis (literature review), argumentation (Toulmin), critique (peer review), analysis (qualitative). Each mode also accepts these fields, which are not listed: synthesis: findings, patterns, contradictions, framework, reviewMetadata; argumentation: arguments, currentArgument, argumentChain, dialectic; critique: methodologyEvaluation, argumentCritique, evidenceCritique, contributionEvaluation; analysis: codebook, currentCodes, thematicMap, gtCategories, discoursePatterns, rigorAssessment. See https://github.com/danielsimonjr/deepthinking-mcp/tree/master/docs/modes",
+    "Academic: synthesis (literature review), argumentation (Toulmin), critique (peer review), analysis (qualitative). Each mode also accepts these fields, which are not listed: synthesis: findings, patterns, contradictions, framework, reviewMetadata; argumentation: arguments, currentArgument, argumentChain, dialectic; critique: methodologyEvaluation, argumentCritique, evidenceCritique, contributionEvaluation; analysis: codebook, currentCodes, thematicMap, gtCategories, discoursePatterns, rigorAssessment. See https://github.com/danielsimonjr/deepthinking-mcp/tree/master/docs/modes. A malformed optional field in these modes is ignored.",
   inputSchema: {
     type: "object",
     properties: {
@@ -4723,7 +4723,7 @@ export const deepthinking_academic_schema = {
       },
     },
     required: [...baseThoughtRequired],
-    additionalProperties: false,
+    // Open on purpose: the Zod schema accepts fields that this schema does not list (see the tool description).
   },
 } as const;
 

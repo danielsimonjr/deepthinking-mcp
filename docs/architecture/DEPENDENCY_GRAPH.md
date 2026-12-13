@@ -2670,7 +2670,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../shared.js` | `IdSchema, NameSchema, TextSchema, IdArraySchema, TextArraySchema, boundedRecord` | Import |
+| `../shared.js` | `IdSchema, NameSchema, TextSchema, IdArraySchema, TextArraySchema, boundedRecord, tolerantFields` | Import |
 | `../../../utils/sanitization.js` | `MAX_LENGTHS` | Import |
 
 **Exports:**
@@ -2746,7 +2746,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `../shared.js` | `IdSchema, NameSchema, TextSchema, IdArraySchema, TextArraySchema` | Import |
+| `../shared.js` | `IdSchema, NameSchema, TextSchema, IdArraySchema, TextArraySchema, tolerantFields` | Import |
 | `../../../utils/sanitization.js` | `MAX_LENGTHS` | Import |
 
 **Exports:**
@@ -2923,7 +2923,7 @@ The codebase is organized into the following modules:
 | `../../utils/sanitization.js` | `MAX_LENGTHS` | Import |
 
 **Exports:**
-- Functions: `boundedArray`, `boundedRecord`
+- Functions: `boundedArray`, `boundedRecord`, `tolerantFields`
 - Constants: `ConfidenceSchema`, `PositiveIntSchema`, `IdSchema`, `SessionIdSchema`, `NameSchema`, `TextSchema`, `ThoughtTextSchema`, `IdArraySchema`, `TextArraySchema`, `PropertyValueSchema`, `LevelEnum`, `ImpactEnum`, `ExportFormatEnum`, `SessionActionEnum`, `ExportProfileEnum`, `ProofTypeEnum`, `TimeUnitEnum`, `TemporalConstraintEnum`, `TemporalRelationEnum`, `EventTypeEnum`
 - Constants (more): `TransformationEnum`, `ShannonStageEnum`, `EntitySchema`, `DescribedEntitySchema`
 
@@ -4525,12 +4525,12 @@ graph TD
 |----------|-------|
 | Total TypeScript Files | 245 |
 | Total Modules | 14 |
-| Total Lines of Code | 112757 |
-| Total Exports | 1164 |
+| Total Lines of Code | 112785 |
+| Total Exports | 1165 |
 | Total Re-exports | 515 |
 | Total Classes | 133 |
 | Total Interfaces | 513 |
-| Total Functions | 387 |
+| Total Functions | 388 |
 | Total Type Guards | 52 |
 | Total Enums | 3 |
 | Type-only Imports | 337 |

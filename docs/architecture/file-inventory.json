@@ -8,7 +8,7 @@
       },
       "src": {
         "files": 245,
-        "loc": 112757
+        "loc": 112785
       },
       "templates": {
         "files": 5,
@@ -16,7 +16,7 @@
       },
       "tests": {
         "files": 321,
-        "loc": 104033
+        "loc": 104100
       },
       "tools": {
         "files": 14,
@@ -911,7 +911,7 @@
     {
       "path": "src/tools/schemas/modes/academic-fields.ts",
       "area": "src",
-      "loc": 623,
+      "loc": 626,
       "disposition": "reachable"
     },
     {
@@ -935,7 +935,7 @@
     {
       "path": "src/tools/schemas/modes/computability.ts",
       "area": "src",
-      "loc": 248,
+      "loc": 252,
       "disposition": "reachable"
     },
     {
@@ -989,7 +989,7 @@
     {
       "path": "src/tools/schemas/shared.ts",
       "area": "src",
-      "loc": 348,
+      "loc": 369,
       "disposition": "reachable"
     },
     {
@@ -3239,7 +3239,7 @@
     {
       "path": "tests/unit/tools/schemas/advertised-schema-conformance.test.ts",
       "area": "tests",
-      "loc": 298,
+      "loc": 305,
       "disposition": "test"
     },
     {
@@ -3269,7 +3269,7 @@
     {
       "path": "tests/unit/tools/schemas/handler-field-declaration.test.ts",
       "area": "tests",
-      "loc": 263,
+      "loc": 323,
       "disposition": "test"
     },
     {

@@ -16,6 +16,7 @@ import {
   TextSchema,
   IdArraySchema,
   TextArraySchema,
+  tolerantFields,
 } from "../shared.js";
 import { MAX_LENGTHS } from "../../../utils/sanitization.js";
 
@@ -129,7 +130,7 @@ const ClassicProblemEnum = z.enum([
 ]);
 
 /** Fields that ComputabilityHandler reads, to spread into the mathematics tool schema. */
-export const computabilityFields = {
+const fields = {
   machines: z.array(MachineSchema).max(NESTED).optional(),
   computationTrace: z
     .object({
@@ -245,3 +246,6 @@ export const computabilityFields = {
   classicProblems: z.array(ClassicProblemEnum).max(8).optional(),
   keyInsight: TextSchema.optional(),
 };
+
+/** Fields that ComputabilityHandler reads; a malformed value is ignored. */
+export const computabilityFields = tolerantFields(fields);

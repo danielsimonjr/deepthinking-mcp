@@ -4,7 +4,7 @@
     "version": "10.1.0",
     "totalFiles": 245,
     "totalModules": 14,
-    "totalExports": 1164
+    "totalExports": 1165
   },
   "entryPoints": [
     {
@@ -10224,7 +10224,8 @@
               "TextSchema",
               "IdArraySchema",
               "TextArraySchema",
-              "boundedRecord"
+              "boundedRecord",
+              "tolerantFields"
             ]
           },
           {
@@ -10394,7 +10395,8 @@
               "NameSchema",
               "TextSchema",
               "IdArraySchema",
-              "TextArraySchema"
+              "TextArraySchema",
+              "tolerantFields"
             ]
           },
           {
@@ -10920,11 +10922,13 @@
           "EntitySchema",
           "DescribedEntitySchema",
           "boundedArray",
-          "boundedRecord"
+          "boundedRecord",
+          "tolerantFields"
         ],
         "functions": [
           "boundedArray",
-          "boundedRecord"
+          "boundedRecord",
+          "tolerantFields"
         ],
         "constants": [
           "ConfidenceSchema",
@@ -16616,11 +16620,11 @@
   "statistics": {
     "totalTypeScriptFiles": 245,
     "totalModules": 14,
-    "totalLinesOfCode": 112757,
-    "totalExports": 1164,
+    "totalLinesOfCode": 112785,
+    "totalExports": 1165,
     "totalClasses": 133,
     "totalInterfaces": 513,
-    "totalFunctions": 387,
+    "totalFunctions": 388,
     "totalTypeGuards": 52,
     "totalEnums": 3,
     "totalConstants": 140,

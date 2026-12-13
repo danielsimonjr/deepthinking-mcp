@@ -17,6 +17,7 @@ import {
   IdArraySchema,
   TextArraySchema,
   boundedRecord,
+  tolerantFields,
 } from "../shared.js";
 import { MAX_LENGTHS } from "../../../utils/sanitization.js";
 
@@ -282,8 +283,7 @@ const methodologyShape: Shape = {
   minorConcerns: texts,
 };
 
-/** Fields that the academic handlers read, to spread into the academic tool schema. */
-export const academicHandlerFields = {
+const academicFields = {
   // Synthesis
   concepts: list(conceptShape),
   findings: list({
@@ -620,3 +620,6 @@ export const academicHandlerFields = {
     }),
   }),
 };
+
+/** Fields that the academic handlers read; a malformed value is ignored. */
+export const academicHandlerFields = tolerantFields(academicFields);

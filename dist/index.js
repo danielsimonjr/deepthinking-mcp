@@ -19469,6 +19469,14 @@ function boundedRecord(key, value, maxEntries = MAX_LENGTHS.ARRAY_ITEMS) {
     }
   });
 }
+function tolerantFields(fields2) {
+  return Object.fromEntries(
+    Object.entries(fields2).map(([key, schema]) => [
+      key,
+      schema.catch(void 0)
+    ])
+  );
+}
 var ConfidenceSchema, PositiveIntSchema, IdSchema, SessionIdSchema, NameSchema, TextSchema, ThoughtTextSchema, IdArraySchema, TextArraySchema, PropertyValueSchema, LevelEnum, ExportFormatEnum, SessionActionEnum, ExportProfileEnum, ProofTypeEnum, TimeUnitEnum, TemporalConstraintEnum, TemporalRelationEnum, EventTypeEnum, TransformationEnum, ShannonStageEnum, EntitySchema;
 var init_shared = __esm({
   "src/tools/schemas/shared.ts"() {
@@ -25522,13 +25530,13 @@ function generateModelicaPackageFooter(name2, options = {}) {
   lines.push(`end ${packageName};`);
   return lines.join("\n");
 }
-function generateModelicaRecord(recordName, description, fields, _options = {}) {
+function generateModelicaRecord(recordName, description, fields2, _options = {}) {
   const lines = [];
   const safeRecordName = sanitizeModelicaId(recordName);
   lines.push(`  record ${safeRecordName}`);
   lines.push(`    "${escapeModelicaString(description)}"`);
   lines.push("");
-  for (const field of fields) {
+  for (const field of fields2) {
     const safeName = sanitizeModelicaId(field.name);
     const desc = field.description ? ` "${escapeModelicaString(field.description)}"` : "";
     lines.push(`    ${field.type} ${safeName} = ${field.value}${desc};`);
@@ -38405,7 +38413,7 @@ function firstPrinciplesToModelica(thought, options) {
   );
   modelica += "  // Fundamental Principles\n";
   for (const principle of thought.principles) {
-    const fields = [
+    const fields2 = [
       {
         name: "id",
         type: "String",
@@ -38428,7 +38436,7 @@ function firstPrinciplesToModelica(thought, options) {
       }
     ];
     if (includeMetrics && principle.confidence !== void 0) {
-      fields.push({
+      fields2.push({
         name: "confidence",
         type: "Real",
         value: principle.confidence.toFixed(3),
@@ -38438,7 +38446,7 @@ function firstPrinciplesToModelica(thought, options) {
     modelica += generateModelicaRecord(
       sanitizeModelicaId(principle.id),
       `${principle.type}: ${principle.statement.substring(0, 60)}`,
-      fields
+      fields2
     );
   }
   modelica += "  // Derivation Process\n";
@@ -60826,7 +60834,7 @@ var diagonalizationJson = () => ({
 });
 var deepthinking_mathematics_schema = {
   name: "deepthinking_mathematics",
-  description: "Math/physics/computability: proofs, Turing machines, decidability, tensors, LaTeX, conservation laws. Computability mode also accepts these fields, which are not listed: currentProblem, decidabilityProof.decidingMachine, decidabilityProof.reduction, decidabilityProof.diagonalization. See https://github.com/danielsimonjr/deepthinking-mcp/blob/master/docs/modes/COMPUTABILITY.md",
+  description: "Math/physics/computability: proofs, Turing machines, decidability, tensors, LaTeX, conservation laws. Computability mode also accepts these fields, which are not listed: currentProblem, decidabilityProof.decidingMachine, decidabilityProof.reduction, decidabilityProof.diagonalization. See https://github.com/danielsimonjr/deepthinking-mcp/blob/master/docs/modes/COMPUTABILITY.md. A malformed optional field in these modes is ignored.",
   inputSchema: {
     type: "object",
     properties: {
@@ -61129,8 +61137,8 @@ var deepthinking_mathematics_schema = {
       },
       keyInsight: textJson()
     },
-    required: [...baseThoughtRequired],
-    additionalProperties: false
+    required: [...baseThoughtRequired]
+    // Open on purpose: the Zod schema accepts fields that this schema does not list (see the tool description).
   }
 };
 var deepthinking_temporal_schema = {
@@ -64277,7 +64285,7 @@ var deepthinking_engineering_schema = {
 };
 var deepthinking_academic_schema = {
   name: "deepthinking_academic",
-  description: "Academic: synthesis (literature review), argumentation (Toulmin), critique (peer review), analysis (qualitative). Each mode also accepts these fields, which are not listed: synthesis: findings, patterns, contradictions, framework, reviewMetadata; argumentation: arguments, currentArgument, argumentChain, dialectic; critique: methodologyEvaluation, argumentCritique, evidenceCritique, contributionEvaluation; analysis: codebook, currentCodes, thematicMap, gtCategories, discoursePatterns, rigorAssessment. See https://github.com/danielsimonjr/deepthinking-mcp/tree/master/docs/modes",
+  description: "Academic: synthesis (literature review), argumentation (Toulmin), critique (peer review), analysis (qualitative). Each mode also accepts these fields, which are not listed: synthesis: findings, patterns, contradictions, framework, reviewMetadata; argumentation: arguments, currentArgument, argumentChain, dialectic; critique: methodologyEvaluation, argumentCritique, evidenceCritique, contributionEvaluation; analysis: codebook, currentCodes, thematicMap, gtCategories, discoursePatterns, rigorAssessment. See https://github.com/danielsimonjr/deepthinking-mcp/tree/master/docs/modes. A malformed optional field in these modes is ignored.",
   inputSchema: {
     type: "object",
     properties: {
@@ -64777,8 +64785,8 @@ var deepthinking_academic_schema = {
         description: "Theoretical sampling (analysis)"
       }
     },
-    required: [...baseThoughtRequired],
-    additionalProperties: false
+    required: [...baseThoughtRequired]
+    // Open on purpose: the Zod schema accepts fields that this schema does not list (see the tool description).
   }
 };
 var deepthinking_session_schema = {
@@ -65270,7 +65278,7 @@ var ClassicProblemEnum = z.enum([
   "post_correspondence",
   "hilberts_tenth"
 ]);
-var computabilityFields = {
+var fields = {
   machines: z.array(MachineSchema).max(NESTED).optional(),
   computationTrace: z.object({
     machine: IdSchema.optional(),
@@ -65360,6 +65368,7 @@ var computabilityFields = {
   classicProblems: z.array(ClassicProblemEnum).max(8).optional(),
   keyInsight: TextSchema.optional()
 };
+var computabilityFields = tolerantFields(fields);
 
 // src/tools/schemas/modes/mathematics.ts
 var ProofStrategySchema = z.object({
@@ -67511,7 +67520,7 @@ var methodologyShape = {
   majorConcerns: texts2,
   minorConcerns: texts2
 };
-var academicHandlerFields = {
+var academicFields = {
   // Synthesis
   concepts: list2(conceptShape),
   findings: list2({
@@ -67845,6 +67854,7 @@ var academicHandlerFields = {
     })
   })
 };
+var academicHandlerFields = tolerantFields(academicFields);
 
 // src/tools/schemas/modes/academic.ts
 var AcademicModeEnum = z.enum([

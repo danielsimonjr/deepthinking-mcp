@@ -141,27 +141,6 @@ describe("academic handler fields", () => {
     });
   }
 
-  it("rejects a wrong type on a newly declared field", () => {
-    expect(
-      parse("deepthinking_academic", {
-        mode: "critique",
-        verdict: { recommendation: "maybe" },
-      }).success,
-    ).toBe(false);
-    expect(
-      parse("deepthinking_academic", {
-        mode: "analysis",
-        totalSegments: "many",
-      }).success,
-    ).toBe(false);
-    expect(
-      parse("deepthinking_academic", {
-        mode: "synthesis",
-        concepts: "not a list",
-      }).success,
-    ).toBe(false);
-  });
-
   it("still accepts an input that was valid before", () => {
     const parsed = parse("deepthinking_academic", {
       mode: "synthesis",
@@ -207,39 +186,6 @@ describe("computability handler fields", () => {
     expect(thought.machines[0].type).toBe("deterministic");
   });
 
-  it("rejects a wrong type on a newly declared field", () => {
-    expect(
-      parse("deepthinking_mathematics", {
-        mode: "computability",
-        machines: [
-          {
-            transitions: [
-              {
-                fromState: "a",
-                readSymbol: "0",
-                toState: "b",
-                writeSymbol: "1",
-                direction: "up",
-              },
-            ],
-          },
-        ],
-      }).success,
-    ).toBe(false);
-    expect(
-      parse("deepthinking_mathematics", {
-        mode: "computability",
-        classicProblems: ["not_a_problem"],
-      }).success,
-    ).toBe(false);
-    expect(
-      parse("deepthinking_mathematics", {
-        mode: "computability",
-        reductions: "R",
-      }).success,
-    ).toBe(false);
-  });
-
   it("still accepts an input that was valid before", () => {
     const parsed = parse("deepthinking_mathematics", {
       mode: "mathematics",
@@ -259,4 +205,118 @@ describe("computability handler fields", () => {
       ].sort(),
     );
   });
+});
+
+/**
+ * A malformed value of a newly declared field is ignored
+ *
+ * Before these fields were declared, Zod removed them and the call went on. A
+ * client that sent a malformed value kept a stored thought. Each newly declared
+ * top-level field keeps that outcome: the field is dropped, the call succeeds,
+ * and the handler sees no value. A well-formed value reaches the handler.
+ */
+describe("a malformed optional field of the academic and computability modes is ignored", () => {
+  const PROBES: [string, string, Record<string, unknown>][] = [
+    [
+      "deepthinking_academic",
+      "currentArgument",
+      {
+        mode: "argumentation",
+        currentArgument: { claim: { type: "hypothesis" } },
+      },
+    ],
+    [
+      "deepthinking_academic",
+      "currentArgument",
+      { mode: "argumentation", currentArgument: null },
+    ],
+    [
+      "deepthinking_academic",
+      "findings",
+      { mode: "synthesis", findings: "one finding" },
+    ],
+    [
+      "deepthinking_academic",
+      "codebook",
+      { mode: "analysis", codebook: { codes: [{ id: "k", frequency: "3" }] } },
+    ],
+    [
+      "deepthinking_academic",
+      "reviewMetadata",
+      { mode: "synthesis", reviewMetadata: { sourcesIncluded: 3.5 } },
+    ],
+    [
+      "deepthinking_mathematics",
+      "machines",
+      {
+        mode: "computability",
+        machines: [
+          {
+            transitions: [
+              {
+                fromState: "a",
+                readSymbol: "0",
+                toState: "b",
+                writeSymbol: "1",
+                direction: "N",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    [
+      "deepthinking_mathematics",
+      "currentProblem",
+      { mode: "computability", currentProblem: "HALT" },
+    ],
+  ];
+
+  it.each(PROBES)(
+    "%s: malformed %s is dropped and the call succeeds",
+    (tool, field, input) => {
+      const parsed = parse(tool, input);
+      expect(parsed.success, JSON.stringify(parsed.error?.issues)).toBe(true);
+      expect(parsed.data[field]).toBeUndefined();
+      const without = { ...input };
+      delete without[field];
+      expect(store(tool, input)[field]).toEqual(store(tool, without)[field]);
+    },
+  );
+
+  const SAMPLES: [string, string, string, unknown][] = [
+    ...Object.entries(ACADEMIC).flatMap(([mode, fields]) =>
+      Object.entries(fields).map(
+        ([f, v]) =>
+          ["deepthinking_academic", mode, f, v] as [
+            string,
+            string,
+            string,
+            unknown,
+          ],
+      ),
+    ),
+    ...Object.entries(COMPUTABILITY).map(
+      ([f, v]) =>
+        ["deepthinking_mathematics", "computability", f, v] as [
+          string,
+          string,
+          string,
+          unknown,
+        ],
+    ),
+  ];
+
+  it.each(SAMPLES)(
+    "%s %s: a wrong type for %s is dropped, a good value is kept",
+    (tool, mode, field, good) => {
+      const bad = typeof good === "string" ? 12345 : "not valid";
+      const dropped = parse(tool, { mode, [field]: bad });
+      expect(dropped.success, JSON.stringify(dropped.error?.issues)).toBe(true);
+      expect(dropped.data[field]).toBeUndefined();
+      const kept = parse(tool, { mode, [field]: good });
+      expect(kept.success).toBe(true);
+      expect(kept.data[field]).toEqual(good);
+    },
+  );
 });

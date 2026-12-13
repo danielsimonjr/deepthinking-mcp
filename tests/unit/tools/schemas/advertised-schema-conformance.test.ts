@@ -223,7 +223,9 @@ describe("advertised JSON Schema conforms to the Zod schema that enforces the ca
   it.each(
     toolList.map((t) => [(t as Json).name as string, t as Json] as const),
   )("%s stays within the tool size cap", (_name, tool) => {
-    expect(JSON.stringify(tool).length).toBeLessThanOrEqual(MAX_TOOL_BYTES);
+    expect(Buffer.byteLength(JSON.stringify(tool), "utf8")).toBeLessThanOrEqual(
+      MAX_TOOL_BYTES,
+    );
   });
 
   it.each(
@@ -234,7 +236,12 @@ describe("advertised JSON Schema conforms to the Zod schema that enforces the ca
   )("%s names every omitted field in its description", (name, tool) => {
     const missing = omittedPaths(name)
       .map(topLevelOf)
-      .filter((field) => !tool.description.includes(field));
+      .filter(
+        (field) =>
+          !new RegExp(`(?<![A-Za-z0-9_])${field}(?![A-Za-z0-9_])`).test(
+            tool.description,
+          ),
+      );
     expect(missing).toEqual([]);
   });
 

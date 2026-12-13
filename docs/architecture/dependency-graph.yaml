@@ -3,7 +3,7 @@ metadata:
   version: 10.1.0
   totalFiles: 245
   totalModules: 14
-  totalExports: 1164
+  totalExports: 1165
 entryPoints:
   - file: src/index.ts
     type: main
@@ -6964,6 +6964,7 @@ modules:
             - IdArraySchema
             - TextArraySchema
             - boundedRecord
+            - tolerantFields
         - file: ../../../utils/sanitization.js
           imports:
             - MAX_LENGTHS
@@ -7066,6 +7067,7 @@ modules:
             - TextSchema
             - IdArraySchema
             - TextArraySchema
+            - tolerantFields
         - file: ../../../utils/sanitization.js
           imports:
             - MAX_LENGTHS
@@ -7416,9 +7418,11 @@ modules:
         - DescribedEntitySchema
         - boundedArray
         - boundedRecord
+        - tolerantFields
       functions:
         - boundedArray
         - boundedRecord
+        - tolerantFields
       constants:
         - ConfidenceSchema
         - PositiveIntSchema
@@ -11492,11 +11496,11 @@ dependencyGraph:
 statistics:
   totalTypeScriptFiles: 245
   totalModules: 14
-  totalLinesOfCode: 112757
-  totalExports: 1164
+  totalLinesOfCode: 112785
+  totalExports: 1165
   totalClasses: 133
   totalInterfaces: 513
-  totalFunctions: 387
+  totalFunctions: 388
   totalTypeGuards: 52
   totalEnums: 3
   totalConstants: 140
