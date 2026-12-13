@@ -5,7 +5,7 @@
 
 # deepthinking-mcp - Dependency Graph
 
-**Version**: 10.1.0
+**Version**: 10.2.0
 
 This document provides a comprehensive dependency graph of all files, components, imports, functions, and variables in the codebase.
 
@@ -4541,4 +4541,4 @@ graph TD
 
 ---
 
-*Version*: 10.1.0
+*Version*: 10.2.0
