@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+- **CodeQL runs one `github/codeql-action` version in all three steps, and Dependabot bumps the three steps together.** `codeql.yml` pins `init`, `autobuild` and `analyze` to 4.39.6. Dependabot opened one pull request for each step, and a pull request that moves one step fails the job with "All steps in a workflow that use `github/codeql-action` must use the same version". A `codeql-action` group in `.github/dependabot.yml` puts the three steps in one pull request.
+
 - **CI runs repo-tools 2.15.0.** The pin was 2.8.0, seven minor versions behind, so a local check with the current version failed on a tree that CI accepted. The `unusedExportsCount` row moves from 201 to 202: the newer version no longer counts the `HybridThought` type of `HybridHandler.ts` as used on the strength of a different type with the same name.
 
 - **`npm run typecheck:tools` works again, and CI runs it.** The script named `tools/tsconfig.json`, a file that does not exist. It now type-checks each tool under `tools/` with the config of that tool. Two configs are corrected: `chunking-for-files` and `compress-for-context` get the Node types, and `compress-for-context` uses `NodeNext` in place of a module resolution that TypeScript removed.
