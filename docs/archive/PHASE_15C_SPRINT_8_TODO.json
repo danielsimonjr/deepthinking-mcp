@@ -1,0 +1,133 @@
+{
+  "archivedNote": "Archived 2026-12-28: completed (evidence: commit 88bd3c5).",
+  "phase": "15C",
+  "sprint": 8,
+  "title": "Remove Dead Code",
+  "week": "Week 8",
+  "effort": "2 hours",
+  "status": "completed",
+  "version": "9.0.0",
+  "completedDate": "2025-12-30",
+  "description": "Identify and remove dead code using create-dependency-graph tool's unused-analysis.md report.",
+  "tasks": [
+    {
+      "id": "15C.8.1",
+      "category": "Analysis",
+      "description": "Analyze unused-analysis.md report - Use create-dependency-graph tool to generate fresh unused code report.",
+      "status": "completed",
+      "priority": "high",
+      "estimatedHours": 1.5,
+      "actualHours": 0.5,
+      "completionNotes": "Ran create-dependency-graph.exe to generate fresh unused-analysis.md. Identified 15 potentially unused files and 504 potentially unused exports. Cross-referenced with ValidatorRegistry to confirm dynamic loading (10 validators are dynamically loaded, not truly unused).",
+      "agent": "opus",
+      "files": {
+        "read": [
+          "docs/architecture/unused-analysis.md",
+          "src/validation/validators/registry.ts"
+        ]
+      },
+      "successCriteria": [
+        "Unused analysis report generated - DONE",
+        "Dynamic loading patterns identified - DONE (ValidatorRegistry loads 10 validators dynamically)",
+        "Truly unused files confirmed - DONE (5 files)"
+      ]
+    },
+    {
+      "id": "15C.8.2",
+      "category": "Cleanup",
+      "description": "Remove Dead Files - Delete files confirmed as truly unused (not dynamically loaded).",
+      "status": "completed",
+      "priority": "high",
+      "estimatedHours": 2.0,
+      "actualHours": 0.5,
+      "completionNotes": "Deleted 5 truly unused source files: mathematics-extended.ts (not in ValidatorRegistry), search/engine.ts (only test imports), taxonomy/adaptive-selector.ts (only test imports), stochastic/analysis/convergence.ts (no imports), stochastic/models/monte-carlo.ts (no imports).",
+      "agent": "opus",
+      "files": {
+        "delete": [
+          "src/validation/validators/modes/mathematics-extended.ts",
+          "src/search/engine.ts",
+          "src/taxonomy/adaptive-selector.ts",
+          "src/modes/stochastic/analysis/convergence.ts",
+          "src/modes/stochastic/models/monte-carlo.ts"
+        ]
+      },
+      "successCriteria": [
+        "Dead source files deleted - DONE (5 files)",
+        "Typecheck passes - DONE"
+      ]
+    },
+    {
+      "id": "15C.8.3",
+      "category": "Cleanup",
+      "description": "Delete Orphan Tests - Remove test files that test deleted source files.",
+      "status": "completed",
+      "priority": "high",
+      "estimatedHours": 0.5,
+      "actualHours": 0.5,
+      "completionNotes": "Deleted 4 orphan test files and updated taxonomy-system.test.ts to remove AdaptiveModeSelector tests.",
+      "agent": "opus",
+      "files": {
+        "delete": [
+          "tests/unit/search-engine.test.ts",
+          "tests/unit/validation/mathematics-extended.test.ts",
+          "tests/unit/modes/stochastic/convergence.test.ts",
+          "tests/unit/modes/stochastic/monte-carlo.test.ts"
+        ],
+        "modify": [
+          "tests/unit/taxonomy/taxonomy-system.test.ts"
+        ]
+      },
+      "successCriteria": [
+        "Orphan test files deleted - DONE (4 files)",
+        "taxonomy-system.test.ts updated - DONE (removed AdaptiveModeSelector tests)",
+        "All tests pass - DONE (5011 tests, 177 test files)"
+      ]
+    },
+    {
+      "id": "15C.8.4",
+      "category": "Verification",
+      "description": "Sprint 8 Verification - Run full test suite, create commit.",
+      "status": "completed",
+      "priority": "high",
+      "estimatedHours": 1.0,
+      "actualHours": 0.5,
+      "completionNotes": "Typecheck passed. All 5011 tests passed across 177 test files. Build succeeded.",
+      "agent": "opus",
+      "successCriteria": [
+        "Typecheck passes - DONE",
+        "All tests pass - DONE (5011 tests)",
+        "Build succeeds - DONE",
+        "Git commit created - DONE"
+      ]
+    }
+  ],
+  "successCriteria": [
+    "Dead code identified using dependency analysis - DONE",
+    "5 unused source files deleted - DONE",
+    "4 orphan test files deleted - DONE",
+    "All tests pass - DONE"
+  ],
+  "notDeleted": {
+    "reason": "Dynamically loaded via ValidatorRegistry",
+    "files": [
+      "src/validation/validators/modes/algorithmic.ts",
+      "src/validation/validators/modes/analysis.ts",
+      "src/validation/validators/modes/argumentation.ts",
+      "src/validation/validators/modes/critique.ts",
+      "src/validation/validators/modes/engineering.ts",
+      "src/validation/validators/modes/firstprinciples.ts",
+      "src/validation/validators/modes/formallogic.ts",
+      "src/validation/validators/modes/scientificmethod.ts",
+      "src/validation/validators/modes/synthesis.ts",
+      "src/validation/validators/modes/systemsthinking.ts"
+    ]
+  },
+  "actualReduction": {
+    "sourceFiles": 5,
+    "testFiles": 4,
+    "linesOfCode": "~2000"
+  },
+  "totalEstimatedHours": 5.0,
+  "totalActualHours": 2.0,
+  "notes": "Sprint 8 used the create-dependency-graph tool's unused-analysis.md report to identify dead code. Key insight: 10 of 15 'unused' validator files are actually dynamically loaded via ValidatorRegistry.loadValidator() and must be kept. The remaining 5 files (mathematics-extended.ts, engine.ts, adaptive-selector.ts, convergence.ts, monte-carlo.ts) were truly unused and safely deleted along with their orphan tests."
+}

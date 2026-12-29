@@ -91,7 +91,7 @@
       "focus": "systems-thinking.ts, analogical.ts, causal.ts, computability.ts, counterfactual.ts + snapshot verification",
       "tasks": 5,
       "hours": 7,
-      "file": "PHASE_13_SPRINT_8_TODO.json",
+      "file": "../../archive/PHASE_13_SPRINT_8_TODO.json",
       "status": "completed",
       "completedDate": "2025-12-26",
       "notes": "BUILDER ADOPTION COMPLETE. 5 files refactored, 13 snapshots updated, 4686 tests passing. Turing machine state diagrams kept as raw strings."
@@ -102,7 +102,7 @@
       "focus": "sequential.ts, abductive.ts, bayesian.ts, temporal.ts, shannon.ts + snapshot & adoption verification",
       "tasks": 5,
       "hours": 5.5,
-      "file": "PHASE_13_SPRINT_9_TODO.json",
+      "file": "../../archive/PHASE_13_SPRINT_9_TODO.json",
       "status": "completed",
       "completedDate": "2025-12-26",
       "notes": "BUILDER ADOPTION COMPLETE. Added MermaidGanttBuilder and MermaidStateDiagramBuilder. Refactored temporal.ts to use GanttBuilder, computability.ts to use StateDiagramBuilder. TRUE 100% builder adoption - NO exceptions. 22/22 (100%) mode exporters now use builders."
@@ -113,7 +113,7 @@
       "focus": "Analysis, file splitting if needed, final testing, documentation",
       "tasks": 4,
       "hours": 4.5,
-      "file": "PHASE_13_SPRINT_10_TODO.json",
+      "file": "../PHASE_13_SPRINT_10_TODO.json",
       "status": "pending",
       "notes": "Sprint 10 now CRITICAL for file splitting - Sprint 5 files still >1000 lines"
     }

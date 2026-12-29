@@ -1,4 +1,4 @@
-# Phase 12: Workerpool Integration Plan
+# Phase 16 — Workerpool integration proposal
 
 ## Overview
 

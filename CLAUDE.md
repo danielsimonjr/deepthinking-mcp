@@ -497,7 +497,7 @@ git diff --cached
 |----------|----------|
 | `docs/architecture/` | OVERVIEW.md, ARCHITECTURE.md, COMPONENTS.md, DATAFLOW.md, DEPENDENCY_GRAPH.md |
 | `docs/modes/` | Per-mode docs for all 34 modes (SYNTHESIS.md, BAYESIAN.md, etc.) |
-| `docs/planning/` | PHASE_14-16 plans; older phases archived in `archive/` |
+| `docs/planning/` | Open work covers phase 13 sprint 10 and the phase 16 workerpool proposal. See the [documentation index](docs/README.md) for both archives. |
 | `docs/reference/` | Types of Thinking and Reasonings.md (110 reasoning types taxonomy) |
 | `docs/analysis/` | REASONING_TYPES_GAP_ANALYSIS.md, codebase reviews |
 | `docs/setup/` | ADDING_NEW_MODE.md (complete guide with templates), CLAUDE_CODE_SETUP.md |
@@ -506,7 +506,7 @@ Generate dependency docs: `npm run docs:deps`
 
 ## Standalone Tools
 
-The `tools/` directory contains standalone utilities compiled to executables with Bun:
+The [tools guide](tools/README.md) covers the standalone utilities and the optional schema comparison.
 
 | Tool | Purpose |
 |------|---------|
@@ -532,17 +532,17 @@ The `tools/` directory contains standalone utilities compiled to executables wit
 
 ```bash
 # Split markdown by ## headings
-tools/chunking-for-files/chunking-for-files.exe split docs/ARCHITECTURE.md -l 2
+tools/chunking-for-files/chunking-for-files.exe split docs/architecture/ARCHITECTURE.md -l 2
 
 # Check status and merge
-tools/chunking-for-files/chunking-for-files.exe status docs/ARCHITECTURE_chunks/manifest.json
-tools/chunking-for-files/chunking-for-files.exe merge docs/ARCHITECTURE_chunks/manifest.json
+tools/chunking-for-files/chunking-for-files.exe status docs/architecture/ARCHITECTURE_chunks/manifest.json
+tools/chunking-for-files/chunking-for-files.exe merge docs/architecture/ARCHITECTURE_chunks/manifest.json
 
 # Compress files for LLM context
 tools/compress-for-context/compress-for-context.exe README.md -l aggressive
 
 # Generate dependency graph
-tools/create-dependency-graph/create-dependency-graph.exe C:\path\to\project
+npm run docs:deps
 ```
 
 ### Recommended Workflow for Large Files
