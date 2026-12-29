@@ -120,5 +120,5 @@ Different problem, different fix:
 ## See also
 
 - `CLAUDE.md` design principle: "Some validation rules live in SKILL.md prose, not in JSON Schema"
-- `docs/ROADMAP-FUTURE-MODES-AND-FORMATS.md` "Strategic gaps" section for the related "no automated check for cross-field semantic rules" gap
+- `docs/archive/ROADMAP-FUTURE-MODES-AND-FORMATS.md` "Strategic gaps" section for the related "no automated check for cross-field semantic rules" gap (archived 2026-12-28: superseded by v0.6.0)
 - The schema files at `test/schemas/<mode>.json` are the source of truth for what *shape* a thought must have; this document is the source of truth for what *additional rules* the SKILL.md prose enforces beyond the schema

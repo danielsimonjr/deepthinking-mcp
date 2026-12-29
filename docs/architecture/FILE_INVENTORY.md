@@ -36,7 +36,7 @@ Every tracked TypeScript file in the repository — **591 files** — not just t
 
 | File | Area | Lines | Disposition |
 |---|---|---|---|
-| `docs/integrations/shannon-enhanced-starter.ts` | docs | 700 | other |
+| `docs/archive/shannon-enhanced-starter.ts` | docs | 700 | other |
 | `docs/planning/archive/Improvement/framework-aligned-implementation.ts` | docs | 1128 | other |
 | `src/cache/index.ts` | src | 24 | reachable |
 | `src/cache/lru.ts` | src | 269 | reachable |
