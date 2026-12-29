@@ -4,6 +4,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![MCP Compatible](https://img.shields.io/badge/MCP-Compatible-green.svg)](https://modelcontextprotocol.io)
 
+[Website](https://danielsimonjr.com/deepthinking-mcp/) · [MCP tool reference](https://danielsimonjr.com/deepthinking-mcp/api/) · [Buy me a coffee](https://buymeacoffee.com/danielsimonjr)
+
 An MCP server that gives an LLM **structured reasoning methods** as callable tools.
 
 Instead of asking a model to "think carefully", you invoke a named method — Bayesian updating,
@@ -88,10 +90,17 @@ Ask for a causal analysis:
     "thoughtNumber": 1,
     "totalThoughts": 3,
     "nextThoughtNeeded": true,
-    "causalLinks": [
-      { "cause": "cache TTL lowered to 30s", "effect": "origin request rate tripled", "strength": 0.9 },
-      { "cause": "origin request rate tripled", "effect": "p99 latency +40%", "strength": 0.85 }
-    ]
+    "causalGraph": {
+      "nodes": [
+        { "id": "ttl", "name": "cache TTL lowered to 30s" },
+        { "id": "rate", "name": "origin request rate tripled" },
+        { "id": "latency", "name": "p99 latency +40%" }
+      ],
+      "edges": [
+        { "from": "ttl", "to": "rate", "strength": 0.9 },
+        { "from": "rate", "to": "latency", "strength": 0.85 }
+      ]
+    }
   }
 }
 ```
@@ -107,17 +116,22 @@ Update a belief with evidence:
     "thoughtNumber": 1,
     "totalThoughts": 2,
     "nextThoughtNeeded": true,
-    "hypothesis": "The cache TTL change caused the regression",
     "priorProbability": 0.6,
-    "evidence": [{ "description": "Latency rose within 5 min of deploy", "likelihood": 0.9 }]
+    "evidence": [{
+      "id": "latency",
+      "description": "Latency rose within 5 min of deploy",
+      "likelihoodGivenHypothesis": 0.9,
+      "likelihoodGivenNotHypothesis": 0.2
+    }]
   }
 }
 ```
 
-The server computes the posterior for you. Then export the session:
+The server computes the posterior from the supplied probabilities.
+Replace `SESSION_ID` with the `sessionId` from the response to export that session.
 
 ```json
-{ "tool": "deepthinking_session", "arguments": { "action": "export", "format": "mermaid" } }
+{ "tool": "deepthinking_session", "arguments": { "action": "export", "sessionId": "SESSION_ID", "exportFormat": "mermaid" } }
 ```
 
 ## Tools
@@ -128,12 +142,12 @@ The server computes the posterior for you. Then export the session:
 | `deepthinking_standard` | sequential, shannon, hybrid |
 | `deepthinking_mathematics` | mathematics, physics, computability |
 | `deepthinking_temporal` | temporal, historical |
-| `deepthinking_probabilistic` | bayesian, evidential |
+| `deepthinking_probabilistic` | bayesian, evidential, stochastic |
 | `deepthinking_causal` | causal, counterfactual |
-| `deepthinking_strategic` | gametheory, optimization |
+| `deepthinking_strategic` | gametheory, optimization, constraint |
 | `deepthinking_analytical` | analogical, firstprinciples, metareasoning, cryptanalytic |
-| `deepthinking_scientific` | scientificmethod, systemsthinking, formallogic |
-| `deepthinking_engineering` | engineering, algorithmic |
+| `deepthinking_scientific` | scientificmethod, systemsthinking, formallogic, modal |
+| `deepthinking_engineering` | engineering, algorithmic, recursive |
 | `deepthinking_academic` | synthesis, argumentation, critique, analysis |
 | `deepthinking_session` | summarize, export, export_all, get_session, switch_mode, recommend_mode, delete_session |
 | `deepthinking_analyze` | comprehensive_analysis, hypothesis_testing, decision_making, root_cause, future_planning |
@@ -154,7 +168,7 @@ validates.
 | Trace cause and effect, or ask what would have happened otherwise | causal, counterfactual |
 | Update a belief as evidence arrives; weigh source reliability | bayesian, evidential |
 | Analyse events over time, or evaluate historical sources | temporal, historical |
-| Model strategic interaction, or optimise under constraints | gametheory, optimization |
+| Model strategic interaction, or solve a constraint problem | gametheory, optimization, constraint |
 | Decompose to fundamentals, or map one domain onto another | firstprinciples, analogical |
 | Run a scientific method, model a system, or check a proof's logic | scientificmethod, systemsthinking, formallogic |
 | Work through algorithms, complexity, computability, or ciphers | algorithmic, engineering, computability, cryptanalytic |
@@ -226,9 +240,10 @@ environment-variable reference and working notes.
 ```bash
 npm run typecheck     # types only, no emit
 npm run test:run      # full suite with coverage
-npm run lint          # ESLint over src/
+npm run lint          # Oxlint over src/
 npm run build         # tsup → dist/
 npm run docs:deps     # regenerate the dependency graph docs
+npm run docs:site     # build the website and MCP tool reference
 ```
 
 Run one file with `npm test -- tests/unit/session/manager.test.ts`, or one pattern with

@@ -13,6 +13,29 @@ The [task list](../TODO.md) tracks open issues.
 | Examples | [Visual exports](examples/demo-visual-exports.md) |
 | Historical findings | [Analyses](analysis/), [audits](audits/) and [reports](reports/) |
 
+## Website
+
+The [project page](https://danielsimonjr.com/deepthinking-mcp/) includes the installation command and the first README example.
+The [MCP tool reference](https://danielsimonjr.com/deepthinking-mcp/api/) lists the inputs for each tool in [`toolList`](../src/tools/definitions.ts).
+The generator reads the same definitions as the server's `tools/list` handler.
+
+Run these commands from the repository root.
+
+```sh
+bun install --frozen-lockfile
+npm run docs:site
+bunx vitest run tests/unit/scripts/generate-site.test.ts
+```
+
+Serve `site/` with a local HTTP server to inspect `index.html` and `api/index.html`.
+The test compares two builds and checks the tool names against an in-memory MCP connection.
+The test also sends the quick start example to the server.
+
+The [Site workflow](../.github/workflows/site.yml) runs on pushes to `master` and manual runs from `master`.
+The build job has read access. A separate job accepts only the two HTML files.
+The deployment job sends the artifact to GitHub Pages. The last job verifies both live pages.
+After merge, select GitHub Actions as the Pages source.
+
 ## Open plans
 
 - [Phase 13, sprint 10](planning/PHASE_13_SPRINT_10_TODO.json) covers exporter file sizes and integration tests.
