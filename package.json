@@ -35,6 +35,7 @@
     "typecheck": "tsc --noEmit",
     "typecheck:tools": "tsc --noEmit -p tools/chunking-for-files && tsc --noEmit -p tools/compress-for-context && tsc --noEmit -p tools/create-dependency-graph",
     "prepublishOnly": "npm run build && npm run test:publish",
+    "docs:site": "node --import tsx scripts/generate-site.mjs",
     "docs:deps": "npx tsx tools/create-dependency-graph/create-dependency-graph.ts",
     "docs:counts": "node scripts/update-verification-counts.mjs"
   },

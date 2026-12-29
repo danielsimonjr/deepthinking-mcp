@@ -1,6 +1,6 @@
 {
   "summary": {
-    "totalFiles": 591,
+    "totalFiles": 592,
     "byArea": {
       "docs": {
         "files": 2,
@@ -15,8 +15,8 @@
         "loc": 692
       },
       "tests": {
-        "files": 323,
-        "loc": 104307
+        "files": 324,
+        "loc": 104367
       },
       "tools": {
         "files": 14,
@@ -32,7 +32,7 @@
       "reachable": 233,
       "orphan": 12,
       "template": 5,
-      "test": 323,
+      "test": 324,
       "tool": 14,
       "config": 2
     }
@@ -3102,6 +3102,12 @@
       "path": "tests/unit/scripts/check-sbom-version.test.ts",
       "area": "tests",
       "loc": 94,
+      "disposition": "test"
+    },
+    {
+      "path": "tests/unit/scripts/generate-site.test.ts",
+      "area": "tests",
+      "loc": 60,
       "disposition": "test"
     },
     {

@@ -125,3 +125,6 @@ memory.db.backup.*
 
 # Agent-local tracker-discipline config (infrastructure, not project content)
 .tracker-watch.json
+
+# Generated website
+/site/

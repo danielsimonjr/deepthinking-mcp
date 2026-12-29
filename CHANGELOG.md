@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+- The [website](https://danielsimonjr.com/deepthinking-mcp/) includes a searchable MCP tool reference.
+  `npm run docs:site` reads the README and the definitions that the server returns from `tools/list`.
+  The README now lists the stochastic, constraint, modal and recursive modes under their tools.
+  Its examples use the current causal graph, Bayesian evidence and session export fields.
+
 - The [documentation index](docs/README.md) separates open work from archived plans. The [tools guide](tools/README.md) includes setup for the schema diagnostic.
 
 - **ci**: `bun.lock` holds an integrity hash on every registry entry, and a check keeps it so. 63 of 234 entries had an empty hash. A frozen install could not verify those packages, and the Claude Code plugin updater refused to install them. The empty hashes date from `064d14d`, the move from `package-lock.json` to `bun.lock`: the npm lock had no `integrity` for those entries, Bun copied them as empty, and `bun install` keeps an entry that is already locked. Each empty field now holds the `dist.integrity` of the registry for the locked version. No resolved version changes: the 234 entries keep their names and versions. `bun run check:lockfile` (`scripts/check-lockfile-integrity.mjs`) fails when a registry entry has an empty or malformed hash. The `build` job runs it, and a unit test runs it on the committed `bun.lock`.
