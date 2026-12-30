@@ -14,7 +14,7 @@ concurrency:
 jobs:
   build:
     if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 30
     permissions:
       contents: read
@@ -41,7 +41,7 @@ jobs:
   # This clean runner handles untrusted output without running repository code.
   package:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
     outputs:
       home: ${{ steps.check.outputs.home }}
@@ -72,7 +72,7 @@ jobs:
 
   deploy:
     needs: package
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 15
     permissions:
       pages: write
@@ -86,7 +86,7 @@ jobs:
 
   verify:
     needs: [package, deploy]
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
       - name: Check both live pages against the artifact
