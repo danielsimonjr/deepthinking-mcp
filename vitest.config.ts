@@ -4,6 +4,9 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'node',
+    // A shared CI host can expose more CPUs than the job can use.
+    // Bound concurrent files so coverage workers do not starve the schema probes.
+    maxWorkers: process.env.CI ? 2 : undefined,
     exclude: process.env.SKIP_BENCHMARKS
       ? ['**/node_modules/**', '**/benchmarks/**', '**/.claude/worktrees/**']
       : ['**/node_modules/**', '**/.claude/worktrees/**'],

@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+- CI runs at most two test files at a time on shared runners.
+  The stress tests log warnings and errors for session operations.
+
 - The [website](https://danielsimonjr.com/deepthinking-mcp/) includes a searchable MCP tool reference.
   `npm run docs:site` reads the README and the definitions that the server returns from `tools/list`.
   The README now lists the stochastic, constraint, modal and recursive modes under their tools.

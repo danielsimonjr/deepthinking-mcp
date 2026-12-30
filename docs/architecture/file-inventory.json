@@ -16,7 +16,7 @@
       },
       "tests": {
         "files": 324,
-        "loc": 104367
+        "loc": 104369
       },
       "tools": {
         "files": 14,
@@ -24,7 +24,7 @@
       },
       "config": {
         "files": 2,
-        "loc": 52
+        "loc": 55
       }
     },
     "byDisposition": {
@@ -2171,7 +2171,7 @@
     {
       "path": "tests/performance/stress.test.ts",
       "area": "tests",
-      "loc": 638,
+      "loc": 640,
       "disposition": "test"
     },
     {
@@ -3587,7 +3587,7 @@
     {
       "path": "vitest.config.ts",
       "area": "config",
-      "loc": 34,
+      "loc": 37,
       "disposition": "config"
     }
   ]

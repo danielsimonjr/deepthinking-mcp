@@ -3,6 +3,11 @@
 Repo-level task tracker. Cross-repo roll-up lives in `~/Github/TODO.md`; per-change history is in
 [`CHANGELOG.md`](CHANGELOG.md).
 
+## CI on shared runners
+
+- [x] Limit Vitest to two workers in CI and remove per-session information logs from the stress tests.
+  Keep all 1,000 session cycles and all schema probes. See [run 52693647621](https://github.com/danielsimonjr/deepthinking-mcp/actions/runs/52693647621).
+
 ## Windows file locking
 
 - [x] 🔴 ~~`FileSessionStore` concurrent reads return `undefined` on Windows.~~ (done, #330) `tests/unit/file-store.test.ts > concurrent operations > should handle concurrent reads` failed on windows-latest (Node 22.x) in run 36910387395 attempt 1 and passed on the rerun. The log shows ENOENT opening lock files in `<session>.json.locks\` just before the failure, so concurrent readers race in `src/utils/file-lock.ts` and a read can report an existing session as missing. Find the cause, reproduce it locally on Windows, fix it with a RED test first.

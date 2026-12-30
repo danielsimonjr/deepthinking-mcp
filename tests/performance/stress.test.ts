@@ -14,6 +14,7 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
+import { LogLevel } from '../../src/utils/logger.js';
 import { SessionManager } from '../../src/session/manager.js';
 import { ThoughtFactory } from '../../src/services/ThoughtFactory.js';
 import { ExportService } from '../../src/services/ExportService.js';
@@ -27,7 +28,8 @@ describe('Stress Tests', () => {
   let exportService: ExportService;
 
   beforeEach(() => {
-    manager = new SessionManager();
+    // Keep warnings and errors without sending thousands of lifecycle events to Vitest.
+    manager = new SessionManager({}, LogLevel.WARN);
     factory = new ThoughtFactory();
     exportService = new ExportService();
   });
