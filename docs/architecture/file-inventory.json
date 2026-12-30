@@ -4,7 +4,7 @@
     "byArea": {
       "docs": {
         "files": 2,
-        "loc": 1828
+        "loc": 1834
       },
       "src": {
         "files": 245,
@@ -20,7 +20,7 @@
       },
       "tools": {
         "files": 14,
-        "loc": 4645
+        "loc": 4665
       },
       "config": {
         "files": 2,
@@ -41,13 +41,13 @@
     {
       "path": "docs/archive/shannon-enhanced-starter.ts",
       "area": "docs",
-      "loc": 700,
+      "loc": 705,
       "disposition": "other"
     },
     {
       "path": "docs/planning/archive/Improvement/framework-aligned-implementation.ts",
       "area": "docs",
-      "loc": 1128,
+      "loc": 1129,
       "disposition": "other"
     },
     {
@@ -3521,19 +3521,19 @@
     {
       "path": "tools/create-dependency-graph/src/config.ts",
       "area": "tools",
-      "loc": 82,
+      "loc": 83,
       "disposition": "tool"
     },
     {
       "path": "tools/create-dependency-graph/src/duplicates.ts",
       "area": "tools",
-      "loc": 104,
+      "loc": 108,
       "disposition": "tool"
     },
     {
       "path": "tools/create-dependency-graph/src/inventory.ts",
       "area": "tools",
-      "loc": 139,
+      "loc": 143,
       "disposition": "tool"
     },
     {
@@ -3575,7 +3575,7 @@
     {
       "path": "tools/create-dependency-graph/src/types.ts",
       "area": "tools",
-      "loc": 106,
+      "loc": 117,
       "disposition": "tool"
     },
     {

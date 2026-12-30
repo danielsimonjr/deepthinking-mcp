@@ -93,6 +93,7 @@ def _render_with_binary(
 
 
 def render_dot(source: str, output: Path, fmt: str, allow_skip: bool) -> int:
+    """Render DOT with the external Graphviz command and return the exit status."""
     return _render_with_binary(
         "dot",
         lambda tmp, out: [f"-T{fmt}", str(tmp), "-o", str(out)],
@@ -103,6 +104,7 @@ def render_dot(source: str, output: Path, fmt: str, allow_skip: bool) -> int:
 
 
 def render_mermaid(source: str, output: Path, fmt: str, allow_skip: bool) -> int:
+    """Render Mermaid source with the command line renderer and return the exit status."""
     # mmdc infers format from the output extension; fmt is accepted for API symmetry.
     return _render_with_binary(
         "mmdc",
@@ -114,6 +116,7 @@ def render_mermaid(source: str, output: Path, fmt: str, allow_skip: bool) -> int
 
 
 def main():
+    """Read the command line options and return the rendering status."""
     parser = argparse.ArgumentParser(
         description="Render DOT or Mermaid source to SVG/PNG via graphviz/mmdc."
     )

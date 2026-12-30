@@ -8,13 +8,13 @@ export. ESM, Node >=20, stdio transport. Entry point: `src/index.ts`. Publishes 
 
 | Metric | Value |
 |---|---|
-| Source files, whole repo / `src/` only | 536 / 249 |
-| LOC, whole repo / `src/` only | 235,725 / 119,090 |
-| Exports, whole repo / `src/` only | 2,185 / 1,205 (487 re-exports) |
+| Source files, whole repo / `src/` only | 602 / 245 |
+| LOC, whole repo / `src/` only | 224,957 / 112,581 |
+| Exports, whole repo / `src/` only | 2,112 / 1,166 (515 re-exports in the server graph) |
 | Runtime circular deps | 0 |
 | Type-only circular deps | 97 |
 | Files with no static importer | 12 (6 barrels, 5 templates, 1 launcher script) |
-| Duplicate symbol names | 64 (32 guard pairs, 4 identical type declarations) |
+| Duplicate symbol names | 27 type names |
 | Reasoning modes | 34, plus `custom` |
 | MCP tools | 13 |
 | Mode handlers | 35 |
@@ -23,10 +23,10 @@ export. ESM, Node >=20, stdio transport. Entry point: `src/index.ts`. Publishes 
 ## Structure
 
 ```
-src/            249 files — index.ts, types/, modes/, services/, session/,
+src/            245 files — index.ts, types/, modes/, services/, session/,
                  validation/, export/, proof/, taxonomy/, cache/, config/,
                  interfaces/, utils/
-tests/          258 files, mirrors src/
+tests/          324 files, including unit and integration suites
 tools/          15 files — standalone CLI utilities
 cli/            mcp-server-wrapper.mjs — launcher script for the Claude Code plugin
 templates/mode-scaffolding/  5 copy-paste files, by-design unimported
@@ -64,7 +64,7 @@ Full detail and sourcing for every claim above: `OVERVIEW.md`, `ARCHITECTURE.md`
 
 ## Verification
 
-Claim values come from `repo-tools map`. The generated reports come from `npm run docs:deps`.
+Run `npm run tools:deps` to update the [repository reports](repo-tools/), server reports and claim tables.
 Regenerate the generated reports: `npm run docs:deps` · Write measured values into stale rows: `npm run docs:counts` · Check: `repo-tools check . --docs=docs/architecture`
 
 The claims below come from `repo-tools map .`, which reads the whole repository. The generated reports in this

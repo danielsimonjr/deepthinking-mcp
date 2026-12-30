@@ -183,6 +183,7 @@ export interface DecisionTreeResult {
   pillar: keyof typeof SEVEN_PILLARS;
 }
 
+/** Reasoning choices at a branch of the example decision tree. */
 export type DecisionTreeNode =
   | 'START'
   | 'IS_FAMILIAR'

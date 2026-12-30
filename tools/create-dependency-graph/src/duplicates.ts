@@ -16,12 +16,14 @@
  */
 import type { ParsedFile } from "./types.js";
 
+/** Classification of a name with more than one definition. */
 export type DuplicateCategory =
   /** Same name, same kind, in unrelated modules — supposed to agree. */
   | "DRIFT_RISK"
   /** Same name, different kinds (e.g. an interface and a class). */
   | "NAME_COLLISION";
 
+/** Definition sites and classification for a repeated name. */
 export interface DuplicateSymbol {
   name: string;
   category: DuplicateCategory;
@@ -29,6 +31,7 @@ export interface DuplicateSymbol {
   definitions: Array<{ file: string; kind: string }>;
 }
 
+/** Duplicate symbol findings and totals for the source tree. */
 export interface DuplicateReport {
   summary: {
     duplicateSymbolCount: number;
@@ -48,6 +51,7 @@ const KIND_FIELDS = [
   ["constants", "constant"],
 ] as const;
 
+/** Group definitions by name and classify the repeated names. */
 export function detectDuplicateSymbols(files: ParsedFile[]): DuplicateReport {
   // name -> definitions. Re-exported names are skipped: a barrel that
   // re-exports `foo` has not defined a second `foo`.

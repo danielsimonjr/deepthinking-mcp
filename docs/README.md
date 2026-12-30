@@ -7,7 +7,7 @@ The [task list](../TODO.md) tracks open issues.
 
 | Topic | Where to look |
 | --- | --- |
-| Architecture | [Overview](architecture/OVERVIEW.md), [components](architecture/COMPONENTS.md), [data flow](architecture/DATAFLOW.md), [API](architecture/API.md) and [generated reports](architecture/) |
+| Architecture | [Overview](architecture/OVERVIEW.md), [components](architecture/COMPONENTS.md), [data flow](architecture/DATAFLOW.md), [API](architecture/API.md) and [server reports](architecture/) and [repository reports](architecture/repo-tools/) |
 | Development | [Setup and mode development](setup/), [contributor notes](../CLAUDE.md) and [migration guides](migration/) |
 | Reasoning | [Server modes](modes/), [reasoning taxonomy](reference/), [knowledge packs](superpowers/knowledge-packs/) and [plugin guides](skills/) |
 | Examples | [Visual exports](examples/demo-visual-exports.md) |

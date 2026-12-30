@@ -10,6 +10,7 @@ import { join } from 'path';
 import type { PackageJson } from './types.js';
 
 // Constants - support CLI argument or current working directory for portability
+/** Resolve the repository root from the arguments or the working directory. */
 export function getProjectRoot(): string {
   // Check for CLI argument: --root=/path/to/project or first positional arg
   const args = process.argv.slice(2);

@@ -6,6 +6,7 @@
  */
 
 // Types
+/** Symbols that a file imports or re-exports from another project file. */
 export interface Dependency {
   file: string;
   imports: string[];
@@ -13,16 +14,19 @@ export interface Dependency {
   typeOnly?: boolean;  // Track type-only imports
 }
 
+/** Symbols that a file imports from an external package. */
 export interface ExternalDependency {
   package: string;
   imports: string[];
 }
 
+/** Imports from a Node.js built-in module. */
 export interface NodeDependency {
   module: string;
   imports: string[];
 }
 
+/** Declarations and re-exports grouped by kind for one source file. */
 export interface FileExports {
   named: string[];
   default: string | null;
@@ -35,6 +39,7 @@ export interface FileExports {
   reExported: string[];  // Track re-exported symbols
 }
 
+/** Module imports, exports and description for one source path. */
 export interface ParsedFile {
   path: string;
   name: string;
@@ -45,6 +50,7 @@ export interface ParsedFile {
   description: string | null;
 }
 
+/** Import targets and reverse connections indexed by path. */
 export interface DependencyMatrix {
   [path: string]: {
     importsFrom: string[];
@@ -52,6 +58,7 @@ export interface DependencyMatrix {
   };
 }
 
+/** Source counts and cycle totals for the dependency report. */
 export interface Statistics {
   totalTypeScriptFiles: number;
   totalModules: number;
@@ -71,23 +78,27 @@ export interface Statistics {
   unusedExportsCount: number;
 }
 
+/** Declaration with no detected consumer, identified by file, name and kind. */
 export interface UnusedExport {
   file: string;
   name: string;
   type: 'function' | 'class' | 'interface' | 'type' | 'constant' | 'enum' | 'other';
 }
 
+/** Files and exported symbols without detected importers. */
 export interface UnusedAnalysis {
   unusedFiles: string[];
   unusedExports: UnusedExport[];
 }
 
+/** Parsed source files grouped by module and path. */
 export interface ModuleMap {
   [moduleName: string]: {
     [filePath: string]: ParsedFile;
   };
 }
 
+/** Package identity that the graph generator reads from the manifest. */
 export interface PackageJson {
   name: string;
   version: string;

@@ -13,7 +13,11 @@
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-/** @param {string} tag @returns {string | null} */
+/**
+ * Extract the suffix of a version tag or return null for a non-tag.
+ * @param {string} tag
+ * @returns {string | null}
+ */
 export function versionFromTag(tag) {
   if (typeof tag !== 'string' || tag.length < 2) return null;
   const name = tag.startsWith('refs/tags/') ? tag.slice('refs/tags/'.length) : tag;
@@ -22,6 +26,7 @@ export function versionFromTag(tag) {
 }
 
 /**
+ * Compare the tag version with the package version before publication.
  * @param {string} tag
  * @param {string} packageVersion
  * @returns {{ ok: boolean, message: string }}

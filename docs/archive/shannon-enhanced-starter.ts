@@ -194,6 +194,7 @@ export interface ValidationResult {
 // Integration with math-mcp server
 // =============================================================================
 
+/** Result of a tensor operation in the archived analysis example. */
 export interface TensorResult {
   original: string;
   simplified: string;
@@ -206,6 +207,7 @@ export interface TensorResult {
   };
 }
 
+/** Adapter for the mathematical operations in the starter example. */
 export class MathMCPIntegration {
   constructor(private serverUrl: string = 'http://localhost:3000') {}
   
@@ -282,6 +284,7 @@ export class MathMCPIntegration {
 // Physics-specific validation logic
 // =============================================================================
 
+/** Check physical assumptions in the starter analysis. */
 export class PhysicsValidator {
   constructor(private mathMcp: MathMCPIntegration) {}
   
@@ -377,6 +380,7 @@ export class PhysicsValidator {
 // Export thinking sessions to LaTeX papers
 // =============================================================================
 
+/** Format the analysis for a LaTeX document. */
 export class LaTeXExporter {
   /**
    * Generate LaTeX document from thinking session
@@ -539,6 +543,7 @@ ${this.generateSections(session)}
 import * as fs from 'fs/promises';
 import * as path from 'path';
 
+/** Track analysis sessions in the starter example. */
 export class SessionManager {
   private sessionsDir: string;
   private autoSaveInterval: number;

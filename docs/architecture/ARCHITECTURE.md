@@ -100,23 +100,11 @@ single edge's `typeOnly: false` as evidence of a real runtime cycle without read
 
 ## Key Findings for Maintainers
 
-Four findings worth tracking. None is causing a bug today; two are drift risks that will
-bite a future change.
-
-**1. `isXThought` type guards are defined twice, with silent, inconsistent precedence.**
-`src/types/core.ts` and each `src/types/modes/<mode>.ts` file both independently define a
-guard like `isSequentialThought()` — 32 such pairs. The copies differ in small ways. The
-`core.ts` copy takes a `Thought` and compares `thought.mode` with the `ThinkingMode` enum
-member. The mode-file copy takes a `BaseThought`, and many of them compare with a string
-literal instead. The two agree on `mode` only because each mode's enum value equals its
-lowercase string. The mode-file `isEngineeringThought` is stricter: it takes `unknown` and also
-requires the `analysisType` and `designChallenge` fields. The public barrel `src/types/index.ts`
-(`export * from "./core.js"`) re-exports 12 of the 32 guards by name straight from the mode
-file instead of from `core.ts` (e.g. `isEngineeringThought` from `./modes/engineering.js`),
-so those 12 guards' public behavior comes from the mode file while the other 20 come from
-`core.ts`. The guard split is a real drift risk. Editing one copy of a guard without the other
-changes behavior invisibly. Which copy actually wins depends on export order, not on which file a
-reader expects.
+**1. Thought guards use the shared discriminant.**
+`src/types/core.ts` implements the guards for the `Thought` union.
+For example, `isEngineeringThought` checks the `mode` field against `ThinkingMode.ENGINEERING`.
+The [engineering module](../../src/types/modes/engineering.ts) re-exports the same function.
+The guard narrows a typed thought. Input validation belongs to the schema and validator layers.
 
 **2. `escapeLatex` has one implementation.** `src/utils/sanitization.ts` holds a single-pass
 escape, and the TikZ (`tikz.ts`) and LaTeX (`latex.ts`) export paths both import it. The escape
@@ -137,18 +125,9 @@ not show which of the two a module meant. (`ValidationIssue` is not available as
 `tests/` imports any of them. `OVERVIEW.md` lists them, and explains why the other files that
 lack a static importer are nonetheless live.
 
-`repo-tools map` lists 64 names (`duplicateCount`) that two or more files of `src/` export.
-The classified lists of `repo-tools map` hold 65 names: 32 runtime names and 33 type names.
-The 65th name is `HybridThought`. `modes/handlers/HybridHandler.ts` declares an interface of that
-name that extends the interface in `types/modes/hybrid.ts`. The tool leaves `HybridThought` out of
-the 64. The 32
-runtime names are the `isXThought` guard pairs of finding 1. Four type declarations are identical in both files when comments and whitespace are removed.
-The four declarations are `CustomThought` (`modes/handlers/CustomHandler.ts` and
-`types/modes/custom.ts`), and `MathematicalModel`, `PhysicalInterpretation` and
-`TensorProperties` (`types/modes/hybrid.ts` and the mathematics or physics type file). The other
-type names are different declarations. Some name the same concept twice with different fields
-(for example `ModeStatus`, `RecommendModeInput` and `ProblemCharacteristics`). Some name
-unrelated concepts that share a word (for example `Constraint` and `Domain`).
+The [repository duplicate report](repo-tools/duplicate-symbols.md) groups definitions by name.
+All flagged names are types. A re-export does not introduce another definition.
+Check the source paths in the report before combining declarations that share a name.
 
 ## Verification
 
