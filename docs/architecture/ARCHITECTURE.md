@@ -53,50 +53,23 @@ format-specific exporters. See `DATAFLOW.md` for the full sequence.
 - **Lazy initialization**: `SessionManager` and other services init on first use via a cached
   promise, not at module load.
 
-## Circular Dependencies — the honest story
+## Circular dependencies
 
-`src/` has **97 circular dependencies, all type-only, and 0 runtime cycles**. The 97 type-only
-circular dependencies are safe, because type-only edges erase at compile time. However, the claim
-rests on the type-only classification of each edge. Know the shape of the cycles before
-you rely on the claim.
+Run `repo-tools query cycles --out=docs/architecture/repo-tools` to inspect the [repository graph](repo-tools/dependency-graph.json).
+The graph reports 97 simple cycles with type edges and no runtime cycle.
 
-**The shape.** `repo-tools query cycles` lists 97 simple cycles. They fall into three groups:
+| Paths | Count | Example or route |
+| --- | ---: | --- |
+| Core types and a single mode module | 32 | `core.ts` imports a mode interface and the mode module imports from core. |
+| Core types through hybrid types | 2 | `hybrid.ts` imports types from `mathematics.ts` and `physics.ts`. Each leads back to core. |
+| Session types | 4 | The paths include `session.ts`. Two also pass through proof modules. |
+| Validation | 59 | The validator index exposes mode validators directly or through the registry. The mode validators import the validation context as a type. |
 
-- **32 two-file cycles.** `src/types/core.ts` imports from a `src/types/modes/<mode>.ts` file,
-  and that file imports back from `core.ts`. For example, `core.ts <-> types/modes/sequential.ts`
-  and `core.ts <-> types/modes/engineering.ts` are two of the 32.
-- **59 validator cycles.** Each cycle starts at `src/validation/validator.ts`, which imports
-  `validators/index.ts`, and ends at a `validators/modes/<mode>.ts` file, which imports
-  `ValidationContext` back from `validator.ts` with `import type`. Two routes join the two ends.
-  In 25 cycles, `index.ts` re-exports the validator class straight from the mode file. The other
-  34 cycles, one for each registered mode, run through the registry. `index.ts` re-exports the
-  registry API from `validators/registry.ts`. `registry.ts` loads the mode file with a dynamic
-  `import()`.
-- **4 other cycles.** All four run through `src/types/session.ts`. One is the two-file cycle
-  `core.ts <-> session.ts`, one adds `types/modes/mathematics.ts`, and two reach `src/proof/`.
-  The tool classifies each of them as type-only. Their edges were not read by hand.
-
-**The caveat.** The type-only classification is made syntactically — by the presence of the
-`type` keyword on the import — not by how the imported name is used. Reading three of the 32
-two-file cycles directly found:
-
-- `core.ts`'s outbound edge to a mode file is **always** `typeOnly: true` — it only ever
-  imports the mode's `Thought` interface as a type.
-- The mode file's edge back to `core.ts` is **not always flagged `typeOnly`**, and the flag is
-  not reliable either way:
-  - `engineering.ts` imports `ThinkingMode` without the `type` keyword, and genuinely uses it
-    at runtime (`(thought as EngineeringThought).mode === ThinkingMode.ENGINEERING`,
-    `engineering.ts:391`) — a correct `typeOnly: false`.
-  - `sequential.ts` also imports `ThinkingMode` without the `type` keyword, but uses it only in
-    a type position (`mode: ThinkingMode.SEQUENTIAL;` as a property type, `sequential.ts:9`) —
-    a **false negative**. The import erases at compile time; the flag says it doesn't.
-
-**Why "0 runtime cycles" still holds.** Every one of the 32 two-file cycles breaks at compile time, regardless of the reverse edge's flag.
-The reason is that `core.ts`'s outbound half of the pair is always genuinely type-only. Every one of the 59 validator cycles breaks at the `import type` in
-the mode validator. The safety conclusion is correct. The per-edge `typeOnly` flag is not proof of that conclusion on its own. The flag is evidence of
-whether an author wrote the `type` keyword. That evidence is a weaker claim than the claim that
-this import is never used as a value. Do not cite a
-single edge's `typeOnly: false` as evidence of a real runtime cycle without reading the file.
+The [core module](../../src/types/core.ts) imports `EngineeringThought` with `import type`.
+The [engineering module](../../src/types/modes/engineering.ts) re-exports `isEngineeringThought` from core.
+The return edge can carry a runtime value. Compilation removes the outbound type import.
+An import without a `type` modifier can also appear only in a type annotation.
+Check both the import and the use before drawing a conclusion about runtime loading.
 
 ## Key Findings for Maintainers
 

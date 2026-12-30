@@ -24,12 +24,13 @@ follows the code.
 
 ## 1. General Request Flow
 
-Every tool call enters through one MCP request handler in `src/index.ts`. `buildServer()`
-(`src/index.ts:69`–`90`) creates a `Server` and calls `registerHandlers()` (`src/index.ts:150`–`228`).
-`registerHandlers()` registers two handlers on that instance:
+The [server entry point](../../src/index.ts) creates a server in `buildServer` and installs the handlers through `registerHandlers`.
 
-- `tools/list` (`src/index.ts:151`) — returns the 13-tool list unconditionally.
-- `tools/call` (`src/index.ts:158`) — the single dispatch point for every tool call.
+- `tools/list` returns the advertised definitions from [toolList](../../src/tools/definitions.ts).
+- `tools/call` selects the schema and dispatches the request.
+
+After a focused thought call, `ignoredFields` compares the submitted fields with the parsed input.
+If parsing dropped a supplied field on the tolerance list, the server prepends a warning that names the field.
 
 `main()` (`src/index.ts:1005`) gives `serveStdio()` a factory that calls `buildServer()` and sets
 `legacy: "serve"`. The opening exchange of a connection selects the protocol era, and the SDK pins
@@ -37,14 +38,14 @@ one instance from the factory to that connection. The process can therefore serv
 either era, one era for each connection.
 `main()` runs only when the module is the process entry point (`isProcessEntryPoint()`), so
 importing the module starts no server. The module also exports one ready instance,
-`server = buildServer()` (`src/index.ts:99`), so a test can drive the real dispatch path over an
+`server = buildServer()`, so a test can drive the real dispatch path over an
 in-memory transport.
 
 ```
 Client
   │  tools/call { name, arguments }
   ▼
-src/index.ts: server.setRequestHandler("tools/call", ...)            [index.ts:158]
+src/index.ts: server.setRequestHandler("tools/call", ...)
   │
   ├─ isValidTool(name)?                                              [tools/definitions.ts]
   │    │
@@ -127,13 +128,13 @@ The path below serves the 11 mode-grouping tools and the legacy `deepthinking` t
 single thought this way; see their own sections.
 
 ```
-handleAddThought(input, toolName)                                    [index.ts:286]
+handleAddThought(input, toolName)
   │
-  ├─ sessionManager = await getSessionManager()                      [index.ts:119, lazy cached promise]
+  ├─ sessionManager = await getSessionManager()                      [lazy cached promise]
   │
   ├─ sessionId = input.sessionId
   │
-  ├─ mode = input.mode || ThinkingMode.HYBRID                        [index.ts:296]
+  ├─ mode = input.mode || ThinkingMode.HYBRID
   │
   ├─ if sessionId is absent:
   │    sessionManager.createSession({ mode, title })                 [creates a new session with that mode]
@@ -141,7 +142,7 @@ handleAddThought(input, toolName)                                    [index.ts:2
   ├─ thought = thoughtFactory.createThought(input, sessionId)        [services/ThoughtFactory.ts]
   │    │
   │    │   ThoughtFactory is a module-level singleton constructed once at
-  │    │   module load (index.ts:108), with autoRegisterHandlers=true —
+  │    │   module load, with autoRegisterHandlers=true —
   │    │   its constructor calls the private registerAllModeHandlers(),
   │    │   which calls registerAllHandlers() (modes/index.ts) and populates
   │    │   the ModeHandlerRegistry singleton with all 35

@@ -13,11 +13,8 @@ The server runs as an ESM Node process (Node >=20) over stdio. The server has on
 
 ## Key Metrics
 
-Numbers below are given at two scopes, because the repository is much larger than the shipped
-package. **Whole repo** counts every source file in the repository (`src/`, `tests/`, `tools/`,
-`templates/`, `cli/`, `scripts/`, `docs/` and the root configuration files). **`src/` only**
-counts what ships. A metric quoted at the wrong scope looks like a contradiction, so each row
-names its scope and its origin.
+The [repository inventory](repo-tools/file-inventory.json) lists the source files in the repo-wide metrics.
+The server metrics count only paths under `src/`.
 
 For per-file and per-module detail, see [`DEPENDENCY_GRAPH.md`](DEPENDENCY_GRAPH.md) — this
 document does not repeat it.
@@ -40,9 +37,10 @@ document does not repeat it.
 | MCP tools | 13 | src | `src/index.ts` tool registrations, live-checked below |
 | Specialized mode handlers | 35 | src | `src/modes/index.ts` registers them; `src/modes/handlers/` holds 40 files (the 35 handlers, `GenericModeHandler.ts`, `ModeHandler.ts` and the helpers `input-warnings.ts`, `resolve-mode.ts` and `causal-fields.ts`) |
 | Mode validators | 35 files (34 mode validators and `meta.ts`) | src | `src/validation/validators/modes/` |
-| Visual exporters | 44 files (24 in `modes/`, 14 in `utils/`, 6 at the root) | src | `src/export/visual/` |
-| Fluent builder classes | 14 | src | `src/export/visual/utils/` |
+| Visual export modules | 44 files (24 in `modes/`, 14 in `utils/`, 6 at the root) | src | `src/export/visual/` |
+| Fluent builder classes | 5 | src | [Builder classes](COMPONENTS.md#the-5-fluent-builder-classes-srcexportvisualutils) in `ascii.ts`, `dot.ts` and `mermaid.ts` |
 
+The graph metrics in the table use the repository reports under `repo-tools/`.
 The [repository graph](repo-tools/dependency-graph.json) includes tests, scripts and templates.
 The [server graph](DEPENDENCY_GRAPH.md) counts exports under `src/` with the project generator.
 The source line count sums `loc` for paths under `src/` in the [inventory](repo-tools/file-inventory.json).
@@ -51,7 +49,7 @@ The source line count sums `loc` for paths under `src/` in the [inventory](repo-
 
 ```
 deepthinking-mcp/
-├── src/                # 245 files, 112,581 lines — the package
+├── src/                # server source
 │   ├── index.ts        # entry point, all 13 tool handlers
 │   ├── types/           # ThinkingMode enum, Thought union, per-mode types
 │   ├── modes/            # mode handlers, registry, combinations, stochastic
@@ -65,10 +63,10 @@ deepthinking-mcp/
 │   ├── config/            # environment-variable configuration
 │   ├── interfaces/       # DI interfaces
 │   └── utils/             # errors, logger, sanitization
-├── tests/               # 324 files, 104,043 lines
-├── tools/                # 15 files, 4,784 lines — standalone CLI utilities
+├── tests/               # unit and integration suites
+├── tools/                # standalone CLI utilities
 ├── cli/                  # mcp-server-wrapper.mjs — launcher script for the Claude Code plugin
-├── templates/mode-scaffolding/  # 5 copy-paste templates for authoring a new mode
+├── templates/mode-scaffolding/  # source templates for new modes
 └── docs/architecture/   # this document set + generated reports
 ```
 
@@ -78,7 +76,7 @@ scaffolding a human copies to start a new mode. No code imports them — that is
 
 ## MCP Tools
 
-The server lists exactly 13 tools. Confirmed live from `src/index.ts`:
+The [server](../../src/index.ts) returns 13 entries from [toolList](../../src/tools/definitions.ts) for `tools/list`.
 
 `deepthinking_core`, `deepthinking_standard`, `deepthinking_mathematics`,
 `deepthinking_temporal`, `deepthinking_probabilistic`, `deepthinking_causal`,

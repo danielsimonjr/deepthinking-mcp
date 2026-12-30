@@ -1689,14 +1689,13 @@ tool protocol is the API that this document describes.
 
 ## Source-verified facts
 
-This document is **source-verified, not graph-derived**. Tool count, field names, required/optional
-status, enum values and numeric bounds all come from reading the schema files directly. Field names,
-required status, enum values and bounds come from `src/tools/schemas/` (Zod) and
-`src/tools/json-schemas.ts` (the schema that `tools/list` returns).
+The [runtime schemas](../../src/tools/schemas/) validate input.
+The [tool definitions](../../src/tools/definitions.ts) apply Zod bounds to the [advertised schemas](../../src/tools/json-schemas.ts).
+The server returns the resulting `toolList` for `tools/list`.
 
 | Fact | Value | Verified against |
 |---|---|---|
-| MCP tools listed via `tools/list` | 13 | `src/tools/json-schemas.ts` — `jsonSchemas` array |
+| MCP tools listed via `tools/list` | 13 | `src/tools/definitions.ts` — `toolList` |
 | Legacy tools callable but hidden | 1 (`deepthinking`) | `src/index.ts` — `tools/call` handler |
 | `deepthinking_analyze` presets | 5 | `src/modes/combinations/presets.ts` — `PRESETS` |
 | `deepthinking_analyze` merge strategies | 5 | `src/tools/schemas/analyze.ts` — `mergeStrategy` |
@@ -1705,7 +1704,7 @@ required status, enum values and bounds come from `src/tools/schemas/` (Zod) and
 | Export profiles | 5 | `src/export/profiles.ts` |
 
 The drift gate checks graph metrics only, so these facts are not in the Verification block below.
-Re-verify them by reading the named file; no automated check catches a change of a schema.
+The [schema conformance tests](../../tests/unit/tools/schemas/advertised-schema-conformance.test.ts) compare the advertised definitions with runtime validation.
 
 ## Verification
 
