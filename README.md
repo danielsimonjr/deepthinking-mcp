@@ -34,6 +34,8 @@ This repository is one Claude Code plugin with four surfaces:
 
 ```bash
 npm install -g deepthinking-mcp
+# or
+bun add -g deepthinking-mcp
 ```
 
 **From source**
