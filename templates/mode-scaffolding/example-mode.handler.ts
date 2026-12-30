@@ -28,7 +28,7 @@ import {
 /**
  * ExampleModeHandler - Specialized handler for ExampleMode reasoning
  *
- * TODO: Add description of what this handler provides
+ * Adapt the thought types and creation logic when you add a mode.
  */
 export class ExampleModeHandler implements ModeHandler {
   readonly mode = ThinkingMode.EXAMPLEMODE;

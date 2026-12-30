@@ -2389,36 +2389,15 @@ export function isAbductiveThought(thought: Thought): thought is AbductiveThough
 
 ### The `core.ts` ↔ `types/modes/*.ts` relationship
 
-`core.ts` **imports** every mode-specific `Thought` interface as a `type`-only import from its own
-file under `types/modes/`. The `core.ts` file folds all of the imported interfaces into the `Thought`
-union. The same file **defines its own `isXThought` guard for every member**, including the 32 modes
-whose `Thought` interface `core.ts` only imports. Each of those 32 `types/modes/<mode>.ts` files
-**also** defines its own `is<Mode>Thought` guard. The `core.ts` copy takes a `Thought` and checks
-`thought.mode === ThinkingMode.<MODE>`. The mode-file copy takes a `BaseThought` and checks the same
-enum member or, in many files, the string literal of the mode. `isEngineeringThought` in
-`types/modes/engineering.ts` is stricter than its `core.ts` copy. `isEngineeringThought` takes
-`unknown` and also requires the `analysisType` and `designChallenge` fields. The guard duplication is
-real and verified, not a naming coincidence. 32 guard functions exist in two places each. Nothing
-enforces that the two copies stay behaviorally equal if a developer edits only one of them. The drift
-risk is genuine if a mode's discriminant check ever needs to change. `types/modes/recommendations.ts`
-is the one file in that directory that is not a per-mode thought-type file. The file holds the
-interfaces `ProblemCharacteristics`, `ModeRecommendation` and `CombinationRecommendation`, and the
-`ModeRecommender` class (about 2,100 lines of recommendation logic). The barrel `types/index.ts`
-re-exports `types/modes/recommendations.ts` directly, not through `core.ts`'s `Thought` union.
+The [core types](../../src/types/core.ts) assemble the `Thought` union from the mode interfaces.
+The guards narrow a thought by the `ThinkingMode` discriminant.
+For example, [the Bayesian type module](../../src/types/modes/bayesian.ts) re-exports `isBayesianThought` from core.
+The [engineering module](../../src/types/modes/engineering.ts) does the same for `isEngineeringThought`.
+The [type index](../../src/types/index.ts) exposes the shared types and the recommendations module.
 
-`repo-tools map` lists 64 names (`duplicateCount`) that two or more files under `src/` export. The
-classified lists of `repo-tools map` hold 65 names: 32 runtime names and 33 type names. The 32
-runtime names are the `isXThought` guard pairs above. The 65th name is `HybridThought`.
-`modes/handlers/HybridHandler.ts` declares an interface of the same name that extends the one in
-`types/modes/hybrid.ts`. The tool leaves the `HybridThought` name out of the 64. Ignoring comments and
-whitespace, four of the type declarations have an identical body in both files. The four declarations
-are `CustomThought` (`modes/handlers/CustomHandler.ts` and `types/modes/custom.ts`), and
-`MathematicalModel`, `PhysicalInterpretation` and `TensorProperties` (`types/modes/hybrid.ts` and the
-mathematics or physics type file). The remaining type names are different declarations. Some name the
-same concept twice with different fields (for example `ModeStatus`, `RecommendModeInput` and
-`ProblemCharacteristics`). Some name unrelated concepts that share a word (for example `Constraint`
-in `src/modes/stochastic/types.ts` and in `types/modes/optimization.ts`). The hand-curated
-`types/index.ts` barrel disambiguates the names that the barrel re-exports.
+The [repository duplicate report](repo-tools/duplicate-symbols.md) groups definitions by name.
+All flagged names are types. A re-export does not introduce another definition.
+Check the source paths in the report before combining declarations that share a name.
 
 ### Session and validation-result types (`session.ts`)
 
@@ -2508,7 +2487,7 @@ counts differ for that reason.
 | Claim | Value | Source |
 |---|---|---|
 | totalTypeScriptFiles | 602 | repo-tools map (whole repository) |
-| totalLinesOfCode | 224926 | repo-tools map (whole repository) |
+| totalLinesOfCode | 224957 | repo-tools map (whole repository) |
 | totalExports | 2112 | repo-tools map (whole repository) |
 | totalModules | 5 | repo-tools map (whole repository) |
 | reachableFiles | 237 | repo-tools map (whole repository) |

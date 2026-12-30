@@ -16,9 +16,12 @@
 import { readdirSync, readFileSync } from "fs";
 import { join, relative, sep } from "path";
 
+/** Repository area that contains a tracked file. */
 export type FileArea = "src" | "tests" | "tools" | "templates" | "config" | "docs" | "other";
+/** Role of a file in the inventory and reachability analysis. */
 export type FileDisposition = "reachable" | "orphan" | "test" | "tool" | "config" | "template" | "other";
 
+/** Path, area and disposition of one file in the census. */
 export interface InventoryEntry {
   path: string;
   area: FileArea;
@@ -26,6 +29,7 @@ export interface InventoryEntry {
   disposition: FileDisposition;
 }
 
+/** File entries and counts for the repository census. */
 export interface FileInventory {
   summary: {
     totalFiles: number;
