@@ -156,6 +156,7 @@ def validate_safe_output_path(output: Path) -> Path:
 
 
 def render(thought, mermaid_source, output_path):
+    """Write the dashboard from a thought and its Mermaid source."""
     template = TEMPLATE_PATH.read_text(encoding="utf-8")
 
     mode = extract_mode(thought)
@@ -198,6 +199,7 @@ def render(thought, mermaid_source, output_path):
 
 
 def main():
+    """Read the command line options and return the rendering status."""
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--thought", required=True, type=Path, help="Path to thought JSON file"

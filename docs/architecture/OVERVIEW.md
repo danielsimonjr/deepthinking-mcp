@@ -13,45 +13,43 @@ The server runs as an ESM Node process (Node >=20) over stdio. The server has on
 
 ## Key Metrics
 
-Numbers below are given at two scopes, because the repository is much larger than the shipped
-package. **Whole repo** counts every source file in the repository (`src/`, `tests/`, `tools/`,
-`templates/`, `cli/`, `scripts/`, `docs/` and the root configuration files). **`src/` only**
-counts what ships. A metric quoted at the wrong scope looks like a contradiction, so each row
-names its scope and its origin.
+The [repository inventory](repo-tools/file-inventory.json) lists the source files in the repo-wide metrics.
+The server metrics count only paths under `src/`.
 
 For per-file and per-module detail, see [`DEPENDENCY_GRAPH.md`](DEPENDENCY_GRAPH.md) — this
 document does not repeat it.
 
 | Metric | Value | Scope | Source |
 |---|---|---|---|
-| Source files, whole repo | 536 | repo-wide | `repo-tools map` (533 are TypeScript; 3 are `.mjs` and `.cjs` scripts) |
-| TypeScript files, `src/` | 247 | src only | `repo-tools map`, files under `src/` |
-| Lines of code, whole repo | 235,725 | repo-wide | `repo-tools map` |
-| Lines of code, `src/` | 119,090 | src only | `repo-tools map`, files under `src/` |
-| Total exports, whole repo | 2,185 | repo-wide | `repo-tools map` |
-| Total exports, `src/` | 1,205 (487 re-exports) | src only | `DEPENDENCY_GRAPH.md` |
+| Source files, whole repo | 602 | repo-wide | `dependency-graph.json`, `totalSourceFiles` |
+| TypeScript files, `src/` | 245 | src only | `repo-tools map`, files under `src/` |
+| Lines of code, whole repo | 224962 | repo-wide | `dependency-graph.json`, `totalLinesOfCode` |
+| Lines of code, `src/` | 112,581 | src only | `repo-tools map`, files under `src/` |
+| Total exports, whole repo | 2112 | repo-wide | `dependency-graph.json`, `totalExports` |
+| Total exports, `src/` | 1,166 (515 re-exports) | src only | `DEPENDENCY_GRAPH.md` |
 | Entry roots | 1 (`src/index.ts`) | repo-wide | `repo-tools map` |
 | Runtime circular dependencies | 0 | repo-wide | `repo-tools map`, confirmed by direct edge inspection |
 | Type-only circular dependencies | 97 | repo-wide | `repo-tools map` |
 | Files with no static importer | 12 (6 barrel files, 5 scaffolding templates, 1 launcher script) | repo-wide | `repo-tools map`, checked with `repo-tools query dependents` — see below |
-| Duplicate symbol names | 64 (32 guard pairs, 4 identical type declarations) | src | `repo-tools map` (its own `duplicate-symbols.json`) — see below |
+| Duplicate symbol names | 27 type names | repo-wide | [duplicate report](repo-tools/duplicate-symbols.md) |
 | Reasoning modes | 34, plus `custom` (35 `ThinkingMode` members) | src | `src/types/core.ts` `ThinkingMode` enum |
 | Reasoning types defined | 69 | src | `src/taxonomy/reasoning-types.ts` (surfaced by `recommend_mode`) |
 | MCP tools | 13 | src | `src/index.ts` tool registrations, live-checked below |
 | Specialized mode handlers | 35 | src | `src/modes/index.ts` registers them; `src/modes/handlers/` holds 40 files (the 35 handlers, `GenericModeHandler.ts`, `ModeHandler.ts` and the helpers `input-warnings.ts`, `resolve-mode.ts` and `causal-fields.ts`) |
 | Mode validators | 35 files (34 mode validators and `meta.ts`) | src | `src/validation/validators/modes/` |
-| Visual exporters | 44 files (24 in `modes/`, 14 in `utils/`, 6 at the root) | src | `src/export/visual/` |
-| Fluent builder classes | 14 | src | `src/export/visual/utils/` |
+| Visual export modules | 44 files (24 in `modes/`, 14 in `utils/`, 6 at the root) | src | `src/export/visual/` |
+| Fluent builder classes | 5 | src | [Builder classes](COMPONENTS.md#the-5-fluent-builder-classes-srcexportvisualutils) in `ascii.ts`, `dot.ts` and `mermaid.ts` |
 
-The whole-repo and `src`-only export counts (2,185 vs 1,205) are not a contradiction. They
-come from two tools and count different file sets: `repo-tools map` reads all 536 files, and
-`tools/create-dependency-graph` reads the 249 files of `src/`.
+The graph metrics in the table use the repository reports under `repo-tools/`.
+The [repository graph](repo-tools/dependency-graph.json) includes tests, scripts and templates.
+The [server graph](DEPENDENCY_GRAPH.md) counts exports under `src/` with the project generator.
+The source line count sums `loc` for paths under `src/` in the [inventory](repo-tools/file-inventory.json).
 
 ## Project Structure
 
 ```
 deepthinking-mcp/
-├── src/                # 249 files, 119,090 LOC — the package
+├── src/                # server source
 │   ├── index.ts        # entry point, all 13 tool handlers
 │   ├── types/           # ThinkingMode enum, Thought union, per-mode types
 │   ├── modes/            # mode handlers, registry, combinations, stochastic
@@ -65,10 +63,10 @@ deepthinking-mcp/
 │   ├── config/            # environment-variable configuration
 │   ├── interfaces/       # DI interfaces
 │   └── utils/             # errors, logger, sanitization
-├── tests/               # 261 files, 109,085 LOC
-├── tools/                # 15 files, 4,718 LOC — standalone CLI utilities
+├── tests/               # unit and integration suites
+├── tools/                # standalone CLI utilities
 ├── cli/                  # mcp-server-wrapper.mjs — launcher script for the Claude Code plugin
-├── templates/mode-scaffolding/  # 5 copy-paste templates for authoring a new mode
+├── templates/mode-scaffolding/  # source templates for new modes
 └── docs/architecture/   # this document set + generated reports
 ```
 
@@ -78,7 +76,7 @@ scaffolding a human copies to start a new mode. No code imports them — that is
 
 ## MCP Tools
 
-The server lists exactly 13 tools. Confirmed live from `src/index.ts`:
+The [server](../../src/index.ts) returns 13 entries from [toolList](../../src/tools/definitions.ts) for `tools/list`.
 
 `deepthinking_core`, `deepthinking_standard`, `deepthinking_mathematics`,
 `deepthinking_temporal`, `deepthinking_probabilistic`, `deepthinking_causal`,
@@ -120,11 +118,9 @@ barrel file. Consumers import the concrete modules directly.
 Two more files are reached only by tests: `modes/stochastic/models/distribution.ts` and
 `modes/stochastic/sampling/rng.ts`.
 
-`repo-tools map` lists 230 exports that have no importer. 77 of them have no reference at all — not
-even inside their own file. The other 153 are referenced only in the file that defines them. This
-split is a text match, so a name that also appears in a string or a comment counts as referenced.
-The reports that `tools/create-dependency-graph` generates count 478 unused exports under their
-own rules.
+The [unused analysis](repo-tools/unused-analysis.md) separates names used in their defining module from names with no other text match.
+The [test import report](repo-tools/TEST_COVERAGE.md) lists direct dependencies of individual tests.
+Use the [coverage guide](TEST_COVERAGE.md) to interpret runtime coverage.
 
 > **Before deleting any of it:** this package publishes to npm, so an export nothing uses
 > in-repo may still be public API that an external caller depends on. Removing one from
@@ -134,7 +130,7 @@ own rules.
 
 ## Verification
 
-Claim values come from `repo-tools map`. The generated reports come from `npm run docs:deps`.
+Run `npm run tools:deps` to update the [repository reports](repo-tools/), server reports and claim tables.
 Regenerate the generated reports: `npm run docs:deps` · Write measured values into stale rows: `npm run docs:counts` · Check: `repo-tools check . --docs=docs/architecture`
 
 The claims below come from `repo-tools map .`, which reads the whole repository. The generated reports in this
@@ -144,7 +140,7 @@ counts differ for that reason.
 | Claim | Value | Source |
 |---|---|---|
 | totalTypeScriptFiles | 602 | repo-tools map (whole repository) |
-| totalLinesOfCode | 224931 | repo-tools map (whole repository) |
+| totalLinesOfCode | 224962 | repo-tools map (whole repository) |
 | totalExports | 2112 | repo-tools map (whole repository) |
 | totalModules | 5 | repo-tools map (whole repository) |
 | entryRoots | 1 | repo-tools map (whole repository) |

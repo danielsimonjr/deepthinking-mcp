@@ -26,18 +26,18 @@ Every tracked TypeScript file in the repository — **592 files** — not just t
 | Area | Files | Lines |
 |---|---|---|
 | config | 2 | 55 |
-| docs | 2 | 1,828 |
+| docs | 2 | 1,834 |
 | src | 245 | 112,826 |
 | templates | 5 | 692 |
 | tests | 324 | 104,369 |
-| tools | 14 | 4,645 |
+| tools | 14 | 4,665 |
 
 ## All files
 
 | File | Area | Lines | Disposition |
 |---|---|---|---|
-| `docs/archive/shannon-enhanced-starter.ts` | docs | 700 | other |
-| `docs/planning/archive/Improvement/framework-aligned-implementation.ts` | docs | 1128 | other |
+| `docs/archive/shannon-enhanced-starter.ts` | docs | 705 | other |
+| `docs/planning/archive/Improvement/framework-aligned-implementation.ts` | docs | 1129 | other |
 | `src/cache/index.ts` | src | 24 | reachable |
 | `src/cache/lru.ts` | src | 269 | reachable |
 | `src/cache/types.ts` | src | 198 | reachable |
@@ -616,15 +616,15 @@ Every tracked TypeScript file in the repository — **592 files** — not just t
 | `tools/compress-for-context/compress-for-context.ts` | tools | 1461 | tool |
 | `tools/create-dependency-graph/create-dependency-graph.ts` | tools | 168 | tool |
 | `tools/create-dependency-graph/src/analysis.ts` | tools | 332 | tool |
-| `tools/create-dependency-graph/src/config.ts` | tools | 82 | tool |
-| `tools/create-dependency-graph/src/duplicates.ts` | tools | 104 | tool |
-| `tools/create-dependency-graph/src/inventory.ts` | tools | 139 | tool |
+| `tools/create-dependency-graph/src/config.ts` | tools | 83 | tool |
+| `tools/create-dependency-graph/src/duplicates.ts` | tools | 108 | tool |
+| `tools/create-dependency-graph/src/inventory.ts` | tools | 143 | tool |
 | `tools/create-dependency-graph/src/paths.ts` | tools | 30 | tool |
 | `tools/create-dependency-graph/src/reporters/census-reports.ts` | tools | 138 | tool |
 | `tools/create-dependency-graph/src/reporters/json-reports.ts` | tools | 155 | tool |
 | `tools/create-dependency-graph/src/reporters/markdown-report.ts` | tools | 320 | tool |
 | `tools/create-dependency-graph/src/reporters/unused-report.ts` | tools | 87 | tool |
 | `tools/create-dependency-graph/src/scanner.ts` | tools | 268 | tool |
-| `tools/create-dependency-graph/src/types.ts` | tools | 106 | tool |
+| `tools/create-dependency-graph/src/types.ts` | tools | 117 | tool |
 | `tsup.config.ts` | config | 18 | config |
 | `vitest.config.ts` | config | 37 | config |

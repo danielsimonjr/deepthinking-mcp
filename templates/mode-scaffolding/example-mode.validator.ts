@@ -19,7 +19,7 @@ import { BaseValidator } from '../base.js';
 /**
  * Validator for ExampleMode reasoning
  *
- * TODO: Add description of what this validator checks
+ * Check the fields that the example thought adds to the base type.
  */
 export class ExampleModeValidator extends BaseValidator<ExampleModeThought> {
   /**

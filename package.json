@@ -36,6 +36,8 @@
     "typecheck:tools": "tsc --noEmit -p tools/chunking-for-files && tsc --noEmit -p tools/compress-for-context && tsc --noEmit -p tools/create-dependency-graph",
     "prepublishOnly": "npm run build && npm run test:publish",
     "docs:site": "node --import tsx scripts/generate-site.mjs",
+    "tools:deps": "npm run docs:deps && repo-tools map . --out=docs/architecture/repo-tools && npm run docs:counts",
+    "tools:deps:full": "npm run tools:deps",
     "docs:deps": "npx tsx tools/create-dependency-graph/create-dependency-graph.ts",
     "docs:counts": "node scripts/update-verification-counts.mjs"
   },

@@ -17,7 +17,7 @@ import { BaseThought, ThinkingMode } from '../core.js';
 /**
  * ExampleMode thought extends BaseThought with mode-specific properties
  *
- * TODO: Add description of what this mode does and when to use it
+ * Use the additional fields to store the result for one mode.
  */
 export interface ExampleModeThought extends BaseThought {
   mode: ThinkingMode.EXAMPLEMODE;

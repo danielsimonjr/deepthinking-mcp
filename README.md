@@ -212,6 +212,9 @@ land in `SessionManager`. Exports take a parallel path through `ExportService`.
 
 ## Documentation
 
+Run `npm run tools:deps` to refresh both the server graph and the [repository reports](docs/architecture/repo-tools/).
+The alias `npm run tools:deps:full` includes the same tests. Install `@danielsimonjr/repo-tools` on the command path first.
+
 Architecture documents live in [`docs/architecture/`](docs/architecture/). Every authored document
 ends with a `## Verification` block, and a drift gate re-checks those claims against a fresh parse —
 see [`DRIFT_REPORT.md`](docs/architecture/DRIFT_REPORT.md) for what the checker verifies and where
