@@ -410,7 +410,7 @@ This report lists each source file that the map census finds, with a disposition
 | `tests/performance/helpers/work-probe.ts` | (root) | tests | test | 121 |
 | `tests/performance/latency.test.ts` | (root) | tests | test | 445 |
 | `tests/performance/memory.test.ts` | (root) | tests | test | 547 |
-| `tests/performance/stress.test.ts` | (root) | tests | test | 637 |
+| `tests/performance/stress.test.ts` | (root) | tests | test | 639 |
 | `tests/performance/throughput.test.ts` | (root) | tests | test | 498 |
 | `tests/unit/abductive.test.ts` | (root) | tests | test | 377 |
 | `tests/unit/analogical.test.ts` | (root) | tests | test | 471 |
@@ -647,7 +647,7 @@ This report lists each source file that the map census finds, with a disposition
 | `tools/create-dependency-graph/src/types.ts` | (root) | tools | tool | 116 |
 | `tools/schema-parity/extract-ts-fields.cjs` | (root) | tools | tool | 133 |
 | `tsup.config.ts` | (root) | config | config | 17 |
-| `vitest.config.ts` | (root) | config | config | 33 |
+| `vitest.config.ts` | (root) | config | config | 36 |
 
 ## Skipped links
 

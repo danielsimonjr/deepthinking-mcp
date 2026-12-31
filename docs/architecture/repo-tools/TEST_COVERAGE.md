@@ -269,8 +269,8 @@ The following 44 source files are not directly imported by any test file:
 | `types/session.ts` | `error-handling.test.ts`, `mcp-protocol.test.ts`, `multi-session.test.ts`, `session-workflow.test.ts`, `metrics-performance.test.ts`, `validation-performance.test.ts`, `file-exporter.test.ts`, `latex-export.test.ts`, `latex-item-lists.test.ts`, `latex.test.ts`, `file-store.test.ts`, `advisory-flags.test.ts`, `advisory.test.ts`, `advisory-validation-wiring.test.ts`, `input-warnings-persistence.test.ts`, `proof-analysis-wiring.test.ts`, `proof-extended-wiring.test.ts`, `reasoning-flow-wiring.test.ts`, `taxonomy-system.test.ts`, `thought-guard-single-definition.test.ts`, `advisory.test.ts`, `cache-key.test.ts`, `input-warnings.test.ts`, `unknown-mode.test.ts`, `bayesian.test.ts`, `causal.test.ts`, `evidential.test.ts`, `gametheory.test.ts`, `validator-contract.test.ts`, `visual.test.ts` |
 | `utils/errors.ts` | `errors.test.ts`, `file-store-storage-error.test.ts`, `session-manager-remediation.test.ts` |
 | `utils/file-lock.ts` | `file-lock.test.ts` |
-| `utils/logger-types.ts` | `logger.test.ts`, `validator-load-failure.test.ts` |
-| `utils/logger.ts` | `logger.test.ts`, `validator-load-failure.test.ts` |
+| `utils/logger-types.ts` | `stress.test.ts`, `logger.test.ts`, `validator-load-failure.test.ts` |
+| `utils/logger.ts` | `stress.test.ts`, `logger.test.ts`, `validator-load-failure.test.ts` |
 | `utils/sanitization.ts` | `duplicate-implementations.test.ts`, `sanitization.test.ts`, `mode-reachability.test.ts`, `bounds.test.ts` |
 | `utils/type-guards.ts` | `hybrid-thought-types.test.ts` |
 | `validation/advisory.ts` | `input-warnings-persistence.test.ts`, `advisory.test.ts` |
@@ -415,7 +415,7 @@ The following 44 source files are not directly imported by any test file:
 | `validators/mode-validators.test.ts` | 13 files |
 | `performance/latency.test.ts` | 5 files |
 | `performance/memory.test.ts` | 4 files |
-| `performance/stress.test.ts` | 5 files |
+| `performance/stress.test.ts` | 7 files |
 | `performance/throughput.test.ts` | 5 files |
 | `unit/abductive.test.ts` | 3 files |
 | `unit/analogical.test.ts` | 3 files |

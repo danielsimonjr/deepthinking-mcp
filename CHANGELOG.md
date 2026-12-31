@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+- CI runs at most two test files at a time on shared runners.
+  The stress tests log warnings and errors for session operations.
+
 - `npm run tools:deps` regenerates the server graph and the repository reports.
   The reports include package exports and direct test imports.
 

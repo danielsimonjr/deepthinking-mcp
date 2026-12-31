@@ -19770,6 +19770,13 @@
         "nodeDependencies": [],
         "internalDependencies": [
           {
+            "file": "src/utils/logger.ts",
+            "imports": [
+              "LogLevel"
+            ],
+            "typeOnly": false
+          },
+          {
             "file": "src/session/manager.ts",
             "imports": [
               "SessionManager"
@@ -26976,7 +26983,7 @@
     "totalTypeScriptFiles": 602,
     "totalSourceFiles": 602,
     "totalModules": 5,
-    "totalLinesOfCode": 224957,
+    "totalLinesOfCode": 224962,
     "totalExports": 2112,
     "entryRoots": 1,
     "reachableFiles": 237,

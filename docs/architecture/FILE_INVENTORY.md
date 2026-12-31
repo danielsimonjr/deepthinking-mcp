@@ -25,11 +25,11 @@ Every tracked TypeScript file in the repository — **592 files** — not just t
 
 | Area | Files | Lines |
 |---|---|---|
-| config | 2 | 52 |
+| config | 2 | 55 |
 | docs | 2 | 1,834 |
 | src | 245 | 112,826 |
 | templates | 5 | 692 |
-| tests | 324 | 104,367 |
+| tests | 324 | 104,369 |
 | tools | 14 | 4,665 |
 
 ## All files
@@ -391,7 +391,7 @@ Every tracked TypeScript file in the repository — **592 files** — not just t
 | `tests/performance/helpers/work-probe.ts` | tests | 122 | test |
 | `tests/performance/latency.test.ts` | tests | 446 | test |
 | `tests/performance/memory.test.ts` | tests | 548 | test |
-| `tests/performance/stress.test.ts` | tests | 638 | test |
+| `tests/performance/stress.test.ts` | tests | 640 | test |
 | `tests/performance/throughput.test.ts` | tests | 499 | test |
 | `tests/unit/abductive.test.ts` | tests | 378 | test |
 | `tests/unit/analogical.test.ts` | tests | 472 | test |
@@ -627,4 +627,4 @@ Every tracked TypeScript file in the repository — **592 files** — not just t
 | `tools/create-dependency-graph/src/scanner.ts` | tools | 268 | tool |
 | `tools/create-dependency-graph/src/types.ts` | tools | 117 | tool |
 | `tsup.config.ts` | config | 18 | config |
-| `vitest.config.ts` | config | 34 | config |
+| `vitest.config.ts` | config | 37 | config |

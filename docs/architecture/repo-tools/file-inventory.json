@@ -2576,7 +2576,7 @@
       "package": "(root)",
       "area": "tests",
       "disposition": "test",
-      "loc": 637
+      "loc": 639
     },
     {
       "file": "tests/performance/throughput.test.ts",
@@ -4235,7 +4235,7 @@
       "package": "(root)",
       "area": "config",
       "disposition": "config",
-      "loc": 33
+      "loc": 36
     }
   ],
   "skippedLinks": [],

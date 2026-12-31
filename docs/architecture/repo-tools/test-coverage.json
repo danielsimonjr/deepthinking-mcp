@@ -3344,10 +3344,12 @@
       "tests/unit/file-lock.test.ts"
     ],
     "src/utils/logger-types.ts": [
+      "tests/performance/stress.test.ts",
       "tests/unit/logger.test.ts",
       "tests/unit/validation/validator-load-failure.test.ts"
     ],
     "src/utils/logger.ts": [
+      "tests/performance/stress.test.ts",
       "tests/unit/logger.test.ts",
       "tests/unit/validation/validator-load-failure.test.ts"
     ],
@@ -4381,6 +4383,8 @@
       "src/tools/thinking.ts"
     ],
     "tests/performance/stress.test.ts": [
+      "src/utils/logger.ts",
+      "src/utils/logger-types.ts",
       "src/session/manager.ts",
       "src/services/ThoughtFactory.ts",
       "src/services/ExportService.ts",

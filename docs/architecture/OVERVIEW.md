@@ -23,7 +23,7 @@ document does not repeat it.
 |---|---|---|---|
 | Source files, whole repo | 602 | repo-wide | `dependency-graph.json`, `totalSourceFiles` |
 | TypeScript files, `src/` | 245 | src only | `repo-tools map`, files under `src/` |
-| Lines of code, whole repo | 224957 | repo-wide | `dependency-graph.json`, `totalLinesOfCode` |
+| Lines of code, whole repo | 224962 | repo-wide | `dependency-graph.json`, `totalLinesOfCode` |
 | Lines of code, `src/` | 112,581 | src only | `repo-tools map`, files under `src/` |
 | Total exports, whole repo | 2112 | repo-wide | `dependency-graph.json`, `totalExports` |
 | Total exports, `src/` | 1,166 (515 re-exports) | src only | `DEPENDENCY_GRAPH.md` |
@@ -140,7 +140,7 @@ counts differ for that reason.
 | Claim | Value | Source |
 |---|---|---|
 | totalTypeScriptFiles | 602 | repo-tools map (whole repository) |
-| totalLinesOfCode | 224957 | repo-tools map (whole repository) |
+| totalLinesOfCode | 224962 | repo-tools map (whole repository) |
 | totalExports | 2112 | repo-tools map (whole repository) |
 | totalModules | 5 | repo-tools map (whole repository) |
 | entryRoots | 1 | repo-tools map (whole repository) |
